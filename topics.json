@@ -3,270 +3,540 @@
     "slug": "next-intro",
     "label": "Next.js Introduction",
     "group": "Foundations",
-    "docUrl": "https://nextjs.org/docs/app/getting-started/installation"
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "labels": {
+      "en": "Next.js Introduction",
+      "fr": "Introduction à Next.js",
+      "ru": "Введение в Next.js",
+      "zh": "Next.js 简介"
+    }
   },
   {
     "slug": "project-structure",
     "label": "Project Structure",
     "group": "Foundations",
-    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure"
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "labels": {
+      "en": "Project Structure",
+      "fr": "Structure du projet",
+      "ru": "Структура проекта",
+      "zh": "项目结构"
+    }
   },
   {
     "slug": "app-router",
     "label": "App Router",
     "group": "Foundations",
-    "docUrl": "https://nextjs.org/docs/app"
+    "docUrl": "https://nextjs.org/docs/app",
+    "labels": {
+      "en": "App Router",
+      "fr": "App Router",
+      "ru": "App Router",
+      "zh": "App Router"
+    }
   },
   {
     "slug": "pages-router",
     "label": "Pages Router",
     "group": "Foundations",
-    "docUrl": "https://nextjs.org/docs/pages"
+    "docUrl": "https://nextjs.org/docs/pages",
+    "labels": {
+      "en": "Pages Router",
+      "fr": "Pages Router",
+      "ru": "Pages Router",
+      "zh": "Pages Router"
+    }
   },
   {
     "slug": "configuration",
     "label": "Configuration",
     "group": "Foundations",
-    "docUrl": "https://nextjs.org/docs/app/api-reference/config"
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "labels": {
+      "en": "Configuration",
+      "fr": "Configuration",
+      "ru": "Конфигурация",
+      "zh": "配置"
+    }
   },
   {
     "slug": "next-config",
     "label": "next.config.js",
     "group": "Foundations",
-    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js"
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "labels": {
+      "en": "next.config.js",
+      "fr": "next.config.js",
+      "ru": "next.config.js",
+      "zh": "next.config.js"
+    }
   },
   {
     "slug": "environment-variables",
     "label": "Environment Variables",
     "group": "Foundations",
-    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables"
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "labels": {
+      "en": "Environment Variables",
+      "fr": "Variables d'environnement",
+      "ru": "Переменные окружения",
+      "zh": "环境变量"
+    }
   },
   {
     "slug": "typescript",
     "label": "TypeScript",
     "group": "Foundations",
-    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript"
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "labels": {
+      "en": "TypeScript",
+      "fr": "TypeScript",
+      "ru": "TypeScript",
+      "zh": "TypeScript"
+    }
   },
   {
     "slug": "routing",
     "label": "Routing",
     "group": "Routing",
-    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions"
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "labels": {
+      "en": "Routing",
+      "fr": "Routage",
+      "ru": "Маршрутизация",
+      "zh": "路由"
+    }
   },
   {
     "slug": "layouts",
     "label": "Layouts",
     "group": "Routing",
-    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout"
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "labels": {
+      "en": "Layouts",
+      "fr": "Mises en page",
+      "ru": "Макеты",
+      "zh": "布局"
+    }
   },
   {
     "slug": "dynamic-routes",
     "label": "Dynamic Routes",
     "group": "Routing",
-    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes"
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "labels": {
+      "en": "Dynamic Routes",
+      "fr": "Routes dynamiques",
+      "ru": "Динамические маршруты",
+      "zh": "动态路由"
+    }
   },
   {
     "slug": "catch-all-routes",
     "label": "Catch-all Routes",
     "group": "Routing",
-    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes"
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "labels": {
+      "en": "Catch-all Routes",
+      "fr": "Routes catch-all",
+      "ru": "Универсальные маршруты",
+      "zh": "通配路由"
+    }
   },
   {
     "slug": "route-groups",
     "label": "Route Groups",
     "group": "Routing",
-    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups"
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "labels": {
+      "en": "Route Groups",
+      "fr": "Groupes de routes",
+      "ru": "Группы маршрутов",
+      "zh": "路由组"
+    }
   },
   {
     "slug": "parallel-routes",
     "label": "Parallel Routes",
     "group": "Routing",
-    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes"
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "labels": {
+      "en": "Parallel Routes",
+      "fr": "Routes parallèles",
+      "ru": "Параллельные маршруты",
+      "zh": "并行路由"
+    }
   },
   {
     "slug": "intercepting-routes",
     "label": "Intercepting Routes",
     "group": "Routing",
-    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes"
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "labels": {
+      "en": "Intercepting Routes",
+      "fr": "Routes d'interception",
+      "ru": "Перехватывающие маршруты",
+      "zh": "拦截路由"
+    }
   },
   {
     "slug": "linking",
     "label": "Linking",
     "group": "Routing",
-    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link"
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "labels": {
+      "en": "Linking",
+      "fr": "Liaison",
+      "ru": "Связывание",
+      "zh": "链接"
+    }
   },
   {
     "slug": "navigating",
     "label": "Navigating",
     "group": "Routing",
-    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating"
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "labels": {
+      "en": "Navigating",
+      "fr": "Navigation",
+      "ru": "Навигация",
+      "zh": "导航"
+    }
   },
   {
     "slug": "redirects-rewrites",
     "label": "Redirects and Rewrites",
     "group": "Routing",
-    "docUrl": "https://nextjs.org/docs/app/guides/redirecting"
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "labels": {
+      "en": "Redirects and Rewrites",
+      "fr": "Redirections et réécritures",
+      "ru": "Редиректы и переписывания",
+      "zh": "重定向与重写"
+    }
   },
   {
     "slug": "server-components",
     "label": "Server Components",
     "group": "Rendering",
-    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components"
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "labels": {
+      "en": "Server Components",
+      "fr": "Composants serveur",
+      "ru": "Серверные компоненты",
+      "zh": "服务器组件"
+    }
   },
   {
     "slug": "client-components",
     "label": "Client Components",
     "group": "Rendering",
-    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client"
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "labels": {
+      "en": "Client Components",
+      "fr": "Composants client",
+      "ru": "Клиентские компоненты",
+      "zh": "客户端组件"
+    }
   },
   {
     "slug": "data-fetching",
     "label": "Data Fetching",
     "group": "Rendering",
-    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data"
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "labels": {
+      "en": "Data Fetching",
+      "fr": "Récupération de données",
+      "ru": "Получение данных",
+      "zh": "数据获取"
+    }
   },
   {
     "slug": "caching",
     "label": "Caching",
     "group": "Rendering",
-    "docUrl": "https://nextjs.org/docs/app/getting-started/caching"
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "labels": {
+      "en": "Caching",
+      "fr": "Mise en cache",
+      "ru": "Кэширование",
+      "zh": "缓存"
+    }
   },
   {
     "slug": "revalidation",
     "label": "Revalidation",
     "group": "Rendering",
-    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating"
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "labels": {
+      "en": "Revalidation",
+      "fr": "Revalidation",
+      "ru": "Ревалидация",
+      "zh": "重新验证"
+    }
   },
   {
     "slug": "static-generation",
     "label": "Static Generation",
     "group": "Rendering",
-    "docUrl": "https://nextjs.org/docs/app/guides/static-exports"
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "labels": {
+      "en": "Static Generation",
+      "fr": "Génération statique",
+      "ru": "Статическая генерация",
+      "zh": "静态生成"
+    }
   },
   {
     "slug": "isr",
     "label": "Incremental Static Regeneration",
     "group": "Rendering",
-    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration"
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "labels": {
+      "en": "Incremental Static Regeneration",
+      "fr": "Régénération statique incrémentale",
+      "ru": "Инкрементная статическая регенерация",
+      "zh": "增量静态再生成"
+    }
   },
   {
     "slug": "streaming",
     "label": "Streaming",
     "group": "Rendering",
-    "docUrl": "https://nextjs.org/docs/app/guides/streaming"
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "labels": {
+      "en": "Streaming",
+      "fr": "Streaming",
+      "ru": "Стриминг",
+      "zh": "流式传输"
+    }
   },
   {
     "slug": "edge-runtime",
     "label": "Edge Runtime",
     "group": "Rendering",
-    "docUrl": "https://nextjs.org/docs/app/api-reference/edge"
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "labels": {
+      "en": "Edge Runtime",
+      "fr": "Runtime Edge",
+      "ru": "Рантайм Edge",
+      "zh": "边缘运行时"
+    }
   },
   {
     "slug": "route-handlers",
     "label": "Route Handlers",
     "group": "Server",
-    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers"
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "labels": {
+      "en": "Route Handlers",
+      "fr": "Gestionnaires de route",
+      "ru": "Обработчики маршрутов",
+      "zh": "路由处理器"
+    }
   },
   {
     "slug": "api-routes",
     "label": "API Routes",
     "group": "Server",
-    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes"
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "labels": {
+      "en": "API Routes",
+      "fr": "Routes d'API",
+      "ru": "Маршруты API",
+      "zh": "API 路由"
+    }
   },
   {
     "slug": "server-actions",
     "label": "Server Actions",
     "group": "Server",
-    "docUrl": "https://nextjs.org/docs/app/guides/server-actions"
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "labels": {
+      "en": "Server Actions",
+      "fr": "Actions serveur",
+      "ru": "Серверные действия",
+      "zh": "服务器操作"
+    }
   },
   {
     "slug": "middleware",
     "label": "Middleware",
     "group": "Server",
-    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy"
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "labels": {
+      "en": "Middleware",
+      "fr": "Middleware",
+      "ru": "Middleware",
+      "zh": "中间件"
+    }
   },
   {
     "slug": "forms",
     "label": "Forms",
     "group": "Server",
-    "docUrl": "https://nextjs.org/docs/app/guides/forms"
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "labels": {
+      "en": "Forms",
+      "fr": "Formulaires",
+      "ru": "Формы",
+      "zh": "表单"
+    }
   },
   {
     "slug": "cookies",
     "label": "Cookies",
     "group": "Server",
-    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies"
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "labels": {
+      "en": "Cookies",
+      "fr": "Cookies",
+      "ru": "Файлы cookie",
+      "zh": "Cookie"
+    }
   },
   {
     "slug": "headers",
     "label": "Headers",
     "group": "Server",
-    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers"
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "labels": {
+      "en": "Headers",
+      "fr": "En-têtes",
+      "ru": "Заголовки",
+      "zh": "请求头"
+    }
   },
   {
     "slug": "metadata",
     "label": "Metadata",
     "group": "Server",
-    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata"
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "labels": {
+      "en": "Metadata",
+      "fr": "Métadonnées",
+      "ru": "Метаданные",
+      "zh": "元数据"
+    }
   },
   {
     "slug": "images",
     "label": "Images",
     "group": "UI and tooling",
-    "docUrl": "https://nextjs.org/docs/app/getting-started/images"
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "labels": {
+      "en": "Images",
+      "fr": "Images",
+      "ru": "Изображения",
+      "zh": "图片"
+    }
   },
   {
     "slug": "fonts",
     "label": "Fonts",
     "group": "UI and tooling",
-    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts"
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "labels": {
+      "en": "Fonts",
+      "fr": "Polices",
+      "ru": "Шрифты",
+      "zh": "字体"
+    }
   },
   {
     "slug": "scripts",
     "label": "Scripts",
     "group": "UI and tooling",
-    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script"
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "labels": {
+      "en": "Scripts",
+      "fr": "Scripts",
+      "ru": "Скрипты",
+      "zh": "脚本"
+    }
   },
   {
     "slug": "css",
     "label": "CSS",
     "group": "UI and tooling",
-    "docUrl": "https://nextjs.org/docs/app/getting-started/css"
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "labels": {
+      "en": "CSS",
+      "fr": "CSS",
+      "ru": "CSS",
+      "zh": "CSS"
+    }
   },
   {
     "slug": "error-handling",
     "label": "Error Handling",
     "group": "UI and tooling",
-    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling"
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "labels": {
+      "en": "Error Handling",
+      "fr": "Gestion des erreurs",
+      "ru": "Обработка ошибок",
+      "zh": "错误处理"
+    }
   },
   {
     "slug": "loading-ui",
     "label": "Loading UI",
     "group": "UI and tooling",
-    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading"
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "labels": {
+      "en": "Loading UI",
+      "fr": "Interface de chargement",
+      "ru": "Интерфейс загрузки",
+      "zh": "加载界面"
+    }
   },
   {
     "slug": "not-found",
     "label": "Not Found",
     "group": "UI and tooling",
-    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found"
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "labels": {
+      "en": "Not Found",
+      "fr": "Not Found",
+      "ru": "Не найдено",
+      "zh": "未找到"
+    }
   },
   {
     "slug": "testing",
     "label": "Testing",
     "group": "UI and tooling",
-    "docUrl": "https://nextjs.org/docs/app/guides/testing"
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "labels": {
+      "en": "Testing",
+      "fr": "Tests",
+      "ru": "Тестирование",
+      "zh": "测试"
+    }
   },
   {
     "slug": "deployment",
     "label": "Deployment",
     "group": "UI and tooling",
-    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying"
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "labels": {
+      "en": "Deployment",
+      "fr": "Déploiement",
+      "ru": "Деплой",
+      "zh": "部署"
+    }
   },
   {
     "slug": "performance",
     "label": "Performance",
     "group": "UI and tooling",
-    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist"
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "labels": {
+      "en": "Performance",
+      "fr": "Performance",
+      "ru": "Производительность",
+      "zh": "性能"
+    }
   }
 ]
