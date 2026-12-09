@@ -1,17 +1,272 @@
 [
   {
-    "slug": "fundamentals",
-    "label": "Fundamentals",
-    "group": "Core"
+    "slug": "next-intro",
+    "label": "Next.js Introduction",
+    "group": "Foundations",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation"
   },
   {
-    "slug": "async",
-    "label": "Async Patterns",
-    "group": "Core"
+    "slug": "project-structure",
+    "label": "Project Structure",
+    "group": "Foundations",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure"
   },
   {
-    "slug": "tooling",
-    "label": "Tooling",
-    "group": "Ecosystem"
+    "slug": "app-router",
+    "label": "App Router",
+    "group": "Foundations",
+    "docUrl": "https://nextjs.org/docs/app"
+  },
+  {
+    "slug": "pages-router",
+    "label": "Pages Router",
+    "group": "Foundations",
+    "docUrl": "https://nextjs.org/docs/pages"
+  },
+  {
+    "slug": "configuration",
+    "label": "Configuration",
+    "group": "Foundations",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config"
+  },
+  {
+    "slug": "next-config",
+    "label": "next.config.js",
+    "group": "Foundations",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js"
+  },
+  {
+    "slug": "environment-variables",
+    "label": "Environment Variables",
+    "group": "Foundations",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables"
+  },
+  {
+    "slug": "typescript",
+    "label": "TypeScript",
+    "group": "Foundations",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript"
+  },
+  {
+    "slug": "routing",
+    "label": "Routing",
+    "group": "Routing",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions"
+  },
+  {
+    "slug": "layouts",
+    "label": "Layouts",
+    "group": "Routing",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout"
+  },
+  {
+    "slug": "dynamic-routes",
+    "label": "Dynamic Routes",
+    "group": "Routing",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes"
+  },
+  {
+    "slug": "catch-all-routes",
+    "label": "Catch-all Routes",
+    "group": "Routing",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes"
+  },
+  {
+    "slug": "route-groups",
+    "label": "Route Groups",
+    "group": "Routing",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups"
+  },
+  {
+    "slug": "parallel-routes",
+    "label": "Parallel Routes",
+    "group": "Routing",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes"
+  },
+  {
+    "slug": "intercepting-routes",
+    "label": "Intercepting Routes",
+    "group": "Routing",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes"
+  },
+  {
+    "slug": "linking",
+    "label": "Linking",
+    "group": "Routing",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link"
+  },
+  {
+    "slug": "navigating",
+    "label": "Navigating",
+    "group": "Routing",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating"
+  },
+  {
+    "slug": "redirects-rewrites",
+    "label": "Redirects and Rewrites",
+    "group": "Routing",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting"
+  },
+  {
+    "slug": "server-components",
+    "label": "Server Components",
+    "group": "Rendering",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components"
+  },
+  {
+    "slug": "client-components",
+    "label": "Client Components",
+    "group": "Rendering",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client"
+  },
+  {
+    "slug": "data-fetching",
+    "label": "Data Fetching",
+    "group": "Rendering",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data"
+  },
+  {
+    "slug": "caching",
+    "label": "Caching",
+    "group": "Rendering",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching"
+  },
+  {
+    "slug": "revalidation",
+    "label": "Revalidation",
+    "group": "Rendering",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating"
+  },
+  {
+    "slug": "static-generation",
+    "label": "Static Generation",
+    "group": "Rendering",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports"
+  },
+  {
+    "slug": "isr",
+    "label": "Incremental Static Regeneration",
+    "group": "Rendering",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration"
+  },
+  {
+    "slug": "streaming",
+    "label": "Streaming",
+    "group": "Rendering",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming"
+  },
+  {
+    "slug": "edge-runtime",
+    "label": "Edge Runtime",
+    "group": "Rendering",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge"
+  },
+  {
+    "slug": "route-handlers",
+    "label": "Route Handlers",
+    "group": "Server",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers"
+  },
+  {
+    "slug": "api-routes",
+    "label": "API Routes",
+    "group": "Server",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes"
+  },
+  {
+    "slug": "server-actions",
+    "label": "Server Actions",
+    "group": "Server",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions"
+  },
+  {
+    "slug": "middleware",
+    "label": "Middleware",
+    "group": "Server",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy"
+  },
+  {
+    "slug": "forms",
+    "label": "Forms",
+    "group": "Server",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms"
+  },
+  {
+    "slug": "cookies",
+    "label": "Cookies",
+    "group": "Server",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies"
+  },
+  {
+    "slug": "headers",
+    "label": "Headers",
+    "group": "Server",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers"
+  },
+  {
+    "slug": "metadata",
+    "label": "Metadata",
+    "group": "Server",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata"
+  },
+  {
+    "slug": "images",
+    "label": "Images",
+    "group": "UI and tooling",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images"
+  },
+  {
+    "slug": "fonts",
+    "label": "Fonts",
+    "group": "UI and tooling",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts"
+  },
+  {
+    "slug": "scripts",
+    "label": "Scripts",
+    "group": "UI and tooling",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script"
+  },
+  {
+    "slug": "css",
+    "label": "CSS",
+    "group": "UI and tooling",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css"
+  },
+  {
+    "slug": "error-handling",
+    "label": "Error Handling",
+    "group": "UI and tooling",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling"
+  },
+  {
+    "slug": "loading-ui",
+    "label": "Loading UI",
+    "group": "UI and tooling",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading"
+  },
+  {
+    "slug": "not-found",
+    "label": "Not Found",
+    "group": "UI and tooling",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found"
+  },
+  {
+    "slug": "testing",
+    "label": "Testing",
+    "group": "UI and tooling",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing"
+  },
+  {
+    "slug": "deployment",
+    "label": "Deployment",
+    "group": "UI and tooling",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying"
+  },
+  {
+    "slug": "performance",
+    "label": "Performance",
+    "group": "UI and tooling",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist"
   }
 ]
