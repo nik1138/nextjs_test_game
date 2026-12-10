@@ -287,7 +287,7 @@ export const questions = [
     "options": [
       "Elle est démontée et remontée à chaque navigation",
       "Elle est remplacée par le composant de la page",
-      "Elle reste montée et ne se réaffiche pas",
+      "Elle reste montée et n'est pas re-rendue",
       "Elle déclenche un rechargement complet de la page"
     ],
     "correctIndex": 2,
@@ -678,7 +678,7 @@ export const questions = [
       "cache now"
     ],
     "correctIndex": 0,
-    "explanation": "La directive use cache stocke la valeur de retour d'une fonction asynchrone ou d'un composant afin que les demandes ultérieures puissent la réutiliser.",
+    "explanation": "La directive use cache stocke la valeur de retour d'une fonction asynchrone ou d'un composant afin que les requêtes ultérieures puissent la réutiliser.",
     "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
     "topics": [
       "caching"
@@ -695,7 +695,7 @@ export const questions = [
       "redirect"
     ],
     "correctIndex": 1,
-    "explanation": "revalidatePath purge les données mises en cache pour un chemin afin que la demande suivante rende un contenu frais.",
+    "explanation": "revalidatePath purge les données mises en cache pour un chemin afin que la requête suivante renvoie un contenu frais.",
     "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
     "topics": [
       "revalidation",
@@ -1228,7 +1228,7 @@ export const questions = [
       "Elle récupère toujours des données fraîches au moment de la requête"
     ],
     "correctIndex": 3,
-    "explanation": "Un cache réglé à no-store exclut la requête du cache afin que les données soient récupérées à chaque demande.",
+    "explanation": "Un cache réglé à no-store exclut la requête du cache afin que les données soient récupérées à chaque requête.",
     "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
     "topics": [
       "data-fetching",
@@ -1257,13 +1257,13 @@ export const questions = [
     "type": "practical",
     "question": "Que fait ce Route Handler ?\napp/api/revalidate/route.ts\nimport { revalidatePath } from \"next/cache\";\nexport async function POST() {\n  revalidatePath(\"/blog\");\n  return Response.json({ ok: true });\n}",
     "options": [
-      "Il invalide les données mises en cache pour /blog à la demande suivante",
+      "Il invalide les données mises en cache pour /blog pour la requête suivante",
       "Il supprime la route /blog",
       "Il redirige vers /blog",
       "Il crée une nouvelle page statique"
     ],
     "correctIndex": 0,
-    "explanation": "revalidatePath marque les données mises en cache pour le chemin donné comme périmées afin que la demande suivante rende un contenu mis à jour.",
+    "explanation": "revalidatePath marque les données mises en cache pour le chemin donné comme périmées afin que la requête suivante renvoie un contenu à jour.",
     "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
     "topics": [
       "revalidation",
@@ -1523,7 +1523,7 @@ export const questions = [
     "type": "practical",
     "question": "Quand ce script externe se charge-t-il ?\nimport Script from \"next/script\";\nexport default function Page() {\n  return <Script src=\"https://example.com/a.js\" strategy=\"afterInteractive\" />;\n}",
     "options": [
-      "Après que la page devient interactive",
+      "Une fois la page interactive",
       "Avant l'envoi de tout HTML",
       "Uniquement lorsque l'utilisateur clique sur un bouton",
       "Pendant l'étape de build"
@@ -2096,7 +2096,7 @@ export const questions = [
       "redirect"
     ],
     "correctIndex": 2,
-    "explanation": "revalidatePath invalide les données mises en cache associées à un chemin. La demande suivante peut alors afficher un contenu frais pour ce chemin.",
+    "explanation": "revalidatePath invalide les données mises en cache associées à un chemin. La requête suivante peut alors renvoyer un contenu frais pour ce chemin.",
     "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
     "topics": [
       "revalidation",
@@ -2482,7 +2482,7 @@ export const questions = [
       "next/link avec replace"
     ],
     "correctIndex": 0,
-    "explanation": "Après avoir modifié des données, une Server Action peut appeler revalidatePath pour la route concernée. Cela fait utiliser des données fraîches mises en cache à la demande suivante.",
+    "explanation": "Après avoir modifié des données, une Server Action peut appeler revalidatePath pour la route concernée. Cela permet à la requête suivante d'utiliser des données fraîches mises en cache.",
     "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
     "topics": [
       "server-actions",
@@ -2534,7 +2534,7 @@ export const questions = [
       "Elle met le résultat de la fonction en cache pour réutilisation"
     ],
     "correctIndex": 3,
-    "explanation": "Avec les Cache Components activés, use cache stocke le résultat d'une fonction asynchrone ou d'un composant. Les demandes ultérieures peuvent réutiliser ce résultat mis en cache.",
+    "explanation": "Avec les Cache Components activés, use cache stocke le résultat d'une fonction asynchrone ou d'un composant. Les requêtes ultérieures peuvent réutiliser ce résultat mis en cache.",
     "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
     "topics": [
       "caching"
@@ -2888,7 +2888,7 @@ export const questions = [
       "L'action est convertie en gestionnaire GET"
     ],
     "correctIndex": 1,
-    "explanation": "revalidatePath invalide les données en cache pour le chemin donné. La requête suivante vers /blog peut alors rendre avec des données mises à jour.",
+    "explanation": "revalidatePath invalide les données en cache pour le chemin donné. La requête suivante vers /blog peut alors être rendue avec des données à jour.",
     "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
     "topics": [
       "revalidation",
@@ -3396,7 +3396,7 @@ export const questions = [
     "options": [
       "Il définit le layout racine",
       "Il crée une route API catch-all",
-      "Il fournit un secours pour le slot parallèle lors d'une navigation dure",
+      "Il fournit un secours pour le slot parallèle lors d'une navigation complète",
       "Il force une redirection pour chaque photo"
     ],
     "correctIndex": 2,
@@ -4927,7 +4927,7 @@ export const questions = [
       "Il ne construit que les routes API"
     ],
     "correctIndex": 2,
-    "explanation": "output export produit un répertoire out statique pour n'importe quel serveur web statique. Les fonctionnalités nécessitant un serveur Next.js ne sont pas prise en charge.",
+    "explanation": "output export produit un répertoire out statique pour n'importe quel serveur web statique. Les fonctionnalités nécessitant un serveur Next.js ne sont pas prises en charge.",
     "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
     "topics": [
       "deployment",
