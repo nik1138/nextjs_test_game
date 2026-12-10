@@ -409,10 +409,10 @@ export const questions = [
     "type": "theoretical",
     "question": "App Router 中如何命名并行路由插槽文件夹？",
     "options": [
-      "以开头下划线命名，例如 _team",
-      "以开头 @ 命名，例如 @team",
-      "以开头美元符号命名，例如 $team",
-      "以结尾问号命名，例如 team?"
+      "以下划线开头命名，例如 _team",
+      "以 @ 开头命名，例如 @team",
+      "以美元符号开头命名，例如 $team",
+      "以问号结尾，例如 team?"
     ],
     "correctIndex": 1,
     "explanation": "并行路由由以 @ 为前缀的文件夹定义，每个插槽都作为 prop 传给父布局。",
@@ -970,7 +970,7 @@ export const questions = [
   {
     "id": 56,
     "type": "practical",
-    "question": "布局应如何渲染 @team 插槽？\\napp/layout.tsx\\nexport default function Layout({ children, team, analytics }) {\\n  return <main>{children}{team}{analytics}</main>;\\n}\\nFolders: app/@team/page.tsx, app/@analytics/page.tsx",
+    "question": "布局应如何渲染 @team 插槽？\napp/layout.tsx\nexport default function Layout({ children, team, analytics }) {\n  return <main>{children}{team}{analytics}</main>;\n}\n文件夹：app/@team/page.tsx, app/@analytics/page.tsx",
     "options": [
       "通过传入布局的 team prop",
       "直接将 @team 导入为组件",
@@ -1149,7 +1149,7 @@ export const questions = [
   {
     "id": 66,
     "type": "practical",
-    "question": "hero.png 必须放在哪里才能在 /hero.png 访问？\\nProject root:\\napp/\\npages/\\npublic/\\nnext.config.js",
+    "question": "hero.png 必须放在哪里才能在 /hero.png 访问？\n项目根目录：\napp/\npages/\npublic/\nnext.config.js",
     "options": [
       "app/hero.png",
       "pages/hero.png",
@@ -1715,7 +1715,7 @@ export const questions = [
   {
     "id": 98,
     "type": "practical",
-    "question": "为什么这里 default.tsx 有用？\\napp/@modal/default.tsx\\nexport default function Default() {\\n  return null;\\n}\\nSlot folder: app/@modal/(.)photo/[id]/page.tsx",
+    "question": "为什么这里 default.tsx 有用？\napp/@modal/default.tsx\nexport default function Default() {\n  return null;\n}\n插槽文件夹：app/@modal/(.)photo/[id]/page.tsx",
     "options": [
       "定义所有路由的根布局",
       "在硬切换时为插槽提供备用内容",

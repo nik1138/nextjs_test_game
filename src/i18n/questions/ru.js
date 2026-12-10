@@ -725,7 +725,7 @@ export const questions = [
     "type": "theoretical",
     "question": "Что создаёт установка output в export в next.config.js?",
     "options": [
-      "Только бандл серверa Node.js",
+      "Только бандл сервера Node.js",
       "Один файл JavaScript",
       "Образ Docker автоматически",
       "Полностью статический сайт, который можно разместить без сервера Node.js"
@@ -1718,7 +1718,7 @@ export const questions = [
     "question": "Почему default.tsx полезен здесь?\\napp/@modal/default.tsx\\nexport default function Default() {\\n  return null;\\n}\\nПапка слота: app/@modal/(.)photo/[id]/page.tsx",
     "options": [
       "Он определяет корневой макет для всех маршрутов",
-      "Он предоставляет fallback для слота при жёсткой навигации",
+      "Он предоставляет запасной вариант для слота при полной загрузке страницы (hard navigation)",
       "Он перехватывает каждый запрос глобально",
       "Он создаёт catch-all API-маршрут"
     ],
@@ -3396,7 +3396,7 @@ export const questions = [
     "options": [
       "Он определяет корневой макет",
       "Он создаёт catch-all API-маршрут",
-      "Он предоставляет запасной вариант для параллельного слота при жёсткой навигации",
+      "Он предоставляет запасной вариант для параллельного слота при полной загрузке страницы (hard navigation)",
       "Он принудительно выполняет редирект для каждого фото"
     ],
     "correctIndex": 2,
@@ -3663,7 +3663,7 @@ export const questions = [
       "Изменяемый Map, способный устанавливать заголовки ответа",
       "Исходящий объект Response",
       "Хранилище cookie",
-      "Объект для чтения Web Headers"
+      "Объект Web Headers только для чтения"
     ],
     "correctIndex": 3,
     "explanation": "В Next.js headers() возвращает объект Web Headers только для чтения для входящих заголовков запроса. Он не может устанавливать или удалять исходящие заголовки ответа.",
@@ -4426,7 +4426,7 @@ export const questions = [
   {
     "id": 252,
     "type": "practical",
-    "question": "Какие запросы нацелен этот matcher Proxy в Next.js?\\nexport const config = {\\n  matcher: \"/((?!api|_next/static|_next/image).*)\",\\n};",
+    "question": "На какие запросы нацелен этот matcher Proxy в Next.js?",
     "options": [
       "Все пути, кроме api и путей статики Next.js или оптимизации изображений",
       "Только API-маршруты",
