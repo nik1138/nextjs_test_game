@@ -1,4 +1,6 @@
-// Next.js questions (ru), from the standalone question bank.
+// Translated from i18n/en.js (standalone question bank).
+// type, topics and correctIndex are identical across locales; docUrl is
+// localized only for MDN pages (en-US -> ru), identical otherwise.
 export const questions = [
   {
     "id": 1,
@@ -881,7 +883,7 @@ export const questions = [
   {
     "id": 51,
     "type": "practical",
-    "question": "Какие маршруты оборачивает этот макет?\\napp/dashboard/layout.tsx\\nexport default function DashboardLayout({ children }) {\\n  return <section><nav>Dashboard</nav>{children}</section>;\\n}",
+    "question": "Какие маршруты оборачивает этот макет?\napp/dashboard/layout.tsx\n\n```\nexport default function DashboardLayout({ children }) {\n  return <section><nav>Dashboard</nav>{children}</section>;\n}\n```",
     "options": [
       "Каждый маршрут под /dashboard, включая вложенные сегменты",
       "Только сам маршрут /dashboard",
@@ -899,7 +901,7 @@ export const questions = [
   {
     "id": 52,
     "type": "practical",
-    "question": "Что происходит с состоянием счётчика при навигации между /settings/profile и /settings/billing?\\napp/settings/layout.tsx\\n\"use client\"\\nimport { useState } from \"react\";\\nexport default function Layout({ children }) {\\n  const [count, setCount] = useState(0);\\n  return <div onClick={() => setCount(count + 1)}>{children}{count}</div>;\\n}",
+    "question": "Что происходит с состоянием счётчика при навигации между /settings/profile и /settings/billing?\napp/settings/layout.tsx\n\n```\n\"use client\"\nimport { useState } from \"react\";\nexport default function Layout({ children }) {\n  const [count, setCount] = useState(0);\n  return <div onClick={() => setCount(count + 1)}>{children}{count}</div>;\n}\n```",
     "options": [
       "Состояние сбрасывается в ноль при каждой навигации",
       "Состояние сохраняется, потому что общий макет остаётся смонтированным",
@@ -918,7 +920,7 @@ export const questions = [
   {
     "id": 53,
     "type": "practical",
-    "question": "Что рендерится для URL /blog/hello?\\napp/blog/[slug]/page.tsx\\nexport default async function Page({ params }) {\\n  const { slug } = await params;\\n  return <h1>{slug}</h1>;\\n}",
+    "question": "Что рендерится для URL /blog/hello?\napp/blog/[slug]/page.tsx\n\n```\nexport default async function Page({ params }) {\n  const { slug } = await params;\n  return <h1>{slug}</h1>;\n}\n```",
     "options": [
       "<h1>[slug]</h1>",
       "<h1>undefined</h1>",
@@ -935,7 +937,7 @@ export const questions = [
   {
     "id": 54,
     "type": "practical",
-    "question": "Какие URL соответствуют этому файлу маршрута?\\napp/shop/[[...slug]]/page.tsx\\nexport default async function Page({ params }) {\\n  const { slug } = await params;\\n  return <p>{slug ? slug.join(\"/\") : \"All\"}</p>;\\n}",
+    "question": "Какие URL соответствуют этому файлу маршрута?\napp/shop/[[...slug]]/page.tsx\n\n```\nexport default async function Page({ params }) {\n  const { slug } = await params;\n  return <p>{slug ? slug.join(\"/\") : \"All\"}</p>;\n}\n```",
     "options": [
       "Только /shop/a",
       "Только /shop/a/b",
@@ -952,7 +954,7 @@ export const questions = [
   {
     "id": 55,
     "type": "practical",
-    "question": "Какой URL рендерит страницу ниже?\\napp/(marketing)/about/page.tsx\\nexport default function About() {\\n  return <h1>About</h1>;\\n}",
+    "question": "Какой URL рендерит страницу ниже?\napp/(marketing)/about/page.tsx\n\n```\nexport default function About() {\n  return <h1>About</h1>;\n}\n```",
     "options": [
       "/(marketing)/about",
       "/about",
@@ -970,7 +972,7 @@ export const questions = [
   {
     "id": 56,
     "type": "practical",
-    "question": "Как макет должен отрендерить слот @team?\\napp/layout.tsx\\nexport default function Layout({ children, team, analytics }) {\\n  return <main>{children}{team}{analytics}</main>;\\n}\\nПапки: app/@team/page.tsx, app/@analytics/page.tsx",
+    "question": "Как макет должен отрендерить слот @team?\napp/layout.tsx\n\n```\nexport default function Layout({ children, team, analytics }) {\n  return <main>{children}{team}{analytics}</main>;\n}\nПапки: app/@team/page.tsx, app/@analytics/page.tsx\n```",
     "options": [
       "Через свойство team, переданное в макет",
       "Импортировав @team напрямую как компонент",
@@ -988,7 +990,7 @@ export const questions = [
   {
     "id": 57,
     "type": "practical",
-    "question": "Что делает префикс (.) в папке маршрута ниже?\\napp/feed/(.)photo/[id]/page.tsx\\nexport default function PhotoModal() {\\n  return <dialog open>Photo</dialog>;\\n}",
+    "question": "Что делает префикс (.) в папке маршрута ниже?\napp/feed/(.)photo/[id]/page.tsx\n\n```\nexport default function PhotoModal() {\n  return <dialog open>Photo</dialog>;\n}\n```",
     "options": [
       "Соответствует сегменту на уровень выше текущего",
       "Соответствует сегменту от корня каталога app",
@@ -1006,7 +1008,7 @@ export const questions = [
   {
     "id": 58,
     "type": "practical",
-    "question": "Каков эффект этой конфигурации?\\nnext.config.js\\nmodule.exports = {\\n  basePath: \"/docs\"\\n};",
+    "question": "Каков эффект этой конфигурации?\nnext.config.js\n\n```\nmodule.exports = {\n  basePath: \"/docs\"\n};\n```",
     "options": [
       "Все ассеты загружаются из /docs на CDN",
       "Приложение экспортируется как статический HTML",
@@ -1024,7 +1026,7 @@ export const questions = [
   {
     "id": 59,
     "type": "practical",
-    "question": "Что включает эта настройка next.config.js?\\nnext.config.js\\nconst nextConfig = {\\n  reactStrictMode: true\\n};\\nexport default nextConfig;",
+    "question": "Что включает эта настройка next.config.js?\nnext.config.js\n\n```\nconst nextConfig = {\n  reactStrictMode: true\n};\nexport default nextConfig;\n```",
     "options": [
       "Отключает серверный рендеринг",
       "Включает React Strict Mode для выявления потенциальных проблем в разработке",
@@ -1041,7 +1043,7 @@ export const questions = [
   {
     "id": 60,
     "type": "practical",
-    "question": "Какое значение доступно коду браузера на этой странице?\\napp/page.tsx\\nexport default function Page() {\\n  const secret = process.env.API_KEY;\\n  const shown = process.env.NEXT_PUBLIC_ID;\\n  return <p>{shown}</p>;\\n}",
+    "question": "Какое значение доступно коду браузера на этой странице?\napp/page.tsx\n\n```\nexport default function Page() {\n  const secret = process.env.API_KEY;\n  const shown = process.env.NEXT_PUBLIC_ID;\n  return <p>{shown}</p>;\n}\n```",
     "options": [
       "И API_KEY, и NEXT_PUBLIC_ID",
       "Только API_KEY",
@@ -1059,7 +1061,7 @@ export const questions = [
   {
     "id": 61,
     "type": "practical",
-    "question": "Что даёт эта настройка tsconfig.json в проекте Next.js?\\n{\\n  \"compilerOptions\": {\\n    \"baseUrl\": \".\",\\n    \"paths\": { \"@/*\": [\"./*\"] }\\n  }\\n}",
+    "question": "Что даёт эта настройка tsconfig.json в проекте Next.js?\n{\n\n```\n  \"compilerOptions\": {\n    \"baseUrl\": \".\",\n    \"paths\": { \"@/*\": [\"./*\"] }\n  }\n}\n```",
     "options": [
       "Более короткий псевдоним импорта, например @/app/page",
       "Автоматическую генерацию API-маршрутов",
@@ -1077,7 +1079,7 @@ export const questions = [
   {
     "id": 62,
     "type": "practical",
-    "question": "Что происходит, когда эти два файла существуют в одном сегменте?\\napp/page.tsx\\nexport default function Page() { return <h1>Home</h1>; }\\napp/route.ts\\nexport async function GET() { return Response.json({ ok: true }); }",
+    "question": "Что происходит, когда эти два файла существуют в одном сегменте?\napp/page.tsx\n\n```\nexport default function Page() { return <h1>Home</h1>; }\napp/route.ts\nexport async function GET() { return Response.json({ ok: true }); }\n```",
     "options": [
       "Страница имеет приоритет, а route.ts игнорируется",
       "Route Handler имеет приоритет, а страница игнорируется",
@@ -1095,7 +1097,7 @@ export const questions = [
   {
     "id": 63,
     "type": "practical",
-    "question": "Какой URL отдаёт этот файл Pages Router?\\npages/about.tsx\\nexport default function About() {\\n  return <h1>About</h1>;\\n}",
+    "question": "Какой URL отдаёт этот файл Pages Router?\npages/about.tsx\n\n```\nexport default function About() {\n  return <h1>About</h1>;\n}\n```",
     "options": [
       "/pages/about",
       "/about",
@@ -1113,7 +1115,7 @@ export const questions = [
   {
     "id": 64,
     "type": "practical",
-    "question": "Какова роль этого файла Pages Router?\\npages/_app.tsx\\nimport \"../styles/globals.css\";\\nexport default function App({ Component, pageProps }) {\\n  return <Component {...pageProps} />;\\n}",
+    "question": "Какова роль этого файла Pages Router?\npages/_app.tsx\n\n```\nimport \"../styles/globals.css\";\nexport default function App({ Component, pageProps }) {\n  return <Component {...pageProps} />;\n}\n```",
     "options": [
       "Он определяет один API-эндпоинт",
       "Это пользовательская страница 404",
@@ -1131,7 +1133,7 @@ export const questions = [
   {
     "id": 65,
     "type": "practical",
-    "question": "Что делает dev-скрипт в этом package.json?\\n{ \"scripts\": { \"dev\": \"next dev\", \"build\": \"next build\" } }",
+    "question": "Что делает dev-скрипт в этом package.json?\n\n```\n{ \"scripts\": { \"dev\": \"next dev\", \"build\": \"next build\" } }\n```",
     "options": [
       "Запускает сервер разработки Next.js с быстрым обновлением",
       "Запускает модульные тесты",
@@ -1149,7 +1151,7 @@ export const questions = [
   {
     "id": 66,
     "type": "practical",
-    "question": "Где должен лежать hero.png, чтобы быть доступным по адресу /hero.png?\\nКорень проекта:\\napp/\\npages/\\npublic/\\nnext.config.js",
+    "question": "Где должен лежать hero.png, чтобы быть доступным по адресу /hero.png?\nКорень проекта:\napp/\npages/\n\n```\npublic/\nnext.config.js\n```",
     "options": [
       "app/hero.png",
       "pages/hero.png",
@@ -1166,7 +1168,7 @@ export const questions = [
   {
     "id": 67,
     "type": "practical",
-    "question": "Какой URL отдаёт этот файл App Router?\\napp/page.tsx\\nexport default function Home() {\\n  return <h1>Home</h1>;\\n}",
+    "question": "Какой URL отдаёт этот файл App Router?\napp/page.tsx\n\n```\nexport default function Home() {\n  return <h1>Home</h1>;\n}\n```",
     "options": [
       "/app",
       "/",
@@ -1184,7 +1186,7 @@ export const questions = [
   {
     "id": 68,
     "type": "practical",
-    "question": "Где выполняется этот компонент?\\napp/page.tsx\\nexport default async function Page() {\\n  const res = await fetch(\"https://api.example.com/posts\");\\n  const posts = await res.json();\\n  return <p>{posts.length}</p>;\\n}",
+    "question": "Где выполняется этот компонент?\napp/page.tsx\n\n```\nexport default async function Page() {\n  const res = await fetch(\"https://api.example.com/posts\");\n  const posts = await res.json();\n  return <p>{posts.length}</p>;\n}\n```",
     "options": [
       "Только в браузере",
       "Внутри Service Worker",
@@ -1202,7 +1204,7 @@ export const questions = [
   {
     "id": 69,
     "type": "practical",
-    "question": "Что произойдёт, если убрать use client из этого файла?\\napp/counter.tsx\\n\"use client\"\\nimport { useState } from \"react\";\\nexport default function Counter() {\\n  const [n, setN] = useState(0);\\n  return <button onClick={() => setN(n + 1)}>{n}</button>;\\n}",
+    "question": "Что произойдёт, если убрать use client из этого файла?\napp/counter.tsx\n\n```\n\"use client\"\nimport { useState } from \"react\";\nexport default function Counter() {\n  const [n, setN] = useState(0);\n  return <button onClick={() => setN(n + 1)}>{n}</button>;\n}\n```",
     "options": [
       "Файл станет Server Component, и хуки, такие как useState, будут запрещены",
       "Компонент продолжит работать на сервере",
@@ -1220,7 +1222,7 @@ export const questions = [
   {
     "id": 70,
     "type": "practical",
-    "question": "Что делает опция cache в этом вызове fetch?\\nasync function getData() {\\n  const res = await fetch(\"https://api.example.com/posts\", { cache: \"no-store\" });\\n  return res.json();\\n}",
+    "question": "Что делает опция cache в этом вызове fetch?\n\n```\nasync function getData() {\n  const res = await fetch(\"https://api.example.com/posts\", { cache: \"no-store\" });\n  return res.json();\n}\n```",
     "options": [
       "Кэширует ответ навсегда",
       "Пропускает запрос во время разработки",
@@ -1238,7 +1240,7 @@ export const questions = [
   {
     "id": 71,
     "type": "practical",
-    "question": "При включённых Cache Components, что делает эта функция?\\napp/lib/data.ts\\nimport { cacheLife } from \"next/cache\";\\nexport async function getUsers() {\\n  \"use cache\"\\n  cacheLife(\"hours\");\\n  return db.query(\"SELECT * FROM users\");\\n}",
+    "question": "При включённых Cache Components, что делает эта функция?\napp/lib/data.ts\n\n```\nimport { cacheLife } from \"next/cache\";\nexport async function getUsers() {\n  \"use cache\"\n  cacheLife(\"hours\");\n  return db.query(\"SELECT * FROM users\");\n}\n```",
     "options": [
       "Выполняет запрос при каждом рендере",
       "Отключает всё кэширование для приложения",
@@ -1255,7 +1257,7 @@ export const questions = [
   {
     "id": 72,
     "type": "practical",
-    "question": "Что делает этот Route Handler?\\napp/api/revalidate/route.ts\\nimport { revalidatePath } from \"next/cache\";\\nexport async function POST() {\\n  revalidatePath(\"/blog\");\\n  return Response.json({ ok: true });\\n}",
+    "question": "Что делает этот Route Handler?\napp/api/revalidate/route.ts\n\n```\nimport { revalidatePath } from \"next/cache\";\nexport async function POST() {\n  revalidatePath(\"/blog\");\n  return Response.json({ ok: true });\n}\n```",
     "options": [
       "Инвалидирует закэшированные данные для /blog к следующему запросу",
       "Удаляет маршрут /blog",
@@ -1273,7 +1275,7 @@ export const questions = [
   {
     "id": 73,
     "type": "practical",
-    "question": "Что делает эта конфигурация сегмента маршрута?\\napp/posts/page.tsx\\nexport const revalidate = 60;\\nexport default async function Page() {\\n  return <h1>Latest posts</h1>;\\n}",
+    "question": "Что делает эта конфигурация сегмента маршрута?\napp/posts/page.tsx\n\n```\nexport const revalidate = 60;\nexport default async function Page() {\n  return <h1>Latest posts</h1>;\n}\n```",
     "options": [
       "Перезагружает браузер каждые 60 секунд",
       "Отключает статический рендеринг для страницы",
@@ -1291,7 +1293,7 @@ export const questions = [
   {
     "id": 74,
     "type": "practical",
-    "question": "Каков результат этой конфигурации?\\nnext.config.js\\nmodule.exports = {\\n  output: \"export\"\\n};",
+    "question": "Каков результат этой конфигурации?\nnext.config.js\n\n```\nmodule.exports = {\n  output: \"export\"\n};\n```",
     "options": [
       "Приложению требуется сервер Node.js",
       "Сборка записывает статический сайт в каталог out",
@@ -1309,7 +1311,7 @@ export const questions = [
   {
     "id": 75,
     "type": "practical",
-    "question": "Что посетитель видит первым на этой странице?\\napp/page.tsx\\nimport { Suspense } from \"react\";\\nexport default function Page() {\\n  return <Suspense fallback={<p>Loading list...</p>}><SlowList /></Suspense>;\\n}",
+    "question": "Что посетитель видит первым на этой странице?\napp/page.tsx\n\n```\nimport { Suspense } from \"react\";\nexport default function Page() {\n  return <Suspense fallback={<p>Loading list...</p>}><SlowList /></Suspense>;\n}\n```",
     "options": [
       "Текст fallback, пока SlowList поступает потоком",
       "Ничего, пока SlowList не завершится",
@@ -1327,7 +1329,7 @@ export const questions = [
   {
     "id": 76,
     "type": "practical",
-    "question": "Где выполняется этот Route Handler?\\napp/api/hello/route.ts\\nexport const runtime = \"edge\";\\nexport async function GET() {\\n  return Response.json({ edge: true });\\n}",
+    "question": "Где выполняется этот Route Handler?\napp/api/hello/route.ts\n\n```\nexport const runtime = \"edge\";\nexport async function GET() {\n  return Response.json({ edge: true });\n}\n```",
     "options": [
       "В среде выполнения Node.js по умолчанию",
       "В браузере",
@@ -1345,7 +1347,7 @@ export const questions = [
   {
     "id": 77,
     "type": "practical",
-    "question": "Что возвращает GET /api/hello?\\napp/api/hello/route.ts\\nexport async function GET() {\\n  return Response.json({ ok: true });\\n}",
+    "question": "Что возвращает GET /api/hello?\napp/api/hello/route.ts\n\n```\nexport async function GET() {\n  return Response.json({ ok: true });\n}\n```",
     "options": [
       "Обычный текстовый ответ с ok",
       "Тело ответа JSON { ok: true }",
@@ -1362,7 +1364,7 @@ export const questions = [
   {
     "id": 78,
     "type": "practical",
-    "question": "Какой URL обрабатывает этот файл API Pages Router?\\npages/api/hello.ts\\nexport default function handler(req, res) {\\n  res.status(200).json({ name: \"Next.js\" });\\n}",
+    "question": "Какой URL обрабатывает этот файл API Pages Router?\npages/api/hello.ts\n\n```\nexport default function handler(req, res) {\n  res.status(200).json({ name: \"Next.js\" });\n}\n```",
     "options": [
       "/api/hello.ts",
       "/hello",
@@ -1380,7 +1382,7 @@ export const questions = [
   {
     "id": 79,
     "type": "practical",
-    "question": "Где выполняется функция submit при вызове из формы?\\napp/actions.ts\\n\"use server\"\\nexport async function submit(formData) {\\n  await save(formData);\\n}",
+    "question": "Где выполняется функция submit при вызове из формы?\napp/actions.ts\n\n```\n\"use server\"\nexport async function submit(formData) {\n  await save(formData);\n}\n```",
     "options": [
       "В браузере",
       "В Service Worker",
@@ -1398,7 +1400,7 @@ export const questions = [
   {
     "id": 80,
     "type": "practical",
-    "question": "Что этот файл делает для совпадающих запросов?\\nproxy.ts\\nimport { NextResponse } from \"next/server\";\\nexport function proxy(request) {\\n  return NextResponse.redirect(new URL(\"/home\", request.url));\\n}\\nexport const config = { matcher: \"/about/:path*\" };",
+    "question": "Что этот файл делает для совпадающих запросов?\nproxy.ts\n\n```\nimport { NextResponse } from \"next/server\";\nexport function proxy(request) {\n  return NextResponse.redirect(new URL(\"/home\", request.url));\n}\nexport const config = { matcher: \"/about/:path*\" };\n```",
     "options": [
       "Рендерит страницу /about напрямую",
       "Перенаправляет совпадающие запросы на /home до рендеринга",
@@ -1416,7 +1418,7 @@ export const questions = [
   {
     "id": 81,
     "type": "practical",
-    "question": "Что происходит при отправке этой формы?\\napp/page.tsx\\nasync function create(formData) {\\n  \"use server\";\\n  await save(formData);\\n}\\nexport default function Page() {\\n  return <form action={create}><input name=\"title\" /></form>;\\n}",
+    "question": "Что происходит при отправке этой формы?\napp/page.tsx\n\n```\nasync function create(formData) {\n  \"use server\";\n  await save(formData);\n}\nexport default function Page() {\n  return <form action={create}><input name=\"title\" /></form>;\n}\n```",
     "options": [
       "Данные формы обрабатываются Server Action на сервере",
       "Браузер выполняет полную перезагрузку страницы на /",
@@ -1434,7 +1436,7 @@ export const questions = [
   {
     "id": 82,
     "type": "practical",
-    "question": "Что требуется, чтобы прочитать cookie в компоненте App Router?\\nimport { cookies } from \"next/headers\";\\nexport default async function Page() {\\n  const token = (await cookies()).get(\"token\")?.value;\\n  return <p>{token}</p>;\\n}",
+    "question": "Что требуется, чтобы прочитать cookie в компоненте App Router?\n\n```\nimport { cookies } from \"next/headers\";\nexport default async function Page() {\n  const token = (await cookies()).get(\"token\")?.value;\n  return <p>{token}</p>;\n}\n```",
     "options": [
       "cookies() можно вызывать только в Client Components",
       "Cookie доступны через window.document.cookie",
@@ -1451,7 +1453,7 @@ export const questions = [
   {
     "id": 83,
     "type": "practical",
-    "question": "Что возвращает этот код?\\nimport { headers } from \"next/headers\";\\nexport default async function Page() {\\n  const h = await headers();\\n  return <p>{h.get(\"x-forwarded-for\")}</p>;\\n}",
+    "question": "Что возвращает этот код?\n\n```\nimport { headers } from \"next/headers\";\nexport default async function Page() {\n  const h = await headers();\n  return <p>{h.get(\"x-forwarded-for\")}</p>;\n}\n```",
     "options": [
       "Статическую константу времени сборки",
       "Значение заголовка запроса для текущего запроса",
@@ -1468,7 +1470,7 @@ export const questions = [
   {
     "id": 84,
     "type": "practical",
-    "question": "Что generateMetadata создаёт для /blog/hello?\\napp/blog/[slug]/page.tsx\\nexport async function generateMetadata({ params }) {\\n  const { slug } = await params;\\n  return { title: slug };\\n}",
+    "question": "Что generateMetadata создаёт для /blog/hello?\napp/blog/[slug]/page.tsx\n\n```\nexport async function generateMetadata({ params }) {\n  const { slug } = await params;\n  return { title: slug };\n}\n```",
     "options": [
       "Метатег со свойством title, равным [slug]",
       "Перенаправление на /blog",
@@ -1486,7 +1488,7 @@ export const questions = [
   {
     "id": 85,
     "type": "practical",
-    "question": "Почему здесь указаны width и height?\\nimport Image from \"next/image\";\\nexport default function Page() {\\n  return <Image src=\"/hero.png\" width={800} height={600} alt=\"Hero\" />;\\n}",
+    "question": "Почему здесь указаны width и height?\n\n```\nimport Image from \"next/image\";\nexport default function Page() {\n  return <Image src=\"/hero.png\" width={800} height={600} alt=\"Hero\" />;\n}\n```",
     "options": [
       "Они резервируют место, чтобы избежать сдвига макета",
       "Они задают CSS-классы для изображения",
@@ -1503,7 +1505,7 @@ export const questions = [
   {
     "id": 86,
     "type": "practical",
-    "question": "В чём преимущество этой настройки шрифта?\\nimport { Inter } from \"next/font/google\";\\nconst inter = Inter({ subsets: [\"latin\"] });\\nexport default function Layout({ children }) {\\n  return <body className={inter.className}>{children}</body>;\\n}",
+    "question": "В чём преимущество этой настройки шрифта?\n\n```\nimport { Inter } from \"next/font/google\";\nconst inter = Inter({ subsets: [\"latin\"] });\nexport default function Layout({ children }) {\n  return <body className={inter.className}>{children}</body>;\n}\n```",
     "options": [
       "Шрифты загружаются с CDN только во время выполнения",
       "Она отключает весь CSS в приложении",
@@ -1521,7 +1523,7 @@ export const questions = [
   {
     "id": 87,
     "type": "practical",
-    "question": "Когда загружается этот внешний скрипт?\\nimport Script from \"next/script\";\\nexport default function Page() {\\n  return <Script src=\"https://example.com/a.js\" strategy=\"afterInteractive\" />;\\n}",
+    "question": "Когда загружается этот внешний скрипт?\n\n```\nimport Script from \"next/script\";\nexport default function Page() {\n  return <Script src=\"https://example.com/a.js\" strategy=\"afterInteractive\" />;\n}\n```",
     "options": [
       "После того как страница становится интерактивной",
       "До отправки любого HTML",
@@ -1538,7 +1540,7 @@ export const questions = [
   {
     "id": 88,
     "type": "practical",
-    "question": "Что делает этот импорт в корневом макете?\\napp/layout.tsx\\nimport \"./globals.css\";\\nexport default function RootLayout({ children }) {\\n  return <html><body>{children}</body></html>;\\n}",
+    "question": "Что делает этот импорт в корневом макете?\napp/layout.tsx\n\n```\nimport \"./globals.css\";\nexport default function RootLayout({ children }) {\n  return <html><body>{children}</body></html>;\n}\n```",
     "options": [
       "Применяет таблицу стилей только к корневой странице",
       "Создаёт CSS-модуль",
@@ -1556,7 +1558,7 @@ export const questions = [
   {
     "id": 89,
     "type": "practical",
-    "question": "Какова цель этого файла?\\napp/error.tsx\\n\"use client\"\\nexport default function Error({ reset }) {\\n  return <button onClick={reset}>Try again</button>;\\n}",
+    "question": "Какова цель этого файла?\napp/error.tsx\n\n```\n\"use client\"\nexport default function Error({ reset }) {\n  return <button onClick={reset}>Try again</button>;\n}\n```",
     "options": [
       "Он определяет пользовательскую страницу 404",
       "Он выполняется только во время сборки",
@@ -1573,7 +1575,7 @@ export const questions = [
   {
     "id": 90,
     "type": "practical",
-    "question": "Когда показывается интерфейс ниже?\\napp/loading.tsx\\nexport default function Loading() {\\n  return <p>Loading data...</p>;\\n}",
+    "question": "Когда показывается интерфейс ниже?\napp/loading.tsx\n\n```\nexport default function Loading() {\n  return <p>Loading data...</p>;\n}\n```",
     "options": [
       "Только когда запрос завершается неудачно",
       "Пока сегмент маршрута загружается, как fallback Suspense",
@@ -1591,7 +1593,7 @@ export const questions = [
   {
     "id": 91,
     "type": "practical",
-    "question": "Что делает этот вызов?\\napp/posts/[id]/page.tsx\\nimport { notFound } from \"next/navigation\";\\nexport default function Page() {\\n  notFound();\\n}",
+    "question": "Что делает этот вызов?\napp/posts/[id]/page.tsx\n\n```\nimport { notFound } from \"next/navigation\";\nexport default function Page() {\n  notFound();\n}\n```",
     "options": [
       "Перенаправляет на главную страницу",
       "Выбрасывает ошибку 500",
@@ -1608,7 +1610,7 @@ export const questions = [
   {
     "id": 92,
     "type": "practical",
-    "question": "Что происходит при нажатии этой кнопки?\\n\"use client\"\\nimport { useRouter } from \"next/navigation\";\\nexport default function Button() {\\n  const router = useRouter();\\n  return <button onClick={() => router.push(\"/dashboard\")}>Go</button>;\\n}",
+    "question": "Что происходит при нажатии этой кнопки?\n\n```\n\"use client\"\nimport { useRouter } from \"next/navigation\";\nexport default function Button() {\n  const router = useRouter();\n  return <button onClick={() => router.push(\"/dashboard\")}>Go</button>;\n}\n```",
     "options": [
       "Начинается клиентская навигация на /dashboard",
       "Происходит полная перезагрузка страницы",
@@ -1626,7 +1628,7 @@ export const questions = [
   {
     "id": 93,
     "type": "practical",
-    "question": "Что здесь меняет свойство replace?\\nimport Link from \"next/link\";\\nexport default function Nav() {\\n  return <Link href=\"/about\" replace>About</Link>;\\n}",
+    "question": "Что здесь меняет свойство replace?\n\n```\nimport Link from \"next/link\";\nexport default function Nav() {\n  return <Link href=\"/about\" replace>About</Link>;\n}\n```",
     "options": [
       "Оно отключает предзагрузку для ссылки",
       "Оно заменяет текущую запись истории вместо добавления новой",
@@ -1643,7 +1645,7 @@ export const questions = [
   {
     "id": 94,
     "type": "practical",
-    "question": "Что происходит для запроса на /old при этой конфигурации?\\nnext.config.js\\nmodule.exports = {\\n  async redirects() {\\n    return [{ source: \"/old\", destination: \"/new\", permanent: true }];\\n  }\\n};",
+    "question": "Что происходит для запроса на /old при этой конфигурации?\nnext.config.js\n\n```\nmodule.exports = {\n  async redirects() {\n    return [{ source: \"/old\", destination: \"/new\", permanent: true }];\n  }\n};\n```",
     "options": [
       "Показывается содержимое /new, а URL остаётся /old",
       "Выдаётся временное перенаправление 307",
@@ -1661,7 +1663,7 @@ export const questions = [
   {
     "id": 95,
     "type": "practical",
-    "question": "Что делает этот экспорт страницы?\\napp/page.tsx\\nexport const dynamic = \"force-dynamic\";\\nexport default function Page() {\\n  return <p>{Date.now()}</p>;\\n}",
+    "question": "Что делает этот экспорт страницы?\napp/page.tsx\n\n```\nexport const dynamic = \"force-dynamic\";\nexport default function Page() {\n  return <p>{Date.now()}</p>;\n}\n```",
     "options": [
       "Кэширует страницу только во время сборки",
       "Исключает маршрут из статического рендеринга, чтобы он рендерился при каждом запросе",
@@ -1679,7 +1681,7 @@ export const questions = [
   {
     "id": 96,
     "type": "practical",
-    "question": "Что требует и делает скрипт start?\\n{ \"scripts\": { \"build\": \"next build\", \"start\": \"next start\" } }",
+    "question": "Что требует и делает скрипт start?\n\n```\n{ \"scripts\": { \"build\": \"next build\", \"start\": \"next start\" } }\n```",
     "options": [
       "Он пересобирает приложение при каждом запросе",
       "Он запускает только сервер разработки",
@@ -1697,7 +1699,7 @@ export const questions = [
   {
     "id": 97,
     "type": "practical",
-    "question": "Каков эффект этой конфигурации?\\nnext.config.js\\nmodule.exports = {\\n  poweredByHeader: false\\n};",
+    "question": "Каков эффект этой конфигурации?\nnext.config.js\n\n```\nmodule.exports = {\n  poweredByHeader: false\n};\n```",
     "options": [
       "Отключает все HTTP-заголовки",
       "Выключает серверный рендеринг",
@@ -1715,7 +1717,7 @@ export const questions = [
   {
     "id": 98,
     "type": "practical",
-    "question": "Почему default.tsx полезен здесь?\\napp/@modal/default.tsx\\nexport default function Default() {\\n  return null;\\n}\\nПапка слота: app/@modal/(.)photo/[id]/page.tsx",
+    "question": "Почему default.tsx полезен здесь?\napp/@modal/default.tsx\n\n```\nexport default function Default() {\n  return null;\n}\nПапка слота: app/@modal/(.)photo/[id]/page.tsx\n```",
     "options": [
       "Он определяет корневой макет для всех маршрутов",
       "Он предоставляет запасной вариант для слота при полной загрузке страницы (hard navigation)",
@@ -1751,7 +1753,7 @@ export const questions = [
   {
     "id": 100,
     "type": "practical",
-    "question": "Какие пути генерируются во время сборки этим файлом?\\napp/blog/[slug]/page.tsx\\nexport async function generateStaticParams() {\\n  return [{ slug: \"a\" }, { slug: \"b\" }];\\n}\\nexport default function Page() { return <p>Post</p>; }",
+    "question": "Какие пути генерируются во время сборки этим файлом?\napp/blog/[slug]/page.tsx\n\n```\nexport async function generateStaticParams() {\n  return [{ slug: \"a\" }, { slug: \"b\" }];\n}\nexport default function Page() { return <p>Post</p>; }\n```",
     "options": [
       "Только /blog/a и /blog/b во время сборки",
       "Каждый возможный slug во время сборки",
@@ -1876,15 +1878,15 @@ export const questions = [
   {
     "id": 107,
     "type": "theoretical",
-    "question": "В чём главное различие между rewrite и redirect в Next.js?",
+    "question": "Переписывание указано в массиве beforeFiles, возвращаемом функцией rewrites() в next.config. Когда оно применяется?",
     "options": [
-      "Rewrite меняет URL в браузере, а redirect — нет",
-      "Rewrite работает только в Client Components",
-      "Rewrite отдаёт другой маршрут при том же URL, а redirect меняет URL",
-      "Redirect работает только во время сборки"
+      "После сопоставления динамических маршрутов",
+      "До проверки страниц, публичных файлов и других маршрутов файловой системы",
+      "Только во время сборки",
+      "Только когда целевой адрес является внешним URL"
     ],
-    "correctIndex": 2,
-    "explanation": "Rewrite отображает входящий путь на другой целевой адрес, сохраняя адресную строку неизменной. Redirect отправляет браузер на другой URL.",
+    "correctIndex": 1,
+    "explanation": "Переписывания beforeFiles применяются до проверки страниц и публичных файлов из файловой системы, поэтому они могут переопределить страницу, которая в противном случае совпала бы. Переписывания afterFiles выполняются после этого, а fallback — только после динамических маршрутов.",
     "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
     "topics": [
       "redirects-rewrites"
@@ -1946,15 +1948,15 @@ export const questions = [
   {
     "id": 111,
     "type": "theoretical",
-    "question": "Какой из API недоступен внутри Server Component?",
+    "question": "Server Component нужно интерактивное состояние браузера (например, отслеживать положение мыши). Что должно измениться?",
     "options": [
-      "fetch с await",
-      "Свойство params",
-      "Серверные переменные окружения",
-      "Объект window браузера"
+      "Добавить useState прямо в Server Component",
+      "Вынести интерактивную часть в Client Component (с пометкой \"use client\") и передавать ему данные через props",
+      "Читать window.innerWidth во время рендеринга",
+      "Ничего — Server Components уже выполняются в браузере"
     ],
-    "correctIndex": 2,
-    "explanation": "Объект window существует только в браузере и недоступен во время рендеринга на сервере. Server Components могут использовать серверные API и ожидаемые данные.",
+    "correctIndex": 1,
+    "explanation": "Хуки (useState, useEffect) и браузерные API доступны только в Client Components. Интерактивная часть выделяется в компонент с директивой \"use client\", а Server Component продолжает получать данные и передаёт ему простые сериализуемые props.",
     "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
     "topics": [
       "client-components",
@@ -2247,15 +2249,15 @@ export const questions = [
   {
     "id": 128,
     "type": "theoretical",
-    "question": "Как Route Handler подключает Edge Runtime?",
+    "question": "Какое ограничение действует для Route Handler, работающего в Edge Runtime?",
     "options": [
-      "Добавлением use client в route.ts",
-      "Экспортом runtime = \"edge\"",
-      "Помещением файла в public",
-      "Установкой basePath в next.config.js"
+      "Он не может экспортировать конфигурацию сегмента маршрута",
+      "Он выполняется в V8 isolate без полного набора API Node.js, например без модуля fs",
+      "Он не может использовать fetch",
+      "Он не может быть динамическим маршрутом"
     ],
-    "correctIndex": 3,
-    "explanation": "Экспорт конфигурации сегмента маршрута runtime со значением edge запускает Route Handler в Edge Runtime. По умолчанию используется среда выполнения Node.js.",
+    "correctIndex": 1,
+    "explanation": "Edge Runtime — это V8 isolate с подмножеством стандартных веб-API; встроенные модули Node.js, такие как fs, недоступны. Если обработчику они нужны, ему следует оставить среду выполнения Node.js по умолчанию — именно экспорт runtime = \"edge\" переводит обработчик на Edge.",
     "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
     "topics": [
       "edge-runtime",
@@ -2578,15 +2580,15 @@ export const questions = [
   {
     "id": 147,
     "type": "theoretical",
-    "question": "Что разрешает Incremental Static Regeneration делать приложению Next.js?",
+    "question": "Как статически сгенерированную ISR-страницу можно перегенерировать по запросу, не дожидаясь интервала ревалидации?",
     "options": [
-      "Отключить всё кэширование",
-      "Быстрее компилировать TypeScript",
-      "Обновлять статически сгенерированные страницы после сборки через выбранный интервал",
-      "Отдавать страницы только из кэша браузера"
+      "Вызвать revalidatePath или revalidateTag из серверного кода (например, в Server Action или Route Handler)",
+      "Перезапустить сервер разработки",
+      "Добавить директиву \"use client\" на страницу",
+      "Отключить кэш для всего приложения"
     ],
-    "correctIndex": 2,
-    "explanation": "ISR в фоновом режиме перегенерирует отдельные статические страницы через настроенный интервал. Он сочетает статическую отдачу с периодически свежими данными.",
+    "correctIndex": 0,
+    "explanation": "revalidatePath(path) сбрасывает кэш конкретной страницы, а revalidateTag(tag) — страниц, использующих этот тег fetch. После этого следующий запрос сразу перегенерирует содержимое, а не ждёт интервал по времени.",
     "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
     "topics": [
       "isr",
@@ -2650,7 +2652,7 @@ export const questions = [
   {
     "id": 151,
     "type": "practical",
-    "question": "Что меняет здесь prefetch={false}?\\nimport Link from \"next/link\";\\nexport default function Nav() {\\n  return <Link href=\"/reports\" prefetch={false}>Reports</Link>;\\n}",
+    "question": "Что меняет здесь prefetch={false}?\n\n```\nimport Link from \"next/link\";\nexport default function Nav() {\n  return <Link href=\"/reports\" prefetch={false}>Reports</Link>;\n}\n```",
     "options": [
       "Ссылка больше не выполняет переход",
       "Маршрут не предзагружается, но переход по клику по-прежнему работает",
@@ -2668,7 +2670,7 @@ export const questions = [
   {
     "id": 152,
     "type": "practical",
-    "question": "Что происходит при нажатии кнопки?\\n\"use client\"\\nimport { useRouter } from \"next/navigation\";\\nexport default function Go() {\\n  const router = useRouter();\\n  return <button onClick={() => router.push(\"/dashboard\")}>Go</button>;\\n}",
+    "question": "Что происходит при нажатии кнопки?\n\n```\n\"use client\"\nimport { useRouter } from \"next/navigation\";\nexport default function Go() {\n  const router = useRouter();\n  return <button onClick={() => router.push(\"/dashboard\")}>Go</button>;\n}\n```",
     "options": [
       "Начинается клиентская навигация на /dashboard",
       "На /dashboard отправляется POST-запрос",
@@ -2686,7 +2688,7 @@ export const questions = [
   {
     "id": 153,
     "type": "practical",
-    "question": "Какое влияние на историю оказывает этот обработчик клика?\\n\"use client\"\\nimport { useRouter } from \"next/navigation\";\\nexport default function LoginButton() {\\n  const router = useRouter();\\n  return <button onClick={() => router.replace(\"/login\")}>Login</button>;\\n}",
+    "question": "Какое влияние на историю оказывает этот обработчик клика?\n\n```\n\"use client\"\nimport { useRouter } from \"next/navigation\";\nexport default function LoginButton() {\n  const router = useRouter();\n  return <button onClick={() => router.replace(\"/login\")}>Login</button>;\n}\n```",
     "options": [
       "Открывает /login в новой вкладке",
       "Предзагружает /login, но не переходит",
@@ -2703,7 +2705,7 @@ export const questions = [
   {
     "id": 154,
     "type": "practical",
-    "question": "Что содержит pathname при посещении /team/alpha?\\n\"use client\"\\nimport { usePathname } from \"next/navigation\";\\nexport default function Crumb() {\\n  return <p>{usePathname()}</p>;\\n}",
+    "question": "Что содержит pathname при посещении /team/alpha?\n\n```\n\"use client\"\nimport { usePathname } from \"next/navigation\";\nexport default function Crumb() {\n  return <p>{usePathname()}</p>;\n}\n```",
     "options": [
       "/team",
       "alpha",
@@ -2721,7 +2723,7 @@ export const questions = [
   {
     "id": 155,
     "type": "practical",
-    "question": "Какой ответ выдаёт этот Server Component для неавторизованного пользователя?\\napp/dashboard/page.tsx\\nimport { redirect } from \"next/navigation\";\\nexport default function Page() {\\n  if (!isLoggedIn()) redirect(\"/login\");\\n  return <h1>Dashboard</h1>;\\n}",
+    "question": "Какой ответ выдаёт этот Server Component для неавторизованного пользователя?\napp/dashboard/page.tsx\n\n```\nimport { redirect } from \"next/navigation\";\nexport default function Page() {\n  if (!isLoggedIn()) redirect(\"/login\");\n  return <h1>Dashboard</h1>;\n}\n```",
     "options": [
       "Временный редирект-ответ 307 на /login",
       "HTML-страницу с Dashboard",
@@ -2739,7 +2741,7 @@ export const questions = [
   {
     "id": 156,
     "type": "practical",
-    "question": "Какой статус выдаёт этот серверный вызов?\\nimport { permanentRedirect } from \"next/navigation\";\\nexport default function Page() {\\n  permanentRedirect(\"/new-home\");\\n}",
+    "question": "Какой статус выдаёт этот серверный вызов?\n\n```\nimport { permanentRedirect } from \"next/navigation\";\nexport default function Page() {\n  permanentRedirect(\"/new-home\");\n}\n```",
     "options": [
       "200 OK",
       "308 Permanent Redirect",
@@ -2756,7 +2758,7 @@ export const questions = [
   {
     "id": 157,
     "type": "practical",
-    "question": "Что получит запрос к /old при такой конфигурации?\\nnext.config.js\\nmodule.exports = {\\n  async rewrites() {\\n    return [{ source: \"/old\", destination: \"/new\" }];\\n  }\\n};",
+    "question": "Что получит запрос к /old при такой конфигурации?\nnext.config.js\n\n```\nmodule.exports = {\n  async rewrites() {\n    return [{ source: \"/old\", destination: \"/new\" }];\n  }\n};\n```",
     "options": [
       "Редирект 308 на /new",
       "Ответ 404",
@@ -2773,7 +2775,7 @@ export const questions = [
   {
     "id": 158,
     "type": "practical",
-    "question": "Где выполняется этот запрос данных?\\napp/posts/page.tsx\\nexport default async function Page() {\\n  const res = await fetch(\"https://api.example.com/posts\");\\n  const posts = await res.json();\\n  return <p>{posts.length}</p>;\\n}",
+    "question": "Где выполняется этот запрос данных?\napp/posts/page.tsx\n\n```\nexport default async function Page() {\n  const res = await fetch(\"https://api.example.com/posts\");\n  const posts = await res.json();\n  return <p>{posts.length}</p>;\n}\n```",
     "options": [
       "В браузере после гидратации",
       "В API-маршруте Pages Router",
@@ -2791,7 +2793,7 @@ export const questions = [
   {
     "id": 159,
     "type": "practical",
-    "question": "Что устанавливает эта директива?\\napp/counter.tsx\\n\"use client\"\\nimport { useState } from \"react\";\\nexport default function Counter() {\\n  const [count, setCount] = useState(0);\\n  return <button onClick={() => setCount(count + 1)}>{count}</button>;\\n}",
+    "question": "Что устанавливает эта директива?\napp/counter.tsx\n\n```\n\"use client\"\nimport { useState } from \"react\";\nexport default function Counter() {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(count + 1)}>{count}</button>;\n}\n```",
     "options": [
       "Границу Client Component",
       "Route Handler для POST",
@@ -2808,7 +2810,7 @@ export const questions = [
   {
     "id": 160,
     "type": "practical",
-    "question": "Что происходит, когда рендерится этот Server Component?\\napp/page.tsx\\nexport default function Page() {\\n  return <Counter value={new Date()} />;\\n}\\napp/counter.tsx\\n\"use client\"\\nexport default function Counter({ value }) { return <p>{String(value)}</p>; }",
+    "question": "Что происходит, когда рендерится этот Server Component?\napp/page.tsx\n\n```\nexport default function Page() {\n  return <Counter value={new Date()} />;\n}\napp/counter.tsx\n\"use client\"\nexport default function Counter({ value }) { return <p>{String(value)}</p>; }\n```",
     "options": [
       "Дата передаётся потоком как значение только для сервера",
       "Next.js отклоняет prop типа Date, поскольку props от сервера клиенту должны быть сериализуемыми",
@@ -2826,7 +2828,7 @@ export const questions = [
   {
     "id": 161,
     "type": "practical",
-    "question": "Что делает cache: \"no-store\" в этом fetch?\\nasync function getData() {\\n  const res = await fetch(\"https://api.example.com/stats\", { cache: \"no-store\" });\\n  return res.json();\\n}",
+    "question": "Что делает cache: \"no-store\" в этом fetch?\n\n```\nasync function getData() {\n  const res = await fetch(\"https://api.example.com/stats\", { cache: \"no-store\" });\n  return res.json();\n}\n```",
     "options": [
       "Кэширует ответ навсегда",
       "Сохраняет ответ в localStorage",
@@ -2844,7 +2846,7 @@ export const questions = [
   {
     "id": 162,
     "type": "practical",
-    "question": "Как обновляется этот кэшируемый fetch?\\nasync function getPosts() {\\n  const res = await fetch(\"https://api.example.com/posts\", {\\n    next: { revalidate: 60 }\\n  });\\n  return res.json();\\n}",
+    "question": "Как обновляется этот кэшируемый fetch?\n\n```\nasync function getPosts() {\n  const res = await fetch(\"https://api.example.com/posts\", {\n    next: { revalidate: 60 }\n  });\n  return res.json();\n}\n```",
     "options": [
       "Он никогда не обновляется",
       "Он обновляется при каждом клике клиента",
@@ -2862,7 +2864,7 @@ export const questions = [
   {
     "id": 163,
     "type": "practical",
-    "question": "Что здесь делает revalidateTag?\\nasync function getPosts() {\\n  return fetch(\"https://api.example.com/posts\", {\\n    next: { tags: [\"posts\"] }\\n  });\\n}\\nexport async function refresh() { revalidateTag(\"posts\"); }",
+    "question": "Что здесь делает revalidateTag?\n\n```\nasync function getPosts() {\n  return fetch(\"https://api.example.com/posts\", {\n    next: { tags: [\"posts\"] }\n  });\n}\nexport async function refresh() { revalidateTag(\"posts\"); }\n```",
     "options": [
       "Инвалидирует кэшированные данные fetch с тегом posts",
       "Удаляет маршрут posts",
@@ -2880,7 +2882,7 @@ export const questions = [
   {
     "id": 164,
     "type": "practical",
-    "question": "Что происходит после выполнения этого Server Action?\\napp/actions.ts\\n\"use server\"\\nimport { revalidatePath } from \"next/cache\";\\nexport async function updatePost() {\\n  await savePost();\\n  revalidatePath(\"/blog\");\\n}",
+    "question": "Что происходит после выполнения этого Server Action?\napp/actions.ts\n\n```\n\"use server\"\nimport { revalidatePath } from \"next/cache\";\nexport async function updatePost() {\n  await savePost();\n  revalidatePath(\"/blog\");\n}\n```",
     "options": [
       "Маршрут /blog удаляется",
       "Кэшированные данные для /blog инвалидируются для следующего запроса",
@@ -2898,7 +2900,7 @@ export const questions = [
   {
     "id": 165,
     "type": "practical",
-    "question": "Как этот маршрут обновляется после деплоя?\\napp/products/page.tsx\\nexport const revalidate = 600;\\nexport default async function Page() {\\n  return <h1>Products</h1>;\\n}",
+    "question": "Как этот маршрут обновляется после деплоя?\napp/products/page.tsx\n\n```\nexport const revalidate = 600;\nexport default async function Page() {\n  return <h1>Products</h1>;\n}\n```",
     "options": [
       "Каждый клик клиента запускает пересборку",
       "Маршрут никогда не кэшируется",
@@ -2916,7 +2918,7 @@ export const questions = [
   {
     "id": 166,
     "type": "practical",
-    "question": "Что происходит для /blog/unknown при такой конфигурации?\\napp/blog/[slug]/page.tsx\\nexport const dynamicParams = false;\\nexport async function generateStaticParams() {\\n  return [{ slug: \"known\" }];\\n}",
+    "question": "Что происходит для /blog/unknown при такой конфигурации?\napp/blog/[slug]/page.tsx\n\n```\nexport const dynamicParams = false;\nexport async function generateStaticParams() {\n  return [{ slug: \"known\" }];\n}\n```",
     "options": [
       "Он рендерится во время запроса с slug, равным unknown",
       "Он выполняет редирект на /blog",
@@ -2934,7 +2936,7 @@ export const questions = [
   {
     "id": 167,
     "type": "practical",
-    "question": "Какие пути пре-рендерятся во время сборки?\\napp/blog/[slug]/page.tsx\\nexport async function generateStaticParams() {\\n  return [{ slug: \"alpha\" }, { slug: \"beta\" }];\\n}",
+    "question": "Какие пути пре-рендерятся во время сборки?\napp/blog/[slug]/page.tsx\n\n```\nexport async function generateStaticParams() {\n  return [{ slug: \"alpha\" }, { slug: \"beta\" }];\n}\n```",
     "options": [
       "/blog/alpha и /blog/beta",
       "Только /blog/index",
@@ -2952,7 +2954,7 @@ export const questions = [
   {
     "id": 168,
     "type": "practical",
-    "question": "Что записывает next build при такой конфигурации?\\nnext.config.js\\nmodule.exports = {\\n  output: \"export\"\\n};",
+    "question": "Что записывает next build при такой конфигурации?\nnext.config.js\n\n```\nmodule.exports = {\n  output: \"export\"\n};\n```",
     "options": [
       "Node.js-сервер в .next/standalone",
       "Статический сайт в каталог out",
@@ -2969,7 +2971,7 @@ export const questions = [
   {
     "id": 169,
     "type": "practical",
-    "question": "Что посетитель видит первым на этой странице?\\napp/page.tsx\\nimport { Suspense } from \"react\";\\nexport default function Page() {\\n  return <Suspense fallback={<p>Loading feed</p>}><Feed /></Suspense>;\\n}",
+    "question": "Что посетитель видит первым на этой странице?\napp/page.tsx\n\n```\nimport { Suspense } from \"react\";\nexport default function Page() {\n  return <Suspense fallback={<p>Loading feed</p>}><Feed /></Suspense>;\n}\n```",
     "options": [
       "Ничего, пока Feed не завершится",
       "Ошибку, поскольку Suspense доступен только на сервере",
@@ -2987,7 +2989,7 @@ export const questions = [
   {
     "id": 170,
     "type": "practical",
-    "question": "Когда отображается этот интерфейс?\\napp/orders/loading.tsx\\nexport default function Loading() {\\n  return <p>Loading orders</p>;\\n}",
+    "question": "Когда отображается этот интерфейс?\napp/orders/loading.tsx\n\n```\nexport default function Loading() {\n  return <p>Loading orders</p>;\n}\n```",
     "options": [
       "Только после сбоя запроса",
       "Только во время статического экспорта",
@@ -3005,7 +3007,7 @@ export const questions = [
   {
     "id": 171,
     "type": "practical",
-    "question": "Где выполняется этот обработчик?\\napp/api/edge/route.ts\\nexport const runtime = \"edge\";\\nexport async function GET() {\\n  return Response.json({ edge: true });\\n}",
+    "question": "Где выполняется этот обработчик?\napp/api/edge/route.ts\n\n```\nexport const runtime = \"edge\";\nexport async function GET() {\n  return Response.json({ edge: true });\n}\n```",
     "options": [
       "В Edge Runtime",
       "По умолчанию в Node.js runtime",
@@ -3023,7 +3025,7 @@ export const questions = [
   {
     "id": 172,
     "type": "practical",
-    "question": "Почему этот Edge Route Handler завершается с ошибкой?\\napp/api/edge/route.ts\\nexport const runtime = \"edge\";\\nimport fs from \"node:fs\";\\nexport async function GET() {\\n  return Response.json(fs.readdirSync(\".\"));\\n}",
+    "question": "Почему этот Edge Route Handler завершается с ошибкой?\napp/api/edge/route.ts\n\n```\nexport const runtime = \"edge\";\nimport fs from \"node:fs\";\nexport async function GET() {\n  return Response.json(fs.readdirSync(\".\"));\n}\n```",
     "options": [
       "GET не разрешён в Edge Runtime",
       "Модули, доступные только в Node.js, такие как node:fs, недоступны в Edge Runtime",
@@ -3041,7 +3043,7 @@ export const questions = [
   {
     "id": 173,
     "type": "practical",
-    "question": "Какой JSON-ответ возвращает GET /api/search?q=next?\\napp/api/search/route.ts\\nexport async function GET(request) {\\n  const q = request.nextUrl.searchParams.get(\"q\");\\n  return Response.json({ q });\\n}",
+    "question": "Какой JSON-ответ возвращает GET /api/search?q=next?\napp/api/search/route.ts\n\n```\nexport async function GET(request) {\n  const q = request.nextUrl.searchParams.get(\"q\");\n  return Response.json({ q });\n}\n```",
     "options": [
       "{ q: null }",
       "Ответ 404",
@@ -3058,7 +3060,7 @@ export const questions = [
   {
     "id": 174,
     "type": "practical",
-    "question": "Что возвращает POST /api/echo с JSON-телом {\"ok\":true}?\\napp/api/echo/route.ts\\nexport async function POST(request) {\\n  const body = await request.json();\\n  return Response.json(body);\\n}",
+    "question": "Что возвращает POST /api/echo с JSON-телом {\"ok\":true}?\napp/api/echo/route.ts\n\n```\nexport async function POST(request) {\n  const body = await request.json();\n  return Response.json(body);\n}\n```",
     "options": [
       "Обычную текстовую строку",
       "Ответ 405 Method Not Allowed",
@@ -3075,7 +3077,7 @@ export const questions = [
   {
     "id": 175,
     "type": "practical",
-    "question": "Какой запрос обрабатывает этот Route Handler?\\napp/api/item/route.ts\\nexport async function DELETE() {\\n  return Response.json({ deleted: true });\\n}",
+    "question": "Какой запрос обрабатывает этот Route Handler?\napp/api/item/route.ts\n\n```\nexport async function DELETE() {\n  return Response.json({ deleted: true });\n}\n```",
     "options": [
       "DELETE /api/item",
       "GET /api/item",
@@ -3092,7 +3094,7 @@ export const questions = [
   {
     "id": 176,
     "type": "practical",
-    "question": "Какой URL обслуживает этот API-обработчик Pages Router?\\npages/api/health.ts\\nexport default function handler(req, res) {\\n  res.status(200).json({ status: \"ok\" });\\n}",
+    "question": "Какой URL обслуживает этот API-обработчик Pages Router?\npages/api/health.ts\n\n```\nexport default function handler(req, res) {\n  res.status(200).json({ status: \"ok\" });\n}\n```",
     "options": [
       "/health",
       "/api/health",
@@ -3110,7 +3112,7 @@ export const questions = [
   {
     "id": 177,
     "type": "practical",
-    "question": "Что происходит при GET-запросе к этому API-маршруту?\\npages/api/only-post.ts\\nexport default function handler(req, res) {\\n  if (req.method !== \"POST\") {\\n    res.status(405).json({ error: \"Method not allowed\" });\\n    return;\\n  }\\n  res.status(200).json({ ok: true });\\n}",
+    "question": "Что происходит при GET-запросе к этому API-маршруту?\npages/api/only-post.ts\n\n```\nexport default function handler(req, res) {\n  if (req.method !== \"POST\") {\n    res.status(405).json({ error: \"Method not allowed\" });\n    return;\n  }\n  res.status(200).json({ ok: true });\n}\n```",
     "options": [
       "Ответ 200 с ok true",
       "Ответ 404",
@@ -3127,15 +3129,15 @@ export const questions = [
   {
     "id": 178,
     "type": "practical",
-    "question": "Что происходит после отправки этой формы?\\napp/page.tsx\\nasync function create(formData) {\\n  \"use server\";\\n  await save(formData);\\n}\\nexport default function Page() {\\n  return <form action={create}><input name=\"title\" /></form>;\\n}",
+    "question": "Что происходит при отправке этой формы?\napp/page.tsx\n\n```\nasync function create(formData) {\n  \"use server\";\n  await save(formData);\n  redirect(\"/posts\");\n}\nexport default function Page() {\n  return <form action={create}><input name=\"title\" required /></form>;\n}\n```",
     "options": [
-      "Браузер отправляет данные в Route Handler по адресу /api/create",
-      "Ничего не происходит, поскольку action требует строкового URL",
-      "Происходит полная перезагрузка страницы на /",
-      "Данные формы обрабатывает Server Action на сервере"
+      "Данные сохраняются, и браузер перенаправляется на /posts",
+      "Форма отправляется в Route Handler по адресу /api/create",
+      "Ничего не происходит — redirect() роняет сервер необработанной ошибкой",
+      "Браузер перезагружает текущую страницу"
     ],
-    "correctIndex": 3,
-    "explanation": "Server Action, переданный в action формы, получает FormData на сервере. Для этой мутации не нужен отдельный API-маршрут.",
+    "correctIndex": 0,
+    "explanation": "redirect() выбрасывает специальный управляющий сигнал NEXT_REDIRECT, который Next.js перехватывает, чтобы отправить клиента на /posts после завершения сохранения. Это ожидаемое управляющее поведение, а не сбой сервера (и его нельзя оборачивать в try/catch, который поглотит сигнал).",
     "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
     "topics": [
       "server-actions"
@@ -3144,7 +3146,7 @@ export const questions = [
   {
     "id": 179,
     "type": "practical",
-    "question": "Что делает этот Server Action после сохранения?\\napp/actions.ts\\n\"use server\"\\nimport { redirect } from \"next/navigation\";\\nimport { revalidatePath } from \"next/cache\";\\nexport async function addTodo(formData) {\\n  await saveTodo(formData);\\n  revalidatePath(\"/todos\");\\n  redirect(\"/todos\");\\n}",
+    "question": "Что делает этот Server Action после сохранения?\napp/actions.ts\n\n```\n\"use server\"\nimport { redirect } from \"next/navigation\";\nimport { revalidatePath } from \"next/cache\";\nexport async function addTodo(formData) {\n  await saveTodo(formData);\n  revalidatePath(\"/todos\");\n  redirect(\"/todos\");\n}\n```",
     "options": [
       "Инвалидирует кэшированные данные /todos и выполняет редирект на /todos",
       "Создаёт статический экспорт",
@@ -3162,7 +3164,7 @@ export const questions = [
   {
     "id": 180,
     "type": "practical",
-    "question": "Где выполняется функция submit при вызове из клиентского кода?\\napp/actions.ts\\n\"use server\"\\nexport async function submit(value) {\\n  return await save(value);\\n}\\napp/button.tsx\\n\"use client\"\\nimport { submit } from \"../actions\";",
+    "question": "Где выполняется функция submit при вызове из клиентского кода?\napp/actions.ts\n\n```\n\"use server\"\nexport async function submit(value) {\n  return await save(value);\n}\napp/button.tsx\n\"use client\"\nimport { submit } from \"../actions\";\n```",
     "options": [
       "Только во время сборки",
       "На сервере",
@@ -3180,7 +3182,7 @@ export const questions = [
   {
     "id": 181,
     "type": "practical",
-    "question": "Что этот Server Action читает из отправленной формы?\\napp/actions.ts\\n\"use server\"\\nexport async function create(formData) {\\n  const title = formData.get(\"title\");\\n  await save(title);\\n}",
+    "question": "Что этот Server Action читает из отправленной формы?\napp/actions.ts\n\n```\n\"use server\"\nexport async function create(formData) {\n  const title = formData.get(\"title\");\n  await save(title);\n}\n```",
     "options": [
       "Только заголовки запроса",
       "Текущий pathname",
@@ -3197,7 +3199,7 @@ export const questions = [
   {
     "id": 182,
     "type": "practical",
-    "question": "Почему этот модуль недопустим?\\napp/actions.ts\\n\"use server\"\\nexport const version = 1;\\nexport async function save() {\\n  return true;\\n}",
+    "question": "Почему этот модуль недопустим?\napp/actions.ts\n\n```\n\"use server\"\nexport const version = 1;\nexport async function save() {\n  return true;\n}\n```",
     "options": [
       "Server Actions должны находиться в route.ts",
       "use server нельзя использовать с импортами",
@@ -3214,7 +3216,7 @@ export const questions = [
   {
     "id": 183,
     "type": "practical",
-    "question": "Что происходит при включённых Cache Components?\\napp/lib/stats.ts\\nimport { cacheLife } from \"next/cache\";\\nexport async function getStats() {\\n  \"use cache\"\\n  cacheLife(\"days\");\\n  return db.query(\"SELECT * FROM stats\");\\n}",
+    "question": "Что происходит при включённых Cache Components?\napp/lib/stats.ts\n\n```\nimport { cacheLife } from \"next/cache\";\nexport async function getStats() {\n  \"use cache\"\n  cacheLife(\"days\");\n  return db.query(\"SELECT * FROM stats\");\n}\n```",
     "options": [
       "Результат запроса кэшируется с профилем days",
       "Функция становится Server Action",
@@ -3231,7 +3233,7 @@ export const questions = [
   {
     "id": 184,
     "type": "practical",
-    "question": "Что инвалидирует revalidateTag(\"products\")?\\napp/lib/products.ts\\nimport { cacheTag } from \"next/cache\";\\nexport async function getProducts() {\\n  \"use cache\"\\n  cacheTag(\"products\");\\n  return db.query(\"SELECT * FROM products\"); }\\napp/actions.ts\\n\"use server\"\\nimport { revalidateTag } from \"next/cache\"; export async function refresh() { revalidateTag(\"products\"); }",
+    "question": "Что инвалидирует revalidateTag(\"products\")?\napp/lib/products.ts\n\n```\nimport { cacheTag } from \"next/cache\";\nexport async function getProducts() {\n  \"use cache\"\n  cacheTag(\"products\");\n  return db.query(\"SELECT * FROM products\"); }\napp/actions.ts\n\"use server\"\nimport { revalidateTag } from \"next/cache\"; export async function refresh() { revalidateTag(\"products\"); }\n```",
     "options": [
       "Все Route Handlers в приложении",
       "Кэшированные данные с тегом products",
@@ -3249,7 +3251,7 @@ export const questions = [
   {
     "id": 185,
     "type": "practical",
-    "question": "Как Next.js обрабатывает этот ответ fetch?\nasync function getUser() {\n  const res = await fetch(\"https://api.example.com/user\", {\n    cache: \"force-cache\"\n  });\n  return res.json();\n}",
+    "question": "Как Next.js обрабатывает этот ответ fetch?\n\n```\nasync function getUser() {\n  const res = await fetch(\"https://api.example.com/user\", {\n    cache: \"force-cache\"\n  });\n  return res.json();\n}\n```",
     "options": [
       "Всегда запрашивает заново при каждом запросе",
       "Сохраняет результат в localStorage",
@@ -3267,7 +3269,7 @@ export const questions = [
   {
     "id": 186,
     "type": "practical",
-    "question": "При стандартном поведении fetch и без опций что происходит в этом Server Component?\\nasync function getData() {\\n  const res = await fetch(\"https://api.example.com/latest\");\\n  return res.json();\\n}",
+    "question": "При стандартном поведении fetch и без опций что происходит в этом Server Component?\n\n```\nasync function getData() {\n  const res = await fetch(\"https://api.example.com/latest\");\n  return res.json();\n}\n```",
     "options": [
       "Ответ кэшируется навсегда",
       "Запрос выполняется только в браузере",
@@ -3285,7 +3287,7 @@ export const questions = [
   {
     "id": 187,
     "type": "practical",
-    "question": "Как обслуживается /catalog после первой генерации?\\napp/catalog/page.tsx\\nexport const revalidate = 300;\\nexport default function Page() {\\n  return <h1>Catalog</h1>;\\n}",
+    "question": "Как обслуживается /catalog после первой генерации?\napp/catalog/page.tsx\n\n```\nexport const revalidate = 300;\nexport default function Page() {\n  return <h1>Catalog</h1>;\n}\n```",
     "options": [
       "Он отдаётся из статического вывода, пока интервал в 300 секунд не позволит регенерацию",
       "Он рендерится только при каждом клике",
@@ -3303,7 +3305,7 @@ export const questions = [
   {
     "id": 188,
     "type": "practical",
-    "question": "Что этот Route Handler возвращает для /old?\\napp/old/route.ts\\nimport { NextResponse } from \"next/server\";\\nexport function GET(request) {\\n  return NextResponse.redirect(new URL(\"/home\", request.url));\\n}",
+    "question": "Что этот Route Handler возвращает для /old?\napp/old/route.ts\n\n```\nimport { NextResponse } from \"next/server\";\nexport function GET(request) {\n  return NextResponse.redirect(new URL(\"/home\", request.url));\n}\n```",
     "options": [
       "Рендерит /home, сохраняя /old в URL",
       "Редирект-ответ на /home",
@@ -3321,7 +3323,7 @@ export const questions = [
   {
     "id": 189,
     "type": "practical",
-    "question": "Что получает запрос к /source от этого обработчика?\\napp/source/route.ts\\nimport { NextResponse } from \"next/server\";\\nexport function GET() {\\n  return NextResponse.rewrite(new URL(\"/destination\", \"https://example.com\"));\\n}",
+    "question": "Что получает запрос к /source от этого обработчика?\napp/source/route.ts\n\n```\nimport { NextResponse } from \"next/server\";\nexport function GET() {\n  return NextResponse.rewrite(new URL(\"/destination\", \"https://example.com\"));\n}\n```",
     "options": [
       "Постоянный редирект на /destination",
       "Ответ 404",
@@ -3339,7 +3341,7 @@ export const questions = [
   {
     "id": 190,
     "type": "practical",
-    "question": "На какой URL переходит этот Link?\\nimport Link from \"next/link\";\\nexport default function SearchLink() {\\n  return <Link href={{ pathname: \"/search\", query: { q: \"next\" } }}>Search</Link>;\\n}",
+    "question": "На какой URL переходит этот Link?\n\n```\nimport Link from \"next/link\";\nexport default function SearchLink() {\n  return <Link href={{ pathname: \"/search\", query: { q: \"next\" } }}>Search</Link>;\n}\n```",
     "options": [
       "/search",
       "/search/pathname/query",
@@ -3356,7 +3358,7 @@ export const questions = [
   {
     "id": 191,
     "type": "practical",
-    "question": "Что меняет scroll={false} в этом Link?\\nimport Link from \"next/link\";\\nexport default function Nav() {\\n  return <Link href=\"/reports\" scroll={false}>Reports</Link>;\\n}",
+    "question": "Что меняет scroll={false} в этом Link?\n\n```\nimport Link from \"next/link\";\nexport default function Nav() {\n  return <Link href=\"/reports\" scroll={false}>Reports</Link>;\n}\n```",
     "options": [
       "Навигация не прокручивает автоматически к началу",
       "Ссылку нельзя предзагружать",
@@ -3374,7 +3376,7 @@ export const questions = [
   {
     "id": 192,
     "type": "practical",
-    "question": "Что этот Client Component читает для /search?q=next?\\n\"use client\"\\nimport { useSearchParams } from \"next/navigation\";\\nexport default function Query() {\\n  return <p>{useSearchParams().get(\"q\")}</p>;\\n}",
+    "question": "Что этот Client Component читает для /search?q=next?\n\n```\n\"use client\"\nimport { useSearchParams } from \"next/navigation\";\nexport default function Query() {\n  return <p>{useSearchParams().get(\"q\")}</p>;\n}\n```",
     "options": [
       "Текущий pathname",
       "Значение запроса next",
@@ -3392,7 +3394,7 @@ export const questions = [
   {
     "id": 193,
     "type": "practical",
-    "question": "Почему здесь полезен default.tsx?\\napp/@modal/default.tsx\\nexport default function Default() {\\n  return null;\\n}\\napp/@modal/(.)photo/[id]/page.tsx\\nexport default function Photo() { return <dialog open>Photo</dialog>; }",
+    "question": "Почему здесь полезен default.tsx?\napp/@modal/default.tsx\n\n```\nexport default function Default() {\n  return null;\n}\napp/@modal/(.)photo/[id]/page.tsx\nexport default function Photo() { return <dialog open>Photo</dialog>; }\n```",
     "options": [
       "Он определяет корневой макет",
       "Он создаёт catch-all API-маршрут",
@@ -3409,7 +3411,7 @@ export const questions = [
   {
     "id": 194,
     "type": "practical",
-    "question": "Какой пользовательский сценарий обеспечивает этот перехватывающий маршрут?\\napp/feed/(.)photo/[id]/page.tsx\\nexport default function PhotoModal() {\\n  return <dialog open>Photo</dialog>;\\n}",
+    "question": "Какой пользовательский сценарий обеспечивает этот перехватывающий маршрут?\napp/feed/(.)photo/[id]/page.tsx\n\n```\nexport default function PhotoModal() {\n  return <dialog open>Photo</dialog>;\n}\n```",
     "options": [
       "Полную перезагрузку страницы при каждом клике по фото",
       "Route Handler, возвращающий JSON",
@@ -3427,7 +3429,7 @@ export const questions = [
   {
     "id": 195,
     "type": "practical",
-    "question": "Что рендерит /blog/hello?\\napp/blog/[slug]/page.tsx\\nexport default async function Page({ params }) {\\n  const { slug } = await params;\\n  return <h1>{slug}</h1>;\\n}",
+    "question": "Что рендерит /blog/hello?\napp/blog/[slug]/page.tsx\n\n```\nexport default async function Page({ params }) {\n  const { slug } = await params;\n  return <h1>{slug}</h1>;\n}\n```",
     "options": [
       "<h1>hello</h1>",
       "<h1>[slug]</h1>",
@@ -3445,15 +3447,15 @@ export const questions = [
   {
     "id": 196,
     "type": "practical",
-    "question": "Какие URL соответствуют этому файлу маршрута?\\napp/shop/[[...slug]]/page.tsx\\nexport default async function Page({ params }) {\\n  const { slug } = await params;\\n  return <p>{slug ? slug.join(\"/\") : \"All\"}</p>;\\n}",
+    "question": "Какие URL охватывает этот обязательный catch-all маршрут и что такое params.slug для одного только /shop?\napp/shop/[...slug]/page.tsx\n\n```\nexport default async function Page({ params }) {\n  const { slug } = await params;\n  return <p>{slug.join(\"/\")}</p>;\n}\n```",
     "options": [
-      "Только /shop/a/b",
-      "И /shop, и /shop/a/b",
-      "Только /shop",
-      "Никакие URL, поскольку имя папки недопустимо"
+      "Только /shop, при этом slug равен undefined",
+      "/shop/a/b, но не /shop один, поскольку требуется хотя бы один сегмент",
+      "Любой URL, включая /shop, при этом slug — пустой массив",
+      "Никакие URL: [...slug] недопустим"
     ],
     "correctIndex": 1,
-    "explanation": "Необязательный catch-all сегмент соответствует базовому пути и любому числу следующих сегментов. Рендерятся и /shop, и /shop/a/b.",
+    "explanation": "Обязательный catch-all [...slug] требует хотя бы один сегмент, поэтому один только /shop этому маршруту не соответствует. Для /shop/a/b значение slug — массив [\"a\", \"b\"].",
     "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
     "topics": [
       "dynamic-routes"
@@ -3462,7 +3464,7 @@ export const questions = [
   {
     "id": 197,
     "type": "practical",
-    "question": "Какой URL обслуживает эту страницу?\\napp/(shop)/products/page.tsx\\nexport default function Products() {\\n  return <h1>Products</h1>;\\n}",
+    "question": "Какой URL обслуживает эту страницу?\napp/(shop)/products/page.tsx\n\n```\nexport default function Products() {\n  return <h1>Products</h1>;\n}\n```",
     "options": [
       "/(shop)/products",
       "/shop/products",
@@ -3480,7 +3482,7 @@ export const questions = [
   {
     "id": 198,
     "type": "practical",
-    "question": "Что здесь происходит, когда продукт отсутствует?\\napp/products/[id]/page.tsx\\nimport { notFound } from \"next/navigation\";\\nexport default function Page() {\\n  notFound();\\n}",
+    "question": "Что здесь происходит, когда продукт отсутствует?\napp/products/[id]/page.tsx\n\n```\nimport { notFound } from \"next/navigation\";\nexport default function Page() {\n  notFound();\n}\n```",
     "options": [
       "Страницу ошибки 500",
       "Пустую страницу со статусом 200",
@@ -3498,7 +3500,7 @@ export const questions = [
   {
     "id": 199,
     "type": "practical",
-    "question": "Что делает POST /api/revalidate с телом {\"tag\":\"posts\"}?\\napp/api/revalidate/route.ts\\nimport { revalidateTag } from \"next/cache\";\\nexport async function POST(request) {\\n  const tag = (await request.json()).tag;\\n  revalidateTag(tag);\\n  return Response.json({ ok: true });\\n}",
+    "question": "Что делает POST /api/revalidate с телом {\"tag\":\"posts\"}?\napp/api/revalidate/route.ts\n\n```\nimport { revalidateTag } from \"next/cache\";\nexport async function POST(request) {\n  const tag = (await request.json()).tag;\n  revalidateTag(tag);\n  return Response.json({ ok: true });\n}\n```",
     "options": [
       "Инвалидирует кэшированные данные с тегом posts и возвращает JSON",
       "Создаёт новый маршрут по адресу /posts",
@@ -3516,7 +3518,7 @@ export const questions = [
   {
     "id": 200,
     "type": "practical",
-    "question": "Как обрабатываются эти два fetch?\\napp/page.tsx\\nexport default async function Page() {\\n  const cached = await fetch(\"https://api.example.com/a\", { cache: \"force-cache\" });\\n  const fresh = await fetch(\"https://api.example.com/b\", { cache: \"no-store\" });\\n  return <p>{cached.status} {fresh.status}</p>;\\n}",
+    "question": "Как обрабатываются эти два fetch?\napp/page.tsx\n\n```\nexport default async function Page() {\n  const cached = await fetch(\"https://api.example.com/a\", { cache: \"force-cache\" });\n  const fresh = await fetch(\"https://api.example.com/b\", { cache: \"no-store\" });\n  return <p>{cached.status} {fresh.status}</p>;\n}\n```",
     "options": [
       "Оба кэшируются навсегда",
       "Первый может повторно использовать кэшированные данные, второй запрашивает свежие во время запроса",
@@ -4409,7 +4411,7 @@ export const questions = [
   {
     "id": 251,
     "type": "practical",
-    "question": "Что происходит при запросе /dashboard?\\n// proxy.ts\\nimport { NextResponse } from \"next/server\";\\nexport function proxy(request) {\\n  return NextResponse.redirect(new URL(\"/login\", request.url));\\n}\\nexport const config = { matcher: \"/dashboard/:path*\" };",
+    "question": "Что происходит при запросе /dashboard?\n\n```\n// proxy.ts\nimport { NextResponse } from \"next/server\";\nexport function proxy(request) {\n  return NextResponse.redirect(new URL(\"/login\", request.url));\n}\nexport const config = { matcher: \"/dashboard/:path*\" };\n```",
     "options": [
       "Proxy не выполняется для путей /dashboard",
       "Ответ переписывается на /login без изменения URL",
@@ -4443,7 +4445,7 @@ export const questions = [
   {
     "id": 253,
     "type": "practical",
-    "question": "Что получает create при отправке этой формы Next.js?\\nasync function create(formData) {\\n  \"use server\";\\n  await save(formData.get(\"title\"));\\n}\\nexport default function Page() {\\n  return <form action={create}><input name=\"title\" /></form>;\\n}",
+    "question": "Что получает create при отправке этой формы Next.js?\n\n```\nasync function create(formData) {\n  \"use server\";\n  await save(formData.get(\"title\"));\n}\nexport default function Page() {\n  return <form action={create}><input name=\"title\" /></form>;\n}\n```",
     "options": [
       "Объект NextRequest",
       "Строку URL",
@@ -4461,7 +4463,7 @@ export const questions = [
   {
     "id": 254,
     "type": "practical",
-    "question": "Почему в этой форме Next.js интерфейс ожидания вынесен в отдельный компонент?\\n\"use client\";\\nimport { useFormStatus } from \"react-dom\";\\nexport function Submit() {\\n  const { pending } = useFormStatus();\\n  return <button disabled={pending}>Save</button>;\\n}",
+    "question": "Почему в этой форме Next.js интерфейс ожидания вынесен в отдельный компонент?\n\n```\n\"use client\";\nimport { useFormStatus } from \"react-dom\";\nexport function Submit() {\n  const { pending } = useFormStatus();\n  return <button disabled={pending}>Save</button>;\n}\n```",
     "options": [
       "Server Actions нельзя использовать с формами",
       "useFormStatus читает статус ближайшей родительской формы",
@@ -4478,7 +4480,7 @@ export const questions = [
   {
     "id": 255,
     "type": "practical",
-    "question": "Какую сигнатуру должна иметь createUser для этой формы Next.js?\\n\"use client\";\\nimport { useActionState } from \"react\";\\nimport { createUser } from \"./actions\";\\nexport function Signup() {\\n  const [state, formAction] = useActionState(createUser, { message: \"\" });\\n  return <form action={formAction}><p>{state.message}</p></form>;\\n}",
+    "question": "Какую сигнатуру должна иметь createUser для этой формы Next.js?\n\n```\n\"use client\";\nimport { useActionState } from \"react\";\nimport { createUser } from \"./actions\";\nexport function Signup() {\n  const [state, formAction] = useActionState(createUser, { message: \"\" });\n  return <form action={formAction}><p>{state.message}</p></form>;\n}\n```",
     "options": [
       "createUser(previousState, formData)",
       "createUser(request, response)",
@@ -4496,7 +4498,7 @@ export const questions = [
   {
     "id": 256,
     "type": "practical",
-    "question": "Что делает эта страница Next.js при посещении?\\nimport { cookies } from \"next/headers\";\\nexport default async function Page() {\\n  const theme = (await cookies()).get(\"theme\")?.value;\\n  return <p>{theme}</p>;\\n}",
+    "question": "Что делает эта страница Next.js при посещении?\n\n```\nimport { cookies } from \"next/headers\";\nexport default async function Page() {\n  const theme = (await cookies()).get(\"theme\")?.value;\n  return <p>{theme}</p>;\n}\n```",
     "options": [
       "Записывает cookie темы во время рендеринга",
       "Читает cookie из localStorage браузера",
@@ -4514,7 +4516,7 @@ export const questions = [
   {
     "id": 257,
     "type": "practical",
-    "question": "Где появляется заголовок Set-Cookie от этого кода Next.js?\\n\"use server\";\\nimport { cookies } from \"next/headers\";\\nexport async function login() {\\n  (await cookies()).set(\"session\", \"abc\", { httpOnly: true, path: \"/\" });\\n}",
+    "question": "Где появляется заголовок Set-Cookie от этого кода Next.js?\n\n```\n\"use server\";\nimport { cookies } from \"next/headers\";\nexport async function login() {\n  (await cookies()).set(\"session\", \"abc\", { httpOnly: true, path: \"/\" });\n}\n```",
     "options": [
       "В metadata, сгенерированной для маршрута",
       "В запросе оптимизации next/image",
@@ -4532,7 +4534,7 @@ export const questions = [
   {
     "id": 258,
     "type": "practical",
-    "question": "Что возвращает здесь h.get(\"x-region\")?\\nimport { headers } from \"next/headers\";\\nexport default async function Page() {\\n  const h = await headers();\\n  return <p>{h.get(\"x-region\")}</p>;\\n}",
+    "question": "Что возвращает здесь h.get(\"x-region\")?\n\n```\nimport { headers } from \"next/headers\";\nexport default async function Page() {\n  const h = await headers();\n  return <p>{h.get(\"x-region\")}</p>;\n}\n```",
     "options": [
       "Изменяемый установщик заголовка ответа",
       "Значение входящего заголовка запроса или null",
@@ -4549,7 +4551,7 @@ export const questions = [
   {
     "id": 259,
     "type": "practical",
-    "question": "Как Server Component может прочитать значение, установленное здесь?\\nimport { NextResponse } from \"next/server\";\\nexport function proxy(request) {\\n  const h = new Headers(request.headers);\\n  h.set(\"x-user\", \"42\");\\n  return NextResponse.next({ request: { headers: h } });\\n}",
+    "question": "Как Server Component может прочитать значение, установленное здесь?\n\n```\nimport { NextResponse } from \"next/server\";\nexport function proxy(request) {\n  const h = new Headers(request.headers);\n  h.set(\"x-user\", \"42\");\n  return NextResponse.next({ request: { headers: h } });\n}\n```",
     "options": [
       "С помощью (await headers()).get(\"x-user\") в Server Component",
       "С помощью cookies().set(\"x-user\", \"42\") на странице",
@@ -4567,7 +4569,7 @@ export const questions = [
   {
     "id": 260,
     "type": "practical",
-    "question": "Какой заголовок рендерит дочерняя страница с title \"Blog\"?\\nexport const metadata = {\\n  title: { default: \"Acme\", template: \"%s | Acme\" },\\n};\\nexport default function Layout({ children }) { return children; }",
+    "question": "Какой заголовок рендерит дочерняя страница с title \"Blog\"?\n\n```\nexport const metadata = {\n  title: { default: \"Acme\", template: \"%s | Acme\" },\n};\nexport default function Layout({ children }) { return children; }\n```",
     "options": [
       "Acme",
       "Blog",
@@ -4585,7 +4587,7 @@ export const questions = [
   {
     "id": 261,
     "type": "practical",
-    "question": "Какой заголовок генерируется для /posts/hello?\\nexport async function generateMetadata({ params }) {\\n  const { slug } = await params;\\n  return { title: slug.toUpperCase() };\\n}\\nexport default function Page() { return null; }",
+    "question": "Какой заголовок генерируется для /posts/hello?\n\n```\nexport async function generateMetadata({ params }) {\n  const { slug } = await params;\n  return { title: slug.toUpperCase() };\n}\nexport default function Page() { return null; }\n```",
     "options": [
       "posts/hello",
       "Hello",
@@ -4603,7 +4605,7 @@ export const questions = [
   {
     "id": 262,
     "type": "practical",
-    "question": "Какой URL выдаётся для og:image?\\nexport const metadata = {\\n  metadataBase: new URL(\"https://acme.com\"),\\n  openGraph: { images: \"/og.png\" },\\n};",
+    "question": "Какой URL выдаётся для og:image?\n\n```\nexport const metadata = {\n  metadataBase: new URL(\"https://acme.com\"),\n  openGraph: { images: \"/og.png\" },\n};\n```",
     "options": [
       "/og.png",
       "https://acme.com/og.png",
@@ -4620,7 +4622,7 @@ export const questions = [
   {
     "id": 263,
     "type": "practical",
-    "question": "Какая ошибка возникает, если cdn.example.com не настроен?\\nimport Image from \"next/image\";\\nexport default function Page() {\\n  return <Image src=\"https://cdn.example.com/a.png\" alt=\"A\" width={400} height={300} />;\\n}",
+    "question": "Какая ошибка возникает, если cdn.example.com не настроен?\n\n```\nimport Image from \"next/image\";\nexport default function Page() {\n  return <Image src=\"https://cdn.example.com/a.png\" alt=\"A\" width={400} height={300} />;\n}\n```",
     "options": [
       "Next.js отклоняет имя хоста, поскольку images.remotePatterns его не разрешает",
       "Изображение автоматически отдаётся без оптимизации",
@@ -4638,7 +4640,7 @@ export const questions = [
   {
     "id": 264,
     "type": "practical",
-    "question": "Почему родитель должен быть позиционирован в этом макете изображения Next.js?\\nimport Image from \"next/image\";\\nexport default function Page() {\\n  return <div style={{ position: \"relative\", width: 300, height: 200 }}>\\n    <Image src=\"/hero.png\" alt=\"Hero\" fill />\\n  </div>;\\n}",
+    "question": "Почему родитель должен быть позиционирован в этом макете изображения Next.js?\n\n```\nimport Image from \"next/image\";\nexport default function Page() {\n  return <div style={{ position: \"relative\", width: 300, height: 200 }}>\n    <Image src=\"/hero.png\" alt=\"Hero\" fill />\n  </div>;\n}\n```",
     "options": [
       "fill отключает оптимизацию изображений",
       "fill преобразует изображение в CSS-фон",
@@ -4655,7 +4657,7 @@ export const questions = [
   {
     "id": 265,
     "type": "practical",
-    "question": "Откуда браузер загружает файлы шрифтов в этом макете Next.js?\\nimport { Inter } from \"next/font/google\";\\nconst inter = Inter({ subsets: [\"latin\"], variable: \"--font-inter\" });\\nexport default function Layout({ children }) {\\n  return <html className={inter.variable}><body>{children}</body></html>;\\n}",
+    "question": "Откуда браузер загружает файлы шрифтов в этом макете Next.js?\n\n```\nimport { Inter } from \"next/font/google\";\nconst inter = Inter({ subsets: [\"latin\"], variable: \"--font-inter\" });\nexport default function Layout({ children }) {\n  return <html className={inter.variable}><body>{children}</body></html>;\n}\n```",
     "options": [
       "Всегда с fonts.googleapis.com во время выполнения",
       "Из неоптимизированного встроенного скрипта",
@@ -4673,7 +4675,7 @@ export const questions = [
   {
     "id": 266,
     "type": "practical",
-    "question": "Что предоставляет здесь brand.className?\\nimport localFont from \"next/font/local\";\\nconst brand = localFont({ src: \"./Brand.woff2\", display: \"swap\" });\\nexport default function Layout({ children }) {\\n  return <main className={brand.className}>{children}</main>;\\n}",
+    "question": "Что предоставляет здесь brand.className?\n\n```\nimport localFont from \"next/font/local\";\nconst brand = localFont({ src: \"./Brand.woff2\", display: \"swap\" });\nexport default function Layout({ children }) {\n  return <main className={brand.className}>{children}</main>;\n}\n```",
     "options": [
       "Путь к Route Handler",
       "Сгенерированный класс, применяющий оптимизированное начертание шрифта",
@@ -4690,7 +4692,7 @@ export const questions = [
   {
     "id": 267,
     "type": "practical",
-    "question": "Когда загружается этот Script в Next.js?\\nimport Script from \"next/script\";\\nexport default function Page() {\\n  return <Script src=\"https://example.com/a.js\" strategy=\"lazyOnload\" />;\\n}",
+    "question": "Когда загружается этот Script в Next.js?\n\n```\nimport Script from \"next/script\";\nexport default function Page() {\n  return <Script src=\"https://example.com/a.js\" strategy=\"lazyOnload\" />;\n}\n```",
     "options": [
       "Во время простоя браузера после загрузки ресурсов страницы",
       "До любого кода Next.js",
@@ -4707,7 +4709,7 @@ export const questions = [
   {
     "id": 268,
     "type": "practical",
-    "question": "Почему onLoad допустим на этой странице Next.js?\\n\"use client\";\\nimport Script from \"next/script\";\\nexport default function Page() {\\n  return <Script src=\"/sdk.js\" onLoad={() => console.log(\"ready\")} />;\\n}",
+    "question": "Почему onLoad допустим на этой странице Next.js?\n\n```\n\"use client\";\nimport Script from \"next/script\";\nexport default function Page() {\n  return <Script src=\"/sdk.js\" onLoad={() => console.log(\"ready\")} />;\n}\n```",
     "options": [
       "onLoad по умолчанию работает в Server Components",
       "onLoad работает со скриптами beforeInteractive",
@@ -4725,7 +4727,7 @@ export const questions = [
   {
     "id": 269,
     "type": "practical",
-    "question": "Что такое styles.card в этом компоненте Next.js?\\nimport styles from \"./card.module.css\";\\nexport default function Card() {\\n  return <section className={styles.card}>Card</section>;\\n}",
+    "question": "Что такое styles.card в этом компоненте Next.js?\n\n```\nimport styles from \"./card.module.css\";\nexport default function Card() {\n  return <section className={styles.card}>Card</section>;\n}\n```",
     "options": [
       "Имя глобальной таблицы стилей",
       "Среда выполнения CSS-in-JS",
@@ -4742,7 +4744,7 @@ export const questions = [
   {
     "id": 270,
     "type": "practical",
-    "question": "Каков эффект этого макета App Router?\\nimport \"./globals.css\";\\nexport default function RootLayout({ children }) {\\n  return <html><body>{children}</body></html>;\\n}",
+    "question": "Каков эффект этого макета App Router?\n\n```\nimport \"./globals.css\";\nexport default function RootLayout({ children }) {\n  return <html><body>{children}</body></html>;\n}\n```",
     "options": [
       "Стили ограничены только компонентом макета",
       "Глобальные стили применяются к каждому маршруту под корневым макетом",
@@ -4760,7 +4762,7 @@ export const questions = [
   {
     "id": 271,
     "type": "practical",
-    "question": "Что делает этот файл Next.js при размещении в app/dashboard/error.tsx?\\n\"use client\";\\nexport default function Error({ error, retry }) {\\n  return <button onClick={() => retry()}>Retry</button>;\\n}",
+    "question": "Что делает этот файл Next.js при размещении в app/dashboard/error.tsx?\n\n```\n\"use client\";\nexport default function Error({ error, retry }) {\n  return <button onClick={() => retry()}>Retry</button>;\n}\n```",
     "options": [
       "Перехватывает необработанные ошибки у потомков сегмента dashboard и предлагает повтор",
       "Обрабатывает все ответы 404 для приложения",
@@ -4778,7 +4780,7 @@ export const questions = [
   {
     "id": 272,
     "type": "practical",
-    "question": "Почему этот global-error.tsx включает теги html и body?\\n\"use client\";\\nexport default function GlobalError({ retry }) {\\n  return <html><body><button onClick={() => retry()}>Retry</button></body></html>;\\n}",
+    "question": "Почему этот global-error.tsx включает теги html и body?\n\n```\n\"use client\";\nexport default function GlobalError({ retry }) {\n  return <html><body><button onClick={() => retry()}>Retry</button></body></html>;\n}\n```",
     "options": [
       "Глобальные ошибки рендерятся как Route Handlers",
       "Next.js требует теги html только для CSS Modules",
@@ -4795,7 +4797,7 @@ export const questions = [
   {
     "id": 273,
     "type": "practical",
-    "question": "Что предоставляет app/feed/loading.tsx с этим содержимым?\\nexport default function Loading() {\\n  return <p>Loading feed...</p>;\\n}",
+    "question": "Что предоставляет app/feed/loading.tsx с этим содержимым?\n\n```\nexport default function Loading() {\n  return <p>Loading feed...</p>;\n}\n```",
     "options": [
       "Пользовательскую страницу 404 для feed",
       "Глобальную границу ошибок",
@@ -4812,7 +4814,7 @@ export const questions = [
   {
     "id": 274,
     "type": "practical",
-    "question": "Что происходит при первой навигации на /feed, когда существует app/feed/loading.tsx?\\nexport default async function Page() {\\n  const data = await fetchData();\\n  return <p>{data}</p>;\\n}",
+    "question": "Что происходит при первой навигации на /feed, когда существует app/feed/loading.tsx?\n\n```\nexport default async function Page() {\n  const data = await fetchData();\n  return <p>{data}</p>;\n}\n```",
     "options": [
       "Next.js ждёт все данные, прежде чем отправить любой HTML",
       "Ответ начинается со статуса 200 и сначала передаёт fallback потоком",
@@ -4830,7 +4832,7 @@ export const questions = [
   {
     "id": 275,
     "type": "practical",
-    "question": "Что рендерит /posts/old?\\nimport { notFound } from \"next/navigation\";\\nexport default async function Page({ params }) {\\n  const { slug } = await params;\\n  if (slug === \"old\") notFound();\\n  return <p>{slug}</p>;\\n}",
+    "question": "Что рендерит /posts/old?\n\n```\nimport { notFound } from \"next/navigation\";\nexport default async function Page({ params }) {\n  const { slug } = await params;\n  if (slug === \"old\") notFound();\n  return <p>{slug}</p>;\n}\n```",
     "options": [
       "Ближайший интерфейс not-found с ответом 404 до начала потоковой передачи",
       "Компонент error.tsx по умолчанию",
@@ -4848,7 +4850,7 @@ export const questions = [
   {
     "id": 276,
     "type": "practical",
-    "question": "Какой файл обрабатывает URL, не соответствующий ни одному маршруту, когда включён globalNotFound?\\n// next.config.js\\nmodule.exports = { experimental: { globalNotFound: true } };\\n// app/global-not-found.tsx\\nexport default function GlobalNotFound() {\\n  return <html><body><h1>404</h1></body></html>;\\n}",
+    "question": "Какой файл обрабатывает URL, не соответствующий ни одному маршруту, когда включён globalNotFound?\n\n```\n// next.config.js\nmodule.exports = { experimental: { globalNotFound: true } };\n// app/global-not-found.tsx\nexport default function GlobalNotFound() {\n  return <html><body><h1>404</h1></body></html>;\n}\n```",
     "options": [
       "app/error.tsx",
       "app/loading.tsx",
@@ -4866,7 +4868,7 @@ export const questions = [
   {
     "id": 277,
     "type": "practical",
-    "question": "Что делает эта конфигурация тестирования Next.js?\\nimport { defineConfig } from \"@playwright/test\";\\nexport default defineConfig({\\n  webServer: { command: \"npm run start\", url: \"http://localhost:3000\" },\\n  use: { baseURL: \"http://localhost:3000\" },\\n});",
+    "question": "Что делает эта конфигурация тестирования Next.js?\n\n```\nimport { defineConfig } from \"@playwright/test\";\nexport default defineConfig({\n  webServer: { command: \"npm run start\", url: \"http://localhost:3000\" },\n  use: { baseURL: \"http://localhost:3000\" },\n});\n```",
     "options": [
       "Выполняет только next build",
       "Отключает всю клиентскую навигацию",
@@ -4884,7 +4886,7 @@ export const questions = [
   {
     "id": 278,
     "type": "practical",
-    "question": "Что утверждает эта тестовая утилита Next.js?\\nimport { unstable_doesMiddlewareMatch } from \"next/experimental/testing/server\";\\nexpect(unstable_doesMiddlewareMatch({ config, nextConfig, url: \"/test\" })).toEqual(false);",
+    "question": "Что утверждает эта тестовая утилита Next.js?\n\n```\nimport { unstable_doesMiddlewareMatch } from \"next/experimental/testing/server\";\nexpect(unstable_doesMiddlewareMatch({ config, nextConfig, url: \"/test\" })).toEqual(false);\n```",
     "options": [
       "Что /test статически экспортируется",
       "Что Proxy не выполняется для /test с данной конфигурацией",
@@ -4902,7 +4904,7 @@ export const questions = [
   {
     "id": 279,
     "type": "practical",
-    "question": "Какие команды здесь создают и обслуживают production-сборку Next.js?\\n{\\n  \"scripts\": {\\n    \"build\": \"next build\",\\n    \"start\": \"next start\"\\n  }\\n}",
+    "question": "Какие команды здесь создают и обслуживают production-сборку Next.js?\n{\n\n```\n  \"scripts\": {\n    \"build\": \"next build\",\n    \"start\": \"next start\"\n  }\n}\n```",
     "options": [
       "npm run build, затем npm run start",
       "Только npm run dev",
@@ -4919,7 +4921,7 @@ export const questions = [
   {
     "id": 280,
     "type": "practical",
-    "question": "Что означает output export для деплоя?\\n// next.config.js\\nmodule.exports = { output: \"export\" };\\n// next build emits out/",
+    "question": "Что означает output export для деплоя?\n\n```\n// next.config.js\nmodule.exports = { output: \"export\" };\n// next build emits out/\n```",
     "options": [
       "Требуется сервер Node.js для каждого маршрута",
       "Включает все серверные возможности Next.js",
@@ -4937,7 +4939,7 @@ export const questions = [
   {
     "id": 281,
     "type": "practical",
-    "question": "Для чего используется этот компонент Next.js?\\n\"use client\";\\nimport { useReportWebVitals } from \"next/web-vitals\";\\nexport function Vitals() {\\n  useReportWebVitals((metric) => console.log(metric.name, metric.value));\\n  return null;\\n}",
+    "question": "Для чего используется этот компонент Next.js?\n\n```\n\"use client\";\nimport { useReportWebVitals } from \"next/web-vitals\";\nexport function Vitals() {\n  useReportWebVitals((metric) => console.log(metric.name, metric.value));\n  return null;\n}\n```",
     "options": [
       "Предзагрузка маршрутов",
       "Установка cookie",
@@ -4954,7 +4956,7 @@ export const questions = [
   {
     "id": 282,
     "type": "practical",
-    "question": "Что делает здесь priority на этом next/image?\\nimport Image from \"next/image\";\\nexport default function Page() {\\n  return <Image src=\"/hero.png\" alt=\"Hero\" width={800} height={400} priority />;\\n}",
+    "question": "Что делает здесь priority на этом next/image?\n\n```\nimport Image from \"next/image\";\nexport default function Page() {\n  return <Image src=\"/hero.png\" alt=\"Hero\" width={800} height={400} priority />;\n}\n```",
     "options": [
       "Отключает оптимизацию для этого изображения",
       "Предзагружает изображение как ресурс с высоким приоритетом",
@@ -4972,7 +4974,7 @@ export const questions = [
   {
     "id": 283,
     "type": "practical",
-    "question": "Как часто можно перегенерировать эту страницу Next.js?\\nexport const revalidate = 60;\\nexport default async function Page() {\\n  return <p>Items</p>;\\n}",
+    "question": "Как часто можно перегенерировать эту страницу Next.js?\n\n```\nexport const revalidate = 60;\nexport default async function Page() {\n  return <p>Items</p>;\n}\n```",
     "options": [
       "Не чаще одного раза в 60 секунд",
       "Только во время сборки и никогда снова",
@@ -4990,7 +4992,7 @@ export const questions = [
   {
     "id": 284,
     "type": "practical",
-    "question": "Где этот обработчик Next.js должен размещаться, чтобы обслуживать /api/health?\\nimport { NextResponse } from \"next/server\";\\nexport async function GET() {\\n  return NextResponse.json({ ok: true });\\n}",
+    "question": "Где этот обработчик Next.js должен размещаться, чтобы обслуживать /api/health?\n\n```\nimport { NextResponse } from \"next/server\";\nexport async function GET() {\n  return NextResponse.json({ ok: true });\n}\n```",
     "options": [
       "app/api/health/page.tsx",
       "pages/health.js",
@@ -5007,7 +5009,7 @@ export const questions = [
   {
     "id": 285,
     "type": "practical",
-    "question": "Как клиентская форма вызывает это действие Next.js?\\n\"use server\";\\nexport async function updateName(formData) {\\n  await db.update(formData.get(\"name\"));\\n}",
+    "question": "Как клиентская форма вызывает это действие Next.js?\n\n```\n\"use server\";\nexport async function updateName(formData) {\n  await db.update(formData.get(\"name\"));\n}\n```",
     "options": [
       "Вызвав его внутри useEffect при монтировании",
       "Добавив его в metadata",
@@ -5025,7 +5027,7 @@ export const questions = [
   {
     "id": 286,
     "type": "practical",
-    "question": "Какое значение будет открыто браузерному коду на этой странице Next.js?\\nexport default function Page() {\\n  return <p>{process.env.NEXT_PUBLIC_API_URL}</p>;\\n}",
+    "question": "Какое значение будет открыто браузерному коду на этой странице Next.js?\n\n```\nexport default function Page() {\n  return <p>{process.env.NEXT_PUBLIC_API_URL}</p>;\n}\n```",
     "options": [
       "Только переменные окружения без префикса",
       "Переменную NEXT_PUBLIC_",
@@ -5042,7 +5044,7 @@ export const questions = [
   {
     "id": 287,
     "type": "practical",
-    "question": "Что включает этот next.config.js?\\nmodule.exports = {\\n  images: {\\n    remotePatterns: [{ protocol: \"https\", hostname: \"cdn.example.com\" }],\\n  },\\n};",
+    "question": "Что включает этот next.config.js?\n\n```\nmodule.exports = {\n  images: {\n    remotePatterns: [{ protocol: \"https\", hostname: \"cdn.example.com\" }],\n  },\n};\n```",
     "options": [
       "Оптимизацию удалённых изображений с cdn.example.com с помощью next/image",
       "Загрузку шрифтов Google с этого хоста",
@@ -5060,7 +5062,7 @@ export const questions = [
   {
     "id": 288,
     "type": "practical",
-    "question": "Почему этот корневой макет Next.js должен включать теги html и body?\\nexport default function RootLayout({ children }) {\\n  return <html><body>{children}</body></html>;\\n}",
+    "question": "Почему этот корневой макет Next.js должен включать теги html и body?\n\n```\nexport default function RootLayout({ children }) {\n  return <html><body>{children}</body></html>;\n}\n```",
     "options": [
       "Поскольку он является Client Component",
       "Поскольку он определяет Route Handler",
@@ -5078,7 +5080,7 @@ export const questions = [
   {
     "id": 289,
     "type": "practical",
-    "question": "Что рендерит app/blog/[slug]/page.tsx для /blog/hello?\\nexport default async function Page({ params }) {\\n  const { slug } = await params;\\n  return <h1>{slug}</h1>;\\n}",
+    "question": "Что рендерит app/blog/[slug]/page.tsx для /blog/hello?\n\n```\nexport default async function Page({ params }) {\n  const { slug } = await params;\n  return <h1>{slug}</h1>;\n}\n```",
     "options": [
       "Ошибку, поскольку params являются строками только в Pages Router",
       "Буквальный текст [slug]",
@@ -5095,7 +5097,7 @@ export const questions = [
   {
     "id": 290,
     "type": "practical",
-    "question": "Какой URL создаёт app/(marketing)/about/page.tsx?\\n// File path: app/(marketing)/about/page.tsx\\nexport default function Page() { return <p>About</p>; }",
+    "question": "Какой URL создаёт app/(marketing)/about/page.tsx?\n\n```\n// File path: app/(marketing)/about/page.tsx\nexport default function Page() { return <p>About</p>; }\n```",
     "options": [
       "/(marketing)/about",
       "/about",
@@ -5112,7 +5114,7 @@ export const questions = [
   {
     "id": 291,
     "type": "practical",
-    "question": "Какой prop получает @analytics в этом макете Next.js?\\n// app/dashboard/@analytics/page.tsx\\nexport default function Analytics() { return <p>Analytics</p>; }\\n// app/dashboard/layout.tsx\\nexport default function Layout({ children, analytics }) { return children; }",
+    "question": "Какой prop получает @analytics в этом макете Next.js?\n\n```\n// app/dashboard/@analytics/page.tsx\nexport default function Analytics() { return <p>Analytics</p>; }\n// app/dashboard/layout.tsx\nexport default function Layout({ children, analytics }) { return children; }\n```",
     "options": [
       "Prop analytics в макете dashboard",
       "Cookie с именем analytics",
@@ -5130,7 +5132,7 @@ export const questions = [
   {
     "id": 292,
     "type": "practical",
-    "question": "Что делает эта папка App Router Next.js?\\n// File path: app/feed/(..)photo/[id]/page.tsx\\nexport default function Page() { return <p>Modal photo</p>; }",
+    "question": "Что делает эта папка App Router Next.js?\n\n```\n// File path: app/feed/(..)photo/[id]/page.tsx\nexport default function Page() { return <p>Modal photo</p>; }\n```",
     "options": [
       "Создаёт группу маршрутов с именем photo",
       "Создаёт слот параллельного маршрута",
@@ -5147,7 +5149,7 @@ export const questions = [
   {
     "id": 293,
     "type": "practical",
-    "question": "Что делает эта конфигурация Next.js для /old?\\nmodule.exports = {\\n  async redirects() {\\n    return [{ source: \"/old\", destination: \"/new\", permanent: true }];\\n  },\\n};",
+    "question": "Что делает эта конфигурация Next.js для /old?\n\n```\nmodule.exports = {\n  async redirects() {\n    return [{ source: \"/old\", destination: \"/new\", permanent: true }];\n  },\n};\n```",
     "options": [
       "Переписывает содержимое /new по адресу /old со статусом 200",
       "Возвращает 404",
@@ -5165,7 +5167,7 @@ export const questions = [
   {
     "id": 294,
     "type": "practical",
-    "question": "Что означает revalidate 3600 на этой странице Next.js?\\nexport const revalidate = 3600;\\nexport default function Page() {\\n  return <p>Static content</p>;\\n}",
+    "question": "Что означает revalidate 3600 на этой странице Next.js?\n\n```\nexport const revalidate = 3600;\nexport default function Page() {\n  return <p>Static content</p>;\n}\n```",
     "options": [
       "Страница рендерится при каждом запросе без кэша",
       "Статически сгенерированную страницу можно ревалидировать примерно каждый час",
@@ -5183,7 +5185,7 @@ export const questions = [
   {
     "id": 295,
     "type": "practical",
-    "question": "Что передаёт потоком эта страница App Router?\\nimport { Suspense } from \"react\";\\nexport default function Page() {\\n  return <Suspense fallback={<p>Loading...</p>}><Followers /></Suspense>;\\n}",
+    "question": "Что передаёт потоком эта страница App Router?\n\n```\nimport { Suspense } from \"react\";\nexport default function Page() {\n  return <Suspense fallback={<p>Loading...</p>}><Followers /></Suspense>;\n}\n```",
     "options": [
       "Сначала HTML fallback, затем содержимое Followers, когда оно будет готово",
       "Только JSON",
@@ -5200,7 +5202,7 @@ export const questions = [
   {
     "id": 296,
     "type": "practical",
-    "question": "Что меняет эта конфигурация сегмента маршрута в Next.js?\\nexport const runtime = \"edge\";\\nexport default function Page() {\\n  return <p>Edge</p>;\\n}",
+    "question": "Что меняет эта конфигурация сегмента маршрута в Next.js?\n\n```\nexport const runtime = \"edge\";\nexport default function Page() {\n  return <p>Edge</p>;\n}\n```",
     "options": [
       "Она превращает страницу в статический ресурс",
       "Она отключает весь рендеринг",
@@ -5217,7 +5219,7 @@ export const questions = [
   {
     "id": 297,
     "type": "practical",
-    "question": "Почему этот тестовый сценарий Next.js использует build и start?\\nnpm run build\\nnpm run start\\n// then run Playwright against http://localhost:3000",
+    "question": "Почему этот тестовый сценарий Next.js использует build и start?\nnpm run build\nnpm run start\n\n```\n// then run Playwright against http://localhost:3000\n```",
     "options": [
       "Поскольку next start компилирует при каждом запросе",
       "Поскольку Playwright не может выполняться против localhost",
@@ -5235,7 +5237,7 @@ export const questions = [
   {
     "id": 298,
     "type": "practical",
-    "question": "Какую возможность предоставляет эта настройка деплоя?\\n// package.json scripts\\n\"build\": \"next build\",\\n\"start\": \"next start\"\\n// provider runs npm run start",
+    "question": "Какую возможность предоставляет эта настройка деплоя?\n\n```\n// package.json scripts\n\"build\": \"next build\",\n\"start\": \"next start\"\n// provider runs npm run start\n```",
     "options": [
       "Только хостинг статического HTML",
       "Сервер Node.js, поддерживающий все возможности Next.js",
@@ -5252,7 +5254,7 @@ export const questions = [
   {
     "id": 299,
     "type": "practical",
-    "question": "Что включает эта конфигурация Next.js?\\nconst withBundleAnalyzer = require(\"@next/bundle-analyzer\")({\\n  enabled: process.env.ANALYZE === \"true\",\\n});\\nmodule.exports = withBundleAnalyzer({});",
+    "question": "Что включает эта конфигурация Next.js?\n\n```\nconst withBundleAnalyzer = require(\"@next/bundle-analyzer\")({\n  enabled: process.env.ANALYZE === \"true\",\n});\nmodule.exports = withBundleAnalyzer({});\n```",
     "options": [
       "Анализ бандла, когда ANALYZE равен true",
       "Автоматическую оптимизацию изображений",
@@ -5269,7 +5271,7 @@ export const questions = [
   {
     "id": 300,
     "type": "practical",
-    "question": "Какие оптимизации Next.js используются здесь?\\nimport Image from \"next/image\";\\nimport Script from \"next/script\";\\nexport default function Page() {\\n  return <>\\n    <Image src=\"/a.png\" alt=\"A\" width={200} height={100} />\\n    <Script src=\"/a.js\" strategy=\"afterInteractive\" />\\n  </>;\\n}",
+    "question": "Какие оптимизации Next.js используются здесь?\n\n```\nimport Image from \"next/image\";\nimport Script from \"next/script\";\nexport default function Page() {\n  return <>\n    <Image src=\"/a.png\" alt=\"A\" width={200} height={100} />\n    <Script src=\"/a.js\" strategy=\"afterInteractive\" />\n  </>;\n}\n```",
     "options": [
       "Только статический экспорт и клиентский CSS",
       "Только Server Actions и cookie",
@@ -5283,6 +5285,3606 @@ export const questions = [
       "performance",
       "images",
       "scripts"
+    ]
+  },
+  {
+    "id": 301,
+    "type": "theoretical",
+    "question": "Какой сборщик обеспечивает работу dev-сервера в недавних релизах Next.js, если флаг сборщика не передан?",
+    "options": [
+      "Только Webpack, без других вариантов в разработке",
+      "Turbopack",
+      "Parcel, запущенный отдельным процессом",
+      "Browserify, внедрённый React"
+    ],
+    "correctIndex": 1,
+    "explanation": "В недавних релизах Next.js для `next dev` по умолчанию используется Turbopack, а production-сборки по-прежнему используют production-сборщик, если Turbopack явно не выбран. Он ориентирован на быстрый старт и инкрементную перекомпиляцию при разработке.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 302,
+    "type": "theoretical",
+    "question": "Проект использует каталог `src`. Где находятся папки маршрутов App Router?",
+    "options": [
+      "Только в `src/pages`",
+      "В корневом каталоге `routes`",
+      "В `src/app`",
+      "Рядом с `node_modules`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Когда присутствует каталог `src`, Next.js ищет App Router в `src/app`, а Pages Router — в `src/pages`. Вложенность папок внутри `app` затем определяет маршруты.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "app-router"
+    ]
+  },
+  {
+    "id": 303,
+    "type": "theoretical",
+    "question": "В App Router какие файлы превращают папку в публичный маршрут?",
+    "options": [
+      "Любой файл `.tsx` в папке",
+      "Только файлы с именем `layout.tsx`",
+      "Только файлы с именем `index.tsx`",
+      "Файлы `page` или `route`, такие как `page.tsx` и `route.ts`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Файл `page` делает сегмент публично доступным, а файл `route` создаёт Route Handler. Другие файлы в `app`, такие как компоненты или утилиты, располагаются рядом, но сами маршруты не создают.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "routing"
+    ]
+  },
+  {
+    "id": 304,
+    "type": "theoretical",
+    "question": "Как Pages Router определяет URL для `pages/blog/index.tsx` и `pages/index.tsx`?",
+    "options": [
+      "Они становятся `/blog` и `/` соответственно",
+      "Они становятся `/blog/index` и `/index`",
+      "Они остаются скрытыми до ссылки из макета",
+      "Они оба становятся `/` и конфликтуют"
+    ],
+    "correctIndex": 0,
+    "explanation": "В Pages Router файл `index` отображается на путь своей папки, поэтому `pages/index.tsx` — это `/`, а `pages/blog/index.tsx` — это `/blog`. Пути файлов внутри `pages` и есть таблица маршрутов.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "routing"
+    ]
+  },
+  {
+    "id": 305,
+    "type": "theoretical",
+    "question": "Где выполняется код `next.config.js`?",
+    "options": [
+      "Только в браузере после гидратации",
+      "В Node.js при запуске сервера или сборке",
+      "Только внутри Edge Middleware",
+      "Только внутри Client Components"
+    ],
+    "correctIndex": 1,
+    "explanation": "Next.js загружает `next.config.js` в Node.js при сборке и запуске сервера, поэтому он может читать переменные окружения и вычислять опции там. Его значения не пересчитываются повторно в браузере.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "next-config"
+    ]
+  },
+  {
+    "id": 306,
+    "type": "theoretical",
+    "question": "Что меняет `trailingSlash: true` в приложении Next.js?",
+    "options": [
+      "Добавляет слэш в тело каждого API-запроса",
+      "Убирает слэш перед расширениями файлов в `public`",
+      "Маршрутные URL заканчиваются завершающим слэшем, а URL без него перенаправляются",
+      "Отключает редиректы с завершающим слэшем"
+    ],
+    "correctIndex": 2,
+    "explanation": "При `trailingSlash: true` Next.js перенаправляет пути, такие как `/about`, на `/about/`, чтобы URL последовательно заканчивались слэшем. Значение по умолчанию `false` перенаправляет `/about/` обратно на `/about`.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "routing"
+    ]
+  },
+  {
+    "id": 307,
+    "type": "theoretical",
+    "question": "Какой файл окружения имеет наивысший приоритет загрузки для переменной при `next dev`?",
+    "options": [
+      "`.env`",
+      "`.env.production.local`",
+      "`.env.development`",
+      "Уже заданная в окружении оболочки переменная, затем `.env.development.local`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Значения, уже присутствующие в окружении оболочки, не перезаписываются, и Next.js загружает `.env.development.local` перед `.env.development` и `.env` при разработке. Production-файлы при разработке пропускаются.",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables",
+      "configuration"
+    ]
+  },
+  {
+    "id": 308,
+    "type": "theoretical",
+    "question": "Для чего нужен генерируемый файл `next-env.d.ts` в TypeScript-проекте Next.js?",
+    "options": [
+      "Хранит генерируемые ссылки на типы Next.js, его следует коммитить и не редактировать вручную",
+      "Полностью заменяет `tsconfig.json`",
+      "Хранит каждую переменную окружения в открытом виде",
+      "Компилирует компоненты в обычный JavaScript"
+    ],
+    "correctIndex": 0,
+    "explanation": "Next.js генерирует `next-env.d.ts` со ссылками, такими как типы маршрутов и объявления модулей изображений, и его заголовок предупреждает, что файл нельзя редактировать. Настройки компилятора TypeScript по-прежнему принадлежат `tsconfig.json`.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 309,
+    "type": "theoretical",
+    "question": "В App Router что такое сегмент маршрута?",
+    "options": [
+      "Один параметр query-строки",
+      "Папка в `app`, вносящая одну часть пути URL",
+      "Фрагмент React, возвращаемый страницей",
+      "Элемент `<section>` в макете"
+    ],
+    "correctIndex": 1,
+    "explanation": "Каждая папка внутри `app` является сегментом пути URL и может содержать собственные специальные файлы `layout`, `page`, `loading` и другие. Вложенные папки строят более длинные пути.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "app-router"
+    ]
+  },
+  {
+    "id": 310,
+    "type": "theoretical",
+    "question": "Как вложенный макет получает страницу и дочерние сегменты, которые он оборачивает?",
+    "options": [
+      "Через импорт синглтона роутера",
+      "Через глобальную переменную CSS",
+      "Через prop `children` от React",
+      "Через `document.querySelector`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Next.js рендерит вложенные сегменты в родительский макет и передаёт их как prop `children`. Это точка композиции, где общий UI окружает текущий маршрут.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "app-router"
+    ]
+  },
+  {
+    "id": 311,
+    "type": "theoretical",
+    "question": "Значения какого типа должна возвращать `generateStaticParams` для динамических сегментов?",
+    "options": [
+      "Элементы React",
+      "Функции, рендерящие страницу",
+      "Только числа, никогда строки",
+      "Сериализуемые params, значения которых могут быть строками для каждого сегмента"
+    ],
+    "correctIndex": 3,
+    "explanation": "`generateStaticParams` возвращает массив объектов params, обычно со строковыми значениями, соответствующими имени каждого динамического сегмента. Next.js использует их, чтобы заранее отрендерить эти конкретные пути при сборке.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 312,
+    "type": "theoretical",
+    "question": "Соответствует ли обязательный catch-all маршрут `app/docs/[...slug]/page.tsx` сам по себе пути `/docs`?",
+    "options": [
+      "Нет; требуется хотя бы один сегмент после `/docs`",
+      "Да; он всегда соответствует `/docs` и рендерит пустой slug",
+      "Да; он соответствует каждому URL во всём приложении",
+      "Нет; catch-all маршруты никогда не соответствуют"
+    ],
+    "correctIndex": 0,
+    "explanation": "Обязательный catch-all `[...slug]` соответствует одному или нескольким оставшимся сегментам, поэтому `/docs` сам по себе ему не соответствует. Используйте необязательную форму `[[...slug]]`, если родительский путь тоже должен соответствовать.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 313,
+    "type": "theoretical",
+    "question": "Что происходит, если две группы маршрутов на одном уровне обе определяют страницу для `/about`?",
+    "options": [
+      "Next.js автоматически объединяет две страницы",
+      "Next.js сообщает о конфликте маршрутов, поскольку обе разрешаются в `/about`",
+      "Первая группа в алфавитном порядке молча выигрывает",
+      "Обе страницы рендерятся рядом"
+    ],
+    "correctIndex": 1,
+    "explanation": "Группы маршрутов удаляются из URL, поэтому `(marketing)/about/page.tsx` и `(shop)/about/page.tsx` обе претендовали бы на `/about`. Next.js выдаёт ошибку о неоднозначных параллельных маршрутах вместо того, чтобы угадывать.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "routing"
+    ]
+  },
+  {
+    "id": 314,
+    "type": "theoretical",
+    "question": "Когда у слота параллельного маршрута нет соответствующей страницы для текущего URL, какой файл предоставляет его запасной UI?",
+    "options": [
+      "`loading.tsx` в слоте",
+      "`error.tsx` в слоте",
+      "`default.tsx` в слоте",
+      "`not-found.tsx` в корне приложения"
+    ],
+    "correctIndex": 2,
+    "explanation": "Слоту без соответствующего маршрута нужен запасной файл `default.tsx`, иначе Next.js может вернуть 404 для всего макета. Соседние слоты продолжают рендерить собственное соответствующее содержимое.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "layouts"
+    ]
+  },
+  {
+    "id": 315,
+    "type": "theoretical",
+    "question": "На что указывает префикс перехватывающего маршрута `(..)`?",
+    "options": [
+      "Тот же уровень маршрутизации",
+      "Каждый маршрут выше корня",
+      "Только маршруты внутри `public`",
+      "Сегмент на уровень выше текущей папки"
+    ],
+    "correctIndex": 3,
+    "explanation": "`(..)` перехватывает сегмент на уровень выше папки, в которой он определён, тогда как `(.)` указывает на тот же уровень, а `(...)` — на корень. Это позволяет достигать подмаршрута модального окна в контексте.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes",
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 316,
+    "type": "theoretical",
+    "question": "Почему для `Link` в Next.js важно рендерить настоящий якорь?",
+    "options": [
+      "Отрендеренный `<a href>` работает с открытием в новой вкладке, средствами доступности и без JS-усиленной навигации",
+      "Это гарантирует, что целевая страница статична",
+      "Это заменяет необходимость в роутере",
+      "Это автоматически отключает предзагрузку"
+    ],
+    "correctIndex": 0,
+    "explanation": "`next/link` рендерит настоящий элемент `<a>`, когда это возможно, поэтому ссылки остаются понятны браузерам и вспомогательным технологиям. Затем Next.js усиливает клики клиентской навигацией и предзагрузкой.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "navigating"
+    ]
+  },
+  {
+    "id": 317,
+    "type": "theoretical",
+    "question": "Что делает `router.refresh()` в Client Component App Router?",
+    "options": [
+      "Жёстко перезагружает весь документ с диска",
+      "Повторно запрашивает текущий маршрут у сервера и обновляет Server Components без полной перезагрузки",
+      "Очищает все cookie браузера",
+      "Перекомпилирует проект при разработке"
+    ],
+    "correctIndex": 1,
+    "explanation": "`router.refresh()` просит сервер повторно отрендерить текущий маршрут и заменяет payload, сохраняя клиентское состояние там, где React его хранит. Это полезно после мутации, выполненной вне Server Action.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "client-components"
+    ]
+  },
+  {
+    "id": 318,
+    "type": "theoretical",
+    "question": "Какой код состояния использует временный редирект Next.js по умолчанию по сравнению с постоянным?",
+    "options": [
+      "401 для временного и 403 для постоянного",
+      "200 для временного и 204 для постоянного",
+      "307 для временного и 308 для постоянного",
+      "404 для временного и 410 для постоянного"
+    ],
+    "correctIndex": 2,
+    "explanation": "Редиректы в `next.config.js` по умолчанию используют временный статус 307, тогда как `permanent: true` отправляет 308, который браузеры и поисковые системы могут кэшировать. Rewrite не отправляет ни один из этих статусов и меняет URL внутренне.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "next-config"
+    ]
+  },
+  {
+    "id": 319,
+    "type": "theoretical",
+    "question": "Почему Server Components могут безопасно импортировать клиент базы данных или тяжёлую библиотеку только для сервера?",
+    "options": [
+      "Потому что модули Node.js копируются в браузерный бандл",
+      "Потому что браузер загружает их лениво",
+      "Потому что Next.js вырезает секреты из бандла",
+      "Потому что их код выполняется на сервере и не отправляется клиенту"
+    ],
+    "correctIndex": 3,
+    "explanation": "Server Components выполняются на сервере, поэтому их импорты остаются в серверном бандле и никогда не попадают в браузер. Это удерживает учётные данные и большие зависимости вне клиентского JavaScript.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 320,
+    "type": "theoretical",
+    "question": "Какой паттерн позволяет клиентскому интерактивному UI оборачивать содержимое, отрендеренное сервером, не делая это содержимое Client Component?",
+    "options": [
+      "Передать отрендеренное сервером содержимое как `children` из Server Component в клиентскую обёртку",
+      "Импортировать серверную страницу в Client Component",
+      "Добавить `use client` только в файл страницы",
+      "Получать HTML серверной страницы через `window.location`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Композиция работает вниз: Server Component может отрендерить Client Component и передать уже отрендеренное серверное содержимое как `children` или prop. Клиентская обёртка получает интерактивность, не превращая своих потомков в клиентский код.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "server-components"
+    ]
+  },
+  {
+    "id": 321,
+    "type": "theoretical",
+    "question": "Как Server Component может избежать последовательного водопада выборки данных для независимых ресурсов?",
+    "options": [
+      "Заставляет каждую выборку выполняться при отдельной перезагрузке страницы",
+      "Запускает независимые выборки вместе, например с помощью `Promise.all`, и ожидает их в компоненте",
+      "Отключает кэширование для каждой выборки",
+      "Перемещает каждую выборку в `useEffect` на клиенте"
+    ],
+    "correctIndex": 1,
+    "explanation": "Независимые серверные выборки могут выполняться параллельно, если они запускаются вместе, а не ожидаются одна за другой. Вложенные компоненты, каждый из которых ожидает собственные данные, также могут передаваться потоком параллельно.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "streaming"
+    ]
+  },
+  {
+    "id": 322,
+    "type": "theoretical",
+    "question": "Что образует ключ для ответа, хранящегося в Data Cache Next.js?",
+    "options": [
+      "Только имя хоста разработчика",
+      "Только код состояния HTTP",
+      "URL fetch вместе с его опциями",
+      "Имя компонента, который его вызвал"
+    ],
+    "correctIndex": 2,
+    "explanation": "Кэшированные ответы fetch ключируются их URL и соответствующими опциями, поэтому один и тот же запрос можно повторно использовать в разных маршрутах и рендерах. Изменение опций, таких как теги или ревалидация, изменяет эту запись.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 323,
+    "type": "theoretical",
+    "question": "Чем ревалидация по запросу отличается от ревалидации по времени?",
+    "options": [
+      "Ревалидация по запросу работает только при сборке",
+      "Ревалидация по запросу требует удаления деплоя",
+      "Ревалидация по запросу предназначена только для файлов изображений",
+      "Ревалидация по запросу очищает или обновляет конкретные кэшированные записи, когда код приложения её вызывает"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ревалидация по времени обновляет данные после настроенного интервала, тогда как ревалидация по запросу запускается кодом при изменении данных с использованием путей или тегов. Эти подходы можно сочетать.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "caching"
+    ]
+  },
+  {
+    "id": 324,
+    "type": "theoretical",
+    "question": "Что означает статическая генерация для маршрута App Router?",
+    "options": [
+      "HTML маршрута предварительно рендерится до запросов и отдаётся как статический ответ",
+      "Страница рендерится только в браузере",
+      "Маршрут генерируется препроцессором CSS",
+      "Каждый запрос выполняет запрос к базе данных"
+    ],
+    "correctIndex": 0,
+    "explanation": "Статическая генерация предварительно рендерит маршрут при сборке или ревалидации, поэтому последующие запросы быстро отдают сохранённый HTML. Маршрут динамичен только если он явно выбирает данные или API времени запроса.",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "isr"
+    ]
+  },
+  {
+    "id": 325,
+    "type": "theoretical",
+    "question": "При ISR что происходит при первом запросе после того, как страница прошла свой интервал ревалидации?",
+    "options": [
+      "Посетитель ждёт полной пересборки приложения",
+      "Устаревшая страница отдаётся, а свежая версия регенерируется в фоне",
+      "Next.js возвращает 500, чтобы форсировать перезагрузку",
+      "Страница удаляется до следующего деплоя"
+    ],
+    "correctIndex": 1,
+    "explanation": "ISR сразу отдаёт кэшированную страницу, как только она устарела, и регенерирует её в фоне для последующих посетителей. Следующий запрос после регенерации видит новое содержимое.",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 326,
+    "type": "theoretical",
+    "question": "При потоковой передаче почему страница с медленным внутренним разделом всё равно сразу отправляет свою оболочку?",
+    "options": [
+      "Потому что сервер ждёт каждый компонент, прежде чем что-либо отправлять",
+      "Потому что потоковая передача отключает JavaScript",
+      "Потому что границы Suspense позволяют готовым частям отправляться, пока ожидающие показывают fallback",
+      "Потому что медленный раздел молча отбрасывается"
+    ],
+    "correctIndex": 2,
+    "explanation": "Потоковая передача сначала отправляет начальную HTML-оболочку и любое разрешённое содержимое Suspense, удерживая неразрешённые границы в состоянии fallback. Последующие чанки заменяют fallback по мере поступления данных.",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "loading-ui"
+    ]
+  },
+  {
+    "id": 327,
+    "type": "theoretical",
+    "question": "Какие API характерны для Edge Runtime, а не для рантайма Node.js?",
+    "options": [
+      "Полный доступ к `node:fs` и процессу",
+      "Только прямые драйверы баз данных",
+      "DOM API, такие как `document`",
+      "Веб-стандартные API, такие как `fetch`, `URL` и `Headers`, в лёгком изоляте"
+    ],
+    "correctIndex": 3,
+    "explanation": "Код на Edge выполняется в изолятах V8 рядом с пользователями и предоставляет веб-стандартные API, а не полную поверхность API Node.js. Файловая система и многие нативные модули Node там недоступны.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 328,
+    "type": "theoretical",
+    "question": "Какое утверждение о Route Handlers App Router корректно?",
+    "options": [
+      "Файл `route.ts` может экспортировать обработчики, такие как `GET` и `POST`, для своего сегмента",
+      "Route Handler должен быть компонентом React",
+      "Route Handlers можно определять только в `pages/api`",
+      "Каждый Route Handler выполняется в браузере"
+    ],
+    "correctIndex": 0,
+    "explanation": "Файл `route.ts` внутри сегмента может экспортировать функции HTTP-методов, выполняющиеся на сервере для этого URL. Они заменяют соглашение API-маршрутов Pages Router внутри `app`.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 329,
+    "type": "theoretical",
+    "question": "В файле Pages Router `pages/api/posts/[id].ts` откуда обработчик читает динамический `id`?",
+    "options": [
+      "Только из `request.nextUrl.params`",
+      "Из `req.query.id` объекта API-запроса",
+      "Из prop `params`, переданного обработчику",
+      "Из href компонента `Link`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Обработчики API Pages Router получают `(req, res)`, и значения динамических маршрутов объединяются в `req.query`, включая поля тела и query-строки. Обработчики App Router вместо этого получают параметры маршрута рядом с запросом.",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "pages-router"
+    ]
+  },
+  {
+    "id": 330,
+    "type": "theoretical",
+    "question": "Почему Server Action всё равно должна валидировать свои аргументы и авторизацию?",
+    "options": [
+      "Потому что она выполняется до того, как браузер добавит поля формы",
+      "Потому что клиентские компоненты не могут её импортировать",
+      "Потому что подделанный POST может вызвать открытые Server Actions, поэтому сервер не должен доверять данным от вызывающего",
+      "Потому что Next.js отбрасывает аргументы из форм"
+    ],
+    "correctIndex": 2,
+    "explanation": "Server Actions открыты как серверные конечные точки, поэтому клиент может отправить неожиданные или подделанные аргументы. Поэтому серверная валидация и проверки авторизации обязательны — точно так же, как в любом API.",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "forms"
+    ]
+  },
+  {
+    "id": 331,
+    "type": "theoretical",
+    "question": "Какова обычная цель `matcher` Proxy, исключающего `_next/static` и пути изображений?",
+    "options": [
+      "Заставить каждый ассет проходить аутентификацию",
+      "Отключить Proxy только на API-маршрутах",
+      "Заставить Proxy выполняться при сборке",
+      "Пропускать работу Proxy для статических ассетов и файлов, которым не нужно перехватывать запрос"
+    ],
+    "correctIndex": 3,
+    "explanation": "Matcher с негативным просмотром вперёд, такой как `/((?!api|_next/static|_next/image|.*\\.png$).*)`, ограничивает Proxy похожими на страницы запросами. Это позволяет избежать накладных расходов и случайных редиректов для ассетов, которых Proxy не нужно касаться.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 332,
+    "type": "theoretical",
+    "question": "Когда несколько полей ввода имеют одно и то же `name`, какой метод FormData извлекает все их отправленные значения?",
+    "options": [
+      "`formData.getAll(name)`",
+      "Только `formData.get(name)`",
+      "`formData.push(name)`",
+      "`formData.query(name)`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Поля ввода с одинаковым именем отправляют несколько записей, и `formData.getAll(name)` возвращает их массивом. `get(name)` возвращает только первое совпавшее значение.",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 333,
+    "type": "theoretical",
+    "question": "Как серверный код может удалить cookie, ранее установленную через `cookies().set(...)`?",
+    "options": [
+      "Установив `window.location` на путь cookie",
+      "Вызвав `cookies().delete(name)` или установив cookie с истёкшим значением/max-age равным нулю",
+      "Удалив запись из `document.cookie` в Server Component",
+      "Cookie, установленные Next.js, никогда нельзя удалить"
+    ],
+    "correctIndex": 1,
+    "explanation": "Серверные функции и Route Handlers могут вызвать `delete(name)` на хранилище cookies или установить истёкшую cookie. Клиентские компоненты не могут записывать `httpOnly` cookies, поэтому удаление принадлежит серверу.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 334,
+    "type": "theoretical",
+    "question": "Что серверный код может делать с результатом `headers()` только для чтения?",
+    "options": [
+      "Напрямую изменять заголовки ответа",
+      "Устанавливать cookies для ответа",
+      "Читать заголовки запроса, такие как host, user agent или forwarded-for",
+      "Внедрять скрипты в `<head>` страницы"
+    ],
+    "correctIndex": 2,
+    "explanation": "`headers()` открывает входящие заголовки запроса для чтения в Server Components, Route Handlers и Server Functions. Запись заголовков ответа выполняется через `NextResponse` в Route Handler или Proxy.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "server-components"
+    ]
+  },
+  {
+    "id": 335,
+    "type": "theoretical",
+    "question": "Как страница использует `title: { absolute: \"Checkout\" }` в своих метаданных?",
+    "options": [
+      "Добавляет имя страницы к шаблону родителя",
+      "Удаляет родительский макет",
+      "Устанавливает заголовок только для поисковых систем",
+      "Обходит шаблоны заголовков предков и использует именно этот заголовок"
+    ],
+    "correctIndex": 3,
+    "explanation": "Абсолютный заголовок `absolute` заменяет шаблонный заголовок для этого сегмента вместо интерполяции в родительский шаблон `%s`. Это запасной выход, когда странице нужен точный `<title>`.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata",
+      "layouts"
+    ]
+  },
+  {
+    "id": 336,
+    "type": "theoretical",
+    "question": "Что prop `sizes` сообщает `next/image` при использовании `fill`?",
+    "options": [
+      "Размеры, с которыми изображение будет рендериться при разной ширине вьюпорта, чтобы можно было выбрать подходящие кандидаты",
+      "Точные размеры исходного файла в пикселях",
+      "Сколько раз изображение следует предзагрузить",
+      "Уровень сжатия для исходной загрузки"
+    ],
+    "correctIndex": 0,
+    "explanation": "При `fill` изображение занимает размер родителя, и `sizes` описывает этот отрендеренный размер на разных брейкпоинтах. Next.js использует его, чтобы подбирать подходящие адаптивные кандидаты изображений вместо загрузки по умолчанию самого большого.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 337,
+    "type": "theoretical",
+    "question": "Чего достигает `display: \"swap\"` для шрифта `next/font`?",
+    "options": [
+      "Предзагружает каждое начертание шрифта",
+      "Сразу заменяет текст запасным шрифтом и заменяет его при поступлении веб-шрифта",
+      "Устанавливает шрифт на устройство пользователя",
+      "Отключает подмножества"
+    ],
+    "correctIndex": 1,
+    "explanation": "При `display: \"swap\"` текст рендерится запасным шрифтом, пока загружается веб-шрифт, затем меняется на него, избегая длительного периода невидимого текста. Шрифты по-прежнему размещаются самостоятельно и оптимизируются Next.js.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 338,
+    "type": "theoretical",
+    "question": "Когда колбэки, такие как `onLoad`, можно использовать на компоненте `next/script`?",
+    "options": [
+      "В любом Server Component без ограничений",
+      "Только внутри `next.config.js`",
+      "Только в Client Component, поскольку колбэк — это клиентский код",
+      "Только в Route Handler"
+    ],
+    "correctIndex": 2,
+    "explanation": "Колбэки событий скрипта содержат функции, которые должны выполняться в браузере, поэтому им требуется граница Client Component. Server Components могут рендерить `Script`, но не могут передавать эти колбэки.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "client-components"
+    ]
+  },
+  {
+    "id": 339,
+    "type": "theoretical",
+    "question": "Что даёт импорт `styles.button` из файла `.module.css`?",
+    "options": [
+      "Глобальный стиль элемента `button`",
+      "Доступ к сырому пути файла CSS для инлайн-стилей",
+      "Скомпилированную утилиту Tailwind",
+      "Локально ограниченное, захешированное имя класса для стилей этого компонента"
+    ],
+    "correctIndex": 3,
+    "explanation": "CSS Modules генерируют уникальные имена классов на файл, экспортируемые как объект отображения, такой как `styles.button`. Это предотвращает коллизии имён классов одного компонента с глобальными именами другого.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 340,
+    "type": "theoretical",
+    "question": "Какие ошибки граница `error.tsx` сегмента НЕ перехватывает?",
+    "options": [
+      "Ошибки в макете того же сегмента",
+      "Ошибки, выбрасываемые при рендеринге страницы этого сегмента и вложенных потомков",
+      "Ошибки в клиентском дочернем компоненте",
+      "Ошибки, выбрасываемые серверной выборкой данных на странице"
+    ],
+    "correctIndex": 0,
+    "explanation": "`error.tsx` оборачивает страницу и потомков своего сегмента, но не макет, определённый в той же папке, потому что граница находится внутри этого макета. Ошибки там распространяются к родительской границе или глобальному обработчику.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "layouts"
+    ]
+  },
+  {
+    "id": 341,
+    "type": "theoretical",
+    "question": "Что происходит с общим макетом при навигации, запускающей `loading.tsx` соседнего сегмента?",
+    "options": [
+      "Корневой макет размонтируется и перезагружается",
+      "Общий макет остаётся смонтированным и интерактивным, пока сегмент показывает свой fallback",
+      "Всё клиентское состояние сбрасывается",
+      "Навигация блокируется до завершения загрузки"
+    ],
+    "correctIndex": 1,
+    "explanation": "`loading.tsx` создаёт автоматическую границу Suspense вокруг сегмента страницы, а не вокруг его родительского макета. Пользователи могут продолжать взаимодействовать с навигацией и общим UI, пока новый сегмент передаётся потоком.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "streaming"
+    ]
+  },
+  {
+    "id": 342,
+    "type": "theoretical",
+    "question": "Какой статус HTTP обычно даёт соответствующая страница `not-found.tsx`?",
+    "options": [
+      "200 с пользовательской страницей",
+      "307 редирект на главную",
+      "404 Not Found",
+      "500 Internal Server Error"
+    ],
+    "correctIndex": 2,
+    "explanation": "Рендеринг `not-found.tsx` устанавливает статус 404 для ответа, показывая при этом пользовательский UI. Поэтому его предпочтительнее простого отображения текста «not found» с успешным статусом.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "routing"
+    ]
+  },
+  {
+    "id": 343,
+    "type": "theoretical",
+    "question": "Какая пара соответствует инструментам тестирования, рекомендованным в руководстве Next.js по тестированию?",
+    "options": [
+      "Playwright для модульных тестов и Jest для браузеров",
+      "Cypress только для CSS",
+      "Selenium только для компонентных тестов",
+      "Vitest или Jest с Testing Library для модульных/компонентных тестов, Playwright или Cypress — для сквозных тестов"
+    ],
+    "correctIndex": 3,
+    "explanation": "Руководство рекомендует Vitest или Jest плюс React Testing Library для быстрых модульных и компонентных тестов, а Playwright или Cypress — для сквозных браузерных сценариев. Каждый инструмент нацелен на разный уровень приложения.",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "deployment"
+    ]
+  },
+  {
+    "id": 344,
+    "type": "theoretical",
+    "question": "Что даёт установка `output: \"standalone\"` в `next.config.js` для самостоятельного хостинга?",
+    "options": [
+      "Создаёт минимальный серверный бандл только с файлами, нужными для запуска `next start`",
+      "Полностью убирает необходимость в Node.js",
+      "Превращает приложение в статический экспорт",
+      "Отключает серверный рендеринг"
+    ],
+    "correctIndex": 0,
+    "explanation": "Standalone-вывод отслеживает файлы, нужные production-серверу, в папку `.next/standalone`. Это подходит контейнеризованным деплоям или деплоям с пользовательским сервером, которые запускают `node server.js`, а не статическому хосту.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "configuration"
+    ]
+  },
+  {
+    "id": 345,
+    "type": "theoretical",
+    "question": "Какая практика лучше всего уменьшает сдвиг макета от веб-шрифтов и изображений на странице Next.js?",
+    "options": [
+      "Загружать шрифты блокирующим внешним stylesheet",
+      "Резервировать место явными размерами изображений или родителями `fill` и использовать оптимизированную загрузку `next/font`",
+      "Устанавливать каждому изображению `width={0}`",
+      "Отключать production-оптимизацию"
+    ],
+    "correctIndex": 1,
+    "explanation": "Явные размеры изображений и самостоятельно размещённые, подогнанные по размеру шрифты позволяют браузеру зарезервировать итоговое место макета до поступления ассетов. Это уменьшает кумулятивный сдвиг макета по сравнению с неизмеренными изображениями и блокирующим рендеринг CSS шрифтов.",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "fonts"
+    ]
+  },
+  {
+    "id": 346,
+    "type": "theoretical",
+    "question": "Может ли один проект Next.js использовать одновременно App Router и Pages Router?",
+    "options": [
+      "Нет; включение `app` удаляет `pages`",
+      "Только во время инструментария миграции, никогда во время выполнения",
+      "Да; они могут сосуществовать, при этом маршруты `app` имеют приоритет при пересечении",
+      "Только если проект преобразован в статический экспорт"
+    ],
+    "correctIndex": 2,
+    "explanation": "Next.js поддерживает инкрементное внедрение: каталоги `app` и `pages` могут существовать вместе. Разрешение маршрутов сначала проверяет App Router для пересекающихся путей.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "next-intro",
+      "app-router"
+    ]
+  },
+  {
+    "id": 347,
+    "type": "theoretical",
+    "question": "Как favicon предоставляется приложению App Router по файловому соглашению?",
+    "options": [
+      "Ссылкой на `/favicon.png` из `public` на каждой странице",
+      "Добавлением `<link rel=\"icon\">` вручную в каждый макет",
+      "Переименованием файла логотипа в `icon.png` где угодно",
+      "Размещением `favicon.ico` или файла `icon` в каталоге `app`"
+    ],
+    "correctIndex": 3,
+    "explanation": "App Router автоматически отдаёт `app/favicon.ico` или файлы метаданных/иконок, размещённые в `app` или сегменте маршрута. Файлы из `public` отдаются от корня, но не подхватываются как соглашение иконки.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "app-router"
+    ]
+  },
+  {
+    "id": 348,
+    "type": "theoretical",
+    "question": "Чем `template.tsx` отличается от `layout.tsx` при навигации между соседними маршрутами?",
+    "options": [
+      "Новый экземпляр монтируется при навигации, сбрасывая локальное состояние",
+      "Он никогда не перерендеривается",
+      "Он заменяет корневой макет в каждом маршруте",
+      "Хранит состояние в URL"
+    ],
+    "correctIndex": 0,
+    "explanation": "Template получают `children`, как макеты, но перемонтируются при каждой навигации к дочернему сегменту, поэтому локальное состояние сбрасывается. Макеты сохраняют состояние при таких навигациях.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "app-router",
+      "layouts"
+    ]
+  },
+  {
+    "id": 349,
+    "type": "theoretical",
+    "question": "Какова роль `pages/_document.tsx` в Pages Router?",
+    "options": [
+      "Определяет выборку данных для каждой страницы",
+      "Настраивает отрендеренный сервером HTML-документ, такой как `<html>` и `<body>`",
+      "Это страница 404 для App Router",
+      "Заменяет `pages/_app.tsx` для маршрутизации"
+    ],
+    "correctIndex": 1,
+    "explanation": "`_document` выполняется только на сервере и настраивает начальный HTML-документ, например добавляя атрибуты или `lang`. `_app` вместо этого оборачивает страницы на уровне React.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 350,
+    "type": "theoretical",
+    "question": "Когда оцениваются `redirects()` из `next.config.js` относительно файловых маршрутов?",
+    "options": [
+      "После рендеринга файлов Pages Router",
+      "Только после ответа 404",
+      "До проверки файловой системы, чтобы они могли перехватывать входящие пути",
+      "Только в Client Components после гидратации"
+    ],
+    "correctIndex": 2,
+    "explanation": "Редиректы из конфига проверяются до файловых маршрутов, позволяя старому пути уйти в другое место до рендеринга любой страницы. Rewrites аналогично применяются до внутреннего поиска страниц.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "configuration",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 351,
+    "type": "practical",
+    "question": "Что настраивает выполнение этой команды создания проекта?\\nTerminal: npx create-next-app@latest shop --typescript --app --src-dir",
+    "options": [
+      "Только пустую папку с README",
+      "Проект Pages Router только с JavaScript",
+      "Обычное приложение Vite React",
+      "Проект Next.js на TypeScript, использующий App Router с каталогом `src`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Флаги выбирают TypeScript, App Router и каталог `src` для генерируемого проекта `create-next-app`. Поэтому его файлы маршрутов находятся в `src/app`.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "typescript"
+    ]
+  },
+  {
+    "id": 352,
+    "type": "practical",
+    "question": "Какие URL отдаёт эта структура проекта?\\nProject: src/app/page.tsx, public/logo.svg",
+    "options": [
+      "`/` для страницы и `/logo.svg` для ассета",
+      "`/page` для страницы и `/public/logo.svg` для ассета",
+      "Ничто не доступно до ссылки",
+      "`/` для обоих, вызывая конфликт"
+    ],
+    "correctIndex": 0,
+    "explanation": "Корневая страница App Router отдаётся по `/`, а файлы из `public` отдаются от корня сайта без имени папки. Тот же файл не должен также импортироваться как бандл-ассет для этого корневого URL.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "app-router"
+    ]
+  },
+  {
+    "id": 353,
+    "type": "practical",
+    "question": "Какие макеты оборачивают `app/about/team/page.tsx`?\\nFiles: app/layout.tsx, app/about/layout.tsx, app/about/team/page.tsx",
+    "options": [
+      "Только `app/about/layout.tsx`",
+      "Корневой `app/layout.tsx`, затем `app/about/layout.tsx`, вокруг страницы team",
+      "Только корневой макет",
+      "Никакого макета, поскольку файл страницы вложен"
+    ],
+    "correctIndex": 1,
+    "explanation": "Макеты компонуются от корня вниз через каждый сегмент-предок. Поэтому макет about рендерится внутри корневого макета и вокруг страницы team.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "layouts"
+    ]
+  },
+  {
+    "id": 354,
+    "type": "practical",
+    "question": "Что покажет этот компонент Pages Router при посещении `/posts/42`?\n\n```\n\"use client\"\nimport { useRouter } from \"next/router\";\nexport default function Post() {\n  const { query } = useRouter();\n  return <p>{query.id}</p>;\n}\nFile: pages/posts/[id].tsx\n```",
+    "options": [
+      "`undefined`, поскольку query только для query-строк",
+      "`42` как значение query-строки, при этом `[id]` — буквальное имя страницы",
+      "`42`, объединённый в `query` из динамического сегмента",
+      "`posts` из имени папки"
+    ],
+    "correctIndex": 2,
+    "explanation": "В Pages Router значения динамических сегментов объединяются в `router.query`. При первом рендере статически оптимизированной страницы `query.id` может кратковременно быть пустым, затем заполняется.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 355,
+    "type": "practical",
+    "question": "Разработчик редактирует `next.config.js`, пока уже запущен `next start`, меняя `basePath`. Что должно произойти, прежде чем новое значение будет использовано?\nnext.config.js\n\n```\nmodule.exports = { basePath: \"/shop\" };\n```",
+    "options": [
+      "Ничего; браузеры получают конфиг вживую",
+      "Нужно очистить только кэш браузера",
+      "Его перезагружает только hot reload в `next dev`",
+      "Production-сервер нужно перезапустить, поскольку конфиг загружается при старте"
+    ],
+    "correctIndex": 3,
+    "explanation": "`next.config.js` оценивается Node.js при запуске сервера или сборке, а не передаётся потоком запущенным серверам. Изменение опций, таких как `basePath`, поэтому требует перезапуска или пересборки.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "next-config"
+    ]
+  },
+  {
+    "id": 356,
+    "type": "practical",
+    "question": "При этой конфигурации куда попадает запрос браузера на `/about`?\nnext.config.js\n\n```\nmodule.exports = { trailingSlash: true };\n```",
+    "options": [
+      "Перенаправляется на `/about/`",
+      "Внутренне отдаётся из `/`",
+      "Отвечает 404",
+      "Переписывается на `/about.html`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Включение `trailingSlash` заставляет Next.js перенаправлять URL без слэша на его форму с завершающим слэшем. Целевая страница затем рендерится по `/about/`.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "routing"
+    ]
+  },
+  {
+    "id": 357,
+    "type": "practical",
+    "question": "После production-сборки `.env.local` меняет `NEXT_PUBLIC_API_URL` с `https://v1.example.com` на `https://v2.example.com`, а запущенный сервер не пересобирается. Какой URL используют браузерные компоненты?\n.env.local\n\n```\nNEXT_PUBLIC_API_URL=https://v2.example.com\n```",
+    "options": [
+      "Всегда сразу новый URL v2",
+      "URL v1, вшитый при сборке, до пересборки приложения",
+      "Никакой URL, поскольку публичные переменные существуют только при сборке",
+      "Случайное значение на каждый запрос"
+    ],
+    "correctIndex": 1,
+    "explanation": "Значения `NEXT_PUBLIC_` вшиваются в клиентский бандл при сборке. Редактирование `.env.local` после этого не меняет уже собранный production-бандл до его пересборки.",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables",
+      "deployment"
+    ]
+  },
+  {
+    "id": 358,
+    "type": "practical",
+    "question": "Что в текущих версиях Next.js страница должна сделать перед чтением slug?\napp/docs/[slug]/page.tsx\n\n```\nexport default function Page({ params }) {\n  return <h1>{params.slug}</h1>;\n}\n```",
+    "options": [
+      "Читать его только из `useSearchParams`",
+      "Вызывать `params()` как функцию",
+      "Ожидать (await) prop `params` со значением Promise, чтобы получить `{ slug }`",
+      "Импортировать его из `next/headers`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Текущие версии App Router передают `params` как Promise в страницах, макетах и route handlers. Компонент должен дождаться его (await), прежде чем деструктурировать значения, такие как `slug`.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 359,
+    "type": "practical",
+    "question": "Какой URL рендерит этот файл страницы?\napp/shop/[category]/item/[id]/page.tsx\n\n```\nexport default async function Page({ params }) {\n  const { category, id } = await params;\n  return <p>{category}-{id}</p>;\n}\n```",
+    "options": [
+      "Только `/shop/item`",
+      "`/item/42`",
+      "Буквально `/shop/[category]/item/[id]`",
+      "`/shop/shoes/item/42` с показом `shoes-42`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Каждая папка в скобках вносит один динамический сегмент, поэтому `/shop/shoes/item/42` даёт `category=\"shoes\"` и `id=\"42\"`. Буквальные имена в скобках никогда не появляются в URL.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 360,
+    "type": "practical",
+    "question": "Для `/dashboard/billing` в каком порядке рендерятся эти макеты?\\napp/dashboard/layout.tsx renders <section>Dashboard{children}</section>\\napp/dashboard/billing/layout.tsx renders <div>Billing{children}</div>\\napp/dashboard/billing/page.tsx renders <p>Pay</p>",
+    "options": [
+      "Корень, затем раздел Dashboard, затем div Billing, затем Pay",
+      "Div Billing, затем раздел Dashboard, затем Pay",
+      "Только Pay",
+      "Dashboard и Billing параллельно, без вложенности"
+    ],
+    "correctIndex": 0,
+    "explanation": "Макеты-предки оборачивают сегменты-потомков, поэтому раздел dashboard окружает div billing, который окружает содержимое страницы. Визуальный порядок следует этой вложенности.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "routing"
+    ]
+  },
+  {
+    "id": 361,
+    "type": "practical",
+    "question": "Что происходит для `/items/3` при этой конфигурации?\napp/items/[id]/page.tsx\n\n```\nexport const dynamicParams = false;\nexport async function generateStaticParams() {\n  return [{ id: \"1\" }, { id: \"2\" }];\n}\nexport default function Page() { return <p>Item</p>; }\n```",
+    "options": [
+      "Рендерится по запросу и затем кэшируется",
+      "Возвращает страницу not-found, поскольку сгенерированы только id 1 и 2",
+      "Перенаправляет на `/items/1`",
+      "Рендерится с id `3` из query-строки"
+    ],
+    "correctIndex": 1,
+    "explanation": "При `dynamicParams = false` для этого статического маршрута существуют только пути, возвращённые `generateStaticParams`. Любой другой id не генерируется по запросу и уходит в not-found.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 362,
+    "type": "practical",
+    "question": "Какие URL соответствуют этой странице обязательного catch-all?\napp/files/[...path]/page.tsx\n\n```\nexport default async function Page({ params }) {\n  const { path } = await params;\n  return <p>{path.join(\"/\")}</p>;\n}\n```",
+    "options": [
+      "Только `/files`",
+      "Каждый URL на сайте",
+      "`/files/a/b` показывает `a/b`, но `/files` сам по себе не соответствует",
+      "Только URL с буквальным `[...path]`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Обязательный catch-all захватывает один или несколько завершающих сегментов как массив. Поэтому `/files/a/b` рендерит `a/b`, а для `/files` нужна необязательная форма catch-all.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 363,
+    "type": "practical",
+    "question": "Какие URL создают эти страницы групп маршрутов?\\napp/(admin)/dashboard/page.tsx\\napp/(marketing)/page.tsx",
+    "options": [
+      "`/admin/dashboard` и `/marketing`",
+      "`/dashboard`, только если есть ссылка",
+      "Обе являются скрытыми группами маршрутов без URL",
+      "Они создают `/dashboard` и `/`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Имена групп в скобках опускаются из пути URL. Поэтому панель администратора — это `/dashboard`, а корневая страница marketing — это `/`.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "routing"
+    ]
+  },
+  {
+    "id": 364,
+    "type": "practical",
+    "question": "Что заполняет prop `panel` в этом макете?\napp/layout.tsx\n\n```\nexport default function Layout({ children, panel }) {\n  return <main>{children}<aside>{panel}</aside></main>;\n}\napp/@panel/page.tsx renders <p>Filters</p>\n```",
+    "options": [
+      "Содержимое `@panel/page.tsx` — «Filters» — в aside",
+      "Содержимое корневого `page.tsx`",
+      "Ничего, поскольку слотам нужен клиентский компонент",
+      "`loading.tsx` из корня приложения"
+    ],
+    "correctIndex": 0,
+    "explanation": "Папка с именем `@panel` становится prop `panel` макета в её родительском сегменте. Next.js рендерит соответствующую страницу этого слота там рядом с `children`.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "layouts"
+    ]
+  },
+  {
+    "id": 365,
+    "type": "practical",
+    "question": "Пользователь программно переходит с `/feed` на `/feed/item/9`, затем жёстко загружает `/feed/item/9` в новой вкладке. Что отличается?\\napp/feed/(.)item/[id]/page.tsx renders a <dialog> overlay",
+    "options": [
+      "В обоих случаях всегда показывается одна и та же полная страница",
+      "Программная навигация открывает перехватывающий диалог поверх ленты, а жёсткая загрузка рендерит каноническую страницу элемента",
+      "Жёсткая загрузка показывает диалог, а программная навигация заменяет ленту",
+      "Ни одна навигация не соответствует URL"
+    ],
+    "correctIndex": 1,
+    "explanation": "Перехватывающие маршруты применяются к клиентским переходам, достигающим цели из соответствующего контекста. Прямая загрузка не имеет контекста ленты, поэтому Next.js рендерит настоящий маршрут элемента вместо оверлея.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes",
+      "navigating"
+    ]
+  },
+  {
+    "id": 366,
+    "type": "practical",
+    "question": "На какой URL указывает эта ссылка?\n\n```\nimport Link from \"next/link\";\nexport default function Nav() {\n  return <Link href={{ pathname: \"/docs/[slug]\", query: { slug: \"intro\" } }}>Intro</Link>;\n}\n```",
+    "options": [
+      "`/docs/intro?slug=intro`",
+      "`/docs/[slug]?slug=intro`",
+      "`/docs/intro`",
+      "`/` поскольку динамические href не поддерживаются"
+    ],
+    "correctIndex": 2,
+    "explanation": "Для динамического pathname Next.js подставляет значения query, соответствующие сегментам в скобках, в путь. Оставшиеся записи query, если есть, будут добавлены как search-параметры.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 367,
+    "type": "practical",
+    "question": "Что происходит при клике по этой кнопке?\n\n```\n\"use client\"\nimport { useRouter } from \"next/navigation\";\nexport default function Back() {\n  const router = useRouter();\n  return <button onClick={() => router.back()}>Back</button>;\n}\n```",
+    "options": [
+      "Переходит на `/`",
+      "Добавляет новую запись истории для текущей страницы",
+      "Обновляет только серверные данные",
+      "Перемещается к предыдущей записи в истории браузера, если она есть"
+    ],
+    "correctIndex": 3,
+    "explanation": "`router.back()` делегирует стеку истории браузера, двигаясь назад при наличии записи. Он не создаёт запасной маршрут, когда пользователь попал прямо на страницу.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "client-components"
+    ]
+  },
+  {
+    "id": 368,
+    "type": "practical",
+    "question": "Запрос на `/api/users` приходит с этой конфигурацией. Что его обслуживает и какой URL видит пользователь?\nnext.config.js\n\n```\nmodule.exports = {\n  async rewrites() {\n    return [{ source: \"/api/:path*\", destination: \"https://backend.example.com/:path*\" }];\n  }\n};\n```",
+    "options": [
+      "Бэкенд по адресу `https://backend.example.com/users` обслуживает его внутренне, а URL браузера остаётся `/api/users`",
+      "Браузер перенаправляется на домен бэкенда",
+      "Next.js возвращает собственную страницу 404",
+      "Запрос отклоняется, поскольку назначения должны быть локальными"
+    ],
+    "correctIndex": 0,
+    "explanation": "Rewrite проксирует соответствующие пути на назначение, не меняя URL браузера. Подстановочные сегменты пересылаются в путь назначения.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "next-config"
+    ]
+  },
+  {
+    "id": 369,
+    "type": "practical",
+    "question": "Откуда берётся счётчик и где он отображается?\napp/page.tsx\n\n```\nexport default async function Page() {\n  const total = await db.count(\"orders\");\n  return <Badge total={total} />;\n}\napp/badge.tsx\n\"use client\"\nexport default function Badge({ total }) { return <p>{total}</p>; }\n```",
+    "options": [
+      "Браузер напрямую запрашивает базу данных перед показом бейджа",
+      "Сервер запрашивает базу данных и передаёт сериализуемое число клиентскому бейджу",
+      "Бейдж рендерится навсегда только на сервере",
+      "Счётчик по умолчанию хранится в cookie"
+    ],
+    "correctIndex": 1,
+    "explanation": "Страница Server Component ожидает базу данных на сервере и передаёт обычное число через границу. Клиентский бейдж затем рендерится и гидратируется с этим значением.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 370,
+    "type": "practical",
+    "question": "Что идёт не так с этим файлом при production-сборке?\napp/widget.tsx\n\n```\n\"use client\"\nimport { querySecret } from \"./db\";\nexport default function Widget() { return <p>{querySecret()}</p>; }\n```",
+    "options": [
+      "Ничего; клиентские компоненты могут безопасно импортировать модули базы данных",
+      "Виджет автоматически становится Server Component",
+      "Клиентский бандл пытается включить серверный код базы данных, который Next.js отклоняет или который утекает клиенту",
+      "Перестаёт работать только CSS"
+    ],
+    "correctIndex": 2,
+    "explanation": "Всё, что импортируется Client Component, бандлится для браузера, включая транзитивные серверные модули. Импорт клиента базы данных там нарушает границу и ставит секреты под риск.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "server-components"
+    ]
+  },
+  {
+    "id": 371,
+    "type": "practical",
+    "question": "Как выполняются эти две независимые выборки?\n\n```\nasync function getUser() { return fetch(\"https://api.example.com/me\").then(r => r.json()); }\nasync function getPosts() { return fetch(\"https://api.example.com/posts\").then(r => r.json()); }\nexport default async function Page() {\n  const user = await getUser();\n  const posts = await getPosts();\n  return <p>{user.name} {posts.length}</p>;\n}\n```",
+    "options": [
+      "Параллельно автоматически",
+      "Только на клиенте после гидратации",
+      "Из Data Cache без запросов",
+      "Последовательно водопадом, поскольку второе ожидание начинается после разрешения первого"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ожидание `getUser()` перед вызовом `getPosts()` сериализует два независимых запроса. Запуск обоих промисов сначала и ожидание их вместе позволил бы им выполняться параллельно.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "performance"
+    ]
+  },
+  {
+    "id": 372,
+    "type": "practical",
+    "question": "Два Server Components выполняют выборку одного URL этим способом в рамках одной последовательности production-запросов. Что происходит при второй выборке?\n\n```\nawait fetch(\"https://api.example.com/config\", { cache: \"force-cache\" })\n```",
+    "options": [
+      "Кэшированный ответ Data Cache используется повторно без ещё одного сетевого запроса",
+      "Каждый раз форсируется браузерный запрос",
+      "Fetch всегда выбрасывает ошибку в production",
+      "Next.js добавляет query-параметр сброса кэша"
+    ],
+    "correctIndex": 0,
+    "explanation": "`force-cache` хранит ответ в Data Cache с ключом по URL и опциям. Более поздние одинаковые выборки могут обслуживаться из этого кэша до удаления записи ревалидацией.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 373,
+    "type": "practical",
+    "question": "После того как это действие сохраняет продукт, когда обновляется помеченный список продуктов?\n\n```\n\"use server\"\nimport { revalidateTag } from \"next/cache\";\nexport async function saveProduct() {\n  await db.updateProduct();\n  revalidateTag(\"products\");\n}\n// fetch for products uses next: { tags: [\"products\"] }\n```",
+    "options": [
+      "Только после следующего деплоя",
+      "Записи с тегом `products` инвалидируются, поэтому следующий запрос повторно их получит",
+      "Браузер должен жёстко обновить каждого клиента",
+      "Тег удаляется и со всех других маршрутов тоже"
+    ],
+    "correctIndex": 1,
+    "explanation": "`revalidateTag(\"products\")` очищает записи Data Cache с этим тегом. Следующая соответствующая выборка возвращается к источнику и заново заполняет кэш.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "caching"
+    ]
+  },
+  {
+    "id": 374,
+    "type": "practical",
+    "question": "Какие страницы существуют, когда завершается `next build` для этого маршрута?\napp/categories/[name]/page.tsx\n\n```\nexport async function generateStaticParams() {\n  return [{ name: \"shoes\" }, { name: \"hats\" }];\n}\nexport default function Page() { return <p>Category</p>; }\n```",
+    "options": [
+      "Никаких страниц; params должны идти только из URL",
+      "Только `/categories`",
+      "Предварительно рендерятся `/categories/shoes` и `/categories/hats`",
+      "Каждая категория в базе данных, указана она или нет"
+    ],
+    "correctIndex": 2,
+    "explanation": "`generateStaticParams` перечисляет конкретные пути для динамического сегмента при сборке. Next.js предварительно рендерит именно возвращённые комбинации и строит остальные по запросу, если не ограничено.",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 375,
+    "type": "practical",
+    "question": "Страница рендерит `{Date.now()}` и экспортирует `revalidate = 10`. Посетитель приходит при t=11, затем другой приходит после регенерации. Что они видят?\n\n```\nexport const revalidate = 10;\nexport default function Page() { return <p>{Date.now()}</p>; }\n```",
+    "options": [
+      "Оба ждут пересборки и видят одно и то же время",
+      "Оба видят ошибку 500",
+      "Первый видит ровно t=11, а второй не видит страницы",
+      "Посетитель при t=11 видит устаревшее кэшированное время, а более поздний посетитель видит регенерированное время"
+    ],
+    "correctIndex": 3,
+    "explanation": "После истечения интервала ISR отдаёт устаревшую кэшированную страницу, регенерируя её в фоне. Следующий запрос после этой регенерации получает свежую метку времени.",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 376,
+    "type": "practical",
+    "question": "Что посетитель видит первым для этой страницы?\n\n```\nimport { Suspense } from \"react\";\nexport default function Page() {\n  return <main><h1>Reports</h1><Suspense fallback={<p>Crunching numbers…</p>}><SlowChart /></Suspense></main>;\n}\n```",
+    "options": [
+      "Заголовок плюс «Crunching numbers…», пока диаграмма передаётся потоком",
+      "Пустую страницу до завершения диаграммы",
+      "Только диаграмму, без заголовка",
+      "Страницу ошибки, поскольку Suspense нужен клиентский компонент"
+    ],
+    "correctIndex": 0,
+    "explanation": "Оболочка с заголовком готова сразу, а неразрешённая диаграмма заменена её fallback. Потоковая передача затем подменяет диаграмму, не переотправляя заголовок.",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "loading-ui"
+    ]
+  },
+  {
+    "id": 377,
+    "type": "practical",
+    "question": "Что возвращает `GET /api/region` для запроса с `x-region: eu-west`?\napp/api/region/route.ts\n\n```\nexport const runtime = \"edge\";\nimport { headers } from \"next/headers\";\nexport async function GET() {\n  const h = await headers();\n  return Response.json({ region: h.get(\"x-region\") });\n}\n```",
+    "options": [
+      "Ошибка файловой системы, поскольку у edge нет заголовков",
+      "`{ \"region\": \"eu-west\" }` с использованием веб-стандартных API, доступных на edge",
+      "Всегда `{ \"region\": null }`, поскольку заголовки только для Node",
+      "HTML-страницу, отрендеренную React"
+    ],
+    "correctIndex": 1,
+    "explanation": "Edge Runtime поддерживает `headers()` и веб-стандартную обработку запросов, поэтому обработчик может прочитать пересланный заголовок и вернуть JSON. Ограничение edge убирает модули только Node.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "headers"
+    ]
+  },
+  {
+    "id": 378,
+    "type": "practical",
+    "question": "Какой ответ даёт `POST /api/notes` с JSON `{\"title\":\"Hi\"}`?\napp/api/notes/route.ts\n\n```\nexport async function POST(request) {\n  const body = await request.json();\n  return Response.json({ title: body.title }, { status: 201 });\n}\n```",
+    "options": [
+      "Отрендеренную React-страницу заметки",
+      "Редирект на `/`",
+      "HTTP 201 с JSON `{ \"title\": \"Hi\" }`",
+      "HTTP 200 с URL запроса обычным текстом"
+    ],
+    "correctIndex": 2,
+    "explanation": "Экспортированный обработчик `POST` разбирает тело JSON и возвращает его в `Response.json` со статусом 201. Route Handlers возвращают HTTP-ответы напрямую, а не JSX.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "api-routes"
+    ]
+  },
+  {
+    "id": 379,
+    "type": "practical",
+    "question": "Что возвращает `GET /api/users/7` из этого обработчика Pages Router?\npages/api/users/[id].ts\n\n```\nexport default function handler(req, res) {\n  res.status(200).json({ id: req.query.id });\n}\n```",
+    "options": [
+      "`{ \"id\": \"users\" }`",
+      "`{ \"id\": undefined }`",
+      "HTML-страницу 404",
+      "`{ \"id\": \"7\" }`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Динамический сегмент `[id]` объединяется в `req.query`, поэтому обработчик отдаёт `\"7\"` как JSON со статусом 200. API-обработчики Pages используют сигнатуру `(req, res)`.",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "pages-router"
+    ]
+  },
+  {
+    "id": 380,
+    "type": "practical",
+    "question": "Где и как выполняется `saveName`, когда клиентская кнопка его вызывает?\n\n```\n// app/actions.ts\n\"use server\"\nexport async function saveName(name) { return { saved: name }; }\n// app/button.tsx\n\"use client\"\nimport { saveName } from \"./actions\";\n<button onClick={async () => { await saveName(\"Ada\"); }}>\n```",
+    "options": [
+      "На сервере как POST-подобный вызов, возвращая `{ saved: \"Ada\" }` вызывающему",
+      "Полностью в браузере, включая тело функции",
+      "Только при `next build`",
+      "Как рендер статической страницы"
+    ],
+    "correctIndex": 0,
+    "explanation": "Импорт модуля `\"use server\"` в Client Component создаёт вызываемую ссылку; тело функции по-прежнему выполняется на сервере. Его возвращаемое значение сериализуется обратно клиенту.",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "client-components"
+    ]
+  },
+  {
+    "id": 381,
+    "type": "practical",
+    "question": "Proxy добавляет заголовок этим способом. Что может прочитать серверный код ниже по цепочке в том же запросе?\n\n```\nconst h = new Headers(request.headers);\nh.set(\"x-forwarded-role\", \"admin\");\nreturn NextResponse.next({ request: { headers: h } });\n```",
+    "options": [
+      "Ничего; заголовки отбрасываются после Proxy",
+      "Заголовок `x-forwarded-role: admin` через `headers()` в серверном коде",
+      "Только cookie, установленные браузером",
+      "Исходный путь URL в cookie"
+    ],
+    "correctIndex": 1,
+    "explanation": "Пересылка изменённых заголовков запроса с помощью `NextResponse.next({ request: { headers } })` делает их видимыми страницам и Route Handlers. Это распространённый способ передачи идентичности от Proxy приложению.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "headers"
+    ]
+  },
+  {
+    "id": 382,
+    "type": "practical",
+    "question": "У этой формы два отмеченных флажка с именем `tag`. Что действие получает для них?\n\n```\nasync function create(formData) {\n  \"use server\";\n  const tags = formData.getAll(\"tag\");\n  await save(tags);\n}\n<form action={create}>\n  <input type=\"checkbox\" name=\"tag\" value=\"react\" defaultChecked />\n  <input type=\"checkbox\" name=\"tag\" value=\"next\" defaultChecked />\n</form>\n```",
+    "options": [
+      "Только строку `reactnext`",
+      "Один объект `File`",
+      "`[\"react\", \"next\"]` из `getAll(\"tag\")`",
+      "Пустой массив, поскольку флажки — это клиентское состояние"
+    ],
+    "correctIndex": 2,
+    "explanation": "Поля формы с одинаковыми именами отправляют повторяющиеся записи, и `getAll` собирает их по порядку. Поэтому действие сохраняет оба отмеченных значения тега.",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 383,
+    "type": "practical",
+    "question": "После ответа этого Route Handler где появляется cookie `session`?\n\n```\nimport { cookies } from \"next/headers\";\nexport async function POST() {\n  (await cookies()).set(\"session\", \"abc\", { httpOnly: true, path: \"/\" });\n  return Response.json({ ok: true });\n}\n```",
+    "options": [
+      "В `document.cookie` для чтения JavaScript",
+      "Внутри тела JSON-ответа",
+      "Только в заголовках запроса того же ответа",
+      "В заголовке ответа `Set-Cookie`, отправленном браузеру"
+    ],
+    "correctIndex": 3,
+    "explanation": "Установка cookie в Route Handler заставляет Next.js отправить `Set-Cookie` в ответе. Поскольку она `httpOnly`, браузерный JavaScript не может прочитать её значение, хотя браузер её хранит и отправляет.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 384,
+    "type": "practical",
+    "question": "Что сообщает этот обработчик для клиента с `user-agent: TestBot/1.0`?\n\n```\nimport { headers } from \"next/headers\";\nexport async function GET() {\n  const ua = (await headers()).get(\"user-agent\");\n  return Response.json({ ua });\n}\n```",
+    "options": [
+      "`{ \"ua\": \"TestBot/1.0\" }`",
+      "`{ \"ua\": null }`, поскольку user-agent вырезается",
+      "HTML страницы для маршрута",
+      "404, поскольку Route Handlers не могут читать заголовки"
+    ],
+    "correctIndex": 0,
+    "explanation": "`headers()` открывает входящие заголовки запроса Route Handlers, включая `user-agent`. Обработчик отдаёт это значение как JSON.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 385,
+    "type": "practical",
+    "question": "Какой `<title>` рендерит дочерняя страница с заголовком «Shoes» под этим макетом?\n\n```\nexport const metadata = { title: { default: \"Shop\", template: \"%s — Shop\" } };\nexport default function Layout({ children }) { return children; }\n```",
+    "options": [
+      "`Shop`",
+      "`Shoes — Shop`",
+      "`Shoes` без суффикса никогда",
+      "Буквально `%s — Shop`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Родительский шаблон интерполирует дочерний заголовок в `%s`, давая `Shoes — Shop`. Значение `default` применяется только когда дочерний сегмент не определяет собственный заголовок.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata",
+      "layouts"
+    ]
+  },
+  {
+    "id": 386,
+    "type": "practical",
+    "question": "На телефоне шириной 390px какой кандидат предпочитает это значение `sizes` для hero-изображения на всю ширину?\n\n```\n<Image src=\"/hero.png\" alt=\"Hero\" fill sizes=\"(max-width: 600px) 100vw, 400px\" />\n```",
+    "options": [
+      "Всегда самое большое оригинал, на каждом устройстве",
+      "Только кандидат 400px, даже на телефонах",
+      "Кандидат размером на всю ширину вьюпорта на маленьких экранах",
+      "Никакого адаптивного кандидата; fill отключает оптимизацию"
+    ],
+    "correctIndex": 2,
+    "explanation": "`sizes` сообщает браузеру, какой ширины изображение будет рендериться на каждом брейкпоинте. На телефоне медиаусловие соответствует `100vw`, поэтому кандидат шириной вьюпорта уместен вместо десктопного размера 400px.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 387,
+    "type": "practical",
+    "question": "После рендеринга этого макета, во что разрешается `var(--font-brand)` в CSS?\n\n```\nimport localFont from \"next/font/local\";\nconst brand = localFont({ src: \"./Brand.woff2\", variable: \"--font-brand\" });\nexport default function Layout({ children }) {\n  return <html className={brand.variable}><body>{children}</body></html>;\n}\n```",
+    "options": [
+      "В буквальный текст `Brand.woff2`",
+      "В цвет, импортированный из `globals.css`",
+      "В пустое значение до запуска JavaScript",
+      "В сгенерированный font-family для Brand, доступный CSS через переменную"
+    ],
+    "correctIndex": 3,
+    "explanation": "Опция `variable` присваивает сгенерированный шрифт классу HTML, который определяет CSS-переменную. Стили затем могут использовать `font-family: var(--font-brand)` где угодно под этим элементом.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "css"
+    ]
+  },
+  {
+    "id": 388,
+    "type": "practical",
+    "question": "Когда этот скрипт загружается относительно интерактивности страницы?\n\n```\nimport Script from \"next/script\";\nexport default function Page() {\n  return <Script src=\"https://example.com/analytics.js\" strategy=\"afterInteractive\" />;\n}\n```",
+    "options": [
+      "После гидратации, без блокировки первой отрисовки",
+      "До отправки любого HTML, в блокирующей парсер позиции `<head>`",
+      "Только когда сработало событие window `load` и главный поток простаивает",
+      "Никогда; `afterInteractive` недопустим"
+    ],
+    "correctIndex": 0,
+    "explanation": "`afterInteractive` загружает скрипт после гидратации страницы, поэтому он не блокирует начальный рендеринг. Это подходит аналитике и виджетам, не нужным для первой отрисовки.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "performance"
+    ]
+  },
+  {
+    "id": 389,
+    "type": "practical",
+    "question": "Что включает утилиты Tailwind, такие как `className=\"flex p-4\"`, в этом проекте App Router?\n\n```\n// app/globals.css\n@import \"tailwindcss\";\n// app/layout.tsx\nimport \"./globals.css\";\n```",
+    "options": [
+      "Компонент `next/script`",
+      "Импорт stylesheet Tailwind один раз в глобальном CSS корневого макета с обработкой при сборке",
+      "Добавление классов в `public/tailwind.js`",
+      "Импорт Tailwind отдельно в каждый компонент"
+    ],
+    "correctIndex": 1,
+    "explanation": "Глобальный CSS, импортированный в корневом макете, применяется ко всему приложению. Импорт Tailwind в `globals.css` обрабатывается при сборке, делая его утилитарные классы доступными по именам в компонентах.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 390,
+    "type": "practical",
+    "question": "Эта страница панели управления выбрасывает ошибку при рендеринге. Что видит пользователь и что происходит с `/about`?\n\n```\n// app/dashboard/error.tsx\n\"use client\"\nexport default function Error() { return <p>Dashboard failed</p>; }\n// app/dashboard/page.tsx throws new Error(\"boom\")\n```",
+    "options": [
+      "Всё приложение показывает пустой экран",
+      "`/about` также показывает «Dashboard failed»",
+      "Сегмент dashboard показывает «Dashboard failed», а несвязанные маршруты рендерятся нормально",
+      "Next.js молча рендерит пустую панель"
+    ],
+    "correctIndex": 2,
+    "explanation": "`error.tsx` — это клиентская граница ошибок с областью действия своего сегмента. Навигация к соседнему маршруту вне этого сегмента не затронута.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "client-components"
+    ]
+  },
+  {
+    "id": 391,
+    "type": "practical",
+    "question": "Пока эта страница ожидает свои данные, что показывается для `/feed`?\n\n```\n// app/feed/loading.tsx\nexport default function Loading() { return <p>Loading feed…</p>; }\n// app/feed/page.tsx\nexport default async function Page() {\n  const data = await fetchData();\n  return <p>{data}</p>;\n}\n```",
+    "options": [
+      "Пустой документ до поступления данных",
+      "Страница ошибки корневого макета",
+      "Предыдущая страница, замороженная без обратной связи",
+      "«Loading feed…» в сегменте feed, пока страница разрешается"
+    ],
+    "correctIndex": 3,
+    "explanation": "`loading.tsx` оборачивает сегмент в границу Suspense, поэтому навигация сразу показывает его UI. Общий макет вокруг него остаётся смонтированным и интерактивным.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "streaming"
+    ]
+  },
+  {
+    "id": 392,
+    "type": "practical",
+    "question": "Что рендерится для `/products/missing`?\n\n```\n// app/products/[id]/page.tsx\nimport { notFound } from \"next/navigation\";\nexport default function Page() { notFound(); }\n// app/products/[id]/not-found.tsx renders <p>No such product</p>\n```",
+    "options": [
+      "«No such product» из ближайшего `not-found.tsx` со статусом 404",
+      "Успешную страницу 200 с пустым заголовком",
+      "Границу ошибок панели управления",
+      "Редирект на `/products`, который браузер следует автоматически"
+    ],
+    "correctIndex": 0,
+    "explanation": "Вызов `notFound()` выбрасывает специальный сигнал not-found, рендеря ближайший `not-found.tsx` со статусом 404. Этот файл с узкой областью действия выигрывает у файла уровня приложения.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 393,
+    "type": "practical",
+    "question": "Что утверждает этот тест Playwright при выполнении против `npm run start`?\n\n```\nimport { test, expect } from \"@playwright/test\";\ntest(\"home title\", async ({ page }) => {\n  await page.goto(\"/\");\n  await expect(page).toHaveTitle(/Shop/);\n});\n```",
+    "options": [
+      "Что сборка не содержит ошибок TypeScript",
+      "Что заголовок документа главной страницы соответствует /Shop/",
+      "Что Server Action возвращает JSON",
+      "Что каждое изображение имеет ширину и высоту"
+    ],
+    "correctIndex": 1,
+    "explanation": "Playwright управляет настоящим браузером, переходит на отданную production-страницу и утверждает её заголовок. Веб-сервер должен работать по настроенному базовому URL, чтобы тест мог до неё добраться.",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "deployment"
+    ]
+  },
+  {
+    "id": 394,
+    "type": "practical",
+    "question": "При `output: \"standalone\"` какая команда обслуживает сгенерированный `server.js` в контейнере?\n\n```\n// Dockerfile excerpt\nCOPY .next/standalone ./\nCMD [\"node\", \"server.js\"]\n```",
+    "options": [
+      "`next export` вообще без сервера",
+      "`npm run dev` в production-режиме",
+      "`node server.js` из папки standalone-вывода",
+      "`next build` при каждом старте контейнера"
+    ],
+    "correctIndex": 2,
+    "explanation": "Standalone-вывод создаёт самодостаточный `server.js` плюс отслеженные зависимости. Контейнеры запускают эту точку входа Node вместо вызова `next start` на полном проекте.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "configuration"
+    ]
+  },
+  {
+    "id": 395,
+    "type": "practical",
+    "question": "Почему это hero-изображение использует `priority`?\n\n```\nimport Image from \"next/image\";\nexport default function Page() {\n  return <Image src=\"/hero.png\" alt=\"Hero\" width={1200} height={600} priority />;\n}\n```",
+    "options": [
+      "Делает изображение Client Component",
+      "Отключает адаптивное изменение размера",
+      "Превращает PNG в шрифт",
+      "Предзагружает вероятное изображение наибольшей содержательной отрисовки вместо ленивой загрузки"
+    ],
+    "correctIndex": 3,
+    "explanation": "`priority` предзагружает изображение и исключает его из ленивой загрузки, улучшая наибольшую содержательную отрисовку для медиа выше сгиба. Его следует резервировать для первого hero, а не для каждого изображения.",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "images"
+    ]
+  },
+  {
+    "id": 396,
+    "type": "practical",
+    "question": "После `npm run build` что делает эта команда?\n\n```\n{ \"scripts\": { \"start\": \"next start -p 4000\" } }\n```",
+    "options": [
+      "Запускает production-сервер на порту 4000",
+      "Запускает dev-сервер с hot reload",
+      "Пересобирает проект в `out/`",
+      "Запускает тестовый набор"
+    ],
+    "correctIndex": 0,
+    "explanation": "`next start -p 4000` отдаёт существующую production-сборку, здесь на порту 4000. Он ожидает, что `next build` предварительно создал вывод `.next`.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "deployment"
+    ]
+  },
+  {
+    "id": 397,
+    "type": "practical",
+    "question": "Какой из этих файлов создаёт публичный маршрут?\\n- src/components/SearchBox.tsx\\n- src/app/search/page.tsx\\n- src/lib/format.ts\\n- public/banner.png",
+    "options": [
+      "`src/components/SearchBox.tsx`",
+      "`src/app/search/page.tsx`, отдающий `/search`",
+      "`public/banner.png`, отдающий `/search`",
+      "Ни один из них не создаёт маршрут"
+    ],
+    "correctIndex": 1,
+    "explanation": "Только файл `page` внутри `app` определяет маршрут; компоненты, библиотеки и публичные ассеты — вспомогательные файлы. Баннер отдаётся по `/banner.png`, а не как страница.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "app-router"
+    ]
+  },
+  {
+    "id": 398,
+    "type": "practical",
+    "question": "Счётчик живёт в `app/shop/template.tsx`. При навигации с `/shop/shoes` на `/shop/hats` — что происходит со счётчиком?\n\n```\n\"use client\"\nimport { useState } from \"react\";\nexport default function Template({ children }) {\n  const [n, setN] = useState(0);\n  return <div onClick={() => setN(n + 1)}>{children}{n}</div>;\n}\n```",
+    "options": [
+      "Сохраняет значение, как макет",
+      "Хранится в query-строке URL",
+      "Сбрасывается до 0, поскольку template перемонтируются при навигации",
+      "Автоматически увеличивается при каждой навигации"
+    ],
+    "correctIndex": 2,
+    "explanation": "Template создаёт новый экземпляр компонента для каждой навигации к дочернему сегменту, поэтому его локальное состояние сбрасывается. Макеты, напротив, сохраняют состояние при навигациях между соседними сегментами.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "app-router",
+      "layouts"
+    ]
+  },
+  {
+    "id": 399,
+    "type": "practical",
+    "question": "Какой файл в проекте Pages Router может добавить атрибут `lang=\"en\"` к `<html>`?\\npages/_app.tsx wraps every page\\npages/_document.tsx extends ServerDocument methods such as getInitialProps",
+    "options": [
+      "`pages/_app.tsx`, поскольку он оборачивает страницы",
+      "Любой компонент страницы через `useEffect`",
+      "Макет в App Router, автоматически объединяемый",
+      "`pages/_document.tsx`, который управляет серверным документом"
+    ],
+    "correctIndex": 3,
+    "explanation": "`_document` — единственный файл Pages Router, которому разрешено настраивать начальные `<html>` и `<body>` на сервере. `_app` компонует компоненты страниц внутри этого документа.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 400,
+    "type": "practical",
+    "question": "При этой конфигурации какой статус и местоположение получает `GET /old/guide`?\nnext.config.js\n\n```\nmodule.exports = {\n  async redirects() {\n    return [{ source: \"/old/:path*\", destination: \"/new/:path*\", permanent: true }];\n  }\n};\n```",
+    "options": [
+      "Редирект 308 на `/new/guide`",
+      "Rewrite 200, отдающий `/old/guide` без изменений",
+      "Редирект 307 на `/`",
+      "404 со страницы not-found"
+    ],
+    "correctIndex": 0,
+    "explanation": "`permanent: true` отправляет кэшируемый 308, а подстановка `:path*` переносит `guide` из источника в назначение. Затем браузер запрашивает новый URL.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "configuration",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 401,
+    "type": "theoretical",
+    "question": "На какие возможности React опирается модель рендеринга App Router?",
+    "options": [
+      "Только классовые компоненты и `componentDidMount`",
+      "Server Components, Server Actions и потоковая передача с Suspense",
+      "Манипуляцию DOM через refs к документу",
+      "Только серверный рендеринг `_app` Pages Router"
+    ],
+    "correctIndex": 1,
+    "explanation": "App Router построен на возможностях React для серверного рендеринга: Server Components, Server Actions и потоковая передача на основе Suspense. Client Components добавляются на явных границах внутри этой модели.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "app-router"
+    ]
+  },
+  {
+    "id": 402,
+    "type": "theoretical",
+    "question": "Для чего используется `instrumentation.ts` при запуске сервера Next.js?",
+    "options": [
+      "Определения корневого макета",
+      "Хранения публичных ассетов",
+      "Регистрации мониторинга или телеметрии, такой как OpenTelemetry, при старте сервера",
+      "Замены `next.config.js`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Хук инструментирования выполняется один раз при старте экземпляра сервера, что делает его местом инициализации OpenTelemetry, отчётов об ошибках или других интеграций наблюдаемости. Он не определяет маршруты или конфигурацию.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "configuration"
+    ]
+  },
+  {
+    "id": 403,
+    "type": "theoretical",
+    "question": "Какие возможности специфичны для файловых соглашений App Router, а не Pages Router?",
+    "options": [
+      "Файловая навигация `<Link>`",
+      "Отдача статических файлов из `public`",
+      "Выборка данных через `getStaticProps`",
+      "Параллельные и перехватывающие маршруты, определяемые папками `@slot` и `(.)`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Слоты и перехватывающие папки — соглашения App Router, компонующие макет из нескольких деревьев маршрутов. У Pages Router нет ни одного из этих соглашений.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 404,
+    "type": "theoretical",
+    "question": "Когда выполняется `getServerSideProps` в Pages Router?",
+    "options": [
+      "При каждом запросе на сервере, передавая свежие props странице",
+      "Только один раз при сборке",
+      "Только в браузере после гидратации",
+      "Только внутри API-маршрутов"
+    ],
+    "correctIndex": 0,
+    "explanation": "`getServerSideProps` выполняется на каждый запрос и сериализует возвращённые им props в страницу. Это исключает страницу из статической оптимизации в пользу данных времени запроса.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 405,
+    "type": "theoretical",
+    "question": "Какие формы может принимать `next.config.js`?",
+    "options": [
+      "Только JSON-файл, разбираемый браузером",
+      "Модуль конфига на JavaScript или TypeScript, включая async-функцию, возвращающую объект конфига",
+      "Только переменные окружения",
+      "CSS-файл с комментарием конфига"
+    ],
+    "correctIndex": 1,
+    "explanation": "Конфиг — это модуль Node и может экспортировать объект напрямую или async-функцию, которая его вычисляет. Такая гибкость позволяет ему читать переменные окружения при старте.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "next-config"
+    ]
+  },
+  {
+    "id": 406,
+    "type": "theoretical",
+    "question": "Что делает `compiler: { removeConsole: { exclude: ['error'] } }` при production-сборке?",
+    "options": [
+      "Удаляет React из бандла",
+      "Записывает каждый вызов console в файл",
+      "Вырезает вызовы console, кроме `console.error`, при компиляции",
+      "Отключает всю обработку ошибок"
+    ],
+    "correctIndex": 2,
+    "explanation": "Опция компилятора использует преобразования при сборке, чтобы вырезать допустимые вызовы `console.*` из production-вывода, сохраняя исключённые категории. Это настройка компилятора, а не runtime-логгер.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "performance"
+    ]
+  },
+  {
+    "id": 407,
+    "type": "theoretical",
+    "question": "Почему значение `NEXT_PUBLIC_` не является runtime-переключателем для задеплоенного клиентского бандла?",
+    "options": [
+      "Потому что браузер удаляет неизвестные переменные",
+      "Потому что публичные переменные шифруются при хранении",
+      "Потому что их читает только middleware",
+      "Потому что Next.js вшивает их при сборке, поэтому их изменение требует пересборки, чтобы достигнуть бандла"
+    ],
+    "correctIndex": 3,
+    "explanation": "Публичные значения подставляются в клиентский код при сборке бандла. Одно лишь изменение окружения во время выполнения не может переписать код, уже доставленный браузерам.",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables",
+      "deployment"
+    ]
+  },
+  {
+    "id": 408,
+    "type": "theoretical",
+    "question": "Какой риск несёт `typescript.ignoreBuildErrors: true`?",
+    "options": [
+      "Ошибки типов перестают ронять `next build`, поэтому сломанные типы могут уйти незамеченными",
+      "TypeScript удаляется из проекта",
+      "Каждая страница становится динамической",
+      "Runtime-ошибки становятся невозможны"
+    ],
+    "correctIndex": 0,
+    "explanation": "Игнорирование ошибок сборки лишь подавляет сигнал на этапе сборки; лежащие в основе несоответствия типов остаются в исходниках. Это должен быть временный запасной выход, а не постоянная настройка.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "configuration"
+    ]
+  },
+  {
+    "id": 409,
+    "type": "theoretical",
+    "question": "Как определяется таблица маршрутов App Router по сравнению с рукописным конфигом роутера?",
+    "options": [
+      "Массивом строк путей в `next.config.js`",
+      "Иерархией папок и специальных файлов под `app`",
+      "Записями в клиентском объекте маршрутов",
+      "Именами CSS-модулей"
+    ],
+    "correctIndex": 1,
+    "explanation": "Папки, динамические сегменты, группы и специальные файлы под `app` образуют дерево маршрутов. Центрального массива маршрутов, который нужно синхронизировать, нет.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "app-router"
+    ]
+  },
+  {
+    "id": 410,
+    "type": "theoretical",
+    "question": "Может ли макет быть асинхронным Server Component, выбирающим общие данные?",
+    "options": [
+      "Нет; макеты должны быть синхронными",
+      "Нет; выбирать могут только страницы",
+      "Да; макеты могут ожидать серверные данные и передавать их вложенным серверным или клиентским потомкам",
+      "Только через `getServerSideProps`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Макеты рендерятся на сервере по умолчанию и могут быть `async`, поэтому они могут один раз загрузить данные сессии или навигации для своего поддерева. Потомки по-прежнему поступают через props.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "server-components"
+    ]
+  },
+  {
+    "id": 411,
+    "type": "theoretical",
+    "question": "Как в текущих версиях Next.js Route Handlers получают значения динамических сегментов?",
+    "options": [
+      "Как props компоненту React",
+      "Из `req.query` запроса в стиле Pages",
+      "Только из строки URL, без API",
+      "Как второй аргумент `context`, чей `params` — Promise, который нужно дождаться"
+    ],
+    "correctIndex": 3,
+    "explanation": "Обработчик, такой как `GET(request, context)`, получает `context.params` как Promise в текущих версиях. Его ожидание даёт значения сегментов для этого запроса.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 412,
+    "type": "theoretical",
+    "question": "Что такое `params.slug` для `/docs` при необязательном catch-all `[[...slug]]`?",
+    "options": [
+      "`undefined`, поскольку сегменты не захвачены",
+      "Всегда пустая строка",
+      "Массив `[\"docs\"]`",
+      "`null` с редиректом"
+    ],
+    "correctIndex": 0,
+    "explanation": "Необязательный catch-all соответствует родительскому пути без захваченных сегментов, оставляя `slug` неопределённым. Код должен обрабатывать этот случай, а не предполагать наличие массива.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 413,
+    "type": "theoretical",
+    "question": "Зачем проекту давать разным группам маршрутов разные корневые макеты?",
+    "options": [
+      "Чтобы дублировать одну и ту же главную страницу",
+      "Чтобы предоставлять разные оболочки документа, такие как маркетинговый сайт и аутентифицированное приложение, в отдельных деревьях URL",
+      "Чтобы отключить App Router",
+      "Чтобы имена групп появлялись в URL"
+    ],
+    "correctIndex": 1,
+    "explanation": "Каждый корневой макет в группе маршрутов верхнего уровня предоставляет собственные `<html>` и `<body>` для маршрутов под этой группой. Само имя группы остаётся вне URL.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "layouts"
+    ]
+  },
+  {
+    "id": 414,
+    "type": "theoretical",
+    "question": "Что означает независимость слотов параллельных маршрутов?",
+    "options": [
+      "Они разделяют один файл `page.tsx`",
+      "Они должны перемещаться вместе",
+      "Каждый слот может соответствовать, загружаться и показывать свой fallback независимо от остальных",
+      "Они рендерятся только на клиенте"
+    ],
+    "correctIndex": 2,
+    "explanation": "Слоты — отдельные поддеревья с собственными соответствиями и fallback, поэтому один может обновляться, пока другой сохраняет содержимое. Макет компонует результаты.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "app-router"
+    ]
+  },
+  {
+    "id": 415,
+    "type": "theoretical",
+    "question": "Какой перехватывающий префикс достигает сегмента в корне приложения из глубоко вложенной папки?",
+    "options": [
+      "`(.)`",
+      "`(..)`",
+      "Только `(..;..)`",
+      "`(...)`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Три точки разрешаются в корневой сегмент независимо от глубины вложенности, тогда как группы из одной и двух точек поднимаются на один или два уровня. Это делает соглашение предсказуемым в глубоких деревьях.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes",
+      "routing"
+    ]
+  },
+  {
+    "id": 416,
+    "type": "theoretical",
+    "question": "Каково поведение предзагрузки по умолчанию production-`Link` на статический маршрут?",
+    "options": [
+      "Предзагружает, когда ссылка входит во вьюпорт",
+      "Никогда не предзагружает",
+      "Скачивает весь сайт",
+      "Предзагружает только после клика"
+    ],
+    "correctIndex": 0,
+    "explanation": "В production `Link` предзагружает статические маршруты по мере их приближения ко вьюпорту, поэтому навигация ощущается мгновенной. Динамические маршруты по умолчанию предзагружают только свои общие/загрузочные части, если не настроено иное.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "navigating"
+    ]
+  },
+  {
+    "id": 417,
+    "type": "theoretical",
+    "question": "Почему `useSearchParams` следует оборачивать в границу Suspense на статически сгенерированной странице?",
+    "options": [
+      "Чтобы включить Edge Runtime",
+      "Потому что иначе search-параметры выводят страницу из статического пререндеринга в клиентский рендеринг",
+      "Потому что он возвращает Promise",
+      "Потому что он может выполняться только в Route Handlers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Чтение search-параметров на клиенте при пререндеринге форсировало бы клиентский выход из пререндеринга для всей границы. Граница Suspense ограничивает этот выход компонентом, которому нужны значения.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "client-components"
+    ]
+  },
+  {
+    "id": 418,
+    "type": "theoretical",
+    "question": "Что контролируют фазы rewrite, такие как `beforeFiles`, `afterFiles` и `fallback`?",
+    "options": [
+      "Порядок загрузки stylesheet",
+      "Какие шрифты скачиваются",
+      "Когда rewrites проверяются относительно файловых страниц и динамических маршрутов",
+      "Как сжимаются изображения"
+    ],
+    "correctIndex": 2,
+    "explanation": "Rewrite фазы `beforeFiles` выполняются до страниц, `afterFiles` — после проверок файловой системы, но до динамических маршрутов, а `fallback` — последней. Фаза решает, выиграет ли настоящая страница или rewrite.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "routing"
+    ]
+  },
+  {
+    "id": 419,
+    "type": "theoretical",
+    "question": "Какое преимущество даёт Server Component то, что он является async-функцией?",
+    "options": [
+      "Может использовать хуки React для выборки",
+      "Выполняется в браузере с `await`",
+      "Автоматически становится Client Component",
+      "Может напрямую ожидать данные при серверном рендеринге"
+    ],
+    "correctIndex": 3,
+    "explanation": "Async Server Components могут ожидать выборки или вызовы базы данных инлайн и рендериться с разрешёнными данными. Для этой серверной работы клиентские эффекты выборки не нужны.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 420,
+    "type": "theoretical",
+    "question": "Что происходит с Client Component при начальном серверном ответе?",
+    "options": [
+      "Предварительно рендерится в HTML на сервере, затем гидратируется в браузере",
+      "Полностью пропускается до клика",
+      "Всегда выполняется только в веб-воркере",
+      "Преобразуется в Server Action"
+    ],
+    "correctIndex": 0,
+    "explanation": "Client Components участвуют в SSR, создавая начальный HTML на сервере, после чего React гидратирует их для интерактивности. Браузера ждёт именно интерактивность, а не рендеринг.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "server-components"
+    ]
+  },
+  {
+    "id": 421,
+    "type": "theoretical",
+    "question": "Что делает React `cache()` для функции, вызываемой многократно во время одного серверного рендера?",
+    "options": [
+      "Хранит её в localStorage",
+      "Мемоизирует результаты на запрос, поэтому одинаковые вызовы разделяют одно выполнение",
+      "Кэширует её навсегда в Data Cache",
+      "Перемещает её на клиент"
+    ],
+    "correctIndex": 1,
+    "explanation": "React `cache()` дедуплицирует вызовы с одинаковыми аргументами на время рендера одного запроса. Он не сохраняет ответы между запросами, как Data Cache.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "caching"
+    ]
+  },
+  {
+    "id": 422,
+    "type": "theoretical",
+    "question": "Что хранит Full Route Cache для статического маршрута?",
+    "options": [
+      "Только сырые таблицы базы данных",
+      "Только клиентские cookie",
+      "Отрендеренные RSC payload и HTML, чтобы маршрут можно было отдавать без повторного рендеринга",
+      "Исходные карты для каждого компонента"
+    ],
+    "correctIndex": 2,
+    "explanation": "Предварительно отрендеренные статические маршруты хранят свой отрендеренный вывод в Full Route Cache и на сервере/CDN. Именно передеплой или ревалидация заменяют этот сохранённый ответ.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 423,
+    "type": "theoretical",
+    "question": "Что происходит, когда `revalidatePath('/blog/[slug]', 'page')` вызывается с динамическим шаблоном?",
+    "options": [
+      "Удаляет папку блога",
+      "Перенаправляет каждый URL блога",
+      "Очищает историю браузера",
+      "Инвалидирует кэшированные страницы, соответствующие этому шаблону динамического маршрута"
+    ],
+    "correctIndex": 3,
+    "explanation": "Передача шаблона маршрута с типом ревалидирует сгенерированные страницы для этого шаблона, а не один буквальный URL. Буквальный путь нацеливался бы только на эту страницу.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 424,
+    "type": "theoretical",
+    "question": "Что из этого заставляет маршрут рендериться динамически вместо статического по умолчанию?",
+    "options": [
+      "Использование API времени запроса, таких как `headers()`, `cookies()` или некэшируемый `fetch`",
+      "Экспорт объекта `metadata`",
+      "Использование вложенного макета",
+      "Добавление файла `loading.tsx`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Зависящие от запроса API включают маршруту динамический рендеринг, поскольку их значения различаются для каждого посетителя. Сами по себе метаданные, макеты и файлы загрузки не форсируют рендеринг на каждый запрос.",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 425,
+    "type": "theoretical",
+    "question": "Как ISR можно запускать по запросу, а не только по времени?",
+    "options": [
+      "Перезапуском браузера",
+      "Вызовом `revalidatePath` или `revalidateTag` при изменении данных, чтобы следующий запрос регенерировал страницу",
+      "Удалением `node_modules`",
+      "Изменением favicon"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ревалидация по запросу очищает конкретные кэшированные записи из кода приложения. Затем следующий запрос регенерирует эти страницы, пока другие статические страницы остаются в кэше.",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 426,
+    "type": "theoretical",
+    "question": "Почему размещение границы Suspense близко к медленному компоненту улучшает потоковую передачу?",
+    "options": [
+      "Вместо этого загружает компонент на клиенте",
+      "Отключает кэширование для всей страницы",
+      "Только медленное поддерево ждёт за своим fallback, пока окружающее содержимое сразу передаётся потоком",
+      "Преобразует компонент в Route Handler"
+    ],
+    "correctIndex": 2,
+    "explanation": "Размещение границы контролирует радиус воздействия: граница вокруг медленного компонента позволяет всему вне её отрендериться и отправиться первым. Граница в корне страницы удерживала бы весь сегмент.",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "loading-ui"
+    ]
+  },
+  {
+    "id": 427,
+    "type": "theoretical",
+    "question": "Какой компромисс несёт выполнение маршрута на Edge Runtime?",
+    "options": [
+      "Маршруты становятся только статическим HTML",
+      "Каждый запрос платит полный старт сервера",
+      "Браузер должен установить Node.js",
+      "Низкая задержка рядом с пользователями ценой ограниченной поверхности веб-стандартных API"
+    ],
+    "correctIndex": 3,
+    "explanation": "Изоляты Edge стартуют близко к пользователю и быстро масштабируются, но в них отсутствует большая часть Node.js. Работа, нуждающаяся в файловой системе или нативных модулях, вместо этого принадлежит рантайму Node.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "performance"
+    ]
+  },
+  {
+    "id": 428,
+    "type": "theoretical",
+    "question": "Какие ответы Route Handlers по умолчанию допустимы для статического кэширования?",
+    "options": [
+      "`GET` без динамических функций или данных запроса, который можно предварительно отрендерить и кэшировать",
+      "`POST`, создающий записи",
+      "Обработчик, читающий cookie при каждом запросе",
+      "Обработчик, возвращающий заголовки `Set-Cookie`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Кэшируемые обработчики `GET` без динамических API могут трактоваться как статические маршруты. Мутирующие методы и зависящие от запроса чтения отказываются от этого, поскольку их ответы различаются.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "caching"
+    ]
+  },
+  {
+    "id": 429,
+    "type": "theoretical",
+    "question": "Чем API-маршрут Pages Router отличается по форме от Route Handler App Router?",
+    "options": [
+      "Оба используют именованные экспорты методов",
+      "API-маршруты Pages используют один обработчик по умолчанию `(req, res)`, ветвящийся по `req.method`",
+      "API-маршруты Pages рендерят JSX",
+      "Route Handlers используют `res.status().json()`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Файлы API Pages экспортируют один обработчик по умолчанию, получающий объекты запроса и ответа в стиле Node. Обработчики App Router вместо этого экспортируют функции по методам, возвращающие веб-ответы.",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "pages-router"
+    ]
+  },
+  {
+    "id": 430,
+    "type": "theoretical",
+    "question": "Какое условие требуется для значений, которые Server Action возвращает клиентскому вызывающему?",
+    "options": [
+      "Они должны быть элементами React",
+      "Они должны быть функциями",
+      "Они должны быть сериализуемы через границу сервер–клиент",
+      "Они должны сначала храниться в cookie"
+    ],
+    "correctIndex": 2,
+    "explanation": "Результаты Server Action путешествуют по HTTP к клиенту, поэтому через границу могут проходить только сериализуемые значения. Экземпляры классов, функции и другие несериализуемые объекты отклоняются.",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "client-components"
+    ]
+  },
+  {
+    "id": 431,
+    "type": "theoretical",
+    "question": "Что Proxy может сделать с запросом до его достижения маршрута?",
+    "options": [
+      "Запустить эффекты React в браузере",
+      "Скомпилировать TypeScript",
+      "Отрендерить корневой макет",
+      "Перенаправлять, переписывать или устанавливать заголовки запроса и ответа для нижестоящего кода"
+    ],
+    "correctIndex": 3,
+    "explanation": "Proxy перехватывает запрос достаточно рано, чтобы перенаправить, переписать на другой путь или переслать изменённые заголовки. Затем страницы и обработчики видят тот запрос, который Proxy решил пропустить.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "headers"
+    ]
+  },
+  {
+    "id": 432,
+    "type": "theoretical",
+    "question": "Почему неконтролируемые поля ввода с `defaultValue` рекомендуются в формах server-action в React/Next.js?",
+    "options": [
+      "Их начальное значение отправляется без прокладки клиентского состояния",
+      "Они отключают валидацию",
+      "Они рендерятся только на клиенте",
+      "Хранят значения в URL"
+    ],
+    "correctIndex": 0,
+    "explanation": "Неконтролируемые поля ввода позволяют браузеру владеть значениями полей и отправлять их как FormData, что хорошо соответствует формам Server Action. Сервер напрямую читает отправленные записи.",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 433,
+    "type": "theoretical",
+    "question": "Где в App Router можно читать `cookies().get(...)`?",
+    "options": [
+      "В Client Component через замену `document.cookie`",
+      "В Server Components, Server Functions и Route Handlers на сервере",
+      "Только внутри `next.config.js`",
+      "Только в CSS-файлах"
+    ],
+    "correctIndex": 1,
+    "explanation": "API cookies из `next/headers` — серверный API, поэтому чтение происходит при серверном рендеринге или обработке. Браузерный код использовал бы собственный доступ к cookie для cookie не `httpOnly`.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "server-components"
+    ]
+  },
+  {
+    "id": 434,
+    "type": "theoretical",
+    "question": "Почему объект, возвращаемый `headers()`, описывается как только для чтения?",
+    "options": [
+      "Он заморожен браузером",
+      "Он повторяет блок заголовков CSS",
+      "Входящие заголовки запроса можно осматривать, но нельзя изменять для ответа через этот API",
+      "Он истекает после одного рендера"
+    ],
+    "correctIndex": 2,
+    "explanation": "`headers()` открывает пришедший запрос, поэтому серверные компоненты могут читать значения, такие как host или `referer`. Изменение заголовков ответа принадлежит Proxy или ответу Route Handler.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "metadata"
+    ]
+  },
+  {
+    "id": 435,
+    "type": "theoretical",
+    "question": "Какое файловое соглашение генерирует изображение соцкарточки на `opengraph-image` для сегмента?",
+    "options": [
+      "Размещение `og.png` в `public` и ручная ссылка на него",
+      "Добавление его в `sitemap.xml`",
+      "Экспорт его из CSS",
+      "Размещение изображения, такого как `opengraph-image.jpg`, рядом со страницей сегмента"
+    ],
+    "correctIndex": 3,
+    "explanation": "Специальные файлы изображений рядом с маршрутом автоматически подхватываются как изображение Open Graph этого сегмента. Папка `public` отдаёт файлы, но не привязывает их к метаданным сегмента.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata",
+      "images"
+    ]
+  },
+  {
+    "id": 436,
+    "type": "theoretical",
+    "question": "Когда `placeholder=\"blur\"` на `next/image` нужен `blurDataURL`?",
+    "options": [
+      "Для удалённых изображений без локально сгенерированного placeholder",
+      "Для каждого статического импорта",
+      "Только когда установлен `priority`",
+      "Никогда; blur всегда автоматически скачивает миниатюру"
+    ],
+    "correctIndex": 0,
+    "explanation": "Placeholder с размытием нуждается в крошечном инлайн-значении. Статически импортированные локальные изображения предоставляют его автоматически, тогда как удалённые URL, переданные строками, требуют явного `blurDataURL`.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 437,
+    "type": "theoretical",
+    "question": "Как `adjustFontFallback` в `next/font` помогает производительности веба?",
+    "options": [
+      "Убирает необходимость в подмножествах",
+      "Подгоняет размер запасного шрифта, чтобы уменьшить сдвиг макета во время загрузки веб-шрифта",
+      "Встраивает шрифт в каждое изображение",
+      "Отключает опции `display`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Next.js вычисляет метрики fallback, чтобы текст занимал почти то же место до и после замены. Это уменьшает кумулятивный сдвиг макета, вызванный подменой шрифта.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 438,
+    "type": "theoretical",
+    "question": "Куда в App Router можно поместить скрипт `beforeInteractive`?",
+    "options": [
+      "Куда угодно в теле страницы",
+      "Только внутри Route Handler",
+      "Только в корневой макет, поскольку он должен находиться в начальной области `<head>` HTML",
+      "Только в CSS-файл"
+    ],
+    "correctIndex": 2,
+    "explanation": "Скрипты `beforeInteractive` внедряются в начальный HTML и ограничены корневым макетом в App Router. Размещение на уровне страницы было бы слишком поздним, чтобы гарантировать эту позицию.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "layouts"
+    ]
+  },
+  {
+    "id": 439,
+    "type": "theoretical",
+    "question": "Откуда можно импортировать глобальные стили в App Router?",
+    "options": [
+      "Только из `_app.tsx`",
+      "Только из `pages/index.tsx`",
+      "Только через теги `<link>`",
+      "Из любого макета, страницы или компонента под `app` с действием на эту часть дерева"
+    ],
+    "correctIndex": 3,
+    "explanation": "В отличие от Pages Router, App Router разрешает импорты глобального CSS в макетах, страницах и компонентах внутри `app`. Импорт в корневом макете — обычный способ сделать стили общесайтовыми.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css",
+      "app-router"
+    ]
+  },
+  {
+    "id": 440,
+    "type": "theoretical",
+    "question": "Почему `global-error.tsx` должен рендерить собственные `<html>` и `<body>`?",
+    "options": [
+      "Он заменяет корневой макет, когда сам корневой макет терпит неудачу, поэтому должен предоставить оболочку документа",
+      "Рендерится внутри iframe",
+      "Браузерам требуются два элемента body",
+      "Он заменяет `not-found.tsx`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Глобальная граница ошибок находится вне корневого макета, поэтому падающая оболочка недоступна. Поэтому fallback сам должен предоставить полную структуру документа.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "layouts"
+    ]
+  },
+  {
+    "id": 441,
+    "type": "theoretical",
+    "question": "Что сохраняет мгновенное состояние загрузки из `loading.tsx` при навигации?",
+    "options": [
+      "Спиннер полной перезагрузки страницы, покрывающий всё",
+      "Родительский макет и уже загруженный окружающий UI, пока сегмент ожидает",
+      "Точный скролл предыдущей страницы без обновления",
+      "Все серверные компоненты без повторного рендеринга"
+    ],
+    "correctIndex": 1,
+    "explanation": "Автоматическая граница Suspense находится внутри общего макета, поэтому навигация может сразу показать fallback, не размонтируя этот макет. Ждёт только ожидающий сегмент.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "navigating"
+    ]
+  },
+  {
+    "id": 442,
+    "type": "theoretical",
+    "question": "Какой `not-found.tsx` обрабатывает URL, не соответствующий ни одному маршруту App Router вообще?",
+    "options": [
+      "Страница ближайшего сегмента",
+      "`error.tsx` сегмента",
+      "Корневой `app/not-found.tsx`",
+      "Файл в `public`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Несоответствующие URL App Router рендерят корневой файл not-found со статусом 404. Файлы уровня сегмента сначала обрабатывают вызовы `notFound()` внутри собственных маршрутов.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "app-router"
+    ]
+  },
+  {
+    "id": 443,
+    "type": "theoretical",
+    "question": "В каком окружении обычно выполняются модульные/компонентные тесты с Jest или Vitest для компонентов Next.js?",
+    "options": [
+      "На настоящем production CDN",
+      "Только внутри `next dev`",
+      "Внутри Route Handlers",
+      "В симулированном DOM, таком как jsdom, без настоящей браузерной сети"
+    ],
+    "correctIndex": 3,
+    "explanation": "Компонентные тесты рендерятся в jsdom и симулируют события, делая их быстрыми и изолированными. Для сквозного браузерного поведения по-прежнему нужен браузерный раннер, такой как Playwright.",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "client-components"
+    ]
+  },
+  {
+    "id": 444,
+    "type": "theoretical",
+    "question": "Почему standalone-вывод подходит деплоям в Docker?",
+    "options": [
+      "Отслеживает только файлы, нужные production-серверу, уменьшая образ",
+      "Удаляет весь JavaScript",
+      "Превращает маршруты в статический HTML",
+      "Запускает сборку внутри браузера"
+    ],
+    "correctIndex": 0,
+    "explanation": "Next.js отслеживает нужные файлы в папку standalone, поэтому контейнер может скопировать этот минимальный рантайм. Это позволяет не поставлять исходники и dev-зависимости в образе.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "performance"
+    ]
+  },
+  {
+    "id": 445,
+    "type": "theoretical",
+    "question": "Как удержание тяжёлой библиотеки в Server Component уменьшает размер клиентского бандла?",
+    "options": [
+      "Предзагружает библиотеку на каждой странице",
+      "Её код остаётся в серверном бандле и никогда не отправляется в браузер",
+      "Сжимает библиотеку в CSS",
+      "Перемещает библиотеку в `public`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Импорты только для сервера выполняются и бандлятся на сервере, поэтому их байты не скачиваются клиентами. В браузер проходит только сериализованный результат.",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "server-components"
+    ]
+  },
+  {
+    "id": 446,
+    "type": "theoretical",
+    "question": "Какие встроенные оптимизации предоставляет Next.js без добавления отдельных плагинов оптимизации?",
+    "options": [
+      "Только маршрутизацию",
+      "Только сбросы CSS",
+      "Оптимизацию изображений, шрифтов и скриптов через `next/image`, `next/font` и `next/script`",
+      "Только тестовые раннеры"
+    ],
+    "correctIndex": 2,
+    "explanation": "Фреймворк поставляет оптимизации на уровне компонентов для изображений, шрифтов и скриптов в дополнение к маршрутизации и рендерингу. Они интегрируются с конвейером сборки, а не требуют обёрток.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "performance"
+    ]
+  },
+  {
+    "id": 447,
+    "type": "theoretical",
+    "question": "Какой сгенерированный каталог следует добавить в gitignore в проекте Next.js?",
+    "options": [
+      "`app`",
+      "`public`",
+      "`src`",
+      "`.next` — каталог вывода сборки"
+    ],
+    "correctIndex": 3,
+    "explanation": "`.next` содержит сгенерированный вывод сборки и кэша, который пересоздаётся командами `next build` и `next dev`. Его коммит конфликтовал бы между машинами и деплоями.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "deployment"
+    ]
+  },
+  {
+    "id": 448,
+    "type": "theoretical",
+    "question": "Может ли `page.tsx` в App Router быть async-функцией?",
+    "options": [
+      "Да; может ожидать серверные данные перед возвратом JSX",
+      "Нет; страницы должны быть классовыми компонентами",
+      "Нет; async-страницам нужна директива use client",
+      "Только Route Handlers могут быть async"
+    ],
+    "correctIndex": 0,
+    "explanation": "Страницы по умолчанию являются Server Components и могут быть async, ожидая выборки перед рендерингом. Добавление директивы use client переместило бы их на клиент и изменило бы это поведение.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "server-components"
+    ]
+  },
+  {
+    "id": 449,
+    "type": "theoretical",
+    "question": "Какие API Pages Router предоставляют выборку данных при сборке и во время запроса?",
+    "options": [
+      "`generateStaticParams` и `cacheLife`",
+      "`getStaticProps`/`getStaticPaths` для времени сборки и `getServerSideProps` на каждый запрос",
+      "Server Actions и `revalidateTag`",
+      "`use server` и `cookies()`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pages Router сочетает `getStaticProps` и `getStaticPaths` для пререндеринга с `getServerSideProps` для props на каждый запрос. App Router заменяет эту модель серверными компонентами и API кэша.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 450,
+    "type": "theoretical",
+    "question": "Что настраивает запись `headers()` в `next.config.js`?",
+    "options": [
+      "Заголовки запроса, читаемые в CSS",
+      "Вывод в консоль браузера",
+      "Пользовательские заголовки ответа, применяемые к соответствующим маршрутам",
+      "Порядок шрифтов в `<head>`"
+    ],
+    "correctIndex": 2,
+    "explanation": "`headers()` в конфиге возвращает правила source/key/value, которые Next.js применяет к соответствующим ответам. Это заголовки ответа, отличные от заголовков запроса, читаемых через `headers()`.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "configuration",
+      "headers"
+    ]
+  },
+  {
+    "id": 451,
+    "type": "practical",
+    "question": "Что меняет выполнение этой команды на машине разработчика?\\nTerminal: npx next telemetry disable",
+    "options": [
+      "Отключает React Strict Mode",
+      "Удаляет `node_modules`",
+      "Останавливает dev-сервер",
+      "Отказывает этой машине от сбора анонимной телеметрии Next.js"
+    ],
+    "correctIndex": 3,
+    "explanation": "Подкоманда telemetry управляет сбором анонимных данных использования Next.js для локальной установки. Она не влияет на код приложения, вывод сборки или запущенные серверы.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "configuration"
+    ]
+  },
+  {
+    "id": 452,
+    "type": "practical",
+    "question": "Запрос на `/favicon.ico` приходит, и этот файл существует. Как он отдаётся?\\nProject: src/app/favicon.ico",
+    "options": [
+      "Автоматически как иконка приложения по соглашению каталога `app`",
+      "Только если каждая страница ссылается на `/src/app/favicon.ico`",
+      "Из `public` по `/app/favicon.ico`",
+      "Отдаёт 404, поскольку иконки должны жить в `pages`"
+    ],
+    "correctIndex": 0,
+    "explanation": "Файлы метаданных App Router в `app` отдаются по своим обычным URL без ручных ссылок. Расположение `src/app` работает так же, когда проект использует каталог `src`.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "app-router"
+    ]
+  },
+  {
+    "id": 453,
+    "type": "practical",
+    "question": "Счётчик кликнули дважды на `/docs/guide`, затем пользователь переходит на `/docs/api`. Какое значение покажет общий макет?\napp/docs/layout.tsx\n\n```\n\"use client\"\nimport { useState } from \"react\";\nexport default function Layout({ children }) {\n  const [n, setN] = useState(0);\n  return <div onClick={() => setN(n + 1)}>{children}<span>{n}</span></div>;\n}\n```",
+    "options": [
+      "Сбрасывается до 0, поскольку макеты перемонтируются на каждого потомка",
+      "По-прежнему показывает 2, поскольку общий макет остаётся смонтированным при навигации между соседними сегментами",
+      "Вместо этого показывает старый заголовок страницы",
+      "Выбрасывает ошибку, поскольку состояние не может жить в макетах"
+    ],
+    "correctIndex": 1,
+    "explanation": "Навигация между потомками одного макета не перемонтирует этот макет, поэтому его клиентское состояние сохраняется. Это ключевое отличие от `template.tsx` в том же сегменте.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "layouts"
+    ]
+  },
+  {
+    "id": 454,
+    "type": "practical",
+    "question": "Когда этот заголовок Pages Router выбирается и рендерится?\npages/about.tsx\n\n```\nexport async function getStaticProps() {\n  return { props: { title: \"About us\" } };\n}\nexport default function About({ title }) { return <h1>{title}</h1>; }\n```",
+    "options": [
+      "В браузере после каждого клика",
+      "На сервере при каждом запросе навсегда",
+      "Один раз при сборке, затем отдаётся как предварительно отрендеренная страница с этим заголовком",
+      "Только внутри API-маршрута"
+    ],
+    "correctIndex": 2,
+    "explanation": "`getStaticProps` выполняется при сборке, и его props запекаются в предварительно отрендеренную страницу. Более поздние запросы отдают этот статический результат без повторного запуска функции.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 455,
+    "type": "practical",
+    "question": "Какой базовый путь использует production-сервер при старте с этой функцией конфига?\n\n```\nmodule.exports = async () => {\n  return { basePath: process.env.BASE_PATH || \"\" };\n};\n// environment: BASE_PATH=/portal\n```",
+    "options": [
+      "`/` поскольку async-конфиг игнорируется",
+      "URL браузера без изменений",
+      "`/docs`, жёстко заданный Next.js",
+      "`/portal`, разрешённый Node.js при загрузке конфига"
+    ],
+    "correctIndex": 3,
+    "explanation": "Async-функция конфига ожидается Node.js при старте, поэтому присутствующие тогда значения окружения формируют опции. Приложение затем отдаётся под `/portal`.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 456,
+    "type": "practical",
+    "question": "Что происходит, когда страница рендерит это удалённое изображение во время выполнения?\n\n```\nmodule.exports = { images: { remotePatterns: [{ protocol: \"https\", hostname: \"images.example.com\" }] } };\n<Image src=\"https://images.example.com/shoe.png\" alt=\"Shoe\" width={400} height={300} />\n```",
+    "options": [
+      "HTTPS-изображение разрешено совпадающим шаблоном",
+      "Next.js всегда блокирует удалённые изображения",
+      "Изображение вместо этого берётся из `public`",
+      "Оптимизируются только HTTP URL, поэтому HTTPS отклоняется"
+    ],
+    "correctIndex": 0,
+    "explanation": "Шаблон разрешает HTTPS-изображения с именно этого хоста, поэтому загрузчик по умолчанию оптимизирует запрос. Другой хост или протокол был бы отклонён.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "images"
+    ]
+  },
+  {
+    "id": 457,
+    "type": "practical",
+    "question": "Jest выполняется с `NODE_ENV=test`. Какое значение этот код прочитает первым?\n\n```\nasync function getApi() { return process.env.API_URL; }\n// .env.test.local: API_URL=https://test.example.com\n// .env.local: API_URL=https://dev.example.com\n```",
+    "options": [
+      "Dev-значение, поскольку `.env.local` всегда выигрывает",
+      "Тестовое значение из `.env.test.local`, загруженного для тестового окружения",
+      "Пустую строку, поскольку env-файлы существуют только при сборке",
+      "Значение из `public`"
+    ],
+    "correctIndex": 1,
+    "explanation": "Next.js загружает файлы, специфичные для текущего `NODE_ENV`, при этом в тесте приоритет имеет `.env.test.local`. Это удерживает тестовые конечные точки отдельно от значений разработки.",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables",
+      "testing"
+    ]
+  },
+  {
+    "id": 458,
+    "type": "practical",
+    "question": "При этой настройке что происходит с `next build` для ошибки типа ниже?\n\n```\n// next.config.js\nmodule.exports = { typescript: { ignoreBuildErrors: true } };\n// app/page.tsx: const n: number = \"three\";\n```",
+    "options": [
+      "Сборка всегда громко падает",
+      "TypeScript отключается во время выполнения",
+      "Сборка проходит несмотря на ошибку, скрывая несоответствие, пока оно не вызовет runtime-проблему",
+      "Строка автоматически преобразуется в NaN"
+    ],
+    "correctIndex": 2,
+    "explanation": "`ignoreBuildErrors` подавляет падения проверки типов при production-сборке. Ошибочный код всё ещё может быть сгенерирован, поэтому дефект проявляется позже, а не при сборке.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "configuration"
+    ]
+  },
+  {
+    "id": 459,
+    "type": "practical",
+    "question": "Какой URL рендерит эту страницу группы и динамического маршрута?\napp/(shop)/items/[id]/page.tsx\n\n```\nexport default async function Page({ params }) {\n  const { id } = await params;\n  return <p>Item {id}</p>;\n}\n```",
+    "options": [
+      "`/shop/items/42`",
+      "Буквально `/items/[id]`",
+      "Только `/`",
+      "`/items/42` с показом «Item 42»"
+    ],
+    "correctIndex": 3,
+    "explanation": "Группа `(shop)` исчезает из пути, оставляя `/items/[id]`. Посещение `/items/42` поэтому даёт странице `id=\"42\"`.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "route-groups"
+    ]
+  },
+  {
+    "id": 460,
+    "type": "practical",
+    "question": "Что заголовок показывает при запросе от вошедшего пользователя с именем «Mina»?\napp/layout.tsx\n\n```\nexport default async function Layout({ children }) {\n  const user = await getCurrentUser();\n  return <html><body><Header name={user.name} />{children}</body></html>;\n}\n```",
+    "options": [
+      "«Mina», выбранное на сервере в async-макете и переданное заголовку",
+      "Пустое имя, поскольку макеты не могут выбирать данные",
+      "Имя, введённое в клиентское поле ввода",
+      "Значение, прочитанное из `localStorage` при SSR"
+    ],
+    "correctIndex": 0,
+    "explanation": "Async корневой макет ожидает текущего пользователя на сервере и передаёт обычную строку вниз. Заголовок получает это значение, является ли он серверным или клиентским компонентом.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "server-components"
+    ]
+  },
+  {
+    "id": 461,
+    "type": "practical",
+    "question": "Какие страницы авторов генерирует этот файл?\napp/authors/[name]/page.tsx\n\n```\nexport async function generateStaticParams() {\n  return [{ name: \"ada\" }, { name: \"grace\" }];\n}\nexport default function Page() { return <p>Author</p>; }\n```",
+    "options": [
+      "Только `/authors`",
+      "`/authors/ada` и `/authors/grace`",
+      "Каждого автора, когда-либо созданного",
+      "Никаких страниц авторов, поскольку params идут только из ссылок"
+    ],
+    "correctIndex": 1,
+    "explanation": "Каждый возвращённый объект становится одним конкретным путём для динамического сегмента. Поэтому вывод сборки содержит страницы ada и grace.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 462,
+    "type": "practical",
+    "question": "Что рендерится для `/docs` при этом необязательном catch-all?\napp/docs/[[...slug]]/page.tsx\n\n```\nexport default async function Page({ params }) {\n  const { slug } = await params;\n  return <p>{slug ? slug.join(\"/\") : \"Docs home\"}</p>;\n}\n```",
+    "options": [
+      "404, поскольку slug пуст",
+      "Буквальный текст `[[...slug]]`",
+      "«Docs home», поскольку `slug` неопределён для родительского пути",
+      "«undefined» как значение slug"
+    ],
+    "correctIndex": 2,
+    "explanation": "Необязательный catch-all соответствует родительскому маршруту `/docs` без захваченных сегментов. Поэтому тернарный оператор берёт запасную ветвь и рендерит «Docs home».",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 463,
+    "type": "practical",
+    "question": "Какая оболочка оборачивает каждую страницу?\\napp/(public)/layout.tsx renders a marketing header\\napp/(app)/layout.tsx renders an app sidebar\\napp/(public)/pricing/page.tsx\\napp/(app)/settings/page.tsx",
+    "options": [
+      "Обе страницы получают обе оболочки",
+      "Ни одна страница не получает макет",
+      "Сайдбар оборачивает `/pricing`",
+      "`/pricing` получает маркетинговый заголовок, а `/settings` — сайдбар приложения"
+    ],
+    "correctIndex": 3,
+    "explanation": "Каждая страница наследует макет собственной группы маршрутов, а имя группы остаётся вне URL. Поэтому два дерева URL могут иметь разные корневые оболочки.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "layouts"
+    ]
+  },
+  {
+    "id": 464,
+    "type": "practical",
+    "question": "Пользователь жёстко загружает `/feed/photo/5` в новой вкладке. Что появляется в слоте `@modal`?\n\n```\n// app/@modal/default.tsx returns null\n// app/@modal/(.)photo/[id]/page.tsx renders a dialog\n// app/feed/photo/[id]/page.tsx renders the full photo page\n```",
+    "options": [
+      "Ничего из модального слота (`default.tsx` возвращает null); рендерится полная страница фото",
+      "Перехватывающий диалог, поскольку жёсткие загрузки тоже перехватываются",
+      "И диалог, и полная страница дважды",
+      "404 для всего макета, поскольку страница слота не соответствует"
+    ],
+    "correctIndex": 0,
+    "explanation": "При жёсткой загрузке перехватывать нечего — клиентской навигации нет, поэтому каноническая страница соответствует в `children`, а не соответствующий слот откатывается к `default.tsx`. Возврат null оставляет этот слот пустым.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 465,
+    "type": "practical",
+    "question": "На какой канонический URL указывает эта перехватывающая папка изнутри `app/feed`?\\napp/feed/(..)photo/[id]/page.tsx",
+    "options": [
+      "`/feed/photo/[id]` на том же уровне",
+      "`/photo/[id]`, на уровень выше `feed`",
+      "Каждый URL фото в приложении",
+      "Только `public/photo/[id]`"
+    ],
+    "correctIndex": 1,
+    "explanation": "`(..)` поднимается ровно на один сегмент от папки, содержащей его. Определённый в `feed`, он перехватывает соседний маршрут `/photo/…` вместо вложенного элемента ленты.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes",
+      "routing"
+    ]
+  },
+  {
+    "id": 466,
+    "type": "practical",
+    "question": "На какое поведение предзагрузки в production выбирает эта ссылка?\n\n```\nimport Link from \"next/link\";\nexport default function Nav() {\n  return <Link href=\"/billing\" prefetch={false}>Billing</Link>;\n}\n```",
+    "options": [
+      "Всегда предзагружает сразу при монтировании",
+      "Никогда не может быть предзагружена, даже после взаимодействия",
+      "Пропускает предзагрузку при входе во вьюпорт, хотя наведение в production всё ещё может запустить предзагрузку",
+      "Превращает ссылку в обычную GET-форму"
+    ],
+    "correctIndex": 2,
+    "explanation": "`prefetch={false}` отключает автоматическую предзагрузку при входе во вьюпорт. Наведение на ссылку в production всё ещё может запустить предзагрузку, поэтому флаг — это ограничение, а не абсолютный запрет.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "navigating"
+    ]
+  },
+  {
+    "id": 467,
+    "type": "practical",
+    "question": "Что сообщает `next build` об этом статически предварительно отрендеренном компоненте страницы?\napp/search/page.tsx\n\n```\n\"use client\"\nimport { useSearchParams } from \"next/navigation\";\nexport default function Search() {\n  return <p>{useSearchParams().get(\"q\")}</p>;\n}\n// No Suspense boundary wraps Search\n```",
+    "options": [
+      "Ничего; search-параметры всегда статичны",
+      "Автоматически перенаправляет на `/search`",
+      "Преобразует страницу в API-маршрут",
+      "Предупреждение о CSR-выходе: `useSearchParams` нужен граница Suspense при пререндеринге"
+    ],
+    "correctIndex": 3,
+    "explanation": "Без границы чтение search-параметров при статической генерации выводит страницу из пререндеринга. Обёртка читателя в Suspense ограничивает этот выход компонентом, которому нужен query.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 468,
+    "type": "practical",
+    "question": "Существует настоящий `app/promo/page.tsx`. При этой конфигурации что происходит с `GET /promo`?\nnext.config.js\n\n```\nmodule.exports = {\n  async redirects() {\n    return [{ source: \"/promo\", destination: \"/sale\", permanent: false }];\n  }\n};\n```",
+    "options": [
+      "Временный редирект на `/sale` происходит до рассмотрения файловой страницы",
+      "Страница promo рендерится, поскольку файловые маршруты выигрывают",
+      "Оба ответа объединяются",
+      "Next.js удаляет файл страницы"
+    ],
+    "correctIndex": 0,
+    "explanation": "Редиректы из конфига оцениваются до файловых маршрутов. Поэтому временный редирект перехватывает `/promo`, даже если там существует страница.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "configuration"
+    ]
+  },
+  {
+    "id": 469,
+    "type": "practical",
+    "question": "Откуда берутся продукты в этом клиентском списке?\napp/page.tsx\n\n```\nexport default async function Page() {\n  const products = await db.products();\n  return <PriceList products={products} />;\n}\napp/price-list.tsx\n\"use client\"\nexport default function PriceList({ products }) {\n  return <ul>{products.map((p) => <li key={p.id}>{p.name}</li>)}</ul>;\n}\n```",
+    "options": [
+      "Из клиентской выборки в `useEffect`",
+      "Выбираются на сервере и передаются сериализуемыми props клиентскому списку",
+      "Читаются соскребанием HTML страницы",
+      "Хранятся в cookie драйвером базы данных"
+    ],
+    "correctIndex": 1,
+    "explanation": "Страница Server Component ожидает базу данных и отправляет обычные данные продуктов через границу. Клиентский компонент только рендерит эти данные и гидратирует свою интерактивность.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 470,
+    "type": "practical",
+    "question": "Какая сторона рендерит `<Chart />` в этой композиции?\napp/page.tsx\n\n```\nexport default function Page() {\n  return <Shell><Chart /></Shell>;\n}\napp/chart.tsx\nexport default async function Chart() {\n  const rows = await db.rows();\n  return <p>{rows.length}</p>;\n}\napp/shell.tsx\n\"use client\"\nexport default function Shell({ children }) { return <section>{children}</section>; }\n```",
+    "options": [
+      "Полностью в браузере, поскольку Shell — клиентский компонент",
+      "Исчезает, поскольку потомки не могут пересекать границы",
+      "На сервере; Shell получает его уже отрендеренным как `children`",
+      "Только после выборки в `useEffect`"
+    ],
+    "correctIndex": 2,
+    "explanation": "React рендерит серверных потомков перед передачей их в клиентскую обёртку, поэтому async-диаграмма остаётся на сервере. Клиентская оболочка получает интерактивность вокруг серверно отрендеренного содержимого.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "server-components"
+    ]
+  },
+  {
+    "id": 471,
+    "type": "practical",
+    "question": "Сколько раз запрос пользователя в основе выполняется в этом запросе?\n\n```\nimport { cache } from \"react\";\nconst getUser = cache(async () => db.user());\nexport default async function Page() {\n  const a = await getUser();\n  const b = await getUser();\n  return <p>{a.name}{b.name}</p>;\n}\n```",
+    "options": [
+      "Дважды, по одному разу на вызов",
+      "Один раз в час",
+      "Никогда, поскольку cache мемоизирует навсегда",
+      "Один раз для этого рендера, поскольку React `cache()` дедуплицирует одинаковые вызовы на запрос"
+    ],
+    "correctIndex": 3,
+    "explanation": "React `cache()` мемоизирует обёрнутую функцию для текущего серверного запроса, поэтому второй одинаковый вызов повторно использует первый результат. Новый запрос начинает свежую область мемоизации.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "caching"
+    ]
+  },
+  {
+    "id": 472,
+    "type": "practical",
+    "question": "Почему эта страница рендерится на каждый запрос в production?\n\n```\nimport { headers } from \"next/headers\";\nexport default async function Page() {\n  const ua = (await headers()).get(\"user-agent\");\n  const res = await fetch(\"https://api.example.com/feed\", { cache: \"no-store\" });\n  return <p>{ua}</p>;\n}\n```",
+    "options": [
+      "И динамическое чтение `headers()`, и выборка `no-store` исключают её из статического кэширования",
+      "Макеты всегда форсируют динамический рендеринг",
+      "Выборка на странице всегда ошибка",
+      "Статические маршруты не могут читать user-agent"
+    ],
+    "correctIndex": 0,
+    "explanation": "Заголовки запроса различаются для каждого посетителя, и некэшируемая выборка должна выполняться свежей, поэтому маршрут нельзя предварительно отрендерить один раз для всех. Next.js рендерит его динамически.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "headers"
+    ]
+  },
+  {
+    "id": 473,
+    "type": "practical",
+    "question": "После того как администратор редактирует продукт 42, выполняется это действие. Какие страницы обновятся следующими?\n\n```\n\"use server\"\nimport { revalidatePath } from \"next/cache\";\nexport async function updateProduct() {\n  await db.update(42);\n  revalidatePath(\"/products/[id]\", \"page\");\n}\n```",
+    "options": [
+      "Только вкладка браузера администратора",
+      "Кэшированные страницы, соответствующие шаблону `/products/[id]`, инвалидируются для регенерации",
+      "Весь деплой пересобирается",
+      "Обновляются только статические изображения"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ревалидация динамического шаблона с типом `page` нацелена на каждую сгенерированную страницу этого маршрута. Следующее посещение затронутого продукта регенерирует его с новыми данными.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 474,
+    "type": "practical",
+    "question": "Что `next build` делает с этим маршрутом?\napp/status/page.tsx\n\n```\nexport const dynamic = \"force-static\";\nexport default async function Page() {\n  const res = await fetch(\"https://api.example.com/status\", { cache: \"force-cache\" });\n  return <p>ok</p>;\n}\n```",
+    "options": [
+      "Рендерит его при каждом запросе навсегда",
+      "Падает, поскольку fetch запрещён на статических страницах",
+      "Предварительно рендерит его при сборке и отдаёт статический результат",
+      "Перемещает его на Edge Runtime"
+    ],
+    "correctIndex": 2,
+    "explanation": "`force-static` включает маршруту статическое пререндеринг, а выборка с принудительным кэшем разрешается при сборке. Затем запросы отдают сохранённый вывод.",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "caching"
+    ]
+  },
+  {
+    "id": 475,
+    "type": "practical",
+    "question": "Куратор публикует исправление и вызывает вебхук ниже. Когда `/news` его покажет?\napp/api/revalidate/route.ts\n\n```\nexport async function POST() {\n  revalidateTag(\"news\");\n  return Response.json({ ok: true });\n}\n// /news fetches with next: { tags: [\"news\"] }\n```",
+    "options": [
+      "Сразу для уже загруженных посетителей, без запроса",
+      "Только после полного передеплоя",
+      "Никогда; тегам нужно изменение макета",
+      "При следующем запросе после очистки тега, когда `/news` регенерирует"
+    ],
+    "correctIndex": 3,
+    "explanation": "Очистка тега `news` инвалидирует кэшированную выборку, поэтому следующий запрос `/news` повторно выбирает данные и регенерирует страницу. Уже открытые вкладки сохраняют загруженное.",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 476,
+    "type": "practical",
+    "question": "Что приходит в первом потоковом чанке для этой страницы?\n\n```\nimport { Suspense } from \"react\";\nexport default function Page() {\n  return <main><h1>Account</h1><Suspense fallback={<p>Loading profile…</p>}><Profile /></Suspense><Suspense fallback={<p>Loading orders…</p>}><Orders /></Suspense></main>;\n}\n```",
+    "options": [
+      "Заголовок плюс оба fallback, при этом каждый раздел передаётся потоком по мере разрешения",
+      "Ничего, пока не завершатся и Profile, и Orders",
+      "Только Orders, поскольку он последний",
+      "Клиентская ошибка, поскольку Suspense нужна только одна граница на страницу"
+    ],
+    "correctIndex": 0,
+    "explanation": "Каждая граница Suspense передаётся потоком независимо, поэтому оболочка и fallback отправляются первыми. Более быстрые разделы заменяют свои fallback, не дожидаясь медленных соседей.",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "loading-ui"
+    ]
+  },
+  {
+    "id": 477,
+    "type": "practical",
+    "question": "Где рендерится эта страница?\napp/api/geo/route.ts\n\n```\nexport const runtime = \"edge\";\nexport async function GET(request) {\n  return Response.json({ url: request.nextUrl.pathname });\n}\n```",
+    "options": [
+      "В браузере как Client Component",
+      "На Edge Runtime с веб-стандартными API запросов",
+      "Только при сборке, никогда на запрос",
+      "Внутри `public` как статический файл"
+    ],
+    "correctIndex": 1,
+    "explanation": "Конфиг сегмента `runtime = \"edge\"` помещает этот обработчик в Edge Runtime. Он обрабатывает запрос рядом с пользователем с API `Request`/`Response`.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 478,
+    "type": "practical",
+    "question": "При отсутствии динамических API в этом обработчике как трактуется его ответ `GET`?\napp/api/version/route.ts\n\n```\nexport async function GET() {\n  return Response.json({ version: 3 });\n}\n```",
+    "options": [
+      "Только как клиентская навигация",
+      "Как отклонённый метод, поскольку GET нужна страница",
+      "Его можно предварительно отрендерить и кэшировать как статический ответ `GET`",
+      "Как результат Server Action"
+    ],
+    "correctIndex": 2,
+    "explanation": "Обработчик `GET` без зависящих от запроса вызовов можно статически сгенерировать и кэшировать. Добавление cookies, заголовков или данных `no-store` сделало бы его динамическим.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "caching"
+    ]
+  },
+  {
+    "id": 479,
+    "type": "practical",
+    "question": "Что получает запрос `PUT /api/ping`?\npages/api/ping.ts\n\n```\nexport default function handler(req, res) {\n  if (req.method !== \"GET\") {\n    res.status(405).json({ error: \"Method not allowed\" });\n    return;\n  }\n  res.status(200).json({ ok: true });\n}\n```",
+    "options": [
+      "HTTP 200 с `{ \"ok\": true }`",
+      "Отрендеренную React-страницу",
+      "Редирект на `/`",
+      "HTTP 405 с `{ \"error\": \"Method not allowed\" }`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Один обработчик Pages API ветвится по `req.method`, поэтому не-GET запросы в этом коде идут по пути 405. Обработчики App Router вместо этого опирались бы на экспорты методов и обработку 405 фреймворком.",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "pages-router"
+    ]
+  },
+  {
+    "id": 480,
+    "type": "practical",
+    "question": "Пользователь отправляет пустой заголовок. Что показывает форма?\n\n```\n\"use client\"\nimport { useActionState } from \"react\";\nimport { createPost } from \"./actions\";\nexport function Form() {\n  const [state, action] = useActionState(createPost, { message: \"\" });\n  return <form action={action}><p>{state.message}</p><input name=\"title\" /></form>;\n}\n// createPost returns { message: \"Title is required\" } for empty input\n```",
+    "options": [
+      "«Title is required» из состояния действия, возвращённого клиенту",
+      "Жёсткую перезагрузку с полем ввода в качестве URL",
+      "Сырой объект FormData, отрендеренный текстом",
+      "Ничего, поскольку действия не могут возвращать ошибки"
+    ],
+    "correctIndex": 0,
+    "explanation": "`useActionState` хранит сериализуемое значение, возвращённое серверной функцией, и перерендеривается с ним. Ветвь пустого заголовка поэтому показывает своё сообщение рядом с полем.",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "forms"
+    ]
+  },
+  {
+    "id": 481,
+    "type": "practical",
+    "question": "Какие запросы проходят через этот Proxy?\n\n```\nexport const config = {\n  matcher: [\"/account/:path*\", \"/checkout/:path*\"]\n};\nexport function proxy() { return; }\n```",
+    "options": [
+      "Только `/`",
+      "Запросы под `/account/...` и `/checkout/...`, но не `/about`",
+      "Каждый запрос, включая статические файлы",
+      "Никакие запросы, поскольку массивы недопустимы"
+    ],
+    "correctIndex": 1,
+    "explanation": "Каждый шаблон matcher ограничивает выполнение Proxy путями, которые он описывает. Здесь соответствуют поддеревья `/account` и `/checkout`, а несвязанные маршруты полностью пропускают Proxy.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 482,
+    "type": "practical",
+    "question": "Что получает `deletePost` при клике по кнопке Delete?\n\n```\nasync function deletePost(id, formData) {\n  \"use server\";\n  await db.remove(id);\n}\nexport default function Row({ id }) {\n  const action = deletePost.bind(null, id);\n  return <form action={action}><button>Delete</button></form>;\n}\n```",
+    "options": [
+      "Только элемент нажатой кнопки",
+      "Весь объект props страницы",
+      "Сначала привязанный `id`, затем отправленный `FormData`",
+      "Объект `Request` первым аргументом"
+    ],
+    "correctIndex": 2,
+    "explanation": "`bind` подставляет id строки в начало аргументов действия, а отправка формы предоставляет после него FormData. Поэтому серверная функция получает `(id, formData)` в этом порядке.",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 483,
+    "type": "practical",
+    "question": "Что происходит с cookie `draft` после выполнения этого действия?\n\n```\n\"use server\"\nimport { cookies } from \"next/headers\";\nexport async function discardDraft() {\n  (await cookies()).delete(\"draft\");\n}\n```",
+    "options": [
+      "Скрывается только в этой вкладке",
+      "Перемещается в `localStorage`",
+      "Переименовывается в `session`",
+      "Ответ истекает её, поэтому браузер больше её не отправляет"
+    ],
+    "correctIndex": 3,
+    "explanation": "Удаление через серверный API cookies отправляет в ответе истёкшую cookie. Браузер удаляет эту запись вместо её отправки в следующих запросах.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 484,
+    "type": "practical",
+    "question": "Какой хост сообщает этот обработчик за прокси, переславшим `x-forwarded-host: shop.example.com`?\n\n```\nimport { headers } from \"next/headers\";\nexport async function GET() {\n  const h = await headers();\n  return Response.json({ host: h.get(\"x-forwarded-host\") });\n}\n```",
+    "options": [
+      "`shop.example.com` из пересланного заголовка запроса",
+      "Всегда `localhost:3000`",
+      "`null`, поскольку заголовки host вырезаются",
+      "Значение CSS-свойства `host`"
+    ],
+    "correctIndex": 0,
+    "explanation": "`headers()` открывает пересланные заголовки запроса в том виде, как они получены. Чтение `x-forwarded-host` поэтому сообщает публичный хост, предоставленный доверенным прокси.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 485,
+    "type": "practical",
+    "question": "Какой заголовок Open Graph выдаёт `/gear` с этими метаданными макета?\n\n```\nexport const metadata = {\n  title: { default: \"Trail Shop\", template: \"%s · Trail Shop\" },\n  openGraph: { title: \"Gear guide\" }\n};\n// app/gear/page.tsx exports no metadata of its own\n```",
+    "options": [
+      "Сырой текст шаблона `%s`",
+      "`Gear guide`, унаследованный из openGraph.title макета",
+      "Пустой заголовок, поскольку страница его не определяет",
+      "`Trail Shop` как HTML-страницу"
+    ],
+    "correctIndex": 1,
+    "explanation": "Метаданные наследуются вниз по дереву сегмент за сегментом, поэтому `openGraph.title` макета применяется, пока потомок его не переопределит. Эта страница метаданных не определяет, поэтому выдаётся унаследованное значение.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata",
+      "layouts"
+    ]
+  },
+  {
+    "id": 486,
+    "type": "practical",
+    "question": "Какая загрузка изображения разрешена этой конфигурацией?\n\n```\nmodule.exports = {\n  images: { remotePatterns: [{ protocol: \"https\", hostname: \"cdn.shop.com\", pathname: \"/products/**\" }] }\n};\n// Candidates: https://cdn.shop.com/products/shoe.png and https://evil.example.com/products/shoe.png\n```",
+    "options": [
+      "Любой хост, поскольку pathname достаточно",
+      "Только `evil.example.com`, поскольку он сортируется первым",
+      "Изображение `cdn.shop.com/products/...`; другой хост не соответствует шаблону",
+      "Ни то, ни другое, поскольку удалённым шаблонам нужен `fill`"
+    ],
+    "correctIndex": 2,
+    "explanation": "Все поля шаблона должны соответствовать вместе: протокол, хост и pathname. Путь продукта CDN магазина соответствует, а несвязанный хост отклоняется оптимизатором изображений.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "next-config"
+    ]
+  },
+  {
+    "id": 487,
+    "type": "practical",
+    "question": "Польский текст использует символы вне базового латинского подмножества. Что происходит с этим шрифтом?\n\n```\nimport { Inter } from \"next/font/google\";\nconst inter = Inter({ subsets: [\"latin\"] });\nexport default function Layout({ children }) {\n  return <main className={inter.className}>{children}</main>;\n}\n```",
+    "options": [
+      "Next.js скачивает Inter с Google во время выполнения на каждый запрос",
+      "Сборка вычёркивает середину слов",
+      "Автоматически добавляет каждый глиф офлайн",
+      "Бандлятся только глифы латинского подмножества; символам, нуждающимся в другом подмножестве, нужно это подмножество добавить"
+    ],
+    "correctIndex": 3,
+    "explanation": "`subsets: [\"latin\"]` ограничивает самостоятельно размещённые файлы шрифта этим набором символов. Тексту, нуждающемуся в глифах Latin Extended, требуется добавить соответствующее подмножество в опции шрифта.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "css"
+    ]
+  },
+  {
+    "id": 488,
+    "type": "practical",
+    "question": "Куда в документе попадает этот скрипт, когда корневой макет его рендерит?\n\n```\n// app/layout.tsx\nimport Script from \"next/script\";\nexport default function Layout({ children }) {\n  return <html><head><Script id=\"theme-init\" strategy=\"beforeInteractive\" src=\"/theme.js\" /></head><body>{children}</body></html>;\n}\n```",
+    "options": [
+      "Внедряется в начальный HTML до интерактивной гидратации из корневого макета",
+      "Добавляется в конец `<body>` только после window load",
+      "Выполняется Edge Runtime",
+      "Хранится в CSS-бандле"
+    ],
+    "correctIndex": 0,
+    "explanation": "Скрипты `beforeInteractive` в корневом макете включаются в начальный HTML, чтобы выполняться до кода гидратации Next.js. Такое размещение подходит крошечной инициализации темы, которая должна предшествовать отрисовке.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "layouts"
+    ]
+  },
+  {
+    "id": 489,
+    "type": "practical",
+    "question": "Класс `.missing` никогда не был определён в модуле. С чем это рендерится?\n\n```\nimport styles from \"./card.module.css\";\nexport default function Card() {\n  return <section className={styles.missing}>Card</section>;\n}\n```",
+    "options": [
+      "Глобальный класс `missing` из браузера",
+      "`className` со значением `undefined`, поэтому раздел не получает scoped-стиля от этого поиска",
+      "Буквальная строка `styles.missing` в DOM",
+      "Ошибка сборки только при разработке"
+    ],
+    "correctIndex": 1,
+    "explanation": "CSS Modules экспортируют отображение определённых имён классов на сгенерированные. Доступ к неопределённому ключу даёт `undefined`, оставляя элемент без этого scoped-класса.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 490,
+    "type": "practical",
+    "question": "Корневой макет выбрасывает ошибку при рендеринге. Какой fallback всё ещё можно показать?\n\n```\n// app/global-error.tsx\n\"use client\"\nexport default function GlobalError() {\n  return <html><body><p>Something broke</p></body></html>;\n}\n```",
+    "options": [
+      "`error.tsx` сегмента, поскольку он оборачивает корневой макет",
+      "Ничего; упавшая оболочка всегда пуста",
+      "Пользовательский `not-found.tsx` со статусом 500",
+      "Документ `global-error.tsx`, поскольку он предоставляет собственные html и body вне корневого макета"
+    ],
+    "correctIndex": 3,
+    "explanation": "Границы сегментов находятся внутри корневого макета, поэтому они не могут восстановиться, если сам этот макет падает. Глобальная граница заменяет весь документ и должна отрендерить оболочку.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "layouts"
+    ]
+  },
+  {
+    "id": 491,
+    "type": "practical",
+    "question": "По этой ссылке переходят с `/home`, пока `/orders` медленный. Что показывается сразу по пути?\n\n```\n// app/orders/loading.tsx renders <p>Loading orders…</p>\nimport Link from \"next/link\";\n<Link href=\"/orders\">Orders</Link>\n```",
+    "options": [
+      "Главная страница заморожена до завершения заказов",
+      "Пустая вкладка браузера",
+      "404, пока грузятся данные",
+      "Fallback `loading.tsx` заказов в сегменте при сохранении общего макета смонтированным"
+    ],
+    "correctIndex": 3,
+    "explanation": "Навигация фиксируется на новом сегменте и передаёт его загрузочный UI потоком, пока разрешаются данные страницы. Окружающий макет остаётся доступным вместо замораживания предыдущего экрана.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "navigating"
+    ]
+  },
+  {
+    "id": 492,
+    "type": "practical",
+    "question": "Что рендерится для `/teams/missing`?\n\n```\n// app/teams/[slug]/page.tsx\nimport { notFound } from \"next/navigation\";\nexport default function Page() { notFound(); }\n// app/teams/[slug]/not-found.tsx renders <p>Team not found</p>\n// app/not-found.tsx renders <p>App not found</p>\n```",
+    "options": [
+      "«Team not found» из ближайшего not-found файла сегмента",
+      "«App not found», поскольку корневые файлы всегда выигрывают",
+      "Редирект на `/teams`",
+      "Пустой заголовок 200"
+    ],
+    "correctIndex": 0,
+    "explanation": "`notFound()` рендерит ближайший `not-found.tsx` в иерархии сегментов. Файл сегмента teams ближе, чем fallback уровня приложения, поэтому выигрывает он.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 493,
+    "type": "practical",
+    "question": "Что проверяет этот компонентный тест?\n\n```\nimport { render, screen, fireEvent } from \"@testing-library/react\";\ntest(\"counter increments\", () => {\n  render(<Counter />);\n  fireEvent.click(screen.getByRole(\"button\"));\n  expect(screen.getByText(\"1\")).toBeInTheDocument();\n});\n```",
+    "options": [
+      "Что для счётчика требуется production-сервер",
+      "Что клик по кнопке обновляет отрендеренный счётчик до 1 в симулированном DOM",
+      "Что роутер Next.js предзагружает страницу",
+      "Что шрифты скачиваются с Google"
+    ],
+    "correctIndex": 1,
+    "explanation": "Testing Library рендерит компонент в jsdom, запускает настоящее событие клика и утверждает итоговый DOM. Production-сервер и браузерная навигация не участвуют.",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "client-components"
+    ]
+  },
+  {
+    "id": 494,
+    "type": "practical",
+    "question": "Команда деплоит эту сборку на чисто статический хост. Какого ожидания им следует придерживаться?\n\n```\n// next.config.js\nmodule.exports = { output: \"export\" };\n// next build writes the out/ folder\n```",
+    "options": [
+      "Server Actions и Route Handlers продолжают работать на хосте",
+      "Хост автоматически запускает `next start`",
+      "Им нужно убрать серверные возможности, такие как API Route Handlers, из экспортированного вывода",
+      "Изображения оптимизируются загрузчиком по умолчанию без сервера"
+    ],
+    "correctIndex": 2,
+    "explanation": "Статический экспорт содержит HTML и ассеты без сервера Next.js для выполнения обработчиков или действий. Поэтому серверные возможности не могут быть частью этого деплоя.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 495,
+    "type": "practical",
+    "question": "Запуск сборки с `ANALYZE=true` против этого конфига даёт что?\n\n```\nconst withBundleAnalyzer = require(\"@next/bundle-analyzer\")({ enabled: process.env.ANALYZE === \"true\" });\nmodule.exports = withBundleAnalyzer({});\n```",
+    "options": [
+      "Балл производительности lighthouse",
+      "План миграции базы данных",
+      "Статический экспорт в `out/`",
+      "Визуализации клиентского/серверного бандла для инспекции того, что поставляется"
+    ],
+    "correctIndex": 3,
+    "explanation": "Включение плагина анализатора бандла выдаёт при сборке интерактивные отчёты о составе бандла. Эти отчёты помогают находить тяжёлые клиентские зависимости, которые нужно переместить или удалить.",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "next-config"
+    ]
+  },
+  {
+    "id": 496,
+    "type": "practical",
+    "question": "Оба роутера определяют `/about`. Какой обслуживает запрос?\n\n```\n// app/about/page.tsx renders “App about”\n// pages/about.tsx renders “Pages about”\n```",
+    "options": [
+      "Страница App Router, поскольку маршруты `app` имеют приоритет при пересечении",
+      "Страница Pages Router, поскольку `pages` старше",
+      "Случайный роутер на каждый запрос",
+      "Ни один; пересекающиеся маршруты удаляются"
+    ],
+    "correctIndex": 0,
+    "explanation": "Проект может содержать оба роутера во время миграции, и разрешение маршрутов сначала проверяет App Router. Поэтому для `/about` выигрывает `app/about/page.tsx`.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "next-intro",
+      "app-router"
+    ]
+  },
+  {
+    "id": 497,
+    "type": "practical",
+    "question": "Как ссылаются на `logo.png`, если он находится в `public`?\n\n```\n<File tree: public/logo.png>\n// Candidate code:\n<img src=\"/logo.png\" alt=\"Logo\" />\n```",
+    "options": [
+      "Его нужно импортировать, чтобы получить захешированный URL",
+      "Он отдаётся по `/logo.png` и ссылается корневым пути, а не импортом",
+      "Отдаётся только по `/public/logo.png`",
+      "Автоматически встраивается в CSS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Файлы из `public` копируются как есть и отдаются от корня сайта. Ссылка `/logo.png` работает напрямую; импорты предназначены для ассетов, обрабатываемых сборщиком.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "images"
+    ]
+  },
+  {
+    "id": 498,
+    "type": "practical",
+    "question": "Программная навигация с `/feed` на `/photo/7` с этим файлом показывает что?\\napp/@modal/(..)photo/[id]/page.tsx renders <dialog>Photo 7</dialog>\\napp/@modal/default.tsx returns null",
+    "options": [
+      "404, поскольку каноническая страница вне feed",
+      "Полную страницу фото без диалога при каждой навигации",
+      "Диалог в модальном слоте поверх ленты",
+      "Страница ленты, продублированная дважды"
+    ],
+    "correctIndex": 2,
+    "explanation": "Сегмент `(..)` перехватывает соседний маршрут фото при программной навигации из контекста ленты. Его рендеринг в модальный слот накладывает диалог, пока лента остаётся позади него.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "app-router",
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 499,
+    "type": "practical",
+    "question": "Странице Pages Router нужно внедрить аналитический скрипт в серверный `<head>`. Какой файл может это сделать?\\npages/_document.tsx extends the server document\\npages/_app.tsx wraps page components in React",
+    "options": [
+      "`pages/_app.tsx`, поскольку он оборачивает каждую страницу",
+      "Любой клиентский компонент через `useEffect` до отрисовки",
+      "Импорт CSS-модуля",
+      "`pages/_document.tsx`, который управляет начальным серверным документом, включая `<head>`"
+    ],
+    "correctIndex": 3,
+    "explanation": "Только `_document` настраивает отрендеренную сервером оболочку документа в Pages Router. `_app` компонует деревья React внутри этой оболочки и не может изменить её структуру head.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "scripts"
+    ]
+  },
+  {
+    "id": 500,
+    "type": "practical",
+    "question": "Запрос на `/old-shoes` приходит с этой конфигурацией. Какой статус и назначение получаются?\nnext.config.js\n\n```\nmodule.exports = {\n  async redirects() {\n    return [{ source: \"/old-shoes\", destination: \"/shoes\", permanent: true }];\n  }\n};\n```",
+    "options": [
+      "Редирект 308 на `/shoes`",
+      "200, отдающий `/old-shoes` внутренне",
+      "Редирект 307 на `/`",
+      "404 из `not-found.tsx`"
+    ],
+    "correctIndex": 0,
+    "explanation": "`permanent: true` заставляет редирект использовать кэшируемый статус 308, указывая браузеру на `/shoes`. Сама исходная страница для этого запроса никогда не рендерится.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "configuration",
+      "redirects-rewrites"
     ]
   }
 ];
