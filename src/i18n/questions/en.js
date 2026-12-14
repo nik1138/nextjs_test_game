@@ -8885,5 +8885,16014 @@ export const questions = [
       "configuration",
       "redirects-rewrites"
     ]
+  },
+  {
+    "id": 501,
+    "type": "theoretical",
+    "question": "Why choose a React framework such as Next.js instead of plain React in a single-page app?",
+    "options": [
+      "Because it bundles routing, rendering, data fetching and deployment conventions into one toolchain",
+      "Because plain React cannot render components",
+      "Because it replaces JavaScript with another language",
+      "Because it removes the need for a build step entirely"
+    ],
+    "correctIndex": 0,
+    "explanation": "Next.js adds the surrounding machinery React alone does not provide, so routing and rendering choices are handled by convention rather than assembled by hand.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro"
+    ]
+  },
+  {
+    "id": 502,
+    "type": "theoretical",
+    "question": "What does hybrid rendering mean for a Next.js application?",
+    "options": [
+      "Every page must use the same rendering method",
+      "Rendering is chosen per route, mixing static, dynamic, server and client rendering",
+      "The server and browser must render identical trees",
+      "Only the home page is rendered on the server"
+    ],
+    "correctIndex": 1,
+    "explanation": "Different routes have different data freshness and interactivity needs, so Next.js lets each route pick the rendering strategy that fits instead of forcing one model globally.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 503,
+    "type": "theoretical",
+    "question": "How does filesystem routing reduce configuration compared with a hand-written router?",
+    "options": [
+      "Routes are stored in a database table",
+      "Routes are generated from comments in components",
+      "Routes are declared by adding files in conventional folders",
+      "Routes must be registered in next.config.js"
+    ],
+    "correctIndex": 2,
+    "explanation": "Placing page files in the expected directories creates the routes automatically, because the framework scans the folder structure instead of reading a central route list.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "routing"
+    ]
+  },
+  {
+    "id": 504,
+    "type": "theoretical",
+    "question": "Is create-next-app itself a runtime dependency of a generated application?",
+    "options": [
+      "Yes, every page imports it",
+      "Yes, the production server runs it",
+      "No, generated apps need no dependencies at all",
+      "No, it only scaffolds project files; the app depends on next and react at runtime"
+    ],
+    "correctIndex": 3,
+    "explanation": "The scaffolder writes the template and installs dependencies, but the running server uses next and React, not the scaffolding tool.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro"
+    ]
+  },
+  {
+    "id": 505,
+    "type": "theoretical",
+    "question": "What is the primary purpose of the Next.js upgrade guide and codemods during a major version bump?",
+    "options": [
+      "To rename or remove deprecated APIs in existing code and config",
+      "To redesign the application UI automatically",
+      "To replace the package manager",
+      "To migrate hosting providers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Major releases remove old APIs, so codemods transform call sites mechanically and the guide explains manual changes the tool cannot make.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "configuration"
+    ]
+  },
+  {
+    "id": 506,
+    "type": "theoretical",
+    "question": "Why should the next, react and react-dom package versions be upgraded together?",
+    "options": [
+      "Because one package contains all three",
+      "Because Next.js validates and depends on a compatible React release",
+      "Because they are released on a single version number",
+      "Because separate versions are rejected by npm"
+    ],
+    "correctIndex": 1,
+    "explanation": "Next.js renders React Server Components itself, so it is tested against specific React builds and mismatched versions can break rendering protocols.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro"
+    ]
+  },
+  {
+    "id": 507,
+    "type": "theoretical",
+    "question": "What distinguishes build-time work from runtime work in a Next.js deployment?",
+    "options": [
+      "Build-time work only runs in the browser",
+      "Runtime work must happen before deployment",
+      "Build-time work compiles pages; runtime work serves requests and can fetch per-request data",
+      "There is no distinction; every request rebuilds"
+    ],
+    "correctIndex": 2,
+    "explanation": "Separating the phases lets static output be produced once at build time while dynamic routes are evaluated when requests arrive.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "deployment"
+    ]
+  },
+  {
+    "id": 508,
+    "type": "theoretical",
+    "question": "What is the .next folder produced by next build used for?",
+    "options": [
+      "It is the source code repository",
+      "It stores uploaded user files",
+      "It replaces package.json",
+      "It holds build output the production server reads at runtime"
+    ],
+    "correctIndex": 3,
+    "explanation": "The production server serves routes from compiled output in .next, which is why next start requires a prior successful build.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "deployment"
+    ]
+  },
+  {
+    "id": 509,
+    "type": "theoretical",
+    "question": "When scaffolding a new app today, which router does create-next-app select unless flags say otherwise?",
+    "options": [
+      "App Router in an app directory",
+      "Pages Router in a pages directory",
+      "No router until one is installed",
+      "A hash-based router in the browser"
+    ],
+    "correctIndex": 0,
+    "explanation": "The App Router is the default for new projects because it supports Server Components, streaming and nested layouts.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "app-router"
+    ]
+  },
+  {
+    "id": 510,
+    "type": "theoretical",
+    "question": "Can the same Next.js application mix JavaScript and TypeScript files?",
+    "options": [
+      "No, one project must choose a single language",
+      "Yes, TypeScript support is incremental and typed files can sit alongside plain JavaScript",
+      "Only in test files",
+      "Only under pages/api"
+    ],
+    "correctIndex": 1,
+    "explanation": "Next.js does not force an all-or-nothing migration, so a team can type new modules while legacy JavaScript files keep working.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "typescript"
+    ]
+  },
+  {
+    "id": 511,
+    "type": "theoretical",
+    "question": "When a project uses a src directory, where may the App Router root folder live?",
+    "options": [
+      "Only inside src so routes become /src/...",
+      "As src/app next to components and lib folders",
+      "Only at the repository root, never in src",
+      "Inside public so it is served statically"
+    ],
+    "correctIndex": 1,
+    "explanation": "Next.js detects an app directory at the root or inside src, and the folder name app is a convention marker rather than a URL segment.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure"
+    ]
+  },
+  {
+    "id": 512,
+    "type": "theoretical",
+    "question": "Why can non-route files such as helpers and components live inside app folders without becoming pages?",
+    "options": [
+      "Next.js ignores every file that is not page or layout",
+      "Only route.ts files create routes",
+      "A folder becomes a public route only when it contains page.js or route.js",
+      "Files inside app are always private"
+    ],
+    "correctIndex": 2,
+    "explanation": "Route creation is driven by special files, so co-located components and utilities are reachable by import but not by URL.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "routing"
+    ]
+  },
+  {
+    "id": 513,
+    "type": "theoretical",
+    "question": "What does prefixing an app folder with an underscore, such as _components, accomplish?",
+    "options": [
+      "It sorts the folder first alphabetically",
+      "It makes every file inside public",
+      "It enables the Edge Runtime for that folder",
+      "It marks the folder private so it is excluded from routing"
+    ],
+    "correctIndex": 3,
+    "explanation": "Underscore-prefixed folders are an opt-out mechanism for co-locating code that must never be treated as a route segment.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "routing"
+    ]
+  },
+  {
+    "id": 514,
+    "type": "theoretical",
+    "question": "What does a folder named with an at-sign, such as @sidebar, represent in the project tree?",
+    "options": [
+      "A parallel route slot, not a URL segment",
+      "A private folder",
+      "A route group",
+      "A public asset folder"
+    ],
+    "correctIndex": 0,
+    "explanation": "The @ prefix creates a named slot filled by the parent layout, so the folder organizes parallel UI without adding path text.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 515,
+    "type": "theoretical",
+    "question": "Which set contains only App Router special files rather than ordinary component names?",
+    "options": [
+      "Header, Sidebar, Footer, Card",
+      "page, layout, loading, error, not-found",
+      "index, main, home, root",
+      "styles, utils, hooks, types"
+    ],
+    "correctIndex": 1,
+    "explanation": "These reserved filenames trigger framework behavior for a segment, while ordinary names are just modules the developer imports.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "app-router"
+    ]
+  },
+  {
+    "id": 516,
+    "type": "theoretical",
+    "question": "Which file convention supplies a web app manifest for an App Router segment?",
+    "options": [
+      "app.json at the project root",
+      "public/config.json referenced manually",
+      "manifest.json or manifest.ts in the segment",
+      "meta.json inside the layout folder"
+    ],
+    "correctIndex": 2,
+    "explanation": "A manifest file convention emits the manifest and links it, so installable-app metadata follows the same folder-based model as other conventions.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "metadata"
+    ]
+  },
+  {
+    "id": 517,
+    "type": "theoretical",
+    "question": "How does importing an image from src/assets differ from referencing a file in public?",
+    "options": [
+      "Public imports are type-checked, asset imports are not",
+      "Public files can only be used in Client Components",
+      "Imported assets require a remotePatterns entry",
+      "Imported assets can be optimized and hashed by the bundler, while public files are served as-is"
+    ],
+    "correctIndex": 3,
+    "explanation": "Module imports pass through the build pipeline for sizing and hashing, whereas public files bypass processing and keep stable URLs.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "images"
+    ]
+  },
+  {
+    "id": 518,
+    "type": "theoretical",
+    "question": "Where must a proxy file sit relative to the app directory for Next.js to discover it?",
+    "options": [
+      "At the project root, or at the root of src when using a src directory",
+      "Inside app at the root segment",
+      "Inside public next to static files",
+      "Nested inside any route segment"
+    ],
+    "correctIndex": 0,
+    "explanation": "Proxy runs before routing, so it lives beside the app root rather than inside a routable segment.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "middleware"
+    ]
+  },
+  {
+    "id": 519,
+    "type": "theoretical",
+    "question": "Which entries normally belong in .gitignore for a generated Next.js project?",
+    "options": [
+      "src/app and package.json",
+      "node_modules, .next and .env.local",
+      "public folder and next.config.js",
+      "Only the README file"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dependencies, build output and local secrets are regenerated or machine-specific, so committing them causes churn and leaks credentials.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 520,
+    "type": "theoretical",
+    "question": "What is the role of next-env.d.ts in the project tree?",
+    "options": [
+      "It is a hand-written entry point that must export a component",
+      "It routes requests to the app directory",
+      "It is generated to reference Next.js and React types for TypeScript",
+      "It stores environment variable values"
+    ],
+    "correctIndex": 2,
+    "explanation": "The generated declaration file gives the editor and compiler the framework types without requiring manual edits.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "typescript"
+    ]
+  },
+  {
+    "id": 521,
+    "type": "theoretical",
+    "question": "How does the App Router represent nesting between a dashboard folder and a billing folder inside it?",
+    "options": [
+      "As sibling routes with no shared UI",
+      "As a single flat route list in a config file",
+      "As nested segments where parent layouts wrap child pages",
+      "As redirects from parent to child"
+    ],
+    "correctIndex": 2,
+    "explanation": "Folder nesting mirrors route nesting, so each parent segment can contribute layouts and loading or error boundaries around its children.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "routing"
+    ]
+  },
+  {
+    "id": 522,
+    "type": "theoretical",
+    "question": "Why can an App Router application use different root layouts for different top-level sections?",
+    "options": [
+      "Root layouts are generated randomly per request",
+      "Only the first root layout in alphabetical order loads",
+      "Root layouts must be duplicated in pages",
+      "Route groups let each group supply its own root layout without sharing one shell"
+    ],
+    "correctIndex": 3,
+    "explanation": "Multiple root layouts are valid when separated by route groups, letting marketing pages and app pages have distinct document shells.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "route-groups",
+      "layouts"
+    ]
+  },
+  {
+    "id": 523,
+    "type": "theoretical",
+    "question": "What does partial rendering do during an App Router soft navigation?",
+    "options": [
+      "Sends only the changed segment payloads and reuses shared layouts",
+      "Re-downloads every asset on the new page",
+      "Forces a full browser reload for each click",
+      "Renders the new page entirely on the client"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because layouts persist, the server can stream just the differing segments, keeping shared chrome mounted and state intact.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "navigating"
+    ]
+  },
+  {
+    "id": 524,
+    "type": "theoretical",
+    "question": "Which capabilities are exclusive to the App Router rather than the Pages Router?",
+    "options": [
+      "File-based URLs",
+      "Parallel and intercepting routes",
+      "Server-side rendering",
+      "API endpoints under /api"
+    ],
+    "correctIndex": 1,
+    "explanation": "Slots and interception depend on nested segment composition, which the flat Pages Router file mapping cannot express.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 525,
+    "type": "theoretical",
+    "question": "In App Router composition, what is the default kind of a component that has no directive?",
+    "options": [
+      "Client Component",
+      "Web Component",
+      "Server Component",
+      "Static HTML file"
+    ],
+    "correctIndex": 2,
+    "explanation": "Server-by-default is the core inversion from Pages Router pages: interactivity must be opted into, and server code stays off the client bundle.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "server-components"
+    ]
+  },
+  {
+    "id": 526,
+    "type": "theoretical",
+    "question": "Which per-segment files let a folder define fallback UI without a central router config?",
+    "options": [
+      "_app.tsx and _document.tsx",
+      "index.tsx in every folder",
+      "main.tsx and router.tsx",
+      "loading.tsx, error.tsx and not-found.tsx"
+    ],
+    "correctIndex": 3,
+    "explanation": "Each segment can declare its own loading, error and not-found UI, so fallbacks are scoped naturally by the folder hierarchy.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "loading-ui"
+    ]
+  },
+  {
+    "id": 527,
+    "type": "theoretical",
+    "question": "Where does data fetching normally live for a leaf page in the App Router?",
+    "options": [
+      "Co-located in the Server Component that renders the result",
+      "In a separate API layer every page must call",
+      "In the browser URL query by default",
+      "In a global store initialized in _app"
+    ],
+    "correctIndex": 0,
+    "explanation": "Co-location lets the component that needs the data await it directly, avoiding extra client round trips and prop drilling through an API.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 528,
+    "type": "theoretical",
+    "question": "How is document metadata managed in the App Router instead of editing a shared head component?",
+    "options": [
+      "Only through pages/_document.tsx",
+      "Through metadata exports and generateMetadata per segment",
+      "Through a single index.html template",
+      "Through CSS comments in the layout"
+    ],
+    "correctIndex": 1,
+    "explanation": "Metadata is exported from the same segment files as the UI, so titles can be dynamic and scoped without a global document component.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "metadata"
+    ]
+  },
+  {
+    "id": 529,
+    "type": "theoretical",
+    "question": "What file creates an HTTP endpoint inside an App Router segment?",
+    "options": [
+      "api.tsx exporting a component",
+      "page.ts returning JSX",
+      "route.ts exporting HTTP method functions",
+      "handler.js in a handlers folder"
+    ],
+    "correctIndex": 2,
+    "explanation": "A route file turns its segment into an endpoint, and its exported GET or POST functions handle requests directly.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 530,
+    "type": "theoretical",
+    "question": "Why does the App Router support coexisting Pages Router routes during migration?",
+    "options": [
+      "Because both routers must render every URL twice",
+      "Because the App Router cannot define pages yet",
+      "So old pages can override new ones by filename order",
+      "So teams can move one segment at a time instead of rewriting the whole app"
+    ],
+    "correctIndex": 3,
+    "explanation": "Incremental migration lowers risk: untouched pages keep working in Pages Router while rebuilt areas adopt App Router features.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "pages-router"
+    ]
+  },
+  {
+    "id": 531,
+    "type": "theoretical",
+    "question": "How are nested URLs formed by the Pages Router file mapping?",
+    "options": [
+      "Only from a routes array passed to _app",
+      "From component display names",
+      "From links rendered on the home page",
+      "From nested folders and files, where each segment adds path text"
+    ],
+    "correctIndex": 3,
+    "explanation": "folder structure is the route table in the Pages Router, so pages/docs/intro.tsx naturally becomes /docs/intro.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "routing"
+    ]
+  },
+  {
+    "id": 532,
+    "type": "theoretical",
+    "question": "Which reserved files exist in the Pages Router besides page components?",
+    "options": [
+      "_app, _document, 404 and 500 special files",
+      "layout, template and loading files",
+      "global-error and default files",
+      "route.ts and proxy.ts files"
+    ],
+    "correctIndex": 0,
+    "explanation": "The Pages Router uses underscore-prefixed special files and status pages, a different convention set from App Router segments.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router"
+    ]
+  },
+  {
+    "id": 533,
+    "type": "theoretical",
+    "question": "What is the default component model for a Pages Router page component?",
+    "options": [
+      "Server Component with hooks disabled",
+      "Client Component rendered in the browser after server HTML",
+      "Static HTML that cannot import React",
+      "Web Component requiring registration"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pages are ordinary React components that hydrate on the client, because there is no Server Component boundary in this router.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "client-components"
+    ]
+  },
+  {
+    "id": 534,
+    "type": "theoretical",
+    "question": "What does getStaticPaths provide for dynamic Pages Router routes?",
+    "options": [
+      "Runtime cache tags for API responses",
+      "Middleware matchers for those paths",
+      "The list of concrete paths to pre-render at build time",
+      "A sitemap submitted to search engines"
+    ],
+    "correctIndex": 2,
+    "explanation": "Enumerating params at build time tells the generator which dynamic pages to emit before any request arrives.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 535,
+    "type": "theoretical",
+    "question": "Which statement describes getStaticProps accurately?",
+    "options": [
+      "It runs for every request with access to headers",
+      "It runs in the browser after hydration",
+      "It can return JSX elements as props",
+      "It runs on build machines and its return value must be serializable into page props"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because props are embedded in generated HTML and JSON, only serializable data survives the build boundary.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 536,
+    "type": "theoretical",
+    "question": "What context does getServerSideProps receive that getStaticProps does not?",
+    "options": [
+      "The incoming request and response objects among its context fields",
+      "Only the build output folder",
+      "Client component state after mount",
+      "Generated static params exclusively"
+    ],
+    "correctIndex": 0,
+    "explanation": "Per-request data methods can inspect cookies and headers because they execute inside the server handling that exact request.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 537,
+    "type": "theoretical",
+    "question": "Why is getInitialProps considered legacy in the Pages Router guides?",
+    "options": [
+      "It only works in the App Router",
+      "It runs on both server and client navigation and opts pages out of automatic static optimization",
+      "It is a CSS preprocessor hook",
+      "It requires a separate API server"
+    ],
+    "correctIndex": 1,
+    "explanation": "A data method that can run client-side cannot be statically optimized in the same way, so modern guides prefer the split static and server methods.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 538,
+    "type": "theoretical",
+    "question": "How can a Pages Router page fetch fresh data after hydration without a data method?",
+    "options": [
+      "By calling getStaticProps from an effect",
+      "By defining a route handler in the same file",
+      "By fetching in an effect with a client data library such as SWR",
+      "By exporting generateMetadata"
+    ],
+    "correctIndex": 2,
+    "explanation": "Client fetching trades server pre-rendering for freshness after mount, which suits dashboards whose data is per-user.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 539,
+    "type": "theoretical",
+    "question": "Which special status page lets a Pages Router project customise server-error output?",
+    "options": [
+      "pages/error.tsx",
+      "pages/500.tsx",
+      "app/global-error.tsx",
+      "pages/_error.tsx for all errors as the documented page-level option"
+    ],
+    "correctIndex": 3,
+    "explanation": "Pages Router projects handle production 500s through the _error convention, while 404.tsx covers unmatched routes specifically.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 540,
+    "type": "theoretical",
+    "question": "Why do Pages Router pages commonly receive data as pageProps in _app?",
+    "options": [
+      "_app wraps every page and forwards the props supplied by data methods",
+      "pageProps is a CSS class merged into the page",
+      "The router injects URL segments as props automatically",
+      "pageProps replaces the Component prop entirely"
+    ],
+    "correctIndex": 0,
+    "explanation": "The App component signature exposes Component and pageProps so shared providers can pass server-fetched data through uniformly.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router"
+    ]
+  },
+  {
+    "id": 541,
+    "type": "theoretical",
+    "question": "When is next.config.js normally evaluated in a production deployment?",
+    "options": [
+      "At build and server startup, not continuously per request",
+      "Once per incoming request, fresh each time",
+      "Only inside Client Components",
+      "Only when a page file changes in production"
+    ],
+    "correctIndex": 0,
+    "explanation": "Configuration shapes the server and build, so it is loaded during those phases rather than re-read for individual requests.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration"
+    ]
+  },
+  {
+    "id": 542,
+    "type": "theoretical",
+    "question": "Which forms may the main Next.js configuration take?",
+    "options": [
+      "A JSON file only",
+      "A JavaScript or TypeScript module, including an async function returning the config",
+      "A CSS custom property block",
+      "Only settings hardcoded in package.json"
+    ],
+    "correctIndex": 1,
+    "explanation": "Supporting functions and promises lets configuration depend on environment or phases, while plain objects remain the common case.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "next-config"
+    ]
+  },
+  {
+    "id": 543,
+    "type": "theoretical",
+    "question": "Why are options under the experimental key treated cautiously?",
+    "options": [
+      "They are ignored in production builds",
+      "They require the Pages Router",
+      "Their behaviour and shape may change between releases without stability guarantees",
+      "They disable TypeScript checking globally"
+    ],
+    "correctIndex": 2,
+    "explanation": "Experimental flags preview unfinished features, so production code depending on them risks breakage at upgrade time.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration"
+    ]
+  },
+  {
+    "id": 544,
+    "type": "theoretical",
+    "question": "If next.config.js reads process.env.BASE_PATH, when does that value get captured?",
+    "options": [
+      "On every browser visit",
+      "When a user clicks a Link",
+      "Never; config cannot read environment variables",
+      "When the config module loads on the server at build or startup"
+    ],
+    "correctIndex": 3,
+    "explanation": "Config code runs in Node.js at load time, so the environment present at that moment determines the resulting settings.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 545,
+    "type": "theoretical",
+    "question": "What does the distDir option control?",
+    "options": [
+      "The folder that receives build output instead of .next",
+      "Where static assets in public are copied",
+      "The directory containing route files",
+      "Where uploaded media is stored"
+    ],
+    "correctIndex": 0,
+    "explanation": "Renaming the output directory affects tooling and deployment scripts that expect the conventional .next location.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "deployment"
+    ]
+  },
+  {
+    "id": 546,
+    "type": "theoretical",
+    "question": "What does pageExtensions customise?",
+    "options": [
+      "Which image formats the optimizer emits",
+      "Which file extensions are treated as route pages",
+      "Which fonts next/font downloads",
+      "Which locales the router supports"
+    ],
+    "correctIndex": 1,
+    "explanation": "Extending the list lets files such as .mdx become pages, because the router only recognises configured extensions.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "routing"
+    ]
+  },
+  {
+    "id": 547,
+    "type": "theoretical",
+    "question": "Why would a team set compress: false in next.config.js?",
+    "options": [
+      "To disable image optimization",
+      "To force dynamic rendering",
+      "To let an upstream proxy handle gzip instead of Next.js",
+      "To turn off JavaScript minification"
+    ],
+    "correctIndex": 2,
+    "explanation": "When a CDN or reverse proxy already compresses responses, double compression wastes CPU, so disabling the built-in step is deliberate.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "performance"
+    ]
+  },
+  {
+    "id": 548,
+    "type": "theoretical",
+    "question": "What happens if next.config.js exports an invalid option shape at startup?",
+    "options": [
+      "Next.js silently ignores the whole file per request",
+      "Only Client Components fail to hydrate",
+      "The invalid option is treated as a route",
+      "Startup or build validation reports the configuration error"
+    ],
+    "correctIndex": 3,
+    "explanation": "Config is validated before serving, so malformed files fail fast instead of producing unpredictable runtime behaviour.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration"
+    ]
+  },
+  {
+    "id": 549,
+    "type": "theoretical",
+    "question": "How can configuration differ between development and production builds?",
+    "options": [
+      "By branching on the phase value provided to the config function",
+      "By editing page components per environment",
+      "By changing CSS variables only",
+      "It cannot; one static config serves both"
+    ],
+    "correctIndex": 0,
+    "explanation": "The config function receives the current phase, allowing settings such as rewrites to target a dev API separately from production.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 550,
+    "type": "theoretical",
+    "question": "What is the default value of poweredByHeader and why change it?",
+    "options": [
+      "False by default; setting true enables compression",
+      "True by default; setting false stops advertising the framework in responses",
+      "True by default; disabling it speeds up hydration",
+      "False by default; enabling it adds security headers"
+    ],
+    "correctIndex": 1,
+    "explanation": "Suppressing the X-Powered-By header reduces fingerprinting without affecting routing or rendering.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "next-config"
+    ]
+  },
+  {
+    "id": 551,
+    "type": "theoretical",
+    "question": "What does images.formats in next.config.js control?",
+    "options": [
+      "The file extensions treated as pages",
+      "Which modern formats the image optimizer may emit, such as avif or webp",
+      "Which fonts are preloaded",
+      "The output folder for static exports"
+    ],
+    "correctIndex": 1,
+    "explanation": "Restricting formats trades smaller payloads against encoding cost, so the optimizer negotiates only the listed types.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "images"
+    ]
+  },
+  {
+    "id": 552,
+    "type": "theoretical",
+    "question": "What do deviceSizes and imageSizes customise for next/image?",
+    "options": [
+      "The maximum size of uploaded files",
+      "The display size of the dev overlay",
+      "The breakpoints used to generate responsive candidate widths",
+      "The number of parallel workers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Candidate widths derive from these lists, so tuning them avoids generating sizes the layout never displays.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "images"
+    ]
+  },
+  {
+    "id": 553,
+    "type": "theoretical",
+    "question": "What does eslint.ignoreDuringBuilds: true change?",
+    "options": [
+      "TypeScript checks are also disabled",
+      "Pages are exempt from the linter only in dev",
+      "ESLint rules are deleted from the project",
+      "next build produces output without running ESLint, leaving linting to CI"
+    ],
+    "correctIndex": 3,
+    "explanation": "Separating lint from build speeds deployment pipelines, at the cost of possibly shipping code the linter would have flagged.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config"
+    ]
+  },
+  {
+    "id": 554,
+    "type": "theoretical",
+    "question": "How does the env option in next.config.js differ from a .env file?",
+    "options": [
+      "It inlines values into bundles from the config object itself",
+      "It stores secrets on the server only",
+      "It is read by the browser from a JSON endpoint",
+      "It replaces dotenv loading entirely"
+    ],
+    "correctIndex": 0,
+    "explanation": "Values placed in env are substituted into code at build time, making them effectively public unless used only server-side.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 555,
+    "type": "theoretical",
+    "question": "What does reactStrictMode:true surface during development?",
+    "options": [
+      "Extra production bundle size",
+      "Undesirable side effects by double-invoking renders and effects in dev",
+      "Disabled hydration everywhere",
+      "Server Components becoming client components"
+    ],
+    "correctIndex": 1,
+    "explanation": "Strict mode deliberately repeats work in development so impure components fail loudly before production.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "client-components"
+    ]
+  },
+  {
+    "id": 556,
+    "type": "theoretical",
+    "question": "What does productionBrowserSourceMaps: true affect?",
+    "options": [
+      "Server stack traces only",
+      "CSS sourcemaps in development",
+      "Whether browser source maps ship in production, aiding debugging at a size cost",
+      "Image metadata extraction"
+    ],
+    "correctIndex": 2,
+    "explanation": "Shipping maps helps production debugging in the browser but increases download size for every visitor.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config"
+    ]
+  },
+  {
+    "id": 557,
+    "type": "theoretical",
+    "question": "How does assetPrefix differ from basePath?",
+    "options": [
+      "basePath only prefixes asset URLs",
+      "They are exact synonyms",
+      "assetPrefix rewrites page URLs",
+      "assetPrefix loads build assets from a CDN prefix while routes stay unprefixed"
+    ],
+    "correctIndex": 3,
+    "explanation": "Separating asset hosting from routing lets static files live on a CDN while the HTML routes keep their normal paths.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config"
+    ]
+  },
+  {
+    "id": 558,
+    "type": "theoretical",
+    "question": "What does skipTrailingSlashRedirect control?",
+    "options": [
+      "Whether a trailing-slash correction redirect happens when trailingSlash is enabled",
+      "Whether images keep trailing slashes in URLs",
+      "Whether the dev server adds slashes to API routes",
+      "Whether static exports end folders with index.html"
+    ],
+    "correctIndex": 0,
+    "explanation": "It prevents the automatic redirect step so rewrites or proxies can handle slash normalisation themselves.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 559,
+    "type": "theoretical",
+    "question": "What is onDemandEntries used to tune?",
+    "options": [
+      "Cache TTLs for ISR pages",
+      "How long compiled pages stay in dev-server memory before disposal",
+      "The number of prerendered workers",
+      "Proxy matcher exclusions"
+    ],
+    "correctIndex": 1,
+    "explanation": "In development, entries control memory retention for compiled pages, balancing recomputation speed against RAM use.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config"
+    ]
+  },
+  {
+    "id": 560,
+    "type": "theoretical",
+    "question": "What does logging.fetches.fullUrl reveal in development?",
+    "options": [
+      "Client IP addresses for every request",
+      "Image optimization URLs only",
+      "Full request URLs in server fetch logs, aiding cache debugging",
+      "Database query text"
+    ],
+    "correctIndex": 2,
+    "explanation": "Verbose fetch logging exposes which URLs were requested during rendering, helping spot accidental uncached calls.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 561,
+    "type": "theoretical",
+    "question": "In what order are same-named variables resolved across dotenv files during next dev?",
+    "options": [
+      ".env always wins over every specific file",
+      "Files are merged alphabetically by filename",
+      ".env.local wins over .env.development.local, then .env.development, then .env",
+      "Only .env.local is ever loaded in development"
+    ],
+    "correctIndex": 2,
+    "explanation": "More specific files for the current environment and machine take precedence, so local overrides do not require editing shared files.",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 562,
+    "type": "theoretical",
+    "question": "What does a Client Component receive for a server-only variable name in process.env?",
+    "options": [
+      "The real secret value",
+      "An empty string with a warning",
+      "The value from .env.example",
+      "undefined, because only NEXT_PUBLIC_ names are inlined for the browser"
+    ],
+    "correctIndex": 3,
+    "explanation": "Bundling decides exposure, so unprefixed names never reach client code and evaluate as undefined there.",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables",
+      "client-components"
+    ]
+  },
+  {
+    "id": 563,
+    "type": "theoretical",
+    "question": "Why does changing a NEXT_PUBLIC_ value require a rebuild to affect browsers?",
+    "options": [
+      "The value is substituted into the client bundle during compilation",
+      "Browsers cache .env files",
+      "The server caches env vars per route",
+      "NEXT_PUBLIC_ variables are read from cookies"
+    ],
+    "correctIndex": 0,
+    "explanation": "Inlining bakes the value into shipped JavaScript, so a new value exists only after recompiling the bundle.",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 564,
+    "type": "theoretical",
+    "question": "When are .env.production and .env.development loaded?",
+    "options": [
+      "Whenever any server runs",
+      "Only when NODE_ENV matches that environment",
+      "Only during tests",
+      "On every client navigation"
+    ],
+    "correctIndex": 1,
+    "explanation": "Environment-specific files let shared defaults differ between production and development without code branches.",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 565,
+    "type": "theoretical",
+    "question": "What role does a committed .env.example file play?",
+    "options": [
+      "It supplies real production secrets",
+      "It overrides .env.local at runtime",
+      "It documents required variable names with placeholder values for teammates",
+      "It is served to browsers as configuration"
+    ],
+    "correctIndex": 2,
+    "explanation": "Example files communicate the shape of configuration while real values stay in ignored local files.",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 566,
+    "type": "theoretical",
+    "question": "Why validate environment variables at server startup?",
+    "options": [
+      "Because browsers require validation",
+      "To encrypt the values automatically",
+      "To copy them into public assets",
+      "To fail fast with a clear error instead of obscure runtime failures later"
+    ],
+    "correctIndex": 3,
+    "explanation": "Catching missing or malformed variables at boot turns deployment mistakes into immediate, diagnosable failures.",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 567,
+    "type": "theoretical",
+    "question": "Can a server-only secret in a Route Handler be rotated without rebuilding the client bundle?",
+    "options": [
+      "Yes, because server code reads the process environment at runtime",
+      "No, every env change needs a rebuild",
+      "Only if the name starts with NEXT_PUBLIC_",
+      "Only after editing next.config.js"
+    ],
+    "correctIndex": 0,
+    "explanation": "Server bundles evaluate process.env per process, so restarting with new values rotates secrets without recompiling browser code.",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 568,
+    "type": "theoretical",
+    "question": "What happens when the same variable is defined in both .env.local and .env during development?",
+    "options": [
+      "Both values are concatenated",
+      "The .env.local value wins by priority",
+      "The .env value wins because it loads last",
+      "Next.js refuses to start over duplicates"
+    ],
+    "correctIndex": 1,
+    "explanation": "Priority ordering resolves duplicates deterministically, with local files overriding shared defaults.",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 569,
+    "type": "theoretical",
+    "question": "Why must NEXT_PUBLIC_ variables never hold API secrets?",
+    "options": [
+      "They are encrypted in transit",
+      "They expire after one request",
+      "They are inlined into publicly downloadable JavaScript",
+      "They are only visible to logged-in users"
+    ],
+    "correctIndex": 2,
+    "explanation": "Anything inlined for the browser is readable by every visitor, so secrets belong exclusively in server environment.",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 570,
+    "type": "theoretical",
+    "question": "Does Next.js automatically load .env files inside the public folder as configuration?",
+    "options": [
+      "Yes, public files are configuration sources",
+      "Only files named .env.public load",
+      "Only in production builds",
+      "No, dotenv loading looks at the project root conventions"
+    ],
+    "correctIndex": 3,
+    "explanation": "Configuration files live at the root by convention; placing them in public would expose them as static downloads instead.",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 571,
+    "type": "theoretical",
+    "question": "How does Next.js compile TypeScript during builds?",
+    "options": [
+      "By asking the browser to strip types",
+      "Only through tsc emitting JavaScript files",
+      "By ignoring type annotations entirely",
+      "With SWC transpilation, while type checking runs as a separate validation step"
+    ],
+    "correctIndex": 3,
+    "explanation": "Transpilation and type checking are split, which is why type errors can fail a build whose code would compile.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 572,
+    "type": "theoretical",
+    "question": "What happens by default when `next build` encounters a genuine type error?",
+    "options": [
+      "The build fails until the error is fixed or explicitly ignored",
+      "The build warns and always ships anyway",
+      "Only that page is skipped silently",
+      "TypeScript automatically rewrites the file"
+    ],
+    "correctIndex": 0,
+    "explanation": "Failing the build prevents shipping code that violates the project types, unless the team deliberately opts out.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 573,
+    "type": "theoretical",
+    "question": "Why is the generated tsconfig.json allowed to change after initial setup?",
+    "options": [
+      "Editors rewrite it from format settings",
+      "Next.js may adjust compiler options as routes and plugins require",
+      "Git hooks regenerate it nightly",
+      "npm install replaces it each time"
+    ],
+    "correctIndex": 1,
+    "explanation": "The framework owns parts of the config needed for its plugins and route types, so manual edits should expect regeneration.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 574,
+    "type": "theoretical",
+    "question": "What must stay in sync for an import alias such as \"@/lib/db\" to resolve?",
+    "options": [
+      "Only package.json dependencies",
+      "A route in app/ for every alias",
+      "The paths mapping in tsconfig.json that the compiler and bundler share",
+      "The NEXT_PUBLIC_ prefix list"
+    ],
+    "correctIndex": 2,
+    "explanation": "Aliases are a compiler convention, so the mapping in tsconfig tells both type checking and module resolution where @ points.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 575,
+    "type": "theoretical",
+    "question": "What happens to next-env.d.ts if it is deleted from a TypeScript project?",
+    "options": [
+      "TypeScript support is permanently lost",
+      "The dev server refuses to start forever",
+      "All .tsx files become JavaScript",
+      "It is regenerated on the next dev or build run"
+    ],
+    "correctIndex": 3,
+    "explanation": "The file is generated boilerplate referencing framework types, so the tool recreates it rather than treating it as source.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 576,
+    "type": "theoretical",
+    "question": "How are params typed for a current App Router dynamic page?",
+    "options": [
+      "As a Promise resolving to the segment values",
+      "As a synchronous string record",
+      "As the raw request URL",
+      "They are untyped by design"
+    ],
+    "correctIndex": 0,
+    "explanation": "Recent versions model params asynchronously, so pages await them and type the resolved shape explicitly.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 577,
+    "type": "theoretical",
+    "question": "What benefit does typing a Route Handler request as NextRequest provide?",
+    "options": [
+      "Automatic authentication",
+      "Access to nextUrl parsing helpers beyond the standard Request",
+      "Conversion to a Client Component",
+      "Static rendering of the handler"
+    ],
+    "correctIndex": 1,
+    "explanation": "NextRequest extends the web Request with parsed URL and cookie helpers, and the type exposes them without casts.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 578,
+    "type": "theoretical",
+    "question": "Why type Server Action arguments at the boundary?",
+    "options": [
+      "Types alone authorise the caller",
+      "They encrypt the payload",
+      "They document expected serializable shapes and catch mismatches at compile time",
+      "They replace runtime validation"
+    ],
+    "correctIndex": 2,
+    "explanation": "Compile-time types catch developer mistakes early, but untrusted input still needs runtime checking on the server.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 579,
+    "type": "theoretical",
+    "question": "Can a JavaScript file participate in type checking inside a TypeScript Next.js project?",
+    "options": [
+      "Never; JS files are invisible to tsc",
+      "Only if renamed to .tsx",
+      "Only in test folders",
+      "Yes, with checkJs and JSDoc or allowJs settings"
+    ],
+    "correctIndex": 3,
+    "explanation": "Incremental typing lets teams check legacy JavaScript gradually instead of converting the whole codebase at once.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 580,
+    "type": "theoretical",
+    "question": "What does the strict compiler option in generated tsconfig.json enable?",
+    "options": [
+      "Strict null checks and related safety flags",
+      "Strict mode double-rendering in React",
+      "Forced dynamic rendering",
+      "Mandatory Server Components"
+    ],
+    "correctIndex": 0,
+    "explanation": "Strict settings surface null-safety and implicit-any problems early, which is why generated projects start strict.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 581,
+    "type": "theoretical",
+    "question": "What defines the UI at a leaf URL in the App Router?",
+    "options": [
+      "The page.js file in that segment, wrapped by ancestor layouts",
+      "The nearest layout file alone",
+      "The first component alphabetically in the folder",
+      "A route entry in next.config.js"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pages are leaf UI while layouts compose around them, so URLs resolve to page files inside their folder ancestry.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "app-router"
+    ]
+  },
+  {
+    "id": 582,
+    "type": "theoretical",
+    "question": "Which folder decorations do not add text to the URL?",
+    "options": [
+      "Dynamic segments in brackets",
+      "Route groups in parentheses and parallel slots prefixed with @",
+      "Catch-all segments with ellipses",
+      "Ordinary named folders"
+    ],
+    "correctIndex": 1,
+    "explanation": "Groups and slots organize composition only, which is why they can restructure layouts without changing addresses.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "route-groups",
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 583,
+    "type": "theoretical",
+    "question": "How does a bracketed segment differ from a catch-all segment?",
+    "options": [
+      "Bracketed segments cannot appear in layouts",
+      "Catch-all segments are only for API routes",
+      "Bracketed matches exactly one path piece; catch-all matches the remaining pieces",
+      "They behave identically in params"
+    ],
+    "correctIndex": 2,
+    "explanation": "Single-segment dynamics capture one value, while catch-alls collect an array of all following segments.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "dynamic-routes",
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 584,
+    "type": "theoretical",
+    "question": "What is the routing effect of a folder whose only file is layout.tsx?",
+    "options": [
+      "It creates a public page at that path",
+      "It redirects to the parent segment",
+      "It becomes a static public asset",
+      "It contributes wrapping UI to child routes but creates no leaf page itself"
+    ],
+    "correctIndex": 3,
+    "explanation": "Layouts compose around pages, so a layout-only folder has no terminal UI to serve unless a descendant page exists.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "layouts"
+    ]
+  },
+  {
+    "id": 585,
+    "type": "theoretical",
+    "question": "Which convention opts a co-located folder out of the route table?",
+    "options": [
+      "Prefixing the folder with an underscore",
+      "Naming it index",
+      "Wrapping it in parentheses",
+      "Adding a loading file"
+    ],
+    "correctIndex": 0,
+    "explanation": "Private folders let components live beside routes without being matched, unlike groups which still route their children.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 586,
+    "type": "theoretical",
+    "question": "When both a static folder and a dynamic sibling could match a URL, which wins?",
+    "options": [
+      "Whichever file was created first",
+      "The static segment, because exact matches take precedence",
+      "The dynamic sibling always, to capture values",
+      "Next.js throws an ambiguity error at build"
+    ],
+    "correctIndex": 1,
+    "explanation": "Specificity ordering prefers literal segments over parameters, so /blog/about beats /blog/[slug] for that exact path.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 587,
+    "type": "theoretical",
+    "question": "What does a route.ts file contribute to its segment route table entry?",
+    "options": [
+      "A page rendered inside layouts",
+      "A static asset copied to public",
+      "HTTP method handlers answering requests at that path",
+      "Client-side navigation state"
+    ],
+    "correctIndex": 2,
+    "explanation": "Route files terminate routing with responses instead of UI, which is why they pair with API-style endpoints.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 588,
+    "type": "theoretical",
+    "question": "How do folders map to URL segments for deeply nested pages?",
+    "options": [
+      "Only the deepest folder name appears in the URL",
+      "Folder order is reversed in the URL",
+      "Nesting depth is capped at two",
+      "Each ordinary folder adds one segment in hierarchy order"
+    ],
+    "correctIndex": 3,
+    "explanation": "Path text mirrors folder ancestry, so app/a/b/c/page.tsx naturally serves /a/b/c.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 589,
+    "type": "theoretical",
+    "question": "Why must page.tsx and route.ts not coexist in one segment?",
+    "options": [
+      "The segment cannot be both a rendered page and a bare endpoint",
+      "They use different languages",
+      "One file is always ignored silently",
+      "They would double the URL depth"
+    ],
+    "correctIndex": 0,
+    "explanation": "A segment has one terminal contract, either HTML UI or raw responses, and ambiguity there would be unresolvable.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 590,
+    "type": "theoretical",
+    "question": "What happens to a URL with no matching page or route file in its segment chain?",
+    "options": [
+      "The nearest layout renders alone as the page",
+      "Routing falls through to not-found handling",
+      "The home page is substituted automatically",
+      "A redirect to the parent segment is issued"
+    ],
+    "correctIndex": 1,
+    "explanation": "Without a terminal file there is nothing to render, so the framework invokes the not-found convention instead.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "not-found"
+    ]
+  },
+  {
+    "id": 591,
+    "type": "theoretical",
+    "question": "What does the children prop of a layout represent?",
+    "options": [
+      "A list of route names for the router",
+      "The page and nested segments rendered inside that layout",
+      "Only direct child components written in the same file",
+      "Query parameters for the segment"
+    ],
+    "correctIndex": 1,
+    "explanation": "Children is the rendered subtree below the layout, which is what makes layouts composable wrappers instead of terminal pages.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts"
+    ]
+  },
+  {
+    "id": 592,
+    "type": "theoretical",
+    "question": "What constraint applies to the root layout of an App Router tree?",
+    "options": [
+      "It may omit html and body if a page provides them",
+      "Every folder needs its own root layout",
+      "It must define the html and body tags and is required once per root",
+      "It must be a Client Component"
+    ],
+    "correctIndex": 2,
+    "explanation": "Because the root layout replaces the old document template, it owns the document skeleton exactly once.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 593,
+    "type": "theoretical",
+    "question": "Which values can a layout in a dynamic segment receive as props in current versions?",
+    "options": [
+      "Only the final page component",
+      "Request headers directly",
+      "The router instance from Pages Router",
+      "params for its segment and children"
+    ],
+    "correctIndex": 3,
+    "explanation": "Layouts participate in the same segment model as pages, so dynamic layouts can scope shared UI per parameter value.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "dynamic-routes",
+      "typescript"
+    ]
+  },
+  {
+    "id": 594,
+    "type": "theoretical",
+    "question": "How do templates differ from layouts on navigation between sibling segments?",
+    "options": [
+      "Layouts remount on segment change; templates get a fresh instance per navigation",
+      "Templates stay mounted while layouts remount with a new key",
+      "They are identical files with different names",
+      "Templates cannot contain Server Components"
+    ],
+    "correctIndex": 0,
+    "explanation": "Remounting templates reset client state and effects for each child, which suits pages needing fresh UI per segment.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts"
+    ]
+  },
+  {
+    "id": 595,
+    "type": "theoretical",
+    "question": "Where do loading and error files sit relative to a segment layout in the hierarchy?",
+    "options": [
+      "Outside and above the layout",
+      "Inside the layout, wrapping the page portion it contains",
+      "Only at the application root",
+      "Inside page.tsx files"
+    ],
+    "correctIndex": 1,
+    "explanation": "Segment boundaries nest inside their layout, so fallbacks replace the inner content while shared chrome remains.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "loading-ui",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 596,
+    "type": "theoretical",
+    "question": "Why fetch shared data in a layout instead of each child page?",
+    "options": [
+      "Layouts forbid child data fetching",
+      "Children cannot be async",
+      "One fetch in the common ancestor avoids duplicating the same query across siblings",
+      "Layout data is automatically public"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ancestor fetching centralises common needs such as the current user, while leaf pages fetch only what is unique to them.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 597,
+    "type": "theoretical",
+    "question": "How can a Client Component layout render Server Component children?",
+    "options": [
+      "Server children become client code when wrapped",
+      "Layouts must be server components to accept children",
+      "Children must be serialised to JSON",
+      "Pass them as children from a Server Component parent without importing them into the client file"
+    ],
+    "correctIndex": 3,
+    "explanation": "Composition passes already-rendered server content through the client boundary as a prop, preserving the server/client split.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "client-components",
+      "server-components"
+    ]
+  },
+  {
+    "id": 598,
+    "type": "theoretical",
+    "question": "What happens to nested layout UI during soft navigation between its children?",
+    "options": [
+      "Shared layouts stay mounted and only the differing segment re-renders",
+      "The whole layout subtree is replaced every time",
+      "Layouts are fetched again from the server as HTML",
+      "Navigation is blocked until layouts unmount"
+    ],
+    "correctIndex": 0,
+    "explanation": "Partial rendering reuses ancestor layouts, which preserves their state and avoids re-sending shared chrome.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "navigating"
+    ]
+  },
+  {
+    "id": 599,
+    "type": "theoretical",
+    "question": "Can one route tree have more than one root layout?",
+    "options": [
+      "Never, the build rejects it outright",
+      "Yes, when route groups partition the tree into separate roots",
+      "Only with the Pages Router enabled",
+      "Only if one root layout is in src"
+    ],
+    "correctIndex": 1,
+    "explanation": "Separate groups can each define a document shell, enabling different chrome for public and authenticated sections.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "route-groups"
+    ]
+  },
+  {
+    "id": 600,
+    "type": "theoretical",
+    "question": "What defaults apply to a layout file with no directive?",
+    "options": [
+      "It becomes a Client Component",
+      "It renders only on the edge",
+      "It is a Server Component and may be async",
+      "It cannot receive children"
+    ],
+    "correctIndex": 2,
+    "explanation": "Server-by-default layouts can fetch directly, and interactivity is added by extracting small client pieces.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "server-components"
+    ]
+  },
+  {
+    "id": 601,
+    "type": "theoretical",
+    "question": "What does a folder named [productId] declare in an App Router segment?",
+    "options": [
+      "A private folder for product code",
+      "A route group for product pages",
+      "A dynamic segment capturing one value named productId",
+      "A static folder served from public"
+    ],
+    "correctIndex": 2,
+    "explanation": "Brackets turn the folder into a parameterised segment, so any single path piece matches and is exposed to the page.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 602,
+    "type": "theoretical",
+    "question": "How do nested dynamic segments appear in the params object?",
+    "options": [
+      "As one joined string",
+      "Only the leaf value is exposed",
+      "As an array in folder order",
+      "As separate properties keyed by each folder name"
+    ],
+    "correctIndex": 3,
+    "explanation": "Each bracketed folder contributes a named field, so nested routes receive every captured value distinctly.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 603,
+    "type": "theoretical",
+    "question": "What must generateStaticParams return for a segment named [slug]?",
+    "options": [
+      "An array of objects containing a slug value for each path",
+      "An array of full URLs",
+      "A single slug string",
+      "The params of the first request"
+    ],
+    "correctIndex": 0,
+    "explanation": "The generator enumerates parameter combinations, and partial objects are completed by parent segment values.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 604,
+    "type": "theoretical",
+    "question": "What does dynamicParams: false change for a generated dynamic route?",
+    "options": [
+      "All dynamic values become static assets",
+      "Only enumerated paths exist; others return 404 instead of generating on demand",
+      "The segment stops accepting params",
+      "Generation happens in the browser"
+    ],
+    "correctIndex": 1,
+    "explanation": "Closing on-demand generation makes the build-time enumeration exhaustive, which suits finite catalogues.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 605,
+    "type": "theoretical",
+    "question": "With the default dynamicParams behaviour, what happens to a never-generated value on first request?",
+    "options": [
+      "It 404s until redeploy",
+      "It redirects to the nearest static sibling",
+      "It generates on demand and is then cached",
+      "It renders the home page"
+    ],
+    "correctIndex": 2,
+    "explanation": "Default behaviour allows lazy generation, so new values materialize at request time and are cached afterward.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 606,
+    "type": "theoretical",
+    "question": "Which files in a dynamic segment can read the captured params?",
+    "options": [
+      "Only the root layout",
+      "Only Client Components via hooks",
+      "Only route.ts files",
+      "page, layout and generateMetadata for that segment"
+    ],
+    "correctIndex": 3,
+    "explanation": "Segment-scoped files share the same parameter context, letting layouts and metadata react to the captured value.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "layouts",
+      "metadata"
+    ]
+  },
+  {
+    "id": 607,
+    "type": "theoretical",
+    "question": "How are captured values delivered to a page component in current versions?",
+    "options": [
+      "Through an awaited params promise",
+      "Synchronously as plain strings",
+      "Only through useSearchParams",
+      "As props injected by next/link"
+    ],
+    "correctIndex": 0,
+    "explanation": "The promise models may be dynamic values, so awaiting params is the typed, supported access pattern.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "typescript"
+    ]
+  },
+  {
+    "id": 608,
+    "type": "theoretical",
+    "question": "What does a dynamic segment do with a value containing a space encoded as %20?",
+    "options": [
+      "Fails matching entirely",
+      "Captures the decoded value \" \" containing space",
+      "Treats %20 as a new segment",
+      "Redirects to a slugified URL automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "URL decoding happens before capture, so encoded characters arrive as their real values in params.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 609,
+    "type": "theoretical",
+    "question": "Why validate a dynamic param before using it as a database key?",
+    "options": [
+      "Params are always trusted because routing checked them",
+      "Params arrive encrypted from the server",
+      "Routing only captures shape; attackers can supply arbitrary values",
+      "Validation changes the URL structure"
+    ],
+    "correctIndex": 2,
+    "explanation": "A dynamic segment matches anyone’s input, so existence and authorisation checks still belong in the page.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 610,
+    "type": "theoretical",
+    "question": "Can generateStaticParams live in a layout to pre-render child dynamic pages?",
+    "options": [
+      "No, only in page files",
+      "Only in route handlers",
+      "Only in Client Components",
+      "Yes, layouts may export it for their dynamic children"
+    ],
+    "correctIndex": 3,
+    "explanation": "Static generation parameters can be declared at ancestors, covering pages nested below the layout.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "layouts",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 611,
+    "type": "theoretical",
+    "question": "What type does a required catch-all param have in a page?",
+    "options": [
+      "A single string containing the whole remainder",
+      "A number counting the segments",
+      "Undefined always",
+      "An array of the captured segment strings"
+    ],
+    "correctIndex": 3,
+    "explanation": "Capturing multiple pieces naturally yields a list, so pages typically join or map over the array.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 612,
+    "type": "theoretical",
+    "question": "How does an optional catch-all param differ at the parent path?",
+    "options": [
+      "It is undefined when no extra segments are present",
+      "It is an empty array",
+      "It is the parent folder name",
+      "Matching fails and 404s"
+    ],
+    "correctIndex": 0,
+    "explanation": "Optionality is represented by absence, so code must handle undefined for the bare parent URL.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 613,
+    "type": "theoretical",
+    "question": "Can a catch-all segment appear in a Route Handler route?",
+    "options": [
+      "Only in Pages Router API files",
+      "Yes, route.ts under a catch-all folder receives the array param",
+      "No, handlers cannot be dynamic",
+      "Only for POST requests"
+    ],
+    "correctIndex": 1,
+    "explanation": "Handlers share the segment model, so wildcard API endpoints capture the remainder the same way pages do.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 614,
+    "type": "theoretical",
+    "question": "What must generateStaticParams return for a catch-all segment?",
+    "options": [
+      "One flat string per path",
+      "Full URL paths",
+      "Objects whose param value is an array of segment strings",
+      "Objects with numeric indexes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Each generated combination supplies the whole array, mirroring the runtime param shape.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 615,
+    "type": "theoretical",
+    "question": "Is the name inside [...name] fixed by the framework?",
+    "options": [
+      "It must always be named slug",
+      "It must match the parent folder",
+      "It is ignored at runtime",
+      "Any valid identifier name works and becomes the param key"
+    ],
+    "correctIndex": 3,
+    "explanation": "The folder name is the developer’s choice, and params exposes the capture under exactly that key.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 616,
+    "type": "theoretical",
+    "question": "How does a required catch-all differ from an optional one in matching?",
+    "options": [
+      "Required needs at least one trailing segment; optional also matches the bare parent",
+      "Required matches fewer URLs but faster",
+      "Optional only works in route groups",
+      "They are synonyms"
+    ],
+    "correctIndex": 0,
+    "explanation": "The double brackets make the trailing portion optional, which is the sole matching difference.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 617,
+    "type": "theoretical",
+    "question": "Where does a catch-all segment sit in its folder hierarchy?",
+    "options": [
+      "It can be followed by ordinary child segments",
+      "As the terminal folder whose children are not separately routed",
+      "Only at the application root",
+      "Only inside route groups"
+    ],
+    "correctIndex": 1,
+    "explanation": "Because it consumes the remainder, nothing below it can also match, making it a leaf convention.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 618,
+    "type": "theoretical",
+    "question": "What happens if both an index page and an optional catch-all claim the parent path?",
+    "options": [
+      "The optional catch-all always wins",
+      "The index page is ignored silently",
+      "Both claim /docs, creating a conflict the developer must resolve",
+      "Routing alternates between requests"
+    ],
+    "correctIndex": 2,
+    "explanation": "Two terminal pages for one URL is ambiguous, so projects choose one of them for the parent path.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes",
+      "routing"
+    ]
+  },
+  {
+    "id": 619,
+    "type": "theoretical",
+    "question": "How are encoded pieces delivered inside a catch-all array?",
+    "options": [
+      "Raw percent-encoded strings",
+      "One joined decoded string",
+      "Only the first piece decoded",
+      "Decoded segment strings"
+    ],
+    "correctIndex": 3,
+    "explanation": "Decoding applies per segment before capture, so array entries contain readable values.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 620,
+    "type": "theoretical",
+    "question": "What is a typical use for an optional catch-all in documentation routes?",
+    "options": [
+      "Serving the docs index and every nested topic page from one component",
+      "Matching only API verbs",
+      "Replacing the root layout",
+      "Handling static asset requests"
+    ],
+    "correctIndex": 0,
+    "explanation": "One page can render the index when params are absent and resolve nested paths when they are present.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 621,
+    "type": "theoretical",
+    "question": "What is the primary purpose of a route group folder?",
+    "options": [
+      "To organize routes and layouts without affecting the URL",
+      "To add a URL segment written in parentheses",
+      "To make its pages private",
+      "To mark routes for the Edge Runtime"
+    ],
+    "correctIndex": 0,
+    "explanation": "Groups partition the tree for structure and layout scoping while leaving addresses untouched.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "routing"
+    ]
+  },
+  {
+    "id": 622,
+    "type": "theoretical",
+    "question": "How does a route group differ from an underscore private folder?",
+    "options": [
+      "Groups hide their pages; private folders publish them",
+      "Group children remain routable; underscore folders are excluded from routing",
+      "They are interchangeable names",
+      "Private folders create slots instead"
+    ],
+    "correctIndex": 1,
+    "explanation": "Parentheses organize without opting out, whereas the underscore prefix deliberately removes the subtree from the route table.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 623,
+    "type": "theoretical",
+    "question": "Why can route groups enable multiple root layouts?",
+    "options": [
+      "Root layouts are duplicated per folder automatically",
+      "Groups disable the default root layout",
+      "Each group forms a separate root while sharing one URL space",
+      "Multiple roots are allowed only inside groups"
+    ],
+    "correctIndex": 2,
+    "explanation": "Partitioning by group lets disjoint URL areas each terminate in their own document shell.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "layouts"
+    ]
+  },
+  {
+    "id": 624,
+    "type": "theoretical",
+    "question": "What happens when two groups at the same level define pages for the identical URL?",
+    "options": [
+      "The alphabetically first group wins silently",
+      "Both pages render stacked",
+      "The request alternates between them",
+      "A route conflict error because one URL would have two pages"
+    ],
+    "correctIndex": 3,
+    "explanation": "URL uniqueness is invariant, so overlapping group pages are rejected instead of resolving ambiguously.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "routing"
+    ]
+  },
+  {
+    "id": 625,
+    "type": "theoretical",
+    "question": "Can a route group be nested inside other folders or dynamic segments?",
+    "options": [
+      "Yes, groups can appear at any level to scope organization and layouts",
+      "No, groups only exist at the app root",
+      "Only inside parallel slots",
+      "Only beside the root layout"
+    ],
+    "correctIndex": 0,
+    "explanation": "Groups are a naming convention for any segment, so they can segment large subtrees wherever structure helps.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups"
+    ]
+  },
+  {
+    "id": 626,
+    "type": "theoretical",
+    "question": "What changes when an existing page is moved into a route group without other edits?",
+    "options": [
+      "Its URL gains the group name",
+      "Its URL stays the same, but ancestor layouts from the group may now apply",
+      "It stops being routable",
+      "It becomes a parallel slot"
+    ],
+    "correctIndex": 1,
+    "explanation": "The move is URL-neutral yet structural, which is precisely why it can rescope layouts without breaking links.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "layouts"
+    ]
+  },
+  {
+    "id": 627,
+    "type": "theoretical",
+    "question": "Can a route group contain its own loading and error boundaries?",
+    "options": [
+      "No, boundaries must sit at the root",
+      "Only error files are allowed in groups",
+      "Yes, shared fallbacks can be scoped to the grouped subtree",
+      "Boundaries in groups apply to the whole app"
+    ],
+    "correctIndex": 2,
+    "explanation": "Segment conventions compose inside groups, so fallback UI can be tailored per section.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "loading-ui",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 628,
+    "type": "theoretical",
+    "question": "Why name groups descriptively, such as (marketing) and (dashboard)?",
+    "options": [
+      "The names become URL segments readers see",
+      "Names determine rendering mode",
+      "Parentheses require descriptive names to route",
+      "They document intent for developers without leaking into user-facing paths"
+    ],
+    "correctIndex": 3,
+    "explanation": "Since groups are invisible in URLs, meaningful names communicate structure to maintainers only.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups"
+    ]
+  },
+  {
+    "id": 629,
+    "type": "theoretical",
+    "question": "Does a route group folder itself answer a request to its parent path?",
+    "options": [
+      "No, a page file in a child segment still provides the URL",
+      "Yes, it renders its layout as a page",
+      "Only if it contains a layout",
+      "It redirects to its first child"
+    ],
+    "correctIndex": 0,
+    "explanation": "Groups are transparent containers, so terminal pages inside them determine what URLs serve.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "routing"
+    ]
+  },
+  {
+    "id": 630,
+    "type": "theoretical",
+    "question": "How do groups help when sections need different shared chrome?",
+    "options": [
+      "By duplicating the root layout per page",
+      "By giving each section its own layout under a URL-neutral folder",
+      "By disabling layouts globally",
+      "By forcing client components per section"
+    ],
+    "correctIndex": 1,
+    "explanation": "Scoping layouts by group is the main structural payoff, keeping public and private shells separate.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "layouts"
+    ]
+  },
+  {
+    "id": 631,
+    "type": "theoretical",
+    "question": "What does the special children prop of a layout with slots represent?",
+    "options": [
+      "A list of slot folder names",
+      "The default slot for the main page content",
+      "Only Client Component children",
+      "The matched route.ts response"
+    ],
+    "correctIndex": 1,
+    "explanation": "Children is the implicit primary slot, while @ folders arrive as additional named props alongside it.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "layouts"
+    ]
+  },
+  {
+    "id": 632,
+    "type": "theoretical",
+    "question": "What does default.tsx do inside a parallel slot folder?",
+    "options": [
+      "It becomes the slot URL page",
+      "It disables the slot permanently",
+      "It supplies fallback UI when no sub-route matches the slot",
+      "It exports metadata for the slot"
+    ],
+    "correctIndex": 2,
+    "explanation": "Fallback files fill slots whose URL leaves them unmatched, preventing hard-navigation holes.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 633,
+    "type": "theoretical",
+    "question": "Can each parallel slot have independent loading and error files?",
+    "options": [
+      "No, slots share one boundary",
+      "Only the children slot can fail gracefully",
+      "Only error files, never loading files",
+      "Yes, slots are independent subtrees with their own conventions"
+    ],
+    "correctIndex": 3,
+    "explanation": "Independent navigation per slot implies independent fallbacks, so one slow panel need not block the page.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "loading-ui",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 634,
+    "type": "theoretical",
+    "question": "Why combine parallel routes with intercepting routes for modals?",
+    "options": [
+      "To render a page and its modal overlay simultaneously in separate slots",
+      "To disable URL changes entirely",
+      "Because modals cannot be components",
+      "To avoid needing a layout"
+    ],
+    "correctIndex": 0,
+    "explanation": "The page slot keeps the underlying content while an intercepted slot shows the dialog, matching photo-feed UX.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 635,
+    "type": "theoretical",
+    "question": "What happens on a hard navigation when a slot has no matching subpage and no default.tsx?",
+    "options": [
+      "The previous slot content is kept forever",
+      "The slot renders its fallback requirement, commonly causing a 404 for unmatched states",
+      "The URL gains the slot name",
+      "The slot silently clones the children page"
+    ],
+    "correctIndex": 1,
+    "explanation": "Without a fallback the framework cannot fill the slot for the requested URL, so it signals not found.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "not-found"
+    ]
+  },
+  {
+    "id": 636,
+    "type": "theoretical",
+    "question": "How does a slot folder name become available in the parent layout?",
+    "options": [
+      "By importing the folder path directly",
+      "Through useSearchParams",
+      "As a prop named after the folder without the @ sign",
+      "As a CSS class on the page"
+    ],
+    "correctIndex": 2,
+    "explanation": "The @ prefix is stripped to form the prop name, wiring folders to layout composition by convention.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "layouts"
+    ]
+  },
+  {
+    "id": 637,
+    "type": "theoretical",
+    "question": "Can a parallel slot contain nested layouts and pages of its own?",
+    "options": [
+      "No, slots hold only a single component",
+      "Only loading files are permitted",
+      "Slots cannot contain pages",
+      "Yes, each slot is a full subtree with conventions"
+    ],
+    "correctIndex": 3,
+    "explanation": "Slots behave like independent route trees, including their own pages, layouts and boundaries.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 638,
+    "type": "theoretical",
+    "question": "What does independent slot navigation mean on soft navigation?",
+    "options": [
+      "Each slot can change its subpage without disturbing the others",
+      "All slots must navigate together",
+      "Slots are replaced by plain anchors",
+      "Only the browser URL changes"
+    ],
+    "correctIndex": 0,
+    "explanation": "State per slot lets a modal open while the main feed scroll position and content remain intact.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "navigating"
+    ]
+  },
+  {
+    "id": 639,
+    "type": "theoretical",
+    "question": "Must every named slot be rendered by the parent layout?",
+    "options": [
+      "Yes, unrendered slots cause a build error",
+      "No, the layout chooses which slot props to place",
+      "Only children can be omitted",
+      "Slots render automatically above children"
+    ],
+    "correctIndex": 1,
+    "explanation": "Props are opt-in composition points, so layouts may ignore a slot entirely on some viewports.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "layouts"
+    ]
+  },
+  {
+    "id": 640,
+    "type": "theoretical",
+    "question": "Does typing the slot folder name after a slash reach the slot page directly?",
+    "options": [
+      "Yes, /@team is its URL",
+      "Only in development",
+      "No, @ folders are not URL segments at any depth",
+      "Only for GET requests"
+    ],
+    "correctIndex": 2,
+    "explanation": "Slots exist for composition inside layouts, so their names never appear in browser addresses.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "routing"
+    ]
+  },
+  {
+    "id": 641,
+    "type": "theoretical",
+    "question": "What does the (.) prefix mean in an intercepting folder name?",
+    "options": [
+      "Match the application root",
+      "Match two levels up",
+      "Match a segment at the same routing level",
+      "Match every remaining segment"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dot conventions count relative levels from the current segment, so (.) targets its own level.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 642,
+    "type": "theoretical",
+    "question": "What does the (..) prefix target?",
+    "options": [
+      "The same level segment",
+      "The root segment exclusively",
+      "A catch-all remainder",
+      "A segment one level above the current folder"
+    ],
+    "correctIndex": 3,
+    "explanation": "Each additional .. climbs one hierarchy level before descending into the named segment.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 643,
+    "type": "theoretical",
+    "question": "What does (..)(..) target from a deeply nested folder?",
+    "options": [
+      "Two levels above the current segment",
+      "The same level",
+      "Every parent at once",
+      "The root layout file"
+    ],
+    "correctIndex": 0,
+    "explanation": "Repeating the climb composes relative targeting, reaching segments two ancestors up.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 644,
+    "type": "theoretical",
+    "question": "What does the (...) prefix target regardless of nesting depth?",
+    "options": [
+      "Only sibling segments",
+      "The segment at the application root",
+      "The nearest dynamic segment",
+      "All segments with that name anywhere"
+    ],
+    "correctIndex": 1,
+    "explanation": "Three dots express an absolute target, removing the need to count ancestors.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 645,
+    "type": "theoretical",
+    "question": "When does interception apply?",
+    "options": [
+      "On hard loads and soft navigations equally",
+      "Only during builds",
+      "Only on client-side soft navigations",
+      "Only in the Pages Router"
+    ],
+    "correctIndex": 2,
+    "explanation": "The server cannot know a modal was intended on a cold load, so interception is a client navigation behaviour.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes",
+      "navigating"
+    ]
+  },
+  {
+    "id": 646,
+    "type": "theoretical",
+    "question": "Does an intercepted folder replace the canonical page for its URL?",
+    "options": [
+      "Yes, it deletes the real route",
+      "Only in production builds",
+      "It replaces it everywhere",
+      "No, the canonical page still serves hard loads; interception only overlays on soft navigation"
+    ],
+    "correctIndex": 3,
+    "explanation": "Shared, bookmarkable URLs must render fully on cold load, so both routes coexist by design.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 647,
+    "type": "theoretical",
+    "question": "Which prefixes are relative to the folder containing the intercepting route?",
+    "options": [
+      "(.) and (..) count from the containing segment",
+      "(...) counts from the containing segment too",
+      "All prefixes are absolute URLs",
+      "Prefixes count from the root layout"
+    ],
+    "correctIndex": 0,
+    "explanation": "Relative prefixes resolve against where the folder lives, which determines the canonical target.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 648,
+    "type": "theoretical",
+    "question": "What UX problem do intercepting routes solve for modals?",
+    "options": [
+      "Modals cannot update the URL",
+      "Opening a modal can keep the underlying page and its state while showing a shareable URL",
+      "Modals need separate applications",
+      "Dialogs cannot contain links"
+    ],
+    "correctIndex": 1,
+    "explanation": "Interception preserves background context that a plain navigation would destroy, while keeping the deep link valid.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 649,
+    "type": "theoretical",
+    "question": "Where is intercepted content typically rendered in a slots layout?",
+    "options": [
+      "In place of the root layout",
+      "Inside the public folder",
+      "Inside the @modal parallel slot",
+      "As a route.ts response"
+    ],
+    "correctIndex": 2,
+    "explanation": "A named slot is the mount point, letting the page slot keep the background route untouched.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes",
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 650,
+    "type": "theoretical",
+    "question": "What happens when a user closes an intercepted modal by soft-navigating back?",
+    "options": [
+      "The browser unloads the app",
+      "The canonical page replaces the background feed",
+      "The URL is cleared to root",
+      "The underlying page remains with its state intact"
+    ],
+    "correctIndex": 3,
+    "explanation": "Because the background never unmounted, returning restores the exact previous context.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes",
+      "navigating"
+    ]
+  },
+  {
+    "id": 651,
+    "type": "theoretical",
+    "question": "Why does next/link render a real anchor element?",
+    "options": [
+      "Because React requires host elements",
+      "To avoid client navigation entirely",
+      "Only for styling purposes",
+      "So links work without JavaScript, with middle-click, and for assistive technology"
+    ],
+    "correctIndex": 3,
+    "explanation": "Progressive enhancement means the href still functions as a normal document link while JS upgrades it to soft navigation.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "navigating"
+    ]
+  },
+  {
+    "id": 652,
+    "type": "theoretical",
+    "question": "How does production prefetching differ for static and dynamic routes?",
+    "options": [
+      "Static routes prefetch fully; dynamic routes prefetch only up to the nearest loading boundary",
+      "Both are never prefetched",
+      "Dynamic routes prefetch more aggressively",
+      "Prefetching only happens in development"
+    ],
+    "correctIndex": 0,
+    "explanation": "Prefetch depth mirrors render cost, so dynamic pages warm the shell instead of stale data.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "performance"
+    ]
+  },
+  {
+    "id": 653,
+    "type": "theoretical",
+    "question": "What is the default scroll behaviour after a Link navigation to a new page?",
+    "options": [
+      "Scroll position is preserved exactly",
+      "The new page starts at the top",
+      "The page scrolls to the footer",
+      "Scroll is disabled in production"
+    ],
+    "correctIndex": 1,
+    "explanation": "Top-of-page is the familiar document expectation, with opt-outs available for tab-like interfaces.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "navigating"
+    ]
+  },
+  {
+    "id": 654,
+    "type": "theoretical",
+    "question": "How does the modern Link component handle its child anchor?",
+    "options": [
+      "The developer must nest an a element manually",
+      "Children are ignored unless legacyBehavior is set",
+      "Link renders the anchor itself around the provided content",
+      "Link renders a button instead"
+    ],
+    "correctIndex": 2,
+    "explanation": "Current Link owns anchor rendering, so custom <a> nesting is unnecessary and can cause invalid markup.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking"
+    ]
+  },
+  {
+    "id": 655,
+    "type": "theoretical",
+    "question": "What forms may the href prop of Link take?",
+    "options": [
+      "Only absolute external URLs",
+      "Only dynamic patterns",
+      "Functions returning paths",
+      "A string path or an object with pathname and query"
+    ],
+    "correctIndex": 3,
+    "explanation": "Object form builds URLs from patterns and structured query values, encoding them safely.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 656,
+    "type": "theoretical",
+    "question": "Why prefer Link over a plain anchor for internal routes?",
+    "options": [
+      "Link enables client navigation, prefetching and shared-layout reuse",
+      "Anchors cannot point to internal paths",
+      "Anchors are slower to render",
+      "Link encrypts the destination"
+    ],
+    "correctIndex": 0,
+    "explanation": "The framework features attach to Link, so internal navigation avoids full reloads and reuses mounted layouts.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "navigating"
+    ]
+  },
+  {
+    "id": 657,
+    "type": "theoretical",
+    "question": "What happens when Link points to an external absolute URL?",
+    "options": [
+      "It rewrites it to an internal route",
+      "It renders a normal anchor to that URL without client routing",
+      "Prefetching downloads the external page",
+      "The build fails for external links"
+    ],
+    "correctIndex": 1,
+    "explanation": "External destinations bypass the router, behaving like ordinary anchors while internal ones get soft navigation.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking"
+    ]
+  },
+  {
+    "id": 658,
+    "type": "theoretical",
+    "question": "Can a Server Component render a Link without becoming a client file?",
+    "options": [
+      "No, Link forces use client on importers",
+      "Only inside route handlers",
+      "Yes, Link is a client building block the framework provides to server trees",
+      "Only in Pages Router files"
+    ],
+    "correctIndex": 2,
+    "explanation": "Framework client components can be imported by server components, so navigation links need no boundary change.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 659,
+    "type": "theoretical",
+    "question": "When is replace preferable for a Link?",
+    "options": [
+      "For footer links that should stack history",
+      "Only for external URLs",
+      "Whenever the target is static",
+      "After login or logout, where going back should not revisit the auth screen"
+    ],
+    "correctIndex": 3,
+    "explanation": "Replacing the history entry models a state transition rather than a new place the user chose to visit.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "navigating"
+    ]
+  },
+  {
+    "id": 660,
+    "type": "theoretical",
+    "question": "What must a query value in an object href be encoded as?",
+    "options": [
+      "Structured values the router serialises and encodes for you",
+      "A raw string with spaces pasted into the URL",
+      "A JSON blob",
+      "A separate Link per parameter"
+    ],
+    "correctIndex": 0,
+    "explanation": "Structured hrefs remove manual encoding mistakes, including reserved characters in values.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking"
+    ]
+  },
+  {
+    "id": 661,
+    "type": "theoretical",
+    "question": "Which methods does the App Router navigation object expose?",
+    "options": [
+      "push, replace, back, forward, refresh and prefetch",
+      "Only push and a legacy reload",
+      "getInitialProps and shallow routing",
+      "Static param generation controls"
+    ],
+    "correctIndex": 0,
+    "explanation": "The hook returns a small imperative surface covering history moves, cache refresh and manual prefetching.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "client-components"
+    ]
+  },
+  {
+    "id": 662,
+    "type": "theoretical",
+    "question": "What does router.prefetch achieve when called on hover?",
+    "options": [
+      "Nothing until the click",
+      "It warms the destination route so the later navigation is faster",
+      "It submits any pending forms",
+      "It clears the router cache"
+    ],
+    "correctIndex": 1,
+    "explanation": "Manual prefetch trades early bandwidth for perceived speed on predictable next steps.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "linking"
+    ]
+  },
+  {
+    "id": 663,
+    "type": "theoretical",
+    "question": "How does router.refresh differ from a full reload?",
+    "options": [
+      "It only clears browser cache",
+      "It rebuilds the production bundle",
+      "It re-requests server data for the current route while preserving client state",
+      "It navigates to the home page"
+    ],
+    "correctIndex": 2,
+    "explanation": "Refreshing invalidates stale server payloads without unmounting the client tree the way a document reload would.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating"
+    ]
+  },
+  {
+    "id": 664,
+    "type": "theoretical",
+    "question": "Why is there no router.events equivalent in the App Router?",
+    "options": [
+      "Events were removed with no replacement",
+      "Navigation is always instant",
+      "Events exist only in Pages Router files by accident",
+      "Progress is modelled with transitions, pending states and pathname effects instead"
+    ],
+    "correctIndex": 3,
+    "explanation": "Concurrent rendering exposes pending UI through React primitives rather than lifecycle callbacks on a singleton router.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "pages-router"
+    ]
+  },
+  {
+    "id": 665,
+    "type": "theoretical",
+    "question": "How should filter UI update search params without a document reload in the App Router?",
+    "options": [
+      "By calling router.replace with the new query and scroll disabled",
+      "By mutating window.location.search",
+      "By editing the address bar through a form GET only",
+      "By storing params in cookies"
+    ],
+    "correctIndex": 0,
+    "explanation": "Programmatic replace drives a soft navigation, letting the server component re-render with new searchParams while preserving scroll.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 666,
+    "type": "theoretical",
+    "question": "What does useSearchParams return and where can it appear?",
+    "options": [
+      "A mutable URL object usable in server components",
+      "ReadonlyURLSearchParams inside a Client Component, ideally under Suspense for static pages",
+      "The full request headers",
+      "A Promise of params"
+    ],
+    "correctIndex": 1,
+    "explanation": "Client hooks read the current URL, and static generation needs a boundary so surrounding content can prerender.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "client-components",
+      "streaming"
+    ]
+  },
+  {
+    "id": 667,
+    "type": "theoretical",
+    "question": "What scroll behaviour applies to Back and Forward history navigation?",
+    "options": [
+      "Always resets to top like new pushes",
+      "Disables scrolling permanently",
+      "Restores the previous position for that history entry",
+      "Scrolls to the footer"
+    ],
+    "correctIndex": 2,
+    "explanation": "History restoration mirrors browser expectations, unlike fresh navigations which start at the top by default.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "linking"
+    ]
+  },
+  {
+    "id": 668,
+    "type": "theoretical",
+    "question": "Why must navigation hooks live in Client Components?",
+    "options": [
+      "Server components cannot render links",
+      "Hooks are reserved for layouts",
+      "The router only exists at build time",
+      "Hooks read browser location and router state unavailable on the server"
+    ],
+    "correctIndex": 3,
+    "explanation": "Current URL and imperative navigation are client concerns, so server parents pass callbacks or render Link instead.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "client-components"
+    ]
+  },
+  {
+    "id": 669,
+    "type": "theoretical",
+    "question": "What does pending navigation UI during a slow soft navigation rely on?",
+    "options": [
+      "Transitions and segment loading boundaries that keep the old UI until ready",
+      "Router event subscriptions from Pages Router",
+      "Window load events",
+      "Manual polling of pathname"
+    ],
+    "correctIndex": 0,
+    "explanation": "React keeps the current screen interactive while the next segment streams, so loaders come from boundaries not callbacks.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "loading-ui"
+    ]
+  },
+  {
+    "id": 670,
+    "type": "theoretical",
+    "question": "How does usePathname help active-link styling?",
+    "options": [
+      "It returns the next intended path before navigation",
+      "It returns the current pathname so links can compare themselves",
+      "It mutates the URL without navigating",
+      "It supplies query parameters too"
+    ],
+    "correctIndex": 1,
+    "explanation": "Comparing the live pathname with a link target is the reliable way to mark the active route.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "client-components"
+    ]
+  },
+  {
+    "id": 671,
+    "type": "theoretical",
+    "question": "Which status codes do redirect() and permanentRedirect() use in App Router server code?",
+    "options": [
+      "301 for both",
+      "307 temporary for redirect, 308 permanent for permanentRedirect",
+      "302 for both",
+      "200 with a Location script"
+    ],
+    "correctIndex": 1,
+    "explanation": "Preserving method semantics matters for form posts, so Next.js defaults distinguish temporary from permanent redirects.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "navigating"
+    ]
+  },
+  {
+    "id": 672,
+    "type": "theoretical",
+    "question": "How does redirect() stop rendering in a Server Component?",
+    "options": [
+      "By returning a special element",
+      "By setting window.location",
+      "By throwing a control-flow signal the framework converts to a redirect response",
+      "By ending the Node process"
+    ],
+    "correctIndex": 2,
+    "explanation": "Throwing lets calling code abort naturally; catching it indiscriminately would break the navigation contract.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "server-components"
+    ]
+  },
+  {
+    "id": 673,
+    "type": "theoretical",
+    "question": "What order do config rewrites apply relative to the filesystem?",
+    "options": [
+      "All rewrites run after every file check",
+      "Filesystem always wins over every phase",
+      "Phases only affect external URLs",
+      "beforeFiles before filesystem, afterFiles after, fallback last"
+    ],
+    "correctIndex": 3,
+    "explanation": "Phases let earlier rules override real pages or cleanly fall back to them, giving deliberate precedence control.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "configuration"
+    ]
+  },
+  {
+    "id": 674,
+    "type": "theoretical",
+    "question": "What does an external rewrite destination do to the browser URL?",
+    "options": [
+      "Leaves the visible URL unchanged while proxying content",
+      "Changes it to the external host",
+      "Always appends the host as a query param",
+      "Fails outside development"
+    ],
+    "correctIndex": 0,
+    "explanation": "Rewrites are transparent server-side mappings, which is why they suit API proxying behind a first-party path.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 675,
+    "type": "theoretical",
+    "question": "Why does NextResponse.redirect require an absolute URL in a Route Handler?",
+    "options": [
+      "Relative responses are invalid HTTP",
+      "The helper builds a Location header from a URL object against the request origin",
+      "Redirects only work cross-origin",
+      "Handlers cannot know the current path"
+    ],
+    "correctIndex": 1,
+    "explanation": "Supplying new URL(path, request.url) anchors the target to the incoming origin explicitly and safely.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 676,
+    "type": "theoretical",
+    "question": "Why do Server Actions commonly redirect after a successful mutation?",
+    "options": [
+      "To resubmit the form automatically",
+      "To hide the action endpoint",
+      "To follow Post/Redirect/Get so refreshes do not repeat the mutation",
+      "To bypass revalidation"
+    ],
+    "correctIndex": 2,
+    "explanation": "PRG separates the mutating request from the viewing request, preventing accidental duplicate submissions on reload.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 677,
+    "type": "theoretical",
+    "question": "How are captured values used in a config redirect destination?",
+    "options": [
+      "Only numeric indexes can be reused",
+      "Captures are appended as query automatically",
+      "Destination must be identical to source",
+      "Names in source are substituted into matching destination placeholders"
+    ],
+    "correctIndex": 3,
+    "explanation": "Pattern parameters carry over, enabling moves like /old/:slug to /new/:slug declaratively.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "configuration"
+    ]
+  },
+  {
+    "id": 678,
+    "type": "theoretical",
+    "question": "What is the practical difference between temporary and permanent redirects for browsers and caches?",
+    "options": [
+      "Permanent redirects can be cached aggressively and may become hard to reverse",
+      "None; browsers treat them alike",
+      "Temporary redirects are never sent over HTTPS",
+      "Permanent redirects preserve only GET"
+    ],
+    "correctIndex": 0,
+    "explanation": "Caches honour permanence, so a mistaken permanent redirect can stick long after the config is fixed.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 679,
+    "type": "theoretical",
+    "question": "Where can proxy code redirect before routing?",
+    "options": [
+      "Only after the page renders",
+      "Before the request reaches its route, during proxy execution",
+      "Only in Client Components",
+      "At build time exclusively"
+    ],
+    "correctIndex": 1,
+    "explanation": "Proxy runs ahead of the router, making it the place for auth gates and locale normalization redirects.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "middleware"
+    ]
+  },
+  {
+    "id": 680,
+    "type": "theoretical",
+    "question": "What distinguishes a rewrite from a proxy route handler to an external API?",
+    "options": [
+      "Rewrites change the visible URL",
+      "Handlers cannot return external content",
+      "Rewrites are declarative config mappings; handlers are code with request processing",
+      "Rewrites require authentication headers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Choosing config rewrites for simple mapping and handlers for logic keeps concerns separated and readable.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 681,
+    "type": "theoretical",
+    "question": "What does the server send for a Server Component subtree?",
+    "options": [
+      "Only its JavaScript bundle",
+      "The source files for hydration",
+      "Rendered HTML plus a serialized component payload for client boundaries",
+      "A WebSocket connection for later renders"
+    ],
+    "correctIndex": 2,
+    "explanation": "Flight payloads describe the tree so client components can mount in the right places without shipping server code.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 682,
+    "type": "theoretical",
+    "question": "Why do Server Components not need effect-based loading states for their own data?",
+    "options": [
+      "Effects are banned in the framework",
+      "Data always arrives from props",
+      "Browsers preload their queries",
+      "They run after data resolves in the component body with await"
+    ],
+    "correctIndex": 3,
+    "explanation": "Async server rendering fetches during render, so suspense boundaries handle waiting instead of client effects.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 683,
+    "type": "theoretical",
+    "question": "Which import direction is valid across the boundary?",
+    "options": [
+      "A Server Component importing a Client Component",
+      "A Client Component importing a server database module",
+      "Both directions are always valid",
+      "Server Components importing route handlers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Server parents may render client leaves, but client code must not pull server-only modules into the browser bundle.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 684,
+    "type": "theoretical",
+    "question": "What does the server-only package accomplish when imported?",
+    "options": [
+      "It polyfills browser APIs",
+      "It throws if accidentally imported into client code",
+      "It encrypts database credentials",
+      "It replaces the use client directive"
+    ],
+    "correctIndex": 1,
+    "explanation": "A guard import turns boundary mistakes into build errors instead of leaking server code.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 685,
+    "type": "theoretical",
+    "question": "Which values may cross from a Server Component to a Client Component as props?",
+    "options": [
+      "Any class instances and open connections",
+      "DOM nodes",
+      "Serializable data, with Server Actions as the function exception",
+      "Request objects with sockets"
+    ],
+    "correctIndex": 2,
+    "explanation": "Props are serialized over the wire, so only data shapes survive; actions are referenced specially by the framework.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 686,
+    "type": "theoretical",
+    "question": "How can server-rendered content appear inside a client wrapper?",
+    "options": [
+      "By importing the server file in the client module",
+      "By converting it with a compiler flag",
+      "By loading it from public assets",
+      "By passing it as children from a server parent"
+    ],
+    "correctIndex": 3,
+    "explanation": "Children composition keeps execution on the server while the client wrapper provides interactive chrome around it.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "client-components",
+      "layouts"
+    ]
+  },
+  {
+    "id": 687,
+    "type": "theoretical",
+    "question": "When do dynamic Server Components render?",
+    "options": [
+      "On the server per request or during static generation, depending on the route",
+      "Only in the browser after hydration",
+      "At npm install time",
+      "Only inside service workers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Rendering location is server-side in both models; static generation merely moves that work to build time.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 688,
+    "type": "theoretical",
+    "question": "Which browser capability is unavailable inside a Server Component?",
+    "options": [
+      "Awaiting fetch results",
+      "Reading window.location or localStorage",
+      "Importing CSS",
+      "Rendering Link components"
+    ],
+    "correctIndex": 1,
+    "explanation": "No browser globals exist on the server, so client-only APIs belong in Client Components.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 689,
+    "type": "theoretical",
+    "question": "Why can Server Components import heavy server libraries without bloating the browser?",
+    "options": [
+      "The bundler tree-shakes them from all bundles",
+      "Heavy libraries are served from CDN automatically",
+      "Their code never enters the client bundle",
+      "Imports are lazy by default"
+    ],
+    "correctIndex": 2,
+    "explanation": "Exclusion from the client graph is the architectural guarantee, enabling direct database access patterns.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "performance"
+    ]
+  },
+  {
+    "id": 690,
+    "type": "theoretical",
+    "question": "Can a Server Component render another Server Component by direct import?",
+    "options": [
+      "No, compositions require client wrappers",
+      "Only through route handlers",
+      "Only in Pages Router pages",
+      "Yes, server trees compose like ordinary React on the server"
+    ],
+    "correctIndex": 3,
+    "explanation": "Same-environment composition is unrestricted, which is why data-heavy subtrees nest naturally under pages.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components"
+    ]
+  },
+  {
+    "id": 691,
+    "type": "theoretical",
+    "question": "What does importing a Client Component into a Server Component do to the importer?",
+    "options": [
+      "It turns the importer into a client file too",
+      "It forces the whole page to hydrate",
+      "It disables server fetching in the parent",
+      "Nothing; only the imported module and its own imports join the client graph"
+    ],
+    "correctIndex": 3,
+    "explanation": "Boundaries are directional: the directive marks the imported subtree, not the importing server parent.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "server-components"
+    ]
+  },
+  {
+    "id": 692,
+    "type": "theoretical",
+    "question": "Which capabilities require a Client Component in the App Router?",
+    "options": [
+      "Hooks, event handlers and browser APIs",
+      "Fetching from a database",
+      "Rendering static markup",
+      "Importing CSS modules"
+    ],
+    "correctIndex": 0,
+    "explanation": "Interactivity and browser state live in the browser runtime, which is exactly what the boundary opts into.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components"
+    ]
+  },
+  {
+    "id": 693,
+    "type": "theoretical",
+    "question": "How is a Client Component first delivered on a page request?",
+    "options": [
+      "Only as JavaScript with no initial HTML",
+      "As HTML rendered on the server, then hydrated in the browser",
+      "As a static file from public",
+      "By the service worker after load"
+    ],
+    "correctIndex": 1,
+    "explanation": "Server-rendering client leaves gives immediate first paint, with hydration adding interactivity afterward.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components"
+    ]
+  },
+  {
+    "id": 694,
+    "type": "theoretical",
+    "question": "Why place the directive on a small leaf rather than a large parent?",
+    "options": [
+      "Leaves cannot hold state",
+      "The directive only works on leaf files",
+      "A lower boundary keeps more of the tree server-rendered and out of the bundle",
+      "Parents cannot import children"
+    ],
+    "correctIndex": 2,
+    "explanation": "Minimising the client subtree is the main bundle optimisation, so interactivity is isolated where it is needed.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "performance"
+    ]
+  },
+  {
+    "id": 695,
+    "type": "theoretical",
+    "question": "What happens to ordinary modules imported by a Client Component?",
+    "options": [
+      "They stay server-only",
+      "They are loaded from a CDN",
+      "They execute on both sides equally",
+      "They become part of the client graph and bundle"
+    ],
+    "correctIndex": 3,
+    "explanation": "The client graph is transitive from the boundary, which is why server utilities must not be imported there.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components"
+    ]
+  },
+  {
+    "id": 696,
+    "type": "theoretical",
+    "question": "Can a Client Component directly import and render a Server Component module?",
+    "options": [
+      "No; server content must arrive as children or props from a server parent",
+      "Yes, imports are unrestricted",
+      "Only if it is async",
+      "Only for layouts"
+    ],
+    "correctIndex": 0,
+    "explanation": "Direct import would pull server code into the browser graph, so composition passes rendered content inward instead.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "server-components"
+    ]
+  },
+  {
+    "id": 697,
+    "type": "theoretical",
+    "question": "Why can a server parent not pass an ordinary onClick function to a client child?",
+    "options": [
+      "Functions are always serializable",
+      "Cross-boundary props must serialize; server functions are not plain data",
+      "Client children forbid callbacks",
+      "Inline handlers are banned by React"
+    ],
+    "correctIndex": 1,
+    "explanation": "The wire format carries data and action references, not arbitrary closures from the server.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "server-components"
+    ]
+  },
+  {
+    "id": 698,
+    "type": "theoretical",
+    "question": "What happens to state in a Client Component layout during child soft navigation?",
+    "options": [
+      "It resets because layouts remount with pages",
+      "It is copied to the new page",
+      "It persists because the shared layout stays mounted",
+      "It is stored in the URL"
+    ],
+    "correctIndex": 2,
+    "explanation": "Persistent ancestors are the mechanism behind interactive shells that survive routing changes.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "layouts",
+      "navigating"
+    ]
+  },
+  {
+    "id": 699,
+    "type": "theoretical",
+    "question": "What does the directive file export boundary imply for its imports in a component library?",
+    "options": [
+      "Directives are ignored inside packages",
+      "Every library file needs the directive",
+      "Packages must be marked server-only instead",
+      "Library components with the directive are treated as client entry points"
+    ],
+    "correctIndex": 3,
+    "explanation": "Published client components carry the directive so consumers can import them from server trees safely.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components"
+    ]
+  },
+  {
+    "id": 700,
+    "type": "theoretical",
+    "question": "Why do Pages Router components not need the directive?",
+    "options": [
+      "The Pages Router model is client-rendered pages by default, with no server boundary to declare",
+      "They cannot use hooks",
+      "Directives are build errors there",
+      "Pages are always static files"
+    ],
+    "correctIndex": 0,
+    "explanation": "The directive exists to opt into client rendering within a server-default tree, a distinction the older router lacks.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "pages-router"
+    ]
+  },
+  {
+    "id": 701,
+    "type": "theoretical",
+    "question": "How does automatic fetch memoization differ from the Data Cache?",
+    "options": [
+      "Memoization dedupes identical GETs within one server render; Data Cache persists across requests",
+      "They are the same cache",
+      "Memoization lasts for a day",
+      "Data Cache only applies to mutations"
+    ],
+    "correctIndex": 0,
+    "explanation": "Request-scoped deduping prevents duplicate work in a tree, while the persistent cache serves later renders entirely.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "caching"
+    ]
+  },
+  {
+    "id": 702,
+    "type": "theoretical",
+    "question": "What does the preload pattern accomplish with a cached fetch function?",
+    "options": [
+      "It disables caching for that resource",
+      "It starts a fetch early without awaiting, so a child can await the same in-flight promise later",
+      "It moves fetching to the browser",
+      "It forces dynamic rendering"
+    ],
+    "correctIndex": 1,
+    "explanation": "Eager invocation plus later awaiting overlaps network time with other rendering work, removing artificial waterfalls.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 703,
+    "type": "theoretical",
+    "question": "Why fetch data inside the component that renders it in the App Router?",
+    "options": [
+      "To centralise all fetching in the root layout",
+      "Because pages cannot receive props",
+      "So loading boundaries scope to the exact section that needs the data",
+      "To avoid Server Components entirely"
+    ],
+    "correctIndex": 2,
+    "explanation": "Co-located fetching pairs naturally with per-section Suspense, letting fast sections stream before slow ones.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "streaming"
+    ]
+  },
+  {
+    "id": 704,
+    "type": "theoretical",
+    "question": "When is client-side fetching with a library such as SWR appropriate despite server fetching?",
+    "options": [
+      "For public product pages always",
+      "Never in Next.js applications",
+      "Only in Pages Router API routes",
+      "For highly interactive per-user views polling or depending on browser state"
+    ],
+    "correctIndex": 3,
+    "explanation": "Freshness and interactivity requirements decide the side; neither approach is universally correct.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "client-components"
+    ]
+  },
+  {
+    "id": 705,
+    "type": "theoretical",
+    "question": "What must code do after a fetch in a Server Component before trusting the body?",
+    "options": [
+      "Check res.ok and handle or throw errors for boundaries",
+      "Assume success because fetch never rejects",
+      "Parse JSON first and check later",
+      "Only retry in the browser"
+    ],
+    "correctIndex": 0,
+    "explanation": "HTTP errors resolve as fulfilled fetches, so explicit status handling prevents rendering error payloads as data.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 706,
+    "type": "theoretical",
+    "question": "How can a server component pass a fetch promise to a client component?",
+    "options": [
+      "By closing over the server fetch function",
+      "By starting the request on the server and handing the promise to a client use() call",
+      "By serialising the Response object",
+      "By loading the server module in the browser"
+    ],
+    "correctIndex": 1,
+    "explanation": "Streaming the promise overlaps request time with shell rendering while the client suspends on the same result.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "client-components",
+      "streaming"
+    ]
+  },
+  {
+    "id": 707,
+    "type": "theoretical",
+    "question": "When is a sequential fetch chain unavoidable rather than a waterfall bug?",
+    "options": [
+      "When independent calls are written with awaits in a row",
+      "Never; everything can always be parallel",
+      "When the second request genuinely needs the first result as input",
+      "When components are siblings"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dependency dictates ordering; independent siblings awaited serially are the accidental waterfalls to fix.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 708,
+    "type": "theoretical",
+    "question": "What does cache: \"no-store\" opt a fetch out of?",
+    "options": [
+      "Request memoization only",
+      "Server rendering entirely",
+      "JSON parsing",
+      "Both the Data Cache and long-lived reuse, marking data per-request"
+    ],
+    "correctIndex": 3,
+    "explanation": "No-store is the explicit freshness opt-out for data that must be read at request time.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "caching"
+    ]
+  },
+  {
+    "id": 709,
+    "type": "theoretical",
+    "question": "Where do mutations belong compared with reads in App Router data patterns?",
+    "options": [
+      "Reads in Server Components; mutations in Server Actions or Route Handlers",
+      "Reads in route handlers only; mutations in effects",
+      "Both exclusively in Client Components",
+      "Reads in middleware only"
+    ],
+    "correctIndex": 0,
+    "explanation": "Separating reads from writes keeps rendering pure while mutations get explicit server endpoints.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 710,
+    "type": "theoretical",
+    "question": "Why share one cached getUser function across layout and page instead of fetching twice?",
+    "options": [
+      "Two fetches are required by React",
+      "React cache() makes repeated calls in a render share one underlying query",
+      "Layout data cannot reach pages",
+      "Fetching twice improves consistency"
+    ],
+    "correctIndex": 1,
+    "explanation": "Memoising the data function aligns every consumer on the same result without duplicate queries.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "caching"
+    ]
+  },
+  {
+    "id": 711,
+    "type": "theoretical",
+    "question": "Which cache layers does a fetch result pass through conceptually in the App Router?",
+    "options": [
+      "Only browser HTTP cache",
+      "Request memoization, Data Cache, Full Route Cache and the client Router Cache",
+      "Only a CDN edge cache",
+      "Only React state"
+    ],
+    "correctIndex": 1,
+    "explanation": "Each layer optimises a different reuse scope, from one render pass up to client-side navigation.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching"
+    ]
+  },
+  {
+    "id": 712,
+    "type": "theoretical",
+    "question": "What does the client Router Cache store?",
+    "options": [
+      "Server source files",
+      "Database credentials",
+      "Route payloads for soft navigation, enabling instant back-and-forward",
+      "Image variants only"
+    ],
+    "correctIndex": 2,
+    "explanation": "Caching navigated routes client-side makes history traversal feel immediate without refetching unchanged trees.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "navigating"
+    ]
+  },
+  {
+    "id": 713,
+    "type": "theoretical",
+    "question": "What forms the identity of a Data Cache entry for a fetch?",
+    "options": [
+      "Only the domain name",
+      "The first component that requested it",
+      "The user IP address",
+      "The URL and relevant fetch options such as tags and revalidation settings"
+    ],
+    "correctIndex": 3,
+    "explanation": "Options change a response’s freshness semantics, so they must participate in how entries are keyed and invalidated.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 714,
+    "type": "theoretical",
+    "question": "What does the Full Route Cache hold for a static route?",
+    "options": [
+      "The rendered HTML and RSC payload produced at build time",
+      "Only JavaScript bundles",
+      "Live database connections",
+      "Client component state"
+    ],
+    "correctIndex": 0,
+    "explanation": "Storing the whole rendered route lets static pages be served without re-rendering per request.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 715,
+    "type": "theoretical",
+    "question": "What do cacheLife profiles such as \"hours\" or \"days\" provide?",
+    "options": [
+      "Database indexes for cached rows",
+      "Named presets bundling a revalidation window and expiry behaviour",
+      "Client router TTLs exclusively",
+      "Image format choices"
+    ],
+    "correctIndex": 1,
+    "explanation": "Profiles replace hand-tuned numbers with vetted stale and expire windows suited to the data’s volatility.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 716,
+    "type": "theoretical",
+    "question": "Where may the \"use cache\" directive be placed?",
+    "options": [
+      "Inside any synchronous client function",
+      "In route.ts GET handlers only",
+      "At the start of an async function or component body on the server",
+      "Inside CSS files"
+    ],
+    "correctIndex": 2,
+    "explanation": "Caching is a server rendering feature applied where async work produces reusable results.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching"
+    ]
+  },
+  {
+    "id": 717,
+    "type": "theoretical",
+    "question": "What determines cache key differences for a \"use cache\" function called with different arguments?",
+    "options": [
+      "Arguments are ignored, first result always wins",
+      "Only the function name matters",
+      "Entries expire on every call",
+      "Serialised arguments form distinct entries per distinct call"
+    ],
+    "correctIndex": 3,
+    "explanation": "Argument-aware keys let one cached helper serve many parameter values safely.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching"
+    ]
+  },
+  {
+    "id": 718,
+    "type": "theoretical",
+    "question": "Why do dynamic APIs such as headers() opt a route out of static Full Route caching?",
+    "options": [
+      "Their values differ per request, so a build-time render cannot represent every visitor",
+      "They only exist in development",
+      "They disable the Data Cache globally",
+      "They are banned in production"
+    ],
+    "correctIndex": 0,
+    "explanation": "Per-request inputs conflict with one shared prerendered payload, forcing dynamic rendering instead.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "headers"
+    ]
+  },
+  {
+    "id": 719,
+    "type": "theoretical",
+    "question": "How do tags on cached data relate to revalidation?",
+    "options": [
+      "Tags are decorative labels",
+      "revalidateTag can invalidate every entry sharing that tag in one operation",
+      "Tags only work on images",
+      "Tag names must match route names"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tag-based invalidation groups related data across pages, avoiding path-by-path bookkeeping.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 720,
+    "type": "theoretical",
+    "question": "What risk follows from caching a \"use cache\" result that depends on the current user?",
+    "options": [
+      "None, users share results safely",
+      "The cache disables itself automatically",
+      "One user’s data could be served to another if the key ignores identity",
+      "Users must opt in per request"
+    ],
+    "correctIndex": 2,
+    "explanation": "Shared caches demand keys and scopes that respect per-user variation, or private data leaks across visitors.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "cookies"
+    ]
+  },
+  {
+    "id": 721,
+    "type": "theoretical",
+    "question": "What does calling revalidatePath actually do to cached content?",
+    "options": [
+      "Rebuilds every page immediately in the browser",
+      "Deletes the route files",
+      "Marks the target cache entries stale so the next request regenerates them",
+      "Forces all users to hard-refresh"
+    ],
+    "correctIndex": 2,
+    "explanation": "Invalidation is lazy: the expensive regeneration happens on the next visit, not inside the mutating request.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "caching"
+    ]
+  },
+  {
+    "id": 722,
+    "type": "theoretical",
+    "question": "How do fetch-level and segment-level revalidation differ in scope?",
+    "options": [
+      "They are identical settings",
+      "Segment revalidate only affects images",
+      "Fetch revalidate only works at build",
+      "Fetch next.revalidate ages one response; exported revalidate ages the whole route segment"
+    ],
+    "correctIndex": 3,
+    "explanation": "Choosing the narrower scope avoids regenerating sibling data that did not change.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "data-fetching",
+      "caching"
+    ]
+  },
+  {
+    "id": 723,
+    "type": "theoretical",
+    "question": "What does revalidatePath(path, \"page\") scope to?",
+    "options": [
+      "The specific page at that path",
+      "Every route in the application",
+      "Only layouts below that path",
+      "Only API route handlers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Page-scoped invalidation refreshes the leaf without discarding surrounding cached layouts unnecessarily.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation"
+    ]
+  },
+  {
+    "id": 724,
+    "type": "theoretical",
+    "question": "Why verify a shared secret on a revalidation webhook endpoint?",
+    "options": [
+      "Validation is decorative",
+      "Anyone who can call it could force regeneration or probe internal endpoints",
+      "Webhooks are always trusted by Next.js",
+      "Secrets improve cache hit rates"
+    ],
+    "correctIndex": 1,
+    "explanation": "Unauthenticated invalidation is a denial-of-service and integrity risk, so webhooks must be authenticated like other admin actions.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 725,
+    "type": "theoretical",
+    "question": "What does stale-while-revalidate behaviour mean for ISR visitors after expiry?",
+    "options": [
+      "The first stale request blocks until regeneration finishes",
+      "All visitors see a loading page",
+      "Stale content serves instantly while regeneration happens in the background",
+      "The route returns 404 until rebuilt"
+    ],
+    "correctIndex": 2,
+    "explanation": "Serving stale content protects latency, accepting a brief window where the previous version shows.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "isr"
+    ]
+  },
+  {
+    "id": 726,
+    "type": "theoretical",
+    "question": "How do tags improve on path-only invalidation for shared data?",
+    "options": [
+      "Tags replace authentication",
+      "Tags only label HTML files",
+      "Tags disable time-based expiry",
+      "Tags group data reused across many pages into one invalidation target"
+    ],
+    "correctIndex": 3,
+    "explanation": "Shared widgets render on many routes, so grouping by data rather than path matches the dependency structure.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "caching"
+    ]
+  },
+  {
+    "id": 727,
+    "type": "theoretical",
+    "question": "When should an action call router.refresh in addition to server revalidation for the user to see changes?",
+    "options": [
+      "When the current client route payload is cached and must be re-requested",
+      "Never; server invalidation updates open clients automatically",
+      "Only after editing CSS",
+      "Only for Pages Router pages"
+    ],
+    "correctIndex": 0,
+    "explanation": "Server freshness does not rewrite an already-mounted client tree, so an explicit refresh fetches the new payload.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "navigating"
+    ]
+  },
+  {
+    "id": 728,
+    "type": "theoretical",
+    "question": "What does revalidatePath with a dynamic template such as /blog/[slug] do with type \"page\"?",
+    "options": [
+      "Invalidates only a literal URL containing brackets",
+      "Regenerates all matching generated blog pages",
+      "Deletes the dynamic segment",
+      "Only affects the home page"
+    ],
+    "correctIndex": 1,
+    "explanation": "Templates match the family of generated pages, which is how one call refreshes every post.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 729,
+    "type": "theoretical",
+    "question": "Which pattern keeps a mutation and its visible result consistent?",
+    "options": [
+      "Mutate and rely on browsers to refetch",
+      "Mutate only in client state",
+      "Mutate, then revalidate the affected path or tag",
+      "Mutate after rendering"
+    ],
+    "correctIndex": 2,
+    "explanation": "Invalidating reads that depend on the write closes the stale-read window immediately after mutation.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 730,
+    "type": "theoretical",
+    "question": "Does on-demand revalidation remove the need for time-based revalidation?",
+    "options": [
+      "Yes, tags make timers obsolete",
+      "Timers only exist in Pages Router",
+      "On-demand calls happen automatically on a schedule",
+      "No; timers cover changes that happen outside your mutations, tags cover yours"
+    ],
+    "correctIndex": 3,
+    "explanation": "External edits need eventual expiry, while known writes can invalidate instantly; the two complement each other.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "isr"
+    ]
+  },
+  {
+    "id": 731,
+    "type": "theoretical",
+    "question": "What happens during static generation in Next.js?",
+    "options": [
+      "Pages render in each visitor’s browser",
+      "Only JavaScript bundles are produced",
+      "Routes are generated by the CDN at request time",
+      "HTML is pre-rendered at build time and served to requests"
+    ],
+    "correctIndex": 3,
+    "explanation": "Moving rendering to build time removes per-request work, which is why static pages scale cheaply behind a CDN.",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "caching"
+    ]
+  },
+  {
+    "id": 732,
+    "type": "theoretical",
+    "question": "Which condition keeps a route eligible for static generation?",
+    "options": [
+      "It depends only on build-time-known data and no per-request inputs",
+      "It uses cookies for every visitor",
+      "It contains a Client Component",
+      "It is written in TypeScript"
+    ],
+    "correctIndex": 0,
+    "explanation": "Static output must be identical potential for all visitors, so per-request variation forces dynamic rendering.",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation"
+    ]
+  },
+  {
+    "id": 733,
+    "type": "theoretical",
+    "question": "Can a statically generated page still be interactive?",
+    "options": [
+      "No, static means no JavaScript",
+      "Yes, client components hydrate on a pre-rendered shell",
+      "Only with a separate SPA",
+      "Only before deployment"
+    ],
+    "correctIndex": 1,
+    "explanation": "Generation describes where HTML comes from; hydration still wires client interactivity in the browser.",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "client-components"
+    ]
+  },
+  {
+    "id": 734,
+    "type": "theoretical",
+    "question": "What does output: \"export\" remove from a deployment?",
+    "options": [
+      "The need for HTML files",
+      "Client components",
+      "Server features such as on-demand ISR, dynamic route handlers and middleware behaviour",
+      "Static generation itself"
+    ],
+    "correctIndex": 2,
+    "explanation": "A pure static host cannot run server code, so features needing a Node server are unavailable in exports.",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "deployment"
+    ]
+  },
+  {
+    "id": 735,
+    "type": "theoretical",
+    "question": "Why must next/image use unoptimized mode in a static export by default?",
+    "options": [
+      "Exports ban the Image component",
+      "CDNs cannot serve images",
+      "Static pages cannot reference remote files",
+      "The optimizer needs a server at request time"
+    ],
+    "correctIndex": 3,
+    "explanation": "On-demand resizing is server work, so exported sites either disable it or handle images themselves.",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "images"
+    ]
+  },
+  {
+    "id": 736,
+    "type": "theoretical",
+    "question": "How does static generation interact with personalization?",
+    "options": [
+      "Personal bits must be fetched or rendered client-side after the static shell arrives",
+      "Personalised HTML is baked for everyone",
+      "Static pages read cookies at build",
+      "Each user gets a separate build"
+    ],
+    "correctIndex": 0,
+    "explanation": "One shared shell plus client deltas is the standard hybrid for mostly-static pages.",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "client-components"
+    ]
+  },
+  {
+    "id": 737,
+    "type": "theoretical",
+    "question": "What does reading searchParams in a page do to its rendering mode?",
+    "options": [
+      "Nothing; query strings are build-time known",
+      "It opts the route into dynamic rendering because values arrive per request",
+      "It makes the route a Client Component automatically",
+      "It requires output export"
+    ],
+    "correctIndex": 1,
+    "explanation": "Query-dependent output cannot be fully known at build, so each request supplies its own values.",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "navigating"
+    ]
+  },
+  {
+    "id": 738,
+    "type": "theoretical",
+    "question": "Why does force-static exist alongside automatic detection?",
+    "options": [
+      "To disable all caching",
+      "To convert pages to client components",
+      "To assert static intent, caching fetches and treating dynamic APIs accordingly",
+      "To skip TypeScript checks"
+    ],
+    "correctIndex": 2,
+    "explanation": "Explicit static intent stabilises routes whose data should be frozen at build even if APIs are touched.",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "caching"
+    ]
+  },
+  {
+    "id": 739,
+    "type": "theoretical",
+    "question": "Where is the output of output: \"export\" written?",
+    "options": [
+      "Into .next for a server",
+      "Into public/ alongside source assets",
+      "Into node_modules",
+      "Into out/ as deployable static files"
+    ],
+    "correctIndex": 3,
+    "explanation": "The out folder is the hand-off artifact a static host serves directly.",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "deployment"
+    ]
+  },
+  {
+    "id": 740,
+    "type": "theoretical",
+    "question": "What happens to build count for generateStaticParams returning 1,000 slugs?",
+    "options": [
+      "1,000 pre-rendered pages produced at build",
+      "One shared page for all slugs",
+      "Pages generate only in the browser",
+      "The build fails until slugs are paginated"
+    ],
+    "correctIndex": 0,
+    "explanation": "Enumeration is literal: every combination becomes a generated route, so catalogue size drives build time.",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 741,
+    "type": "theoretical",
+    "question": "What defines Incremental Static Regeneration?",
+    "options": [
+      "Static pages that regenerate in the background after expiry or on demand, without a full rebuild",
+      "Rebuilding the whole site on every request",
+      "Client-side rendering of prebuilt JSON",
+      "Deploying a new build per content edit"
+    ],
+    "correctIndex": 0,
+    "explanation": "Incremental regeneration updates individual stale routes as needed, avoiding both constant rebuilding and forever-stale output.",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 742,
+    "type": "theoretical",
+    "question": "What does exporting revalidate = false mean for a route?",
+    "options": [
+      "It regenerates every second",
+      "It never expires by time; content changes only via rebuild or on-demand invalidation",
+      "It disables the route",
+      "It forces client rendering"
+    ],
+    "correctIndex": 1,
+    "explanation": "False opts out of timed expiry while leaving deliberate invalidation available.",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 743,
+    "type": "theoretical",
+    "question": "What does revalidate = 0 signal for a segment?",
+    "options": [
+      "Freeze it at build forever",
+      "Regenerate only on Tuesdays",
+      "Opt out of static caching so rendering is dynamic",
+      "Use the Router Cache only"
+    ],
+    "correctIndex": 2,
+    "explanation": "Zero disables the stale window, making each request render fresh server output.",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr"
+    ]
+  },
+  {
+    "id": 744,
+    "type": "theoretical",
+    "question": "Which deployment types support ISR?",
+    "options": [
+      "Pure static exports on file-only hosts",
+      "Browser-only deployments",
+      "Any host with no runtime at all",
+      "Server-capable deployments that can regenerate and cache routes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Regeneration is server work triggered after deployment, so a runtime must exist beyond static files.",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "deployment"
+    ]
+  },
+  {
+    "id": 745,
+    "type": "theoretical",
+    "question": "How do on-demand and time-based ISR triggers relate?",
+    "options": [
+      "Timers catch external drift; tags and paths invalidate known changes instantly",
+      "On-demand replaces the need to ever set a timer",
+      "On-demand works only by rebuilding",
+      "Timers fire webhooks to the CMS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Layering both covers changes you know about and changes you learn about only by polling expiry.",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 746,
+    "type": "theoretical",
+    "question": "Can a dynamic value first seen after deploy become ISR-cached?",
+    "options": [
+      "No, unseen values 404 until redeploy",
+      "Yes, on-demand generation creates and then expires it like other ISR pages",
+      "Only with output export",
+      "Only if it matches a static sibling"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lazy generation plus expiry applies the same lifecycle to late-arriving routes.",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 747,
+    "type": "theoretical",
+    "question": "Is the visitor who triggers background regeneration guaranteed fresh content?",
+    "options": [
+      "Yes, regeneration blocks the response",
+      "They always receive a loading shell",
+      "No, that visitor typically receives the stale copy while regeneration runs",
+      "They receive a 503 retry page"
+    ],
+    "correctIndex": 2,
+    "explanation": "Latency protection is the point of stale serving; freshness applies to subsequent requests.",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 748,
+    "type": "theoretical",
+    "question": "Why prefer a long revalidate interval for a slowly changing catalogue?",
+    "options": [
+      "Longer intervals always mean fresher data",
+      "It disables fetch caching",
+      "It forces full rebuilds hourly",
+      "It balances near-static serving cost against acceptable staleness"
+    ],
+    "correctIndex": 3,
+    "explanation": "Interval choice is a freshness budget: rare changes need only rare regeneration.",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr"
+    ]
+  },
+  {
+    "id": 749,
+    "type": "theoretical",
+    "question": "What happens at the exact expiry second to concurrent visitors?",
+    "options": [
+      "Most continue serving stale while one regeneration proceeds in the background",
+      "All block on one rebuild lock visibly",
+      "The route briefly 404s",
+      "Visitors are redirected to build output"
+    ],
+    "correctIndex": 0,
+    "explanation": "Background regeneration decouples the refresh from user-facing responses.",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "caching"
+    ]
+  },
+  {
+    "id": 750,
+    "type": "theoretical",
+    "question": "How does ISR differ from SSR?",
+    "options": [
+      "ISR renders per request always",
+      "ISR serves pre-generated pages and refreshes them periodically or on demand",
+      "SSR cannot use a cache",
+      "ISR runs only in the browser"
+    ],
+    "correctIndex": 1,
+    "explanation": "Both are server models, but ISR amortizes renders across many requests within its freshness window.",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 751,
+    "type": "theoretical",
+    "question": "What does streaming send to the browser for an App Router page?",
+    "options": [
+      "Nothing until every component finishes",
+      "An initial shell followed by chunks as suspended parts resolve",
+      "Only JavaScript bundles",
+      "A completed document in one packet always"
+    ],
+    "correctIndex": 1,
+    "explanation": "Progressive delivery paints the known shell early and patches slow regions later, improving perceived speed.",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "server-components"
+    ]
+  },
+  {
+    "id": 752,
+    "type": "theoretical",
+    "question": "How does loading.tsx relate to Suspense?",
+    "options": [
+      "It replaces React entirely",
+      "It only works in Pages Router",
+      "It automatically wraps the segment page in a Suspense boundary with that UI as fallback",
+      "It disables streaming"
+    ],
+    "correctIndex": 2,
+    "explanation": "The file convention is declarative Suspense wiring scoped to the segment’s page content.",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "loading-ui"
+    ]
+  },
+  {
+    "id": 753,
+    "type": "theoretical",
+    "question": "Why place Suspense boundaries close to slow components?",
+    "options": [
+      "To make fetches start later",
+      "To cache the fallback",
+      "Because layouts forbid boundaries",
+      "So only the slow region falls back while fast siblings render immediately"
+    ],
+    "correctIndex": 3,
+    "explanation": "Boundary granularity is the control for how much of the page waits on the slowest data.",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming"
+    ]
+  },
+  {
+    "id": 754,
+    "type": "theoretical",
+    "question": "What does streaming improve if total data latency is unchanged?",
+    "options": [
+      "Time to first byte and perceived progress, not total completion time",
+      "Nothing measurable for users",
+      "Database query speed",
+      "Bundle size"
+    ],
+    "correctIndex": 0,
+    "explanation": "Early paint changes experience and metrics like FCP even when the last byte arrives at the same moment.",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "performance"
+    ]
+  },
+  {
+    "id": 755,
+    "type": "theoretical",
+    "question": "What is Partial Prerendering in streaming terms?",
+    "options": [
+      "Rendering every route client-side",
+      "Prerendering the static shell and streaming dynamic holes around it",
+      "Disabling the server cache",
+      "Exporting to static files"
+    ],
+    "correctIndex": 1,
+    "explanation": "The shell is served instantly from cache while personalised or slow holes fill in per request.",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "caching",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 756,
+    "type": "theoretical",
+    "question": "What happens when a streamed component throws after the shell was sent?",
+    "options": [
+      "The whole document aborts with no recovery",
+      "The browser reloads automatically",
+      "The nearest error boundary’s streamed replacement handles that region",
+      "Headers already sent make errors impossible"
+    ],
+    "correctIndex": 2,
+    "explanation": "Boundaries are also streamed, so failures localise instead of invalidating flushed content.",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 757,
+    "type": "theoretical",
+    "question": "Why does a slow root layout block streaming of the page below it?",
+    "options": [
+      "Layouts always stream first",
+      "Suspense cannot wrap layouts",
+      "Pages bypass layouts",
+      "Content nested inside an awaited layout cannot render until the layout resolves"
+    ],
+    "correctIndex": 3,
+    "explanation": "Ancestors render before descendants, so slow shared chrome delays everything unless the slow part gets its own boundary inside.",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "layouts"
+    ]
+  },
+  {
+    "id": 758,
+    "type": "theoretical",
+    "question": "Can a Suspense fallback itself be a Server Component subtree?",
+    "options": [
+      "Yes, fallback UI renders like other server content",
+      "No, fallbacks must be strings",
+      "Only in Pages Router",
+      "Only after hydration"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fallbacks are ordinary React elements produced during the same server render as the shell.",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "server-components"
+    ]
+  },
+  {
+    "id": 759,
+    "type": "theoretical",
+    "question": "What does streaming require from the transport and server timing?",
+    "options": [
+      "WebSockets for every page",
+      "Chunked responses flushed while rendering continues",
+      "HTTP/1 only",
+      "Client polling for completion"
+    ],
+    "correctIndex": 1,
+    "explanation": "Flushable chunked delivery is what turns concurrent rendering into progressive paint.",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming"
+    ]
+  },
+  {
+    "id": 760,
+    "type": "theoretical",
+    "question": "When is a loading.tsx fallback shown during soft navigation?",
+    "options": [
+      "Only after the new page fully loads",
+      "Never on soft navigation",
+      "Immediately for the target segment while its page streams",
+      "Only on browser back"
+    ],
+    "correctIndex": 2,
+    "explanation": "Instant loading states are the point of the convention for client transitions.",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "loading-ui",
+      "navigating"
+    ]
+  },
+  {
+    "id": 761,
+    "type": "theoretical",
+    "question": "What environment does the Edge Runtime provide?",
+    "options": [
+      "A full Node.js process per route",
+      "A browser tab on the server",
+      "Web-standard APIs in lightweight isolates close to users",
+      "Only static file serving"
+    ],
+    "correctIndex": 2,
+    "explanation": "Isolates start fast and run near visitors, trading Node API breadth for latency.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "performance"
+    ]
+  },
+  {
+    "id": 762,
+    "type": "theoretical",
+    "question": "Which limitation is characteristic of Edge Runtime code?",
+    "options": [
+      "No access to fetch or Request objects",
+      "Async functions are forbidden",
+      "Streaming responses are impossible",
+      "Node.js built-ins such as fs are unavailable or restricted"
+    ],
+    "correctIndex": 3,
+    "explanation": "The Web-standards surface deliberately excludes most Node APIs, shaping which work belongs at the edge.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime"
+    ]
+  },
+  {
+    "id": 763,
+    "type": "theoretical",
+    "question": "How is a route opted into the Edge Runtime?",
+    "options": [
+      "By exporting runtime = \"edge\" from the route segment",
+      "By naming the file edge.ts",
+      "By adding a query parameter",
+      "By moving it into public"
+    ],
+    "correctIndex": 0,
+    "explanation": "Segment config selects the runtime for that route’s handlers and rendering.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 764,
+    "type": "theoretical",
+    "question": "Why run redirects and header rewrites at the edge?",
+    "options": [
+      "They need a database connection",
+      "They benefit from proximity to users with minimal cold-start cost",
+      "They must render React on the client",
+      "They require long-lived processes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lightweight request shaping is the edge sweet spot, avoiding origin round trips.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "middleware",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 765,
+    "type": "theoretical",
+    "question": "What isolation property affects global variables at the edge?",
+    "options": [
+      "Globals reliably persist across all users",
+      "Globals are stored in cookies",
+      "Isolates are short-lived and shared state cannot be trusted between requests",
+      "State is replicated to every region instantly"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ephemeral isolates make module-level caches unreliable for correctness across requests.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime"
+    ]
+  },
+  {
+    "id": 766,
+    "type": "theoretical",
+    "question": "Which work usually belongs on the Node.js runtime instead of edge?",
+    "options": [
+      "Setting a redirect header",
+      "Checking a JWT signature with Web Crypto",
+      "Returning JSON from request params",
+      "Reading files or using a TCP database driver"
+    ],
+    "correctIndex": 3,
+    "explanation": "Filesystem and socket-based libraries need Node APIs the edge deliberately omits.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime"
+    ]
+  },
+  {
+    "id": 767,
+    "type": "theoretical",
+    "question": "What resource constraint surprises teams moving heavy code to edge?",
+    "options": [
+      "Limited CPU and memory suited to short, light work",
+      "Unlimited CPU time per request",
+      "No network egress allowed",
+      "Bundles cannot import React"
+    ],
+    "correctIndex": 0,
+    "explanation": "Edge isolates optimise startup and proximity, not long-running computation.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "performance"
+    ]
+  },
+  {
+    "id": 768,
+    "type": "theoretical",
+    "question": "Which APIs are native to the Edge Runtime model?",
+    "options": [
+      "node:fs and child_process",
+      "fetch, URL, Headers and Web Crypto",
+      "Express middleware",
+      "React DOM server portals only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Standard Web APIs are the supported surface shared with browsers and workers.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime"
+    ]
+  },
+  {
+    "id": 769,
+    "type": "theoretical",
+    "question": "Why can edge cold starts beat a Node container for spiky traffic?",
+    "options": [
+      "Containers are banned at the edge",
+      "Edge requests skip TLS",
+      "Isolates spin up in milliseconds without booting a full process",
+      "Node cannot autoscale"
+    ],
+    "correctIndex": 2,
+    "explanation": "Lightweight isolation is engineered for bursty, latency-sensitive entry points.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "deployment"
+    ]
+  },
+  {
+    "id": 770,
+    "type": "theoretical",
+    "question": "What must be checked before moving a Node route handler to edge?",
+    "options": [
+      "Only its export name",
+      "Its CSS imports",
+      "Its route folder depth",
+      "Its dependencies for Node-only APIs and native modules"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dependency compatibility, not handler shape, is what usually blocks edge migration.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 771,
+    "type": "theoretical",
+    "question": "What creates a Route Handler endpoint in the App Router?",
+    "options": [
+      "A component named api.tsx",
+      "A page.tsx returning JSON strings",
+      "A layout with export const GET",
+      "A route.ts file exporting HTTP method functions"
+    ],
+    "correctIndex": 3,
+    "explanation": "Method exports on route.ts are the endpoint contract, distinct from page rendering in the same tree.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 772,
+    "type": "theoretical",
+    "question": "Which HTTP methods can a Route Handler export?",
+    "options": [
+      "GET, POST, PUT, PATCH and DELETE among others",
+      "Only GET and POST forever",
+      "Only verbs starting with P",
+      "Custom verbs require middleware"
+    ],
+    "correctIndex": 0,
+    "explanation": "Each uppercase method export maps to that verb, giving full REST surface per segment.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 773,
+    "type": "theoretical",
+    "question": "How does a dynamic Route Handler receive segment values?",
+    "options": [
+      "From a global router singleton",
+      "Through the second context argument’s awaited params",
+      "Only from query strings",
+      "From cookies automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "Handlers share the segment params model with pages, delivered via their context parameter.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "dynamic-routes",
+      "typescript"
+    ]
+  },
+  {
+    "id": 774,
+    "type": "theoretical",
+    "question": "What do NextRequest and NextResponse add over web primitives?",
+    "options": [
+      "Browser DOM access",
+      "Automatic database clients",
+      "Parsed nextUrl helpers and cookie convenience on the web types",
+      "Client rendering"
+    ],
+    "correctIndex": 2,
+    "explanation": "Extensions ease URL and cookie handling while handlers remain standard server code.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "headers",
+      "cookies"
+    ]
+  },
+  {
+    "id": 775,
+    "type": "theoretical",
+    "question": "When can a GET Route Handler be statically cached?",
+    "options": [
+      "Never; handlers are always dynamic",
+      "Only in Pages Router",
+      "Only with force-static segment config",
+      "When it uses no dynamic APIs such as headers or cookies"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cache eligibility follows the same dynamic-API rules as pages, evaluated per handler.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "caching"
+    ]
+  },
+  {
+    "id": 776,
+    "type": "theoretical",
+    "question": "Why do handlers make natural homes for secrets and database writes?",
+    "options": [
+      "They run on the server with full environment access",
+      "They execute in every visitor’s browser",
+      "They are served from public",
+      "They skip authentication"
+    ],
+    "correctIndex": 0,
+    "explanation": "Server execution is what keeps credentials and privileged operations off the client.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 777,
+    "type": "theoretical",
+    "question": "How does a Route Handler differ from proxy middleware in control flow?",
+    "options": [
+      "Handlers continue to the next route automatically",
+      "Handlers return the final response for their segment",
+      "Middleware renders pages",
+      "Handlers only run before routing"
+    ],
+    "correctIndex": 1,
+    "explanation": "Termination versus interception is the distinction: handlers answer, proxies decide whether to proceed.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "middleware"
+    ]
+  },
+  {
+    "id": 778,
+    "type": "theoretical",
+    "question": "What response types may a Route Handler return?",
+    "options": [
+      "Only React elements",
+      "Only redirects",
+      "Web Response objects including JSON, text and streams",
+      "Only files from public"
+    ],
+    "correctIndex": 2,
+    "explanation": "Handlers are HTTP endpoints first, so standard Response construction covers their outputs.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 779,
+    "type": "theoretical",
+    "question": "Why can route.ts not coexist with page.tsx in the same segment?",
+    "options": [
+      "File size limits",
+      "TypeScript forbids JSON pages",
+      "Layouts reject handlers",
+      "One segment cannot be both an endpoint and a rendered page"
+    ],
+    "correctIndex": 3,
+    "explanation": "The terminal contract conflict forces a choice between UI and raw responses per segment.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 780,
+    "type": "theoretical",
+    "question": "What happens to a request whose method has no exported handler?",
+    "options": [
+      "Next.js responds 405 Method Not Allowed for that route",
+      "It falls through to page.tsx",
+      "It is rewritten to GET",
+      "The nearest layout renders"
+    ],
+    "correctIndex": 0,
+    "explanation": "Missing method exports are explicit, so unsupported verbs are rejected rather than guessed.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 781,
+    "type": "theoretical",
+    "question": "What is the handler signature for a Pages Router API route?",
+    "options": [
+      "A default-exported function receiving req and res",
+      "Named GET and POST exports",
+      "A React component receiving props",
+      "A Server Action with formData"
+    ],
+    "correctIndex": 0,
+    "explanation": "One function handles every method for that file, so method branching happens inside the handler.",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "pages-router"
+    ]
+  },
+  {
+    "id": 782,
+    "type": "theoretical",
+    "question": "What does req.query contain in a Pages API route?",
+    "options": [
+      "Only dynamic segment values",
+      "Dynamic segment values merged with the URL query string",
+      "Headers parsed as objects",
+      "The request body only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Merging both sources is convenient but means collisions between segment and query keys need care.",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 783,
+    "type": "theoretical",
+    "question": "How does a Pages API handler send a JSON response with a custom status?",
+    "options": [
+      "return Response.json(data, { status })",
+      "By rendering a page component",
+      "res.status(code).json(data)",
+      "By throwing an object"
+    ],
+    "correctIndex": 2,
+    "explanation": "The res helper chain is the Pages Router idiom, unlike returning web Responses in handlers.",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes"
+    ]
+  },
+  {
+    "id": 784,
+    "type": "theoretical",
+    "question": "What does Pages API body parsing depend on?",
+    "options": [
+      "A client-side fetch header only",
+      "The file extension of the handler",
+      "Nothing; bodies arrive pre-parsed always",
+      "The request content type, unless bodyParser is configured off"
+    ],
+    "correctIndex": 3,
+    "explanation": "Disabling the parser exposes the raw stream for cases like webhook signature verification.",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes"
+    ]
+  },
+  {
+    "id": 785,
+    "type": "theoretical",
+    "question": "Can a Pages API route render React components as its response?",
+    "options": [
+      "No, it returns HTTP data through res helpers",
+      "Yes, JSX is the normal output",
+      "Only error pages",
+      "Only with _app wrappers"
+    ],
+    "correctIndex": 0,
+    "explanation": "API files are endpoints, not pages, so output is data-oriented responses.",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "pages-router"
+    ]
+  },
+  {
+    "id": 786,
+    "type": "theoretical",
+    "question": "How does a catch-all Pages API file expose trailing segments?",
+    "options": [
+      "As req.params array",
+      "As an array in req.query under the catch-all name",
+      "Only the first segment",
+      "Not at all; query excludes them"
+    ],
+    "correctIndex": 1,
+    "explanation": "pages/api/docs/[...slug].ts publicises the remainder through the same merged query object.",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 787,
+    "type": "theoretical",
+    "question": "How are cookies commonly set from a Pages API handler?",
+    "options": [
+      "Through a React cookie hook",
+      "In localStorage from the server",
+      "By setting a Set-Cookie header on res",
+      "As required route.ts exports"
+    ],
+    "correctIndex": 2,
+    "explanation": "Manual header control is the Pages idiom before NextResponse helpers existed.",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "cookies",
+      "headers"
+    ]
+  },
+  {
+    "id": 788,
+    "type": "theoretical",
+    "question": "What config export customises a Pages API route’s parser behaviour?",
+    "options": [
+      "export const metadata",
+      "export const runtime = \"edge\" only",
+      "export const dynamicParams",
+      "export const config = { api: { bodyParser: false } }"
+    ],
+    "correctIndex": 3,
+    "explanation": "Route config is the documented escape hatch for raw-body or size-sensitive endpoints.",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "configuration"
+    ]
+  },
+  {
+    "id": 789,
+    "type": "theoretical",
+    "question": "Why is method handling explicit in Pages API routes?",
+    "options": [
+      "A single handler receives all verbs, so branching and 405s are the developer’s job",
+      "The framework rejects unknown methods automatically",
+      "Methods map to separate files",
+      "GET handlers also answer PUT"
+    ],
+    "correctIndex": 0,
+    "explanation": "Unlike named method exports, the default-function shape puts verb dispatch squarely in user code.",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 790,
+    "type": "theoretical",
+    "question": "How does migrating a Pages API file to a Route Handler change its shape?",
+    "options": [
+      "The handler becomes a Client Component",
+      "Files move from pages/api to app segments exporting method functions",
+      "req and res helpers are kept identically",
+      "Dynamic segments stop working"
+    ],
+    "correctIndex": 1,
+    "explanation": "Migration is a contract translation from one function plus helpers to named exports returning Responses.",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 791,
+    "type": "theoretical",
+    "question": "What happens when client code imports a Server Action?",
+    "options": [
+      "The server function is copied into the browser bundle",
+      "The import becomes a remote reference invoked over the network",
+      "The client file becomes a server file",
+      "The function is inlined as a plain callback"
+    ],
+    "correctIndex": 1,
+    "explanation": "Actions cross as invocable references, which is why their implementations stay secret on the server.",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "client-components"
+    ]
+  },
+  {
+    "id": 792,
+    "type": "theoretical",
+    "question": "What can an inline \"use server\" function inside a Server Component capture?",
+    "options": [
+      "Browser DOM nodes",
+      "Client component state hooks",
+      "Server-scope variables such as props and the current user id",
+      "LocalStorage values"
+    ],
+    "correctIndex": 2,
+    "explanation": "Closures form on the server, so bound context like an entity id is available without round-tripping it through the client.",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "server-components"
+    ]
+  },
+  {
+    "id": 793,
+    "type": "theoretical",
+    "question": "How are extra arguments supplied to a form action for a specific row?",
+    "options": [
+      "Through a global registry",
+      "By reading row data from the URL only",
+      "By exporting one action per row",
+      "By binding arguments with action.bind(null, id) before passing it down"
+    ],
+    "correctIndex": 3,
+    "explanation": "Binding presets leading arguments so each row’s form posts its own identity.",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "forms"
+    ]
+  },
+  {
+    "id": 794,
+    "type": "theoretical",
+    "question": "What does useOptimistic pair with Server Actions to achieve?",
+    "options": [
+      "Immediate UI updates that roll back if the action fails or reconciles",
+      "Automatic database transactions",
+      "Server-side caching",
+      "Form validation on the server only"
+    ],
+    "correctIndex": 0,
+    "explanation": "Optimism is a client-UX layer over the action’s eventual authoritative result.",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "client-components"
+    ]
+  },
+  {
+    "id": 795,
+    "type": "theoretical",
+    "question": "How do redirect and notFound behave inside a Server Action?",
+    "options": [
+      "They are ignored silently",
+      "They throw control-flow signals handled by the framework as navigation",
+      "They return JSX elements",
+      "They set client state"
+    ],
+    "correctIndex": 1,
+    "explanation": "Actions share the server navigation primitives, aborting execution with the intended response.",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 796,
+    "type": "theoretical",
+    "question": "Which values may a Server Action return to its client caller?",
+    "options": [
+      "Database connections",
+      "DOM elements",
+      "Serializable data or validation state",
+      "Open file handles"
+    ],
+    "correctIndex": 2,
+    "explanation": "Return values cross the wire like props, constraining actions to plain-data results.",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "server-components"
+    ]
+  },
+  {
+    "id": 797,
+    "type": "theoretical",
+    "question": "What does progressive enhancement give a Server Action form with JavaScript disabled?",
+    "options": [
+      "Nothing; forms cannot submit",
+      "A client-side reload loop",
+      "Automatic conversion to GET",
+      "A native POST to the action endpoint that still mutates and responds"
+    ],
+    "correctIndex": 3,
+    "explanation": "Form actions are real HTTP posts, so no-JS flows remain functional albeit less fluid.",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "forms"
+    ]
+  },
+  {
+    "id": 798,
+    "type": "theoretical",
+    "question": "Which exports are valid from a \"use server\" module?",
+    "options": [
+      "Async functions only, which become action references",
+      "Mixed constants and components",
+      "Any synchronous helpers",
+      "React components"
+    ],
+    "correctIndex": 0,
+    "explanation": "The module-wide directive converts async functions to endpoints; other exports would have no wire representation.",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions"
+    ]
+  },
+  {
+    "id": 799,
+    "type": "theoretical",
+    "question": "Why must every Server Action perform its own authorisation check?",
+    "options": [
+      "Because actions inherit the caller’s page permissions harmlessly",
+      "Because any client can invoke the endpoint directly, bypassing UI restrictions",
+      "To satisfy TypeScript",
+      "Because actions run in the browser"
+    ],
+    "correctIndex": 1,
+    "explanation": "UI gating is presentation, while the endpoint is the trust boundary and must verify ownership itself.",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions"
+    ]
+  },
+  {
+    "id": 800,
+    "type": "theoretical",
+    "question": "How does useTransition help around a slow Server Action call?",
+    "options": [
+      "It caches the action result",
+      "It authorises the request",
+      "It exposes a pending flag while keeping the UI responsive",
+      "It converts it to a GET"
+    ],
+    "correctIndex": 2,
+    "explanation": "Transitions mark non-urgent server work so the current screen stays interactive during the round trip.",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "client-components"
+    ]
+  },
+  {
+    "id": 801,
+    "type": "theoretical",
+    "question": "When does proxy code execute relative to rendering a matched route?",
+    "options": [
+      "After the page finishes rendering",
+      "Only during builds",
+      "Before the request is completed, allowing it to redirect, rewrite or tag headers",
+      "Only inside Client Components"
+    ],
+    "correctIndex": 2,
+    "explanation": "Pre-route execution is the entire value: decisions happen before expensive rendering or data work.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 802,
+    "type": "theoretical",
+    "question": "What does the matcher config control?",
+    "options": [
+      "Which routes fetch data",
+      "Image sizes generated",
+      "Cache tag names",
+      "Which request paths the proxy runs for at all"
+    ],
+    "correctIndex": 3,
+    "explanation": "Scoping matchers keeps per-request overhead off routes that never need interception.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "configuration"
+    ]
+  },
+  {
+    "id": 803,
+    "type": "theoretical",
+    "question": "What replaced the middleware.ts convention in current Next.js?",
+    "options": [
+      "A proxy.ts file exporting a proxy function",
+      "A route handler in app/api",
+      "A layout-level guard",
+      "Build-time redirects only"
+    ],
+    "correctIndex": 0,
+    "explanation": "Renaming clarifies that the file intercepts and proxies requests rather than acting like Express middleware.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 804,
+    "type": "theoretical",
+    "question": "How can proxy pass information to downstream server code on the same request?",
+    "options": [
+      "Through localStorage",
+      "By setting request headers on NextResponse.next",
+      "Through the URL hash",
+      "By mutating the incoming request object directly"
+    ],
+    "correctIndex": 1,
+    "explanation": "Overwritten request headers are the sanctioned channel from proxy into pages and handlers.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "headers"
+    ]
+  },
+  {
+    "id": 805,
+    "type": "theoretical",
+    "question": "Why keep proxy logic lightweight?",
+    "options": [
+      "Because it runs in browsers",
+      "To save TypeScript errors",
+      "Because it runs on matched requests broadly, so heavy work multiplies latency",
+      "Because routes cache its results"
+    ],
+    "correctIndex": 2,
+    "explanation": "A slow gate taxes every visitor before any page benefit, so heavy work belongs in routes.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "performance"
+    ]
+  },
+  {
+    "id": 806,
+    "type": "theoretical",
+    "question": "Which header sources commonly drive proxy locale or region decisions?",
+    "options": [
+      "Only CSS classes",
+      "Image alt text",
+      "Database row ids",
+      "Accept-Language and forwarded host or region headers"
+    ],
+    "correctIndex": 3,
+    "explanation": "Request metadata available before routing is what proxy decisions are built from.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "headers"
+    ]
+  },
+  {
+    "id": 807,
+    "type": "theoretical",
+    "question": "Why exclude _next/static and image paths in a typical matcher?",
+    "options": [
+      "Proxy overhead is pointless for assets that need no routing decision",
+      "Static assets cannot be served then",
+      "Matchers require exclusions to parse",
+      "Images must bypass authentication headers"
+    ],
+    "correctIndex": 0,
+    "explanation": "Negative lookaheads cut the gate from traffic that never needs gating.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "performance"
+    ]
+  },
+  {
+    "id": 808,
+    "type": "theoretical",
+    "question": "What can proxy do with the response beyond passing through?",
+    "options": [
+      "Only log requests",
+      "Redirect, rewrite, set cookies and add response headers",
+      "Render Client Components",
+      "Export static pages"
+    ],
+    "correctIndex": 1,
+    "explanation": "Returning crafted responses is the interception toolkit for auth, i18n and hardening.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "headers",
+      "cookies"
+    ]
+  },
+  {
+    "id": 809,
+    "type": "theoretical",
+    "question": "How does a proxy rewrite differ visually from its redirect?",
+    "options": [
+      "Nothing changes for the user either way",
+      "Redirects hide the destination host",
+      "Rewrite keeps the visible URL; redirect changes it",
+      "Rewrites always fail in production"
+    ],
+    "correctIndex": 2,
+    "explanation": "Choosing between them is choosing whether the address bar tells the truth about the destination.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 810,
+    "type": "theoretical",
+    "question": "Why scope matchers narrowly for database-backed session checks?",
+    "options": [
+      "Matchers improve query plans",
+      "Databases require matcher syntax",
+      "Unmatched routes lose their cookies",
+      "Every matched request pays the check, so broad patterns tax unrelated routes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Session lookups are per-request costs that should only gate the areas needing protection.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "cookies"
+    ]
+  },
+  {
+    "id": 811,
+    "type": "theoretical",
+    "question": "What does passing a function to a form’s action attribute enable in Next.js?",
+    "options": [
+      "A plain GET navigation with query params",
+      "Client-only validation without a server call",
+      "Automatic file storage",
+      "A Server Action invocation receiving FormData on submit"
+    ],
+    "correctIndex": 3,
+    "explanation": "Function actions turn native submissions into server action posts while keeping progressive enhancement.",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 812,
+    "type": "theoretical",
+    "question": "Which FormData operations retrieve submitted fields by input name?",
+    "options": [
+      "get for one value, getAll for repeated names, and entries for iteration",
+      "Only direct property access formData.title",
+      "input.value on the server",
+      "cookies() fragments"
+    ],
+    "correctIndex": 0,
+    "explanation": "Name-keyed reads mirror the HTML form contract, including multi-value groups.",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 813,
+    "type": "theoretical",
+    "question": "Why is server-side validation required even with polished client validation?",
+    "options": [
+      "Client validation is banned",
+      "Direct requests can bypass the browser entirely, so the endpoint must re-check",
+      "Servers validate faster",
+      "Forms serialize validation state automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "Any endpoint reachable by a browser is reachable by a script, making server checks the authoritative layer.",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 814,
+    "type": "theoretical",
+    "question": "What is the useActionState action signature?",
+    "options": [
+      "(formData) => result only",
+      "() => void with side effects",
+      "(prevState, formData) => newState",
+      "(event) => props"
+    ],
+    "correctIndex": 2,
+    "explanation": "Previous state threading lets consecutive submissions accumulate errors or drafts coherently.",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 815,
+    "type": "theoretical",
+    "question": "Where must a component using useFormStatus sit to observe a form?",
+    "options": [
+      "Anywhere in the same page",
+      "In the server layout above it",
+      "In a route handler",
+      "As a descendant client component inside that form"
+    ],
+    "correctIndex": 3,
+    "explanation": "Form status is scoped by form nesting, which is why submit buttons are extracted as children.",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "client-components"
+    ]
+  },
+  {
+    "id": 816,
+    "type": "theoretical",
+    "question": "Why prefer uncontrolled inputs with defaultValue in server-action forms?",
+    "options": [
+      "They avoid per-keystroke client re-renders and work before hydration",
+      "Controlled inputs are unsupported",
+      "They encrypt submitted values",
+      "They make FormData unnecessary"
+    ],
+    "correctIndex": 0,
+    "explanation": "Native form state is enough until submission, keeping typing cheap and no-JS flows intact.",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 817,
+    "type": "theoretical",
+    "question": "How should a hidden input carrying a record id be treated by the action?",
+    "options": [
+      "As fully trusted identity proof",
+      "As user-supplied data to validate ownership against",
+      "As a server-only value automatically",
+      "As ignored metadata"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hidden fields are visible in markup and editable in transit, so ownership checks stay mandatory.",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 818,
+    "type": "theoretical",
+    "question": "What does formData.get return for a file input with a chosen file?",
+    "options": [
+      "A string path on the server disk",
+      "undefined always",
+      "A File object with name, type and bytes to validate and store",
+      "A base64 cookie"
+    ],
+    "correctIndex": 2,
+    "explanation": "File inputs surface as File entries the action must validate before persisting anywhere.",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 819,
+    "type": "theoretical",
+    "question": "What happens to name/value pairs from two submit buttons in one form?",
+    "options": [
+      "Only the first button is submitted always",
+      "Both buttons always submit",
+      "Button values require JavaScript",
+      "Only the clicked button’s name and value are included"
+    ],
+    "correctIndex": 3,
+    "explanation": "Submitter identity is part of native form encoding and distinguishes intents like save versus delete.",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 820,
+    "type": "theoretical",
+    "question": "Why prefer a plain HTML form for a search box over a Server Action?",
+    "options": [
+      "A GET form navigates with a shareable query URL natively",
+      "Actions cannot receive text",
+      "Search must be client-only",
+      "Actions cannot return results"
+    ],
+    "correctIndex": 0,
+    "explanation": "Matching the form method to the job, navigation versus mutation, keeps URLs bookmarkable where it matters.",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "navigating"
+    ]
+  },
+  {
+    "id": 821,
+    "type": "theoretical",
+    "question": "How is the cookie store accessed in App Router server code?",
+    "options": [
+      "By awaiting cookies() from next/headers",
+      "Synchronously from window.document",
+      "Through useCookies in a server component",
+      "As a route.ts export"
+    ],
+    "correctIndex": 0,
+    "explanation": "The async headers API is the server-side doorway, returning a store over the request cookies.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "headers"
+    ]
+  },
+  {
+    "id": 822,
+    "type": "theoretical",
+    "question": "Where may cookies().set be called with effect?",
+    "options": [
+      "Directly during a Server Component render",
+      "In Route Handlers and Server Actions that produce responses",
+      "In Client Components",
+      "In layout files only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Setting cookies needs response control, which rendering a server component does not have.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "route-handlers",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 823,
+    "type": "theoretical",
+    "question": "What does httpOnly: true change about a cookie?",
+    "options": [
+      "It encrypts the value",
+      "It expires instantly",
+      "JavaScript cannot read it via document.cookie",
+      "It is sent only over HTTPS"
+    ],
+    "correctIndex": 2,
+    "explanation": "HttpOnly is the XSS-mitigation flag for session cookies, hiding them from page scripts.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 824,
+    "type": "theoretical",
+    "question": "Which option scopes a cookie to secure transport?",
+    "options": [
+      "sameSite: \"lax\"",
+      "httpOnly: true",
+      "path: \"/shop\"",
+      "secure: true"
+    ],
+    "correctIndex": 3,
+    "explanation": "Secure restricts transmission to HTTPS, complementing rather than replacing HttpOnly.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 825,
+    "type": "theoretical",
+    "question": "What does reading cookies() in a page do to static rendering?",
+    "options": [
+      "It opts the route into dynamic rendering",
+      "Nothing",
+      "It caches the value at build",
+      "It converts the page to a client component"
+    ],
+    "correctIndex": 0,
+    "explanation": "Request-dependent inputs cannot be prerendered for all visitors at once.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "caching"
+    ]
+  },
+  {
+    "id": 826,
+    "type": "theoretical",
+    "question": "How is a cookie reliably removed for browsers?",
+    "options": [
+      "By deleting the server-side store entry only",
+      "By expiring it with matching name, path and domain, e.g. maxAge 0",
+      "By setting an empty client variable",
+      "By clearing the Router Cache"
+    ],
+    "correctIndex": 1,
+    "explanation": "Browsers key cookies by name plus path/domain, so expiration must address the same identity.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 827,
+    "type": "theoretical",
+    "question": "What does sameSite help mitigate?",
+    "options": [
+      "Slow DNS",
+      "Image compression costs",
+      "Cross-site request forgery by limiting cross-site sending",
+      "Hydration mismatches"
+    ],
+    "correctIndex": 2,
+    "explanation": "Site scoping restricts when browsers attach the cookie to cross-site requests.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 828,
+    "type": "theoretical",
+    "question": "How does proxy code read and write cookies?",
+    "options": [
+      "Through document.cookie only",
+      "It cannot touch cookies",
+      "Only at build time",
+      "Through request and response cookie helpers on the Next objects"
+    ],
+    "correctIndex": 3,
+    "explanation": "Proxy runs server-side with wrapped request/response objects exposing cookie access.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "middleware"
+    ]
+  },
+  {
+    "id": 829,
+    "type": "theoretical",
+    "question": "Why are large auth payloads a poor fit for a single cookie?",
+    "options": [
+      "Browsers cap cookie size around 4KB per cookie alongside count limits",
+      "Cookies are unencrypted text",
+      "Cookies expire per minute",
+      "Servers reject JSON cookies"
+    ],
+    "correctIndex": 0,
+    "explanation": "Size and count ceilings shape session design toward small tokens or server-side sessions.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 830,
+    "type": "theoretical",
+    "question": "What does cookies().get return for an absent name?",
+    "options": [
+      "An empty object",
+      "undefined",
+      "A thrown error",
+      "The string \"null\""
+    ],
+    "correctIndex": 1,
+    "explanation": "Optional semantics make absence checks natural before reading .value.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 831,
+    "type": "theoretical",
+    "question": "How are incoming request headers read in an App Router Server Component?",
+    "options": [
+      "From document.head links",
+      "By awaiting headers() from next/headers",
+      "Through usePathname",
+      "From the cookies store only"
+    ],
+    "correctIndex": 1,
+    "explanation": "The async headers API exposes request metadata to server rendering code.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "server-components"
+    ]
+  },
+  {
+    "id": 832,
+    "type": "theoretical",
+    "question": "Why can a Server Component not set response headers directly?",
+    "options": [
+      "Headers are banned on servers",
+      "Only layouts may set headers",
+      "Rendering returns content, not response control; use config, proxy or a handler response",
+      "Response headers must be static files"
+    ],
+    "correctIndex": 2,
+    "explanation": "The right layer for header mutation is where a response is constructed or intercepted.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "server-components"
+    ]
+  },
+  {
+    "id": 833,
+    "type": "theoretical",
+    "question": "What does headers() in next.config.js configure?",
+    "options": [
+      "Request headers read by pages",
+      "Client fetch headers",
+      "Image response formats",
+      "Response headers applied to matching paths"
+    ],
+    "correctIndex": 3,
+    "explanation": "Config headers are declarative response shaping per URL pattern.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "configuration"
+    ]
+  },
+  {
+    "id": 834,
+    "type": "theoretical",
+    "question": "What rendering effect does reading headers() have on a page?",
+    "options": [
+      "It opts the route into dynamic rendering",
+      "None whatsoever",
+      "It makes it a Client Component",
+      "It statically optimizes the route"
+    ],
+    "correctIndex": 0,
+    "explanation": "Per-request metadata cannot be represented by one build-time payload.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "caching"
+    ]
+  },
+  {
+    "id": 835,
+    "type": "theoretical",
+    "question": "Why trust x-forwarded-* headers only behind a known proxy?",
+    "options": [
+      "They are encrypted end-to-end",
+      "Clients can spoof them when no trusted proxy overwrites them",
+      "They only exist in development",
+      "Browsers strip them always"
+    ],
+    "correctIndex": 1,
+    "explanation": "Forwarded metadata is meaningful only when the infrastructure is the one appending it.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "deployment"
+    ]
+  },
+  {
+    "id": 836,
+    "type": "theoretical",
+    "question": "How do Route Handlers access headers without next/headers?",
+    "options": [
+      "They cannot",
+      "Via document.cookie",
+      "Through request.headers on the web Request",
+      "Only from config headers()"
+    ],
+    "correctIndex": 2,
+    "explanation": "Handlers receive the raw request, so standard header reads apply directly.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 837,
+    "type": "theoretical",
+    "question": "What kind of object does headers() return?",
+    "options": [
+      "A plain mutable object",
+      "The response object",
+      "A promise of cookies",
+      "A read-only Headers-like object for incoming request headers"
+    ],
+    "correctIndex": 3,
+    "explanation": "Read-only access protects the incoming request from accidental mutation during render.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers"
+    ]
+  },
+  {
+    "id": 838,
+    "type": "theoretical",
+    "question": "Which response headers are commonly set centrally via config or proxy?",
+    "options": [
+      "Cache-Control and security headers such as X-Content-Type-Options",
+      "Set-Cookie for every visitor identically",
+      "Content-Length for streamed pages",
+      "Location without a redirect"
+    ],
+    "correctIndex": 0,
+    "explanation": "Central header policies avoid repeating caching and hardening per route handler.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "configuration",
+      "middleware"
+    ]
+  },
+  {
+    "id": 839,
+    "type": "theoretical",
+    "question": "How does content negotiation use request headers?",
+    "options": [
+      "By inspecting image alt text",
+      "By reading Accept-Language to choose locale content",
+      "By hashing cookies",
+      "By disabling static generation globally"
+    ],
+    "correctIndex": 1,
+    "explanation": "Client capability headers let one endpoint serve variants appropriate to the request.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers"
+    ]
+  },
+  {
+    "id": 840,
+    "type": "theoretical",
+    "question": "What does h.get(name) return when the header is absent?",
+    "options": [
+      "An empty string",
+      "The string \"undefined\"",
+      "null",
+      "A thrown error"
+    ],
+    "correctIndex": 2,
+    "explanation": "Web Headers semantics return null for missing names, which callers should handle.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers"
+    ]
+  },
+  {
+    "id": 841,
+    "type": "theoretical",
+    "question": "How does metadata merge across nested segments?",
+    "options": [
+      "Only the root metadata survives",
+      "Child metadata replaces every ancestor field wholesale",
+      "Fields cascade, with nearer segments overriding or extending ancestors",
+      "Merging is alphabetical by file name"
+    ],
+    "correctIndex": 2,
+    "explanation": "Segment inheritance lets layouts set defaults while pages refine specific fields.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata",
+      "layouts"
+    ]
+  },
+  {
+    "id": 842,
+    "type": "theoretical",
+    "question": "What can generateMetadata receive besides route params?",
+    "options": [
+      "Browser local storage",
+      "Client component state",
+      "Only static strings",
+      "The parent resolved metadata via its second argument"
+    ],
+    "correctIndex": 3,
+    "explanation": "Access to parent metadata enables consistent titles built from ancestor context.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata"
+    ]
+  },
+  {
+    "id": 843,
+    "type": "theoretical",
+    "question": "Why set metadataBase for a site using relative social image paths?",
+    "options": [
+      "So relative OG URLs resolve to absolute URLs crawlers require",
+      "To compress images",
+      "To enable static generation",
+      "To add a sitemap automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Share scrapers need absolute URLs, and metadataBase supplies the origin for resolution.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata"
+    ]
+  },
+  {
+    "id": 844,
+    "type": "theoretical",
+    "question": "Which metadata fields declare canonical and alternate-language URLs?",
+    "options": [
+      "openGraph.type and title",
+      "alternates.canonical and alternates.languages",
+      "icons.shortcut",
+      "robots.index"
+    ],
+    "correctIndex": 1,
+    "explanation": "The alternates block is the structured place for canonicalisation signals.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata"
+    ]
+  },
+  {
+    "id": 845,
+    "type": "theoretical",
+    "question": "How is viewport configuration exported in current App Router?",
+    "options": [
+      "Inside the metadata object as viewport string",
+      "Through a CSS media query only",
+      "As a separate viewport export for width and theme-color",
+      "In _document head tags"
+    ],
+    "correctIndex": 2,
+    "explanation": "Viewport concerns were split from metadata so each concern has a typed home.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata"
+    ]
+  },
+  {
+    "id": 846,
+    "type": "theoretical",
+    "question": "What does robots metadata control?",
+    "options": [
+      "Image optimizer directives",
+      "Route handler caching",
+      "Font display",
+      "Search crawler indexing instructions such as index and follow"
+    ],
+    "correctIndex": 3,
+    "explanation": "Robots fields translate to meta directives crawlers honour for a segment.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata"
+    ]
+  },
+  {
+    "id": 847,
+    "type": "theoretical",
+    "question": "How can multiple social images be generated for one segment?",
+    "options": [
+      "With generateImageMetadata returning several image descriptors for the convention file",
+      "By repeating openGraph.images strings only",
+      "By CSS backgrounds",
+      "Through public folder naming"
+    ],
+    "correctIndex": 0,
+    "explanation": "The image convention scales from one static asset to multiple generated variants.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata",
+      "images"
+    ]
+  },
+  {
+    "id": 848,
+    "type": "theoretical",
+    "question": "What happens when a page sets only title in metadata under a layout with a description?",
+    "options": [
+      "The whole layout metadata is discarded",
+      "Title overrides while inherited description remains",
+      "Both parent values always win",
+      "The page becomes unindexed"
+    ],
+    "correctIndex": 1,
+    "explanation": "Merge is field-wise, which is why layouts make durable defaults.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata",
+      "layouts"
+    ]
+  },
+  {
+    "id": 849,
+    "type": "theoretical",
+    "question": "Where do favicon and icon declarations come from in the App Router?",
+    "options": [
+      "Only manual head links in _document",
+      "CSS @font-face rules",
+      "Icon metadata fields and file conventions such as favicon.ico or icon files",
+      "Route handler responses"
+    ],
+    "correctIndex": 2,
+    "explanation": "File conventions cover the common icons without hand-writing link tags.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 850,
+    "type": "theoretical",
+    "question": "Why memoize data shared by a page and its generateMetadata?",
+    "options": [
+      "Metadata cannot fetch",
+      "Pages and metadata run in different processes always",
+      "Fetching twice improves freshness",
+      "React cache() prevents duplicate queries between metadata and rendering"
+    ],
+    "correctIndex": 3,
+    "explanation": "Both consumers run in one render, so a cached helper keeps them consistent and cheap.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata",
+      "data-fetching",
+      "caching"
+    ]
+  },
+  {
+    "id": 851,
+    "type": "theoretical",
+    "question": "How does next/image avoid layout shift for local or dimensioned images?",
+    "options": [
+      "It injects CSS after load",
+      "It delays rendering until fonts load",
+      "It crops every image to squares",
+      "Known width and height reserve the correct aspect box before pixels arrive"
+    ],
+    "correctIndex": 3,
+    "explanation": "Reserved geometry is the CLS defence, which is why dimensions are required for ordinary mode.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 852,
+    "type": "theoretical",
+    "question": "What does the fill prop require of the parent element?",
+    "options": [
+      "The parent must be positioned so the image can fill its box",
+      "Nothing; the image positions itself",
+      "The parent must be a Client Component",
+      "The parent needs fixed pixel dimensions in JS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Absolute filling resolves against the nearest positioned ancestor, defining the rendered size.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 853,
+    "type": "theoretical",
+    "question": "Which images should receive priority?",
+    "options": [
+      "Every image on the page",
+      "Above-the-fold hero or LCP images, preloaded instead of lazily loaded",
+      "Only images below the footer",
+      "Only remote images"
+    ],
+    "correctIndex": 1,
+    "explanation": "Priority spends early bandwidth where first paint depends on it, and wastes it elsewhere.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 854,
+    "type": "theoretical",
+    "question": "When is blurDataURL required for placeholder=\"blur\"?",
+    "options": [
+      "For statically imported images",
+      "Never",
+      "For remote images where the optimizer cannot derive a blur hash automatically",
+      "Only with fill mode"
+    ],
+    "correctIndex": 2,
+    "explanation": "Static imports can generate the placeholder at build, while arbitrary remote URLs need one supplied.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 855,
+    "type": "theoretical",
+    "question": "What does the quality prop trade off?",
+    "options": [
+      "Image dimensions against layout",
+      "Alt text against file format",
+      "Priority against lazy loading",
+      "Compression artifacts against payload size"
+    ],
+    "correctIndex": 3,
+    "explanation": "Lower quality shrinks files for gradients-tolerant content at visible fidelity cost.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 856,
+    "type": "theoretical",
+    "question": "Which fields can a remotePatterns entry constrain?",
+    "options": [
+      "Protocol, hostname, port, pathname and search",
+      "Only the hostname",
+      "Only file size",
+      "Only the alt text"
+    ],
+    "correctIndex": 0,
+    "explanation": "Granular patterns let teams allow a CDN subtree without opening arbitrary remote URLs.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "next-config"
+    ]
+  },
+  {
+    "id": 857,
+    "type": "theoretical",
+    "question": "Why is SVG blocked by default in next/image?",
+    "options": [
+      "SVG is unsupported in browsers",
+      "Scripts inside SVG create XSS risk, so it needs explicit opt-in with sanitisation",
+      "SVGs cannot be resized",
+      "Layouts cannot contain vectors"
+    ],
+    "correctIndex": 1,
+    "explanation": "Serving user SVG through the optimizer is a security decision, not merely a format one.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 858,
+    "type": "theoretical",
+    "question": "What alt value marks an image decorative for assistive technology?",
+    "options": [
+      "Omitting alt entirely",
+      "alt=\"image\"",
+      "alt=\"\" with the image conveying no information",
+      "alt=\"hero\" duplicated in text"
+    ],
+    "correctIndex": 2,
+    "explanation": "Empty alt tells screen readers to skip purely decorative media while meaningful images get descriptions.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 859,
+    "type": "theoretical",
+    "question": "How does the browser choose among srcset candidates for next/image?",
+    "options": [
+      "It always downloads the largest",
+      "The server picks one permanently",
+      "Candidates are chosen by file name",
+      "Sizes plus viewport width and DPR guide selection of an appropriate candidate"
+    ],
+    "correctIndex": 3,
+    "explanation": "Responsive hints tie generated widths to rendered size, avoiding oversized downloads on phones.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 860,
+    "type": "theoretical",
+    "question": "What does loading=\"lazy\" as the default accomplish for below-fold images?",
+    "options": [
+      "It defers offscreen images until approached, saving initial bandwidth",
+      "It blocks all rendering until loaded",
+      "It disables optimization",
+      "It preloads them urgently"
+    ],
+    "correctIndex": 0,
+    "explanation": "Viewport-aware laziness matches network spend to what visitors actually see.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 861,
+    "type": "theoretical",
+    "question": "How does next/font change font delivery compared with a Google Fonts CSS link?",
+    "options": [
+      "It self-hosts optimized font files from the app’s own origin at build time",
+      "It still requests fonts from Google at runtime",
+      "It converts fonts to images",
+      "It disables font caching"
+    ],
+    "correctIndex": 0,
+    "explanation": "Self-hosting removes a third-party request and privacy dependency while enabling subset optimizations.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 862,
+    "type": "theoretical",
+    "question": "Why specify subsets and weights on a Google font loader?",
+    "options": [
+      "To change the font’s family name",
+      "To restrict generated files to the glyphs and styles the site actually uses",
+      "To enable client components",
+      "To bypass TLS for font files"
+    ],
+    "correctIndex": 1,
+    "explanation": "Payload follows declared needs, so unused subsets and weights are never shipped.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 863,
+    "type": "theoretical",
+    "question": "What is the difference between className and variable on a next/font result?",
+    "options": [
+      "They are synonyms",
+      "variable downloads extra files",
+      "className applies font-family directly; variable exposes a CSS custom property for composition",
+      "className only works in Pages Router"
+    ],
+    "correctIndex": 2,
+    "explanation": "Choosing variable lets CSS and utility themes consume the generated family token.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "css"
+    ]
+  },
+  {
+    "id": 864,
+    "type": "theoretical",
+    "question": "Which local font format is preferred for delivery weight and support?",
+    "options": [
+      "EOT",
+      "Raw TrueType only",
+      "SVG fonts",
+      "WOFF2"
+    ],
+    "correctIndex": 3,
+    "explanation": "WOFF2 compresses best across modern browsers, so local setups normally ship it.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts"
+    ]
+  },
+  {
+    "id": 865,
+    "type": "theoretical",
+    "question": "What does adjustFontFallback do with its metric-matched fallback?",
+    "options": [
+      "Sizes the fallback face to match the webfont, reducing swap shift",
+      "Removes system fonts",
+      "Slows font loading deliberately",
+      "Disables preload"
+    ],
+    "correctIndex": 0,
+    "explanation": "Matching fallback metrics is a targeted CLS reduction for the swap period.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 866,
+    "type": "theoretical",
+    "question": "What happens with display: \"optional\" on a webfont?",
+    "options": [
+      "Text stays invisible until any timeout",
+      "Browsers may use the fallback for that view if the font is not ready promptly",
+      "The font downloads twice",
+      "Layout always blocks"
+    ],
+    "correctIndex": 1,
+    "explanation": "Optional strategies accept fallback rendering to protect stability and speed on slow networks.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 867,
+    "type": "theoretical",
+    "question": "Where should font loader calls live in a module?",
+    "options": [
+      "Inside every component render",
+      "Inside route handlers",
+      "At module scope so one loader instance is shared",
+      "In CSS files"
+    ],
+    "correctIndex": 2,
+    "explanation": "Stable top-level initialization avoids recreating font objects per render.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts"
+    ]
+  },
+  {
+    "id": 868,
+    "type": "theoretical",
+    "question": "What does a variable font weight range buy a site?",
+    "options": [
+      "Separate files per weight",
+      "Loss of bold synthesis",
+      "Mandatory client components",
+      "One file serving every weight in the declared axis range"
+    ],
+    "correctIndex": 3,
+    "explanation": "Variable axes collapse many static files into one flexible asset.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts"
+    ]
+  },
+  {
+    "id": 869,
+    "type": "theoretical",
+    "question": "Which pages download a font used only in one layout subtree?",
+    "options": [
+      "Only routes that include that font loader’s styles",
+      "Every page in the application",
+      "Only the home page",
+      "No pages; fonts load from CDN caches"
+    ],
+    "correctIndex": 0,
+    "explanation": "Font delivery follows the components that reference it, keeping unused routes lean.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 870,
+    "type": "theoretical",
+    "question": "Why does preload default suit primary text fonts?",
+    "options": [
+      "It blocks parsing until fonts arrive",
+      "It fetches critical font files early so first paint uses real glyphs sooner",
+      "It disables fallback fonts",
+      "It stores fonts in cookies"
+    ],
+    "correctIndex": 1,
+    "explanation": "Early fetch aligns the common text path, while secondary fonts may opt out.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 871,
+    "type": "theoretical",
+    "question": "What does next/script add over a plain script tag in JSX?",
+    "options": [
+      "It executes scripts during SSR render",
+      "It schedules third-party code with strategies and dedupes by id",
+      "It removes the need for src URLs",
+      "It runs scripts inside React state"
+    ],
+    "correctIndex": 1,
+    "explanation": "Managed loading order and deduplication are the component’s core value for external scripts.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "performance"
+    ]
+  },
+  {
+    "id": 872,
+    "type": "theoretical",
+    "question": "When does the default Script strategy load relative to hydration?",
+    "options": [
+      "Before first paint always",
+      "Only when the tab closes",
+      "After the page becomes interactive, once hydration begins",
+      "During static generation"
+    ],
+    "correctIndex": 2,
+    "explanation": "afterInteractive balances visibility and competition with the app’s own critical JavaScript.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "performance"
+    ]
+  },
+  {
+    "id": 873,
+    "type": "theoretical",
+    "question": "What is the lazyOnload strategy for?",
+    "options": [
+      "Critical inline theme code",
+      "Scripts needed before hydration",
+      "Server-only SDK calls",
+      "Non-essential third-party scripts deferred until browser idle"
+    ],
+    "correctIndex": 3,
+    "explanation": "Idle-time loading keeps marketing and analytics tags out of the critical path.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "performance"
+    ]
+  },
+  {
+    "id": 874,
+    "type": "theoretical",
+    "question": "Where may beforeInteractive scripts be placed in the App Router?",
+    "options": [
+      "In the root layout so they inject into the initial HTML head",
+      "Any page component",
+      "Inside route handlers",
+      "Only in error boundaries"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pre-hydration injection must happen at document level, which only the root layout controls.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "layouts"
+    ]
+  },
+  {
+    "id": 875,
+    "type": "theoretical",
+    "question": "Why does an inline Script require an id?",
+    "options": [
+      "Ids style the script",
+      "The framework keys and dedupes inline content by id",
+      "Ids encrypt inline code",
+      "Browsers require ids on all scripts"
+    ],
+    "correctIndex": 1,
+    "explanation": "Without a stable identity the component cannot tell the same inline script from a new one.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts"
+    ]
+  },
+  {
+    "id": 876,
+    "type": "theoretical",
+    "question": "Where may onLoad callbacks be used on Script?",
+    "options": [
+      "In Server Components directly",
+      "Only in Pages Router documents",
+      "In Client Components that render the Script",
+      "Nowhere; callbacks are unsupported"
+    ],
+    "correctIndex": 2,
+    "explanation": "Load callbacks are browser event handlers, so their host component must be client-side.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "client-components"
+    ]
+  },
+  {
+    "id": 877,
+    "type": "theoretical",
+    "question": "How does Script handle the same id rendered twice?",
+    "options": [
+      "It injects the script twice",
+      "It throws a duplicate-key error always",
+      "It merges script bodies",
+      "It dedupes so the identified script loads once"
+    ],
+    "correctIndex": 3,
+    "explanation": "Id-based deduplication protects analytics-style tags from accidental double execution.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts"
+    ]
+  },
+  {
+    "id": 878,
+    "type": "theoretical",
+    "question": "Which strategy fits a tiny theme-init snippet that must run before paint?",
+    "options": [
+      "beforeInteractive inline in the root layout",
+      "lazyOnload",
+      "afterInteractive",
+      "No Script component"
+    ],
+    "correctIndex": 0,
+    "explanation": "Avoiding a flash of wrong theme is precisely the pre-interactive use case restricted to root layouts.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "css"
+    ]
+  },
+  {
+    "id": 879,
+    "type": "theoretical",
+    "question": "What does onReady on Script signal beyond onLoad?",
+    "options": [
+      "Server rendering finished",
+      "The script has loaded on client navigations and is ready to interact with",
+      "The build completed",
+      "Hydration succeeded globally"
+    ],
+    "correctIndex": 1,
+    "explanation": "onReady covers repeat visits where onLoad semantics alone would miss ready state.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "client-components"
+    ]
+  },
+  {
+    "id": 880,
+    "type": "theoretical",
+    "question": "Why move analytics to lazyOnload on content pages?",
+    "options": [
+      "To guarantee execution before paint",
+      "Because analytics requires idle callbacks",
+      "To keep non-critical tracking off the critical rendering path",
+      "To run it on a worker always"
+    ],
+    "correctIndex": 2,
+    "explanation": "Deferring non-essential third parties protects LCP and interactivity budgets.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "performance"
+    ]
+  },
+  {
+    "id": 881,
+    "type": "theoretical",
+    "question": "Where are truly global styles conventionally imported in the App Router?",
+    "options": [
+      "In every page separately",
+      "Only inside Client Components",
+      "In the root layout so they apply application-wide",
+      "In next.config.js"
+    ],
+    "correctIndex": 2,
+    "explanation": "One root import establishes the shared baseline, avoiding duplicated global rules per route.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css",
+      "layouts"
+    ]
+  },
+  {
+    "id": 882,
+    "type": "theoretical",
+    "question": "What scoping guarantee do CSS Modules provide?",
+    "options": [
+      "Class names stay globally unique by convention",
+      "Styles are inlined into JSX",
+      "Modules disable the cascade",
+      "Generated class names are scoped to the importing file"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hashed local names prevent collisions between components that reuse short class labels.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 883,
+    "type": "theoretical",
+    "question": "What package enables Sass styles in a Next.js project?",
+    "options": [
+      "Installing sass lets .scss files compile",
+      "The built-in sass compiler needs no dependency",
+      "Tailwind replaces Sass entirely",
+      "PostCSS alone compiles SCSS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sass support is opt-in via its compiler package, then files follow normal import rules.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 884,
+    "type": "theoretical",
+    "question": "How does Tailwind integrate with the App Router best practice described in docs?",
+    "options": [
+      "By link tags to a CDN build",
+      "Through a global stylesheet imported by the root layout containing Tailwind directives",
+      "Only in Pages Router _document",
+      "Via inline style objects"
+    ],
+    "correctIndex": 1,
+    "explanation": "One global entry feeds utility generation for the whole application tree.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 885,
+    "type": "theoretical",
+    "question": "How can light and dark themes be expressed with CSS variables in Next.js globals?",
+    "options": [
+      "Only via JavaScript state",
+      "Variables require CSS Modules hashes",
+      "Define tokens on :root and override under a dark media query or class",
+      "Themes need separate globals per page"
+    ],
+    "correctIndex": 2,
+    "explanation": "Custom properties make token-level theming available to every component without duplicating rules.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 886,
+    "type": "theoretical",
+    "question": "Can global CSS be imported from a nested layout or component in the App Router?",
+    "options": [
+      "Never; builds reject it",
+      "Only with use client",
+      "Only in Pages Router",
+      "Yes, though imported globals still affect the whole rendered output from that bundle"
+    ],
+    "correctIndex": 3,
+    "explanation": "Flexibility exists, with root placement preferred for clarity and predictable ordering.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 887,
+    "type": "theoretical",
+    "question": "How is third-party component CSS usually included?",
+    "options": [
+      "Imported from the package in the root layout or relevant component",
+      "Copied into public and linked manually",
+      "Embedded as inline style objects",
+      "Fetched by next/image"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bundle imports keep vendor CSS versioned with the npm dependency itself.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 888,
+    "type": "theoretical",
+    "question": "What does PostCSS with autoprefixer contribute in a Next.js style pipeline?",
+    "options": [
+      "Route generation",
+      "Vendor prefixing and transforms for authored CSS",
+      "Font subsetting",
+      "Server rendering"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pipeline transforms handle browser-prefix chores authors should not hand-maintain.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css",
+      "configuration"
+    ]
+  },
+  {
+    "id": 889,
+    "type": "theoretical",
+    "question": "In what order do imported stylesheets generally apply when specificity ties?",
+    "options": [
+      "Alphabetical by filename always",
+      "Random per request",
+      "Source order of imports in the bundle cascade",
+      "CSS Modules always lose"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cascade order is a deliberate tool, which is why import placement matters for overrides.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 890,
+    "type": "theoretical",
+    "question": "Why isolate section-specific globals in a route-group layout?",
+    "options": [
+      "Globals cannot be scoped otherwise at all",
+      "Groups make CSS client-only",
+      "Root globals forbid sections",
+      "To limit a section’s resets and vendor styles to its subtree bundle"
+    ],
+    "correctIndex": 3,
+    "explanation": "Placement controls which routes carry which global payloads in large applications.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css",
+      "route-groups",
+      "layouts"
+    ]
+  },
+  {
+    "id": 891,
+    "type": "theoretical",
+    "question": "Why must error.tsx be a Client Component?",
+    "options": [
+      "Client code handles errors faster",
+      "Server components cannot throw",
+      "Error UI needs databases",
+      "Error boundaries are a client React concept and the file receives interactive retry props"
+    ],
+    "correctIndex": 3,
+    "explanation": "Boundary components live in the browser tree, so the convention file opts into client rendering.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "client-components"
+    ]
+  },
+  {
+    "id": 892,
+    "type": "theoretical",
+    "question": "Which errors does a segment’s own error.tsx catch?",
+    "options": [
+      "Errors from the page and nested segments below the layout",
+      "Errors from its layout file",
+      "Errors in the root layout",
+      "Route handler errors"
+    ],
+    "correctIndex": 0,
+    "explanation": "The boundary wraps segment content inside the layout, so the layout itself is outside its protection.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "layouts"
+    ]
+  },
+  {
+    "id": 893,
+    "type": "theoretical",
+    "question": "What does the retry callback in error.tsx attempt?",
+    "options": [
+      "A full browser reload",
+      "Re-rendering the failed segment, which may now succeed",
+      "Redeploying the application",
+      "Clearing all cookies"
+    ],
+    "correctIndex": 1,
+    "explanation": "Resetting the boundary re-executes the segment, giving transient failures a recovery path.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 894,
+    "type": "theoretical",
+    "question": "What extra responsibility does global-error.tsx carry?",
+    "options": [
+      "It may omit html and body",
+      "It handles API errors",
+      "It must render its own html and body because the root layout may be the failure",
+      "It replaces not-found pages"
+    ],
+    "correctIndex": 2,
+    "explanation": "Replacing the root layout means replacing the document skeleton too.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "layouts"
+    ]
+  },
+  {
+    "id": 895,
+    "type": "theoretical",
+    "question": "How are redirect() and notFound() signals treated by error boundaries?",
+    "options": [
+      "As ordinary errors to display",
+      "They become warning banners",
+      "They blank the segment",
+      "They pass through navigation handling and are not caught as failures"
+    ],
+    "correctIndex": 3,
+    "explanation": "Control-flow signals are framework responses, not render failures, so boundaries must not swallow them.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "redirects-rewrites",
+      "not-found"
+    ]
+  },
+  {
+    "id": 896,
+    "type": "theoretical",
+    "question": "What does the error object contain in production for an unexpected throw?",
+    "options": [
+      "A digest identifier while sensitive details stay in server logs",
+      "The full server stack trace to visitors",
+      "Database credentials for debugging",
+      "Nothing at all, errors lose identity"
+    ],
+    "correctIndex": 0,
+    "explanation": "Production surfaces a digest rather than leaking internals to browsers.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 897,
+    "type": "theoretical",
+    "question": "How do Route Handler failures relate to error.tsx?",
+    "options": [
+      "error.tsx renders their JSON",
+      "Handlers return error responses themselves; page boundaries handle UI renders",
+      "Handlers are wrapped by the nearest boundary",
+      "Errors in handlers redirect to /500 pages"
+    ],
+    "correctIndex": 1,
+    "explanation": "Different response kinds need different failure surfaces, UI boundaries versus HTTP responses.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 898,
+    "type": "theoretical",
+    "question": "What is instrumentation’s onRequestError hook used for?",
+    "options": [
+      "Rendering error UI",
+      "Catching client clicks",
+      "Reporting server request errors to observability tooling",
+      "Replacing error boundaries"
+    ],
+    "correctIndex": 2,
+    "explanation": "Central request-error reporting complements per-segment UI with monitoring visibility.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 899,
+    "type": "theoretical",
+    "question": "Why scope error boundaries per segment instead of one global catch?",
+    "options": [
+      "Global handlers are banned",
+      "Segments are faster to parse",
+      "Errors cannot cross layouts otherwise",
+      "Local fallbacks keep unrelated sections usable when one segment fails"
+    ],
+    "correctIndex": 3,
+    "explanation": "Granular boundaries contain blast radius, which is the user-facing payoff of nesting.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "routing"
+    ]
+  },
+  {
+    "id": 900,
+    "type": "theoretical",
+    "question": "What happens to sibling pages when one segment’s page throws and its boundary renders?",
+    "options": [
+      "Siblings stay usable because only the failed segment is replaced",
+      "All routes fail",
+      "Navigation locks until retry succeeds",
+      "The layout unmounts globally"
+    ],
+    "correctIndex": 0,
+    "explanation": "Boundary scoping is precisely the isolation promise for route-level failures.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "layouts"
+    ]
+  },
+  {
+    "id": 901,
+    "type": "theoretical",
+    "question": "How does loading.tsx integrate with a segment layout?",
+    "options": [
+      "It wraps the page content inside the layout in a Suspense boundary",
+      "It replaces the layout while loading",
+      "It renders outside the root layout",
+      "It becomes the page after loading finishes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Nesting inside the layout is what keeps shared chrome mounted during the wait.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "layouts",
+      "streaming"
+    ]
+  },
+  {
+    "id": 902,
+    "type": "theoretical",
+    "question": "When is a loading fallback skipped because content is already available?",
+    "options": [
+      "Always on first visit",
+      "When the route payload is cached or immediately ready, so no pending state occurs",
+      "Only in production",
+      "Only for client components"
+    ],
+    "correctIndex": 1,
+    "explanation": "Fallbacks show during pending work; instant payloads leave nothing to bridge.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "caching"
+    ]
+  },
+  {
+    "id": 903,
+    "type": "theoretical",
+    "question": "Which loading file applies to a deep nested route with several ancestors defining one?",
+    "options": [
+      "Only the root one always",
+      "All of them stacked",
+      "The nearest segment’s loading file for that subtree",
+      "The alphabetically first"
+    ],
+    "correctIndex": 2,
+    "explanation": "Segment scoping picks the closest boundary, matching folder hierarchy semantics.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "routing"
+    ]
+  },
+  {
+    "id": 904,
+    "type": "theoretical",
+    "question": "What happens to the URL during a soft navigation that triggers loading.tsx?",
+    "options": [
+      "It stays on the old page until ready",
+      "It is cleared until load completes",
+      "It changes only on hard refresh",
+      "It updates immediately while the new segment shows its fallback"
+    ],
+    "correctIndex": 3,
+    "explanation": "Instant loading states couple URL commitment with skeleton feedback for perceived speed.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "navigating"
+    ]
+  },
+  {
+    "id": 905,
+    "type": "theoretical",
+    "question": "Why match skeleton dimensions to incoming content?",
+    "options": [
+      "To minimise layout shift when real content replaces the placeholder",
+      "To save bandwidth",
+      "To trigger prefetching",
+      "To satisfy accessibility contrast"
+    ],
+    "correctIndex": 0,
+    "explanation": "Stable geometry keeps the swap invisible in layout terms.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "performance"
+    ]
+  },
+  {
+    "id": 906,
+    "type": "theoretical",
+    "question": "Does loading.tsx handle errors thrown by the page?",
+    "options": [
+      "Yes, it replaces error.tsx",
+      "No, errors propagate to error boundaries separately",
+      "Only network errors",
+      "Only in development"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pending and failed are distinct states with distinct conventions.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 907,
+    "type": "theoretical",
+    "question": "Can the loading state be part of a prefetched route payload?",
+    "options": [
+      "No, loading only happens after clicks",
+      "Only for static exports",
+      "Yes, instant loading states can arrive with prefetch for soft navigation",
+      "Only in Pages Router"
+    ],
+    "correctIndex": 2,
+    "explanation": "Prefetching the fallback is what makes navigation feel immediate before data lands.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "linking"
+    ]
+  },
+  {
+    "id": 908,
+    "type": "theoretical",
+    "question": "How does a manual Suspense boundary inside a page differ from loading.tsx?",
+    "options": [
+      "It is the opposite streaming mechanism",
+      "It cannot render fallbacks",
+      "It only works client-side",
+      "It allows finer granularity than the whole segment"
+    ],
+    "correctIndex": 3,
+    "explanation": "In-page boundaries scope waits to individual sections instead of the entire leaf segment.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "streaming"
+    ]
+  },
+  {
+    "id": 909,
+    "type": "theoretical",
+    "question": "Do parallel slot loading files affect sibling slots?",
+    "options": [
+      "No, each slot streams behind its own boundary",
+      "Yes, all slots wait together",
+      "Only the children slot can load",
+      "Slots share one loading file"
+    ],
+    "correctIndex": 0,
+    "explanation": "Independence is the point of parallel regions, including their pending states.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 910,
+    "type": "theoretical",
+    "question": "What remains interactive while a segment’s loading.tsx is shown?",
+    "options": [
+      "Nothing on the page",
+      "Shared layouts and navigation around the pending segment",
+      "Only the browser back button",
+      "The pending page itself"
+    ],
+    "correctIndex": 1,
+    "explanation": "Persistent ancestors staying live is the practical benefit of boundary placement inside layouts.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "layouts"
+    ]
+  },
+  {
+    "id": 911,
+    "type": "theoretical",
+    "question": "Which not-found.tsx renders for an unmatched child under a segment that defines one?",
+    "options": [
+      "Only the root one ever",
+      "The nearest not-found boundary up the segment tree",
+      "The segment loading file",
+      "No file; framework default always wins"
+    ],
+    "correctIndex": 1,
+    "explanation": "Not-found boundaries bubble to the closest definition, just like error boundaries.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "routing"
+    ]
+  },
+  {
+    "id": 912,
+    "type": "theoretical",
+    "question": "What happens when no custom root not-found.tsx exists?",
+    "options": [
+      "A blank 404 response",
+      "The home page substitutes",
+      "The framework’s default 404 UI is served",
+      "Requests hang"
+    ],
+    "correctIndex": 2,
+    "explanation": "A respectable default exists, and custom files refine rather than enable the behaviour.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found"
+    ]
+  },
+  {
+    "id": 913,
+    "type": "theoretical",
+    "question": "How does notFound() affect rendering?",
+    "options": [
+      "It returns a null component",
+      "It logs a warning and continues",
+      "It redirects to home",
+      "It throws a signal that renders the nearest not-found boundary with 404"
+    ],
+    "correctIndex": 3,
+    "explanation": "Like redirect, notFound is control flow the framework converts into the not-found response.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 914,
+    "type": "theoretical",
+    "question": "What HTTP status does a matched not-found render normally carry?",
+    "options": [
+      "404",
+      "200",
+      "500",
+      "302"
+    ],
+    "correctIndex": 0,
+    "explanation": "Missing resources are client errors, so the status matches semantics for crawlers and clients.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found"
+    ]
+  },
+  {
+    "id": 915,
+    "type": "theoretical",
+    "question": "How do layouts relate to a segment’s not-found.tsx rendering?",
+    "options": [
+      "Not-found replaces all layouts globally",
+      "It renders inside ancestor layouts like other segment content",
+      "Layouts are forbidden around 404s",
+      "Only the root layout survives always"
+    ],
+    "correctIndex": 1,
+    "explanation": "Nearest-boundary rendering preserves surrounding chrome unless the root/global variant replaces it.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "layouts"
+    ]
+  },
+  {
+    "id": 916,
+    "type": "theoretical",
+    "question": "Why must catch blocks rethrow notFound() signals?",
+    "options": [
+      "To improve logging",
+      "TypeScript requires it",
+      "Swallowing the signal would render a broken success page instead of the 404",
+      "Signals expire after catches"
+    ],
+    "correctIndex": 2,
+    "explanation": "Control-flow exceptions are the mechanism, so generic catches must let them through.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 917,
+    "type": "theoretical",
+    "question": "How should a missing resource in a Route Handler be signalled?",
+    "options": [
+      "Call notFound() to render HTML",
+      "Redirect to /404 page",
+      "Throw to error.tsx",
+      "Return a 404 Response with the API’s error body"
+    ],
+    "correctIndex": 3,
+    "explanation": "Endpoints speak HTTP directly; HTML boundaries belong to page rendering.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 918,
+    "type": "theoretical",
+    "question": "What is global-not-found used for when enabled experimentally?",
+    "options": [
+      "Handling requests that match no route at all, outside segment boundaries",
+      "Replacing all segment not-found files",
+      "Styling error pages",
+      "Disabling default 404s"
+    ],
+    "correctIndex": 0,
+    "explanation": "Truly unmatched requests may never enter an app segment, so a global file can own them.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "configuration"
+    ]
+  },
+  {
+    "id": 919,
+    "type": "theoretical",
+    "question": "Why call notFound() after a database lookup misses instead of rendering empty UI?",
+    "options": [
+      "Empty UI is a React error",
+      "It produces correct 404 semantics and the designed boundary UI",
+      "Databases require it",
+      "It triggers ISR regeneration"
+    ],
+    "correctIndex": 1,
+    "explanation": "Status correctness for users and crawlers is the signal’s purpose.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 920,
+    "type": "theoretical",
+    "question": "How does Pages Router 404 handling correspond to App Router not-found?",
+    "options": [
+      "Identical file name and placement",
+      "Neither supports customisation",
+      "Pages uses pages/404.tsx; App uses segment not-found.tsx boundaries",
+      "App requires a 404.tsx page file"
+    ],
+    "correctIndex": 2,
+    "explanation": "The convention renamed with the router model from a page file to a bubbling boundary.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "pages-router"
+    ]
+  },
+  {
+    "id": 921,
+    "type": "theoretical",
+    "question": "Which tool does the Next.js testing guide recommend for end-to-end browser flows?",
+    "options": [
+      "Jest alone in jsdom",
+      "Only snapshot tests",
+      "Playwright driving a real browser against the app",
+      "curl in a unit test"
+    ],
+    "correctIndex": 2,
+    "explanation": "Real browsers exercise routing, hydration and network behaviour that jsdom approximates poorly.",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 922,
+    "type": "theoretical",
+    "question": "What environment suits unit and component tests for Next.js components?",
+    "options": [
+      "A production browser cluster",
+      "Only Playwright devices",
+      "A static file server",
+      "Jest or Vitest with jsdom for DOM-dependent client code"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fast DOM-simulated tests cover component logic, leaving browser truth to E2E.",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "client-components"
+    ]
+  },
+  {
+    "id": 923,
+    "type": "theoretical",
+    "question": "Why run an integration test of a Route Handler in a Node environment?",
+    "options": [
+      "Node matches the server runtime such as fetch and headers APIs",
+      "Handlers need browser DOM",
+      "Vitest requires jsdom always",
+      "Handlers render React"
+    ],
+    "correctIndex": 0,
+    "explanation": "Matching the execution environment avoids mocking away the very APIs under test.",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 924,
+    "type": "theoretical",
+    "question": "What must be mocked to unit-test a component using next/navigation hooks?",
+    "options": [
+      "The browser history manually",
+      "The next/navigation module hooks such as usePathname",
+      "The server database",
+      "Playwright devices"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hooks read router context absent in isolated renders, so tests stub the module.",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "navigating"
+    ]
+  },
+  {
+    "id": 925,
+    "type": "theoretical",
+    "question": "Why can async Server Components be awkward in plain component tests?",
+    "options": [
+      "They cannot render text",
+      "Testing libraries ban async",
+      "They execute server data code and framework context that jsdom lacks",
+      "Playwright is required by React"
+    ],
+    "correctIndex": 2,
+    "explanation": "Server components imply a Next runtime, pushing many cases toward integration or E2E tests.",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "server-components"
+    ]
+  },
+  {
+    "id": 926,
+    "type": "theoretical",
+    "question": "What does Playwright’s webServer config automate?",
+    "options": [
+      "Type checking",
+      "Image optimization",
+      "Database migrations exclusively",
+      "Starting the app server before tests and reusing it locally"
+    ],
+    "correctIndex": 3,
+    "explanation": "Lifecycle management keeps suites hermetic without manual server babysitting in CI.",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "deployment"
+    ]
+  },
+  {
+    "id": 927,
+    "type": "theoretical",
+    "question": "Why prefer build plus start over dev for E2E suites?",
+    "options": [
+      "Production mode matches deployed caching, rendering and strictness behaviour",
+      "Dev servers cannot serve pages",
+      "Playwright only supports production",
+      "Dev mode disables JavaScript"
+    ],
+    "correctIndex": 0,
+    "explanation": "Differences between dev and prod can hide or invent failures, so E2E should mirror deployment.",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "deployment"
+    ]
+  },
+  {
+    "id": 928,
+    "type": "theoretical",
+    "question": "How should test data be isolated between E2E cases?",
+    "options": [
+      "Share one mutable account across parallel tests",
+      "Seed fresh fixtures or reset state per test or worker",
+      "Use production data read-only",
+      "Disable all assertions on data"
+    ],
+    "correctIndex": 1,
+    "explanation": "Shared mutable state creates order-dependent flakes that erode trust in the suite.",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 929,
+    "type": "theoretical",
+    "question": "Where does accessibility auditing fit in a Next.js test strategy?",
+    "options": [
+      "Only manual review",
+      "It cannot be automated at all",
+      "Component tests and browser tests with tools such as axe assertions",
+      "Only Lighthouse after deploy"
+    ],
+    "correctIndex": 2,
+    "explanation": "Automated audits catch classes of violations early, complementing manual assistive review.",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "performance"
+    ]
+  },
+  {
+    "id": 930,
+    "type": "theoretical",
+    "question": "What does NODE_ENV=test change for variable loading in test suites?",
+    "options": [
+      "Production files win always",
+      "NEXT_PUBLIC_ variables stop working",
+      "Tests run in browsers",
+      ".env.test files participate with test-specific priority"
+    ],
+    "correctIndex": 3,
+    "explanation": "Environment-specific dotenv files give suites their own configuration layer.",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 931,
+    "type": "theoretical",
+    "question": "Which deployment target supports the full Next.js feature set?",
+    "options": [
+      "Any static file host",
+      "Only a CDN edge cache",
+      "Only browser storage",
+      "A Node.js-capable server or platform running the production server"
+    ],
+    "correctIndex": 3,
+    "explanation": "Server Actions, ISR and dynamic routes need a runtime, which static hosting cannot provide.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 932,
+    "type": "theoretical",
+    "question": "What does output: \"standalone\" produce?",
+    "options": [
+      "A minimal traced server bundle with only needed files and a server.js entry",
+      "A zip of the source tree",
+      "Static HTML only",
+      "A Docker image automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tracing shrinks the runtime artifact to what the production server actually requires.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "next-config"
+    ]
+  },
+  {
+    "id": 933,
+    "type": "theoretical",
+    "question": "Besides the standalone output, which folders often need copying into a container image?",
+    "options": [
+      "node_modules only",
+      ".next/static and public for assets the traced server does not bundle",
+      "src/app sources",
+      "tests and fixtures"
+    ],
+    "correctIndex": 1,
+    "explanation": "Standalone tracing covers server files, while static assets and public files travel separately.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 934,
+    "type": "theoretical",
+    "question": "Where should production secrets live for a deployed Node server?",
+    "options": [
+      "Committed .env.production in the repo",
+      "NEXT_PUBLIC_ variables",
+      "Platform environment variables or a secret manager injected at runtime",
+      "Inside public assets"
+    ],
+    "correctIndex": 2,
+    "explanation": "Runtime injection keeps secrets out of artifacts and lets rotation happen without rebuilds.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 935,
+    "type": "theoretical",
+    "question": "When is a custom server justified over next start?",
+    "options": [
+      "Always, for standard deployments",
+      "Never under any circumstance",
+      "Only for static exports",
+      "When integrating existing HTTP servers or middleware stacks Next proxies cannot express"
+    ],
+    "correctIndex": 3,
+    "explanation": "Custom servers trade framework conveniences for ecosystem integration in genuinely hybrid setups.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 936,
+    "type": "theoretical",
+    "question": "Why do hashed _next/static assets suit immutable caching?",
+    "options": [
+      "Content-hashed filenames change whenever bytes change, so old URLs can cache forever safely",
+      "Their URLs never change when content changes",
+      "CDNs ignore them",
+      "Browsers cannot cache JS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Immutability is safe precisely because a new build emits new URLs for changed chunks.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "caching",
+      "performance"
+    ]
+  },
+  {
+    "id": 937,
+    "type": "theoretical",
+    "question": "How should an app served under /portal behind a proxy be configured?",
+    "options": [
+      "By renaming routes manually",
+      "With basePath \"/portal\" so links and assets include the prefix",
+      "By moving files into a portal folder",
+      "Proxy strips prefixes automatically with no config"
+    ],
+    "correctIndex": 1,
+    "explanation": "Framework-level path prefixing keeps generated URLs consistent behind the mounting proxy.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "configuration"
+    ]
+  },
+  {
+    "id": 938,
+    "type": "theoretical",
+    "question": "What does a health endpoint give load balancers in a deployment?",
+    "options": [
+      "Faster builds",
+      "Image optimization",
+      "A cheap route to probe readiness without rendering heavy pages",
+      "Automatic scaling guarantees"
+    ],
+    "correctIndex": 2,
+    "explanation": "Lightweight probes separate process liveness from full page rendering cost.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 939,
+    "type": "theoretical",
+    "question": "What does output: \"export\" trade away for the benefit of static hosting?",
+    "options": [
+      "Static generation itself",
+      "TypeScript support",
+      "Client components",
+      "Server-only features such as Route Handlers, ISR regeneration and Server Actions"
+    ],
+    "correctIndex": 3,
+    "explanation": "Choosing a file host is choosing to forfeit every request-time server capability.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 940,
+    "type": "theoretical",
+    "question": "Why are production builds treated as immutable artifacts in deployments?",
+    "options": [
+      "So a known-good build can be redeployed or rolled back exactly",
+      "To slow rollbacks",
+      "Because .next must be edited live",
+      "To avoid environment variables"
+    ],
+    "correctIndex": 0,
+    "explanation": "Artifact immutability makes releases reproducible and rollbacks a pointer change, not a rebuild.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 941,
+    "type": "theoretical",
+    "question": "How does Next.js split JavaScript delivery across routes?",
+    "options": [
+      "Automatic per-route code splitting ships only chunks a page needs",
+      "One giant bundle serves every route",
+      "All code is inlined into HTML",
+      "Bundles are downloaded from CDNs by name"
+    ],
+    "correctIndex": 0,
+    "explanation": "Route-based splitting keeps initial payloads proportional to the visited surface.",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 942,
+    "type": "theoretical",
+    "question": "What does next/dynamic accomplish for a heavy below-fold component?",
+    "options": [
+      "It server-renders it twice",
+      "It lazily loads its chunk when needed instead of in the initial bundle",
+      "It removes TypeScript from it",
+      "It converts it to static HTML forever"
+    ],
+    "correctIndex": 1,
+    "explanation": "Deferred chunks trade a later fetch for a leaner critical path.",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "client-components"
+    ]
+  },
+  {
+    "id": 943,
+    "type": "theoretical",
+    "question": "Why does moving a data-heavy widget to a Server Component improve client performance?",
+    "options": [
+      "Server code is faster to execute in browsers",
+      "It disables hydration globally",
+      "Its heavy dependencies never enter the client bundle",
+      "It caches in localStorage"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bundle exclusion is a direct download and parse win for interactive pages.",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "server-components"
+    ]
+  },
+  {
+    "id": 944,
+    "type": "theoretical",
+    "question": "What do LCP, INP and CLS measure respectively?",
+    "options": [
+      "Large paint kind, network packets, cache size",
+      "Login conversion, installs, sessions",
+      "Bundle count, routes, fonts",
+      "Largest-content paint timing, interaction responsiveness, and layout-shift amount"
+    ],
+    "correctIndex": 3,
+    "explanation": "The three vitals map to loading, responsiveness and visual stability user experiences.",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 945,
+    "type": "theoretical",
+    "question": "What does bundle analysis reveal that a glance at imports cannot?",
+    "options": [
+      "Which actual dependencies dominate shipped bytes after bundling",
+      "Only file names count",
+      "Server response times",
+      "Cookie sizes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Measured chunk composition targets optimizations at real payload contributors.",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 946,
+    "type": "theoretical",
+    "question": "Why audit server fetch logs during performance work?",
+    "options": [
+      "Logs replace profiling",
+      "They expose uncached calls and waterfalls slowing TTFB",
+      "They only matter in development",
+      "Fetches never affect vitals"
+    ],
+    "correctIndex": 1,
+    "explanation": "Rendering latency is often network orchestration, visible in fetch-level evidence.",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 947,
+    "type": "theoretical",
+    "question": "What is the danger of marking every image priority?",
+    "options": [
+      "Images become unoptimized",
+      "Alt text disappears",
+      "Preload competition can starve the actual LCP resource and critical assets",
+      "Routes become dynamic"
+    ],
+    "correctIndex": 2,
+    "explanation": "Priority is a scarce early-bandwidth claim, not a blanket quality flag.",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "images"
+    ]
+  },
+  {
+    "id": 948,
+    "type": "theoretical",
+    "question": "Which built-in transforms reduce production payloads without extra plugins?",
+    "options": [
+      "Only CSS",
+      "None exist",
+      "Only manual gzip in handlers",
+      "Minification, compression and image/font/script optimizations from the framework"
+    ],
+    "correctIndex": 3,
+    "explanation": "Defaults already cover the common transforms, so effort belongs on exceptions they miss.",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 949,
+    "type": "theoretical",
+    "question": "How does optimizePackageImports help large icon or utility libraries?",
+    "options": [
+      "It rewrites barrel imports to direct paths for better tree-shaking",
+      "It downloads fonts faster",
+      "It disables bundling",
+      "It caches routes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Barrel-file overhead disappears when imports resolve to the exact modules used.",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "next-config"
+    ]
+  },
+  {
+    "id": 950,
+    "type": "theoretical",
+    "question": "Why measure real-user vitals beyond lab Lighthouse runs?",
+    "options": [
+      "Lab tools are banned",
+      "Field data captures device, network and cache diversity labs miss",
+      "Metrics differ by font only",
+      "Real users always match throttled profiles"
+    ],
+    "correctIndex": 1,
+    "explanation": "Production telemetry validates whether lab wins survive real conditions.",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 951,
+    "type": "practical",
+    "question": "A CI job runs this exact sequence for a fresh clone. What must happen before the server can answer requests?\n\n```\nnpm ci\nnpm run build\nnpm run start\n```",
+    "options": [
+      "Nothing else; start also performs the build",
+      "The build creates .next output that start then serves",
+      "A create-next-app scaffold must run again",
+      "The start script compiles TypeScript on demand"
+    ],
+    "correctIndex": 1,
+    "explanation": "next start serves the production build, so it depends on output from the preceding next build step.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "deployment"
+    ]
+  },
+  {
+    "id": 952,
+    "type": "practical",
+    "question": "A developer runs `npx create-next-app@latest billing --typescript` in an empty folder. What appears that a plain JavaScript scaffold would not create?",
+    "options": [
+      "A pages-only router with no app folder",
+      "A database schema for billing",
+      "A tsconfig.json and TypeScript-aware starter files",
+      "Compiled production output in .next"
+    ],
+    "correctIndex": 2,
+    "explanation": "The flag opts the template into TypeScript, so the project includes the config and typed entry files needed to compile .ts and .tsx modules.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "typescript"
+    ]
+  },
+  {
+    "id": 953,
+    "type": "practical",
+    "question": "On a new laptop `npx next --version` prints a version, yet the project has no next dependency installed. What does the printed version tell the team?",
+    "options": [
+      "It proves the project dependencies are installed",
+      "It is read from package.json",
+      "It guarantees npm ci will pass",
+      "It may come from a fetched package and says nothing about this project"
+    ],
+    "correctIndex": 3,
+    "explanation": "npx can download and run a package on the fly, so its output does not verify that the project itself declares and installs next.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro"
+    ]
+  },
+  {
+    "id": 954,
+    "type": "practical",
+    "question": "A project contains only `app/page.tsx` returning \"Storefront\" and no pages folder. After `npm run build`, which URL serves that heading in production?",
+    "options": [
+      "/",
+      "/page",
+      "/app",
+      "No URL until a router file is added"
+    ],
+    "correctIndex": 0,
+    "explanation": "The root page.tsx in the app directory defines the root segment, so it is served at the site root path.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "app-router"
+    ]
+  },
+  {
+    "id": 955,
+    "type": "practical",
+    "question": "A developer starts `npm run dev`, sees port 3000 is already in use by an old preview, and Next.js offers a different port. What is true of the new session?",
+    "options": [
+      "It fails because only one dev server may ever exist",
+      "It serves the same code on the newly chosen port",
+      "It merges with the old preview process",
+      "It silently forwards traffic to port 3000"
+    ],
+    "correctIndex": 1,
+    "explanation": "Each dev process binds its own port and watches its own files, so the new instance is reachable at the port printed at startup.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro"
+    ]
+  },
+  {
+    "id": 956,
+    "type": "practical",
+    "question": "A plain Vite React project imports `Link` from \"next/link\" without installing Next.js. What happens when the dev server starts?",
+    "options": [
+      "Next.js components work in any React bundler",
+      "Vite downloads Next.js automatically",
+      "Module resolution fails because next/link is not installed",
+      "The import is ignored and renders as a span"
+    ],
+    "correctIndex": 2,
+    "explanation": "next/link ships inside the next package, so importing it requires that dependency rather than being a standalone React component.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "linking"
+    ]
+  },
+  {
+    "id": 957,
+    "type": "practical",
+    "question": "Running `npx create-next-app@latest shop` inside a folder that already contains their own package.json prompts for confirmation. Why does the scaffolder pause?",
+    "options": [
+      "To ask which hosting provider to deploy to",
+      "To choose a database driver",
+      "Because telemetry must be enabled first",
+      "Because overwriting existing project files could destroy work"
+    ],
+    "correctIndex": 3,
+    "explanation": "The scaffolder checks for conflicts and asks before merging, preventing accidental loss of an existing project.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro"
+    ]
+  },
+  {
+    "id": 958,
+    "type": "practical",
+    "question": "A self-hosted container starts the app with `\"start\": \"next start\"` and the platform injects PORT=8080. How should the start script be adjusted to listen there?\n\n```\n{ \"scripts\": { \"start\": \"next start -p 8080\" } }\n```",
+    "options": [
+      "The -p flag sets the production server port to 8080",
+      "next start ignores ports and always uses 3000",
+      "The PORT variable must be written into next.config.js",
+      "Changing the script is unnecessary because 8080 is default"
+    ],
+    "correctIndex": 0,
+    "explanation": "The -p option binds the production server to the platform-assigned port so external traffic reaches the process.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "deployment"
+    ]
+  },
+  {
+    "id": 959,
+    "type": "practical",
+    "question": "A teammate clones the repo and immediately runs `npm run start` without building. The server refuses to serve pages. What is the missing prerequisite?",
+    "options": [
+      "A .env.production file",
+      "A successful `next build` producing the .next directory",
+      "Running create-next-app again",
+      "Installing a global next binary"
+    ],
+    "correctIndex": 1,
+    "explanation": "next start expects compiled production output, which a fresh clone does not contain until next build runs.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "deployment"
+    ]
+  },
+  {
+    "id": 960,
+    "type": "practical",
+    "question": "A scaffold command adds `--app` but the generated tree still contains a `pages` folder with only `api` routes. What does that layout mean?",
+    "options": [
+      "The scaffold failed",
+      "Pages files always override the app router",
+      "App Router pages are primary while pages/api keeps legacy API endpoints",
+      "Both routers actively render the same home page"
+    ],
+    "correctIndex": 2,
+    "explanation": "An app can host Pages Router API routes during migration while page rendering lives in the app directory, because the routers claim different kinds of files.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "app-router",
+      "api-routes"
+    ]
+  },
+  {
+    "id": 961,
+    "type": "practical",
+    "question": "This tree exists: app/dashboard/page.tsx and app/dashboard/components/Chart.tsx. Which URL does Chart.tsx itself answer?\n\n```\napp/dashboard/components/Chart.tsx  \"export default function Chart() { return <p>Chart</p>; }\"\n```",
+    "options": [
+      "/dashboard/components",
+      "/chart",
+      "None; it has no page file and is only imported",
+      "/dashboard/chart"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without a page in that folder the component is co-located code, reachable through import rather than through the URL bar.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "routing"
+    ]
+  },
+  {
+    "id": 962,
+    "type": "practical",
+    "question": "A developer adds app/_internal/page.tsx expecting it at /internal. What URL does the framework serve for it?",
+    "options": [
+      "/_internal",
+      "/internal",
+      "/internal/page",
+      "None, because underscore folders are excluded from routing"
+    ],
+    "correctIndex": 3,
+    "explanation": "The underscore prefix opts the folder out of routing, so the page file inside is never matched as a public route.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "routing"
+    ]
+  },
+  {
+    "id": 963,
+    "type": "practical",
+    "question": "Given src/app/page.tsx, src/components/Nav.tsx and src/lib/format.ts, which file creates the home route?",
+    "options": [
+      "src/app/page.tsx",
+      "src/components/Nav.tsx",
+      "src/lib/format.ts",
+      "All three files together"
+    ],
+    "correctIndex": 0,
+    "explanation": "Only the page file in the root app segment defines a route; the other modules are imported building blocks.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure"
+    ]
+  },
+  {
+    "id": 964,
+    "type": "practical",
+    "question": "A project has src/app/manifest.ts exporting a name and icons. What does visiting the site predictably include?",
+    "options": [
+      "A robots.txt blocking all crawlers",
+      "A linked web app manifest generated from that convention file",
+      "A service worker registration",
+      "Nothing, because manifests must live in public"
+    ],
+    "correctIndex": 1,
+    "explanation": "The manifest convention emits the manifest response and adds its link tag, so no manual public file or head entry is needed.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "metadata"
+    ]
+  },
+  {
+    "id": 965,
+    "type": "practical",
+    "question": "app/blog/opengraph-image.tsx renders a card image. Which URL serves the generated social image for a blog page?",
+    "options": [
+      "/blog/opengraph-image.png always",
+      "/opengraph-image",
+      "A URL derived from the opengraph-image segment convention",
+      "The segment page URL with ?og=1"
+    ],
+    "correctIndex": 2,
+    "explanation": "The convention generates the image for its segment and meta tags reference it, so sharing resolves the generated asset.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "metadata"
+    ]
+  },
+  {
+    "id": 966,
+    "type": "practical",
+    "question": "A src-directory project places proxy.ts inside src/app. Requests show no proxy logic running. What is wrong?",
+    "options": [
+      "proxy.ts must export a default component",
+      "The proxy must also live in public",
+      "Matchers are required before any proxy runs",
+      "It must sit at the src root beside app, not inside a route segment"
+    ],
+    "correctIndex": 3,
+    "explanation": "Discovery looks for the proxy at the project or src root, so a copy buried in a segment is ignored.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "middleware"
+    ]
+  },
+  {
+    "id": 967,
+    "type": "practical",
+    "question": "This import is used in a page:\n\n```\n\nimport hero from \"../assets/hero.png\"\n\n```\n\nWhere does hero.png live compared with a public file?",
+    "options": [
+      "In the source tree, processed and imported as a module asset",
+      "In public, served at /hero.png",
+      "On a remote CDN configured in next.config.js",
+      "Inside .next after the first request"
+    ],
+    "correctIndex": 0,
+    "explanation": "Imported assets travel through the bundler, which can emit hashed files and infer dimensions instead of serving a fixed path.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "images"
+    ]
+  },
+  {
+    "id": 968,
+    "type": "practical",
+    "question": "A root layout crash must still show fallback UI. Which added file location can catch it, given it renders its own html and body?\n\n```\napp/global-error.tsx\n```",
+    "options": [
+      "public/global-error.html",
+      "app/global-error.tsx at the root segment",
+      "app/dashboard/global-error.tsx",
+      "src/global-error.tsx outside app"
+    ],
+    "correctIndex": 1,
+    "explanation": "Only the global error file at the app root replaces the failing root layout, which is why it supplies its own document tags.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 969,
+    "type": "practical",
+    "question": "Which of these files creates a routable URL in this tree?\n\n```\napp/reports/route.ts\napp/reports/ExportButton.tsx\napp/reports/page.tsx\napp/reports/format.ts\n```",
+    "options": [
+      "ExportButton.tsx and format.ts",
+      "route.ts only",
+      "page.tsx and route.ts, but the segment conflict rules make the pair unusable together",
+      "None of them"
+    ],
+    "correctIndex": 2,
+    "explanation": "page and route are the route-creating conventions, and having both in one segment is invalid, while the component and helper are merely imported modules.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "routing"
+    ]
+  },
+  {
+    "id": 970,
+    "type": "practical",
+    "question": "A developer moves the app folder from the root into src (`src/app`) and deletes the old empty app folder. What changes for existing routes?",
+    "options": [
+      "Every URL gains a /src prefix",
+      "All page files must be rewritten",
+      "The public folder must move into src",
+      "Nothing; the framework detects src/app as the same router root"
+    ],
+    "correctIndex": 3,
+    "explanation": "Next.js checks both locations for the app directory, and the chosen root is still not a URL segment.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure"
+    ]
+  },
+  {
+    "id": 971,
+    "type": "practical",
+    "question": "For /account/settings, what wraps the page heading in order?\n\n```\napp/layout.tsx        renders <div>Root {children}</div>\napp/account/layout.tsx renders <div>Account {children}</div>\napp/account/settings/page.tsx renders <h1>Settings</h1>\n```",
+    "options": [
+      "Root inside Account inside Settings",
+      "Account only, because nested layouts replace parents",
+      "Settings only; layouts sit beside pages",
+      "Settings inside Account inside Root"
+    ],
+    "correctIndex": 3,
+    "explanation": "Layouts nest from root to leaf, so each parent wraps the rendered children of the segment below it.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "layouts"
+    ]
+  },
+  {
+    "id": 972,
+    "type": "practical",
+    "question": "A counter lives in the leaf page component. The user increments it, then soft-navigates to a sibling page and back via the browser history. What value greets them on return?",
+    "options": [
+      "A fresh mount, because navigating away unmounts the page",
+      "The incremented value, because pages keep state in history",
+      "An error, because back navigation is disabled",
+      "The value from the shared layout counter"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pages unmount when leaving their segment, unlike shared layouts, so leaf component state resets on navigation.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "navigating"
+    ]
+  },
+  {
+    "id": 973,
+    "type": "practical",
+    "question": "Two top-level groups each define a root layout, one with a marketing header. A visit to /pricing shows the marketing shell. Which structure explains it?",
+    "options": [
+      "app/pricing/layout.tsx acts as a second root layout",
+      "app/(site)/layout.tsx provides the root layout for the pricing segment",
+      "The marketing layout is imported by the page",
+      "Alphabetical order picked the header layout"
+    ],
+    "correctIndex": 1,
+    "explanation": "Route groups partition the URL space, so the group containing pricing supplies its own root layout and shell.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "route-groups",
+      "layouts"
+    ]
+  },
+  {
+    "id": 974,
+    "type": "practical",
+    "question": "While navigating to a slow /reports page, the destination URL updates immediately and a skeleton from reports/loading.tsx appears. What stayed on screen?",
+    "options": [
+      "The entire old page froze with no navigation",
+      "The old page was replaced by a blank document",
+      "Shared layouts stayed interactive while the new segment streamed in",
+      "Only the browser chrome updated"
+    ],
+    "correctIndex": 2,
+    "explanation": "Instant loading states plus partial rendering keep shared UI mounted, so feedback is immediate even though the leaf segment is pending.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "loading-ui",
+      "streaming"
+    ]
+  },
+  {
+    "id": 975,
+    "type": "practical",
+    "question": "app/billing/page.tsx throws during render and app/billing/error.tsx exists beside it. What does the visitor see, and what remains usable?",
+    "options": [
+      "The global not-found page; navigation stops working",
+      "A blank page, because errors escape segments",
+      "The marketing homepage",
+      "The billing error UI in place of that segment, while outer layouts still render"
+    ],
+    "correctIndex": 3,
+    "explanation": "An error boundary scoped to the segment replaces only that subtree, so surrounding layouts and unrelated routes remain available.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 976,
+    "type": "practical",
+    "question": "A request hits app/api/stock/route.ts exporting GET. Which behaviour distinguishes it from a page in the same folder style?",
+    "options": [
+      "It returns an HTTP response directly without layout wrapping",
+      "It renders JSX into the root layout",
+      "It must be imported by a Client Component",
+      "It can only answer browser navigations"
+    ],
+    "correctIndex": 0,
+    "explanation": "Route handlers bypass page rendering entirely, returning responses such as JSON straight to the caller.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 977,
+    "type": "practical",
+    "question": "An async child Server Component inside app/profile/page.tsx awaits a slow query while the page header is static. With a Suspense boundary around the child, what is sent first?",
+    "options": [
+      "Nothing until the query finishes",
+      "The header and fallback, then the profile when ready",
+      "An error page for the whole route",
+      "The child without its header"
+    ],
+    "correctIndex": 1,
+    "explanation": "Streaming sends the shell immediately and swaps the suspended section later, which is why the boundary placement matters.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "streaming",
+      "server-components"
+    ]
+  },
+  {
+    "id": 978,
+    "type": "practical",
+    "question": "For /teams/alpha/members/7, which params does this page receive?\n\n```\napp/teams/[team]/members/[member]/page.tsx\nexport default async function Page({ params }) {\n  const p = await params;\n  return <p>{p.team}-{p.member}</p>;\n}\n```",
+    "options": [
+      "{ slug: \"alpha/members/7\" }",
+      "{ team: \"members\", member: \"7\" }",
+      "{ team: \"alpha\", member: \"7\" }",
+      "{ id: \"7\" }"
+    ],
+    "correctIndex": 2,
+    "explanation": "Each bracketed folder captures its own segment by name, so nested dynamic segments arrive as separate params properties.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 979,
+    "type": "practical",
+    "question": "A soft navigation from /feed opens /feed/photo/9 as a modal via an intercepting folder, then the user hard-refreshes. What changes?",
+    "options": [
+      "The modal stays because the URL is unchanged",
+      "The feed disappears and a 404 shows",
+      "Routing falls back to the Pages Router",
+      "The full photo page renders at /feed/photo/9 instead of the overlay"
+    ],
+    "correctIndex": 3,
+    "explanation": "Interception depends on soft navigation context; a hard load resolves the canonical route directly.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 980,
+    "type": "practical",
+    "question": "app/docs/layout.tsx is a Client Component using useState for a sidebar, wrapping app/docs/a/page.tsx. Navigating from /docs/a to /docs/b does what to the sidebar state?",
+    "options": [
+      "Preserves it, because the shared layout stays mounted",
+      "Resets it, because layouts remount per child page",
+      "Throws because client state is banned in layouts",
+      "Copies it into the new page component"
+    ],
+    "correctIndex": 0,
+    "explanation": "Shared layouts persist across child navigations, which is exactly why interactive chrome belongs there rather than in leaf pages.",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "client-components",
+      "layouts"
+    ]
+  },
+  {
+    "id": 981,
+    "type": "practical",
+    "question": "For a visit to /posts/42, what does this component render on its first client pass?\n\n```\nimport { useRouter } from \"next/router\";\nexport default function Post() {\n  const router = useRouter();\n  if (router.isFallback) return <p>Loading…</p>;\n  return <p>Post {router.query.slug}</p>;\n}\n```",
+    "options": [
+      "The fallback text while router.query is not yet populated for a fallback page",
+      "Post 42 immediately in all cases",
+      "A 404 page because query is empty",
+      "undefined from the server every time"
+    ],
+    "correctIndex": 0,
+    "explanation": "During fallback rendering the route params are intentionally absent, so checking isFallback gives the UI a defined loading branch.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "dynamic-routes",
+      "loading-ui"
+    ]
+  },
+  {
+    "id": 982,
+    "type": "practical",
+    "question": "getStaticPaths returns fallback: true and only pre-renders slug \"shoes\". A first request for /products/hats receives what?",
+    "options": [
+      "An immediate 404 because hats was not enumerated",
+      "A fallback shell, then the generated page once props finish",
+      "A redirect to /products/shoes",
+      "The shoes page under the hats URL"
+    ],
+    "correctIndex": 1,
+    "explanation": "fallback true serves the fallback state instantly and generates the missing page on demand for subsequent requests.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 983,
+    "type": "practical",
+    "question": "This data method runs for slug \"gone\":\n\n```\nexport async function getStaticProps({ params }) {\n  const item = await db.find(params.slug);\n  if (!item) return { notFound: true };\n  return { props: { item } };\n}\n```\n\nWhat does /gone produce?",
+    "options": [
+      "A page with item undefined",
+      "A redirect to the home page",
+      "The custom 404 page with a 404 status",
+      "A build error only"
+    ],
+    "correctIndex": 2,
+    "explanation": "Returning notFound from the data method triggers the 404 convention instead of rendering the page with missing props.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "not-found"
+    ]
+  },
+  {
+    "id": 984,
+    "type": "practical",
+    "question": "A getServerSideProps implementation returns a redirect to /login when no session cookie exists. What does an unauthenticated request receive?",
+    "options": [
+      "The page rendered with empty props",
+      "A client-side Link navigation after hydration",
+      "A 200 response with a warning banner",
+      "A redirect response before any page HTML renders"
+    ],
+    "correctIndex": 3,
+    "explanation": "Server data methods can short-circuit with a redirect destination, so protected pages never send their HTML to anonymous visitors.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 985,
+    "type": "practical",
+    "question": "In _app, the component spreads pageProps onto Component. Where did a title fetched by getStaticProps travel from?",
+    "options": [
+      "From the data method result, through pageProps, into the page component",
+      "From a global window variable set by the router",
+      "From the URL query string",
+      "From CSS custom properties"
+    ],
+    "correctIndex": 0,
+    "explanation": "Data methods return props that _app forwards, which is the plumbing that delivers server-fetched values to the rendered page.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 986,
+    "type": "practical",
+    "question": "pages/api/users/[id].ts reads which value for GET /api/users/7?\n\n```\nexport default function handler(req, res) {\n  res.status(200).json({ id: req.query.id });\n}\n```",
+    "options": [
+      "undefined, because API routes have no params",
+      "\"7\", from the dynamic segment merged into req.query",
+      "The full path \"/api/users/7\"",
+      "A number 7 parsed from the URL"
+    ],
+    "correctIndex": 1,
+    "explanation": "In an API route, dynamic filename segments surface in req.query as strings alongside any real query parameters.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "api-routes"
+    ]
+  },
+  {
+    "id": 987,
+    "type": "practical",
+    "question": "A Pages Router project adds pages/404.tsx with a link home. Which requests render it?",
+    "options": [
+      "Every page whose component throws",
+      "Only API routes with wrong methods",
+      "Only URLs matching no page route",
+      "All navigations, including valid pages"
+    ],
+    "correctIndex": 2,
+    "explanation": "The 404 page is reserved for unmatched paths, distinct from error handling for pages that do match.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "not-found"
+    ]
+  },
+  {
+    "id": 988,
+    "type": "practical",
+    "question": "A component in the Pages Router subscribes to routeChangeStart to show a progress bar. When does the handler fire?",
+    "options": [
+      "Only after the new page finishes hydrating",
+      "At build time for every static page",
+      "Never; router events are App Router only",
+      "When a client navigation begins, before the destination renders"
+    ],
+    "correctIndex": 3,
+    "explanation": "Router events wrap the navigation lifecycle in the Pages Router, so loaders attach before destination content replaces the current page.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "navigating"
+    ]
+  },
+  {
+    "id": 989,
+    "type": "practical",
+    "question": "This Link uses an object href in a Pages Router page. Which URL is produced?\n\n```\nimport Link from \"next/link\";\n<Link href={{ pathname: \"/blog/[slug]\", query: { slug: \"hello\" } }}>Read</Link>\n```",
+    "options": [
+      "/blog/hello",
+      "/blog/[slug]?slug=hello",
+      "/hello",
+      "/blog?slug=hello"
+    ],
+    "correctIndex": 0,
+    "explanation": "Query values fill bracketed segments in the pathname pattern, yielding the concrete blog URL.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "linking"
+    ]
+  },
+  {
+    "id": 990,
+    "type": "practical",
+    "question": "getStaticPaths uses fallback: \"blocking\" for /guides/intro, which was not pre-rendered. What does the first visitor experience?",
+    "options": [
+      "The fallback loading UI, then a client swap",
+      "Wait time while the page generates, then the finished page in the same response",
+      "An instant 404 forever",
+      "A redirect to the guides index"
+    ],
+    "correctIndex": 1,
+    "explanation": "Blocking fallback holds the response until generation completes, trading first-visit latency for never showing a placeholder.",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 991,
+    "type": "practical",
+    "question": "While `next start` is running, a developer edits poweredByHeader to false and reloads. What must happen for the change to appear?",
+    "options": [
+      "Nothing; production reads config per request",
+      "Restart the production server so it reloads configuration",
+      "Rebuild every page component",
+      "Clear the browser cache only"
+    ],
+    "correctIndex": 1,
+    "explanation": "The running server loaded its config at startup, so only a restart picks up the new value.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration"
+    ]
+  },
+  {
+    "id": 992,
+    "type": "practical",
+    "question": "This config function runs with BASE_PATH=/portal in the shell. Which base path does the server use?\n\n```\nmodule.exports = async () => {\n  return { basePath: process.env.BASE_PATH || \"\" };\n};\n```",
+    "options": [
+      "An empty base path, because env vars are unavailable",
+      "process.env.BASE_PATH literally",
+      "/portal, read from the server environment at load time",
+      "/undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "The async config runs in Node.js and reads the environment before returning options, so the server adopts /portal.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 993,
+    "type": "practical",
+    "question": "A config file contains a trailing comma syntax error. `next build` stops. Where does the failure belong?",
+    "options": [
+      "In the browser bundle",
+      "In the first client navigation only",
+      "In image optimization",
+      "At config load time, before compilation proceeds"
+    ],
+    "correctIndex": 3,
+    "explanation": "Next.js evaluates the config module first, so parse errors abort the command immediately.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration"
+    ]
+  },
+  {
+    "id": 994,
+    "type": "practical",
+    "question": "With distDir set to \"build-output\", where does `next build` write its generated files?",
+    "options": [
+      "build-output instead of the default .next folder",
+      ".next, unchanged",
+      "public/build-output for serving",
+      "dist by convention of the option name"
+    ],
+    "correctIndex": 0,
+    "explanation": "distDir relocates build artifacts, and deployment scripts must look in the renamed folder afterwards.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "deployment"
+    ]
+  },
+  {
+    "id": 995,
+    "type": "practical",
+    "question": "A project sets pageExtensions to [\"tsx\", \"mdx\"] and adds app/guide/page.mdx. What becomes routable?",
+    "options": [
+      "Nothing, because MDX is not a page",
+      "The MDX file as the /guide page, since its extension is now recognised",
+      "Only files with .tsx regardless of the setting",
+      "A route at /guide/page.mdx"
+    ],
+    "correctIndex": 1,
+    "explanation": "The router scans for configured extensions, so registering mdx turns the content file into a page.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "routing"
+    ]
+  },
+  {
+    "id": 996,
+    "type": "practical",
+    "question": "compress: false is set behind a CDN that already gzips responses. What changes?",
+    "options": [
+      "JavaScript is no longer minified",
+      "Images stop being optimized",
+      "Next.js stops gzipping because the proxy owns compression",
+      "Pages become dynamic"
+    ],
+    "correctIndex": 2,
+    "explanation": "The option disables only Next.js response compression, avoiding double work when the edge already compresses.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "performance"
+    ]
+  },
+  {
+    "id": 997,
+    "type": "practical",
+    "question": "headers() returns a Cache-Control entry for /api/version. A GET to that path receives what?",
+    "options": [
+      "A redirect to /api/version with the header",
+      "Only the header and no body",
+      "The header only in development mode",
+      "The configured response header alongside the handler body"
+    ],
+    "correctIndex": 3,
+    "explanation": "Config headers are attached to matching responses before they reach the client, complementing what the handler returns.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "headers"
+    ]
+  },
+  {
+    "id": 998,
+    "type": "practical",
+    "question": "The config function checks\n\n```\nphase === PHASE_DEVELOPMENT_SERVER\n```\n\nand returns a rewrite to a local API. In production the same URL resolves differently because:",
+    "options": [
+      "The production phase returns no such rewrite, so normal routing applies",
+      "Rewrites are ignored outside development",
+      "The phase constant is always development",
+      "Rewrites cannot read environment values"
+    ],
+    "correctIndex": 0,
+    "explanation": "Branching on phase makes configuration environment-aware, so the dev-only rule simply is absent from production config.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 999,
+    "type": "practical",
+    "question": "An experimental flag is enabled in next.config.js and the team upgrades Next.js. What is the safest expectation?",
+    "options": [
+      "Flag shapes never change across versions",
+      "The flag may be renamed or removed, so its usage must be rechecked",
+      "Experimental keys are frozen by the lockfile",
+      "Upgrades automatically rewrite config files"
+    ],
+    "correctIndex": 1,
+    "explanation": "Experimental options carry no stability promise, so upgrades can change them and the config must be audited.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration"
+    ]
+  },
+  {
+    "id": 1000,
+    "type": "practical",
+    "question": "A response still shows X-Powered-By: Next.js after setting poweredByHeader: false in a fresh production build. What is the likely cause?",
+    "options": [
+      "The option only affects Pages Router",
+      "The header is added by the browser",
+      "An older server process is still running with the old config",
+      "powerByHeader is misspelled in the option name the team used"
+    ],
+    "correctIndex": 2,
+    "explanation": "Production servers cache configuration at startup, so a stale process keeps emitting the header until restarted.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration"
+    ]
+  },
+  {
+    "id": 1001,
+    "type": "practical",
+    "question": "With images.formats limited to [\"image/webp\"], what may the optimizer return for a JPEG source?\n\n```\nmodule.exports = { images: { formats: [\"image/webp\"] } };\n```",
+    "options": [
+      "Only the original JPEG, unchanged",
+      "An AVIF variant because it is smaller",
+      "A WebP variant negotiated for the request",
+      "A build error for unsupported format"
+    ],
+    "correctIndex": 2,
+    "explanation": "The formats list gates what the optimizer can emit, so only WebP output is offered to supporting clients.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "images"
+    ]
+  },
+  {
+    "id": 1002,
+    "type": "practical",
+    "question": "deviceSizes is trimmed to [390, 768, 1200] but a layout displays a hero at 1600px wide. What is the cost?",
+    "options": [
+      "Images are never generated",
+      "The hero becomes a client component",
+      "Build fails on mismatched sizes",
+      "The widest candidate may be upscaled or undersized for large screens"
+    ],
+    "correctIndex": 3,
+    "explanation": "Responsive candidates come from the configured sizes, so removing large breakpoints starves wide layouts of a fitting variant.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "images"
+    ]
+  },
+  {
+    "id": 1003,
+    "type": "practical",
+    "question": "A pipeline sets eslint.ignoreDuringBuilds: true and a warning-heavy file deploys. What did the team trade away?",
+    "options": [
+      "Lint feedback at build time, moved to a separate CI step",
+      "Type checking during build",
+      "Static generation",
+      "Image optimization"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ignoring ESLint in builds speeds deploys only if linting still runs elsewhere; otherwise problems ship unnoticed.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config"
+    ]
+  },
+  {
+    "id": 1004,
+    "type": "practical",
+    "question": "```\nenv: { API_URL: \"https://config.example.com\" }\n```\n\nis set while .env.local defines the same key differently. Which value does bundled client code see?",
+    "options": [
+      "The .env.local value, because files always win",
+      "The config env value inlined at build time",
+      "Neither; env keys require NEXT_PUBLIC_ prefix",
+      "A runtime lookup on each request"
+    ],
+    "correctIndex": 1,
+    "explanation": "The env option substitutes values during compilation, so client bundles observe the config value baked in at build.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1005,
+    "type": "practical",
+    "question": "reactStrictMode is true and a dev effect logs twice per mount. In production the same effect logs once. Why?",
+    "options": [
+      "Production caches effects",
+      "The effect was deduplicated by React cache",
+      "Double-invocation is a development-only Strict Mode behaviour",
+      "Logging is disabled in production builds"
+    ],
+    "correctIndex": 2,
+    "explanation": "Strict Mode repeats effects to expose cleanup bugs in development, while production mounts components normally.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1006,
+    "type": "practical",
+    "question": "productionBrowserSourceMaps: true is deployed to end users. What extra payload do browsers receive?",
+    "options": [
+      "Larger HTML documents",
+      "Additional image variants",
+      "Duplicate CSS frameworks",
+      "Source map files mapping minified bundles back to source"
+    ],
+    "correctIndex": 3,
+    "explanation": "Browser maps ship alongside bundles so DevTools can reconstruct original code, increasing total download weight.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "performance"
+    ]
+  },
+  {
+    "id": 1007,
+    "type": "practical",
+    "question": "assetPrefix points at https://cdn.example.com/_next while basePath stays unset. Visiting /docs serves assets from where?",
+    "options": [
+      "https://cdn.example.com/_next/... because assets use the prefix",
+      "/_next/... because basePath governs assets",
+      "https://cdn.example.com/docs/...",
+      "The public folder on the app server"
+    ],
+    "correctIndex": 0,
+    "explanation": "assetPrefix relocates static build assets independently, so the CDN hosts chunks while the page URL remains /docs.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config"
+    ]
+  },
+  {
+    "id": 1008,
+    "type": "practical",
+    "question": "skipTrailingSlashRedirect: true is combined with trailingSlash: true behind a proxy. What is skipped?",
+    "options": [
+      "All redirects in the application",
+      "The framework redirect that adds a trailing slash",
+      "Static export generation",
+      "Image URL trailing slashes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Disabling the automatic correction lets the proxy normalize slashes without a framework-generated redirect hop.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1009,
+    "type": "practical",
+    "question": "onDemandEntries sets maxInactiveAge to a few seconds in dev. Revisiting an untouched route after a break causes what?",
+    "options": [
+      "A production rebuild",
+      "A cache tag invalidation",
+      "The dev server recompiles that page because its entry expired",
+      "Static optimization is lost forever"
+    ],
+    "correctIndex": 2,
+    "explanation": "Expired entries are disposed to free memory, so the next visit pays a recompilation cost in development only.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config"
+    ]
+  },
+  {
+    "id": 1010,
+    "type": "practical",
+    "question": "logging.fetches.fullUrl is enabled while debugging a slow page. The terminal now shows what it hid before?",
+    "options": [
+      "SQL queries issued by the database pool",
+      "Client-side fetch calls from the browser",
+      "Only image optimizer requests",
+      "Complete fetched URLs per render, including dynamic segments"
+    ],
+    "correctIndex": 3,
+    "explanation": "Full-URL fetch logging exposes the actual server requests made during rendering, making missed caches visible.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 1011,
+    "type": "practical",
+    "question": "During `next dev`, API_URL=https://local.example.com is in .env.local and https://shared.example.com is in .env. Which value does server code read?",
+    "options": [
+      "https://shared.example.com",
+      "An error about duplicate definitions",
+      "Both values joined with a comma",
+      "https://local.example.com, because .env.local has priority"
+    ],
+    "correctIndex": 3,
+    "explanation": "Local files override shared ones, so development servers use the machine-specific value.",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1012,
+    "type": "practical",
+    "question": "A Client Component renders process.env.DATABASE_URL. The database URL is also set on the server. What appears in the page?",
+    "options": [
+      "undefined, because the name lacks the NEXT_PUBLIC_ prefix",
+      "The database URL",
+      "A build error naming the variable",
+      "The value from .env.example"
+    ],
+    "correctIndex": 0,
+    "explanation": "Only prefixed names are inlined for browsers, so the secret evaluates as undefined in client code.",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1013,
+    "type": "practical",
+    "question": "NEXT_PUBLIC_API_URL=https://v9.example.com is corrected in .env.local after deployment, with no rebuild. Which URL do existing browsers keep calling?",
+    "options": [
+      "https://v9.example.com immediately",
+      "The previously inlined URL, until the app is rebuilt and redeployed",
+      "No URL; the fetch throws",
+      "The server value read per request"
+    ],
+    "correctIndex": 1,
+    "explanation": "Prefixed values are baked into bundles at build time, so editing the file alone cannot change shipped code.",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1014,
+    "type": "practical",
+    "question": "A Route Handler reads process.env.PAYMENTS_KEY at request time. Ops rotates the key and restarts the container with the new value. Browser code is unaffected because:",
+    "options": [
+      "The key was never in the client bundle",
+      "Restarting clears browser storage",
+      "Route handlers run server-side and read the live process environment",
+      "NEXT_PUBLIC_ is read at runtime"
+    ],
+    "correctIndex": 2,
+    "explanation": "Server-only names are evaluated per process, so rotation plus restart updates handlers without touching client bundles.",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1015,
+    "type": "practical",
+    "question": "NODE_ENV=production and MODE is defined only in .env.development. A server component logs MODE as:",
+    "options": [
+      "The development value",
+      "The .env value copied from development",
+      "An empty production default",
+      "undefined, because development files do not load in production"
+    ],
+    "correctIndex": 3,
+    "explanation": "Environment-specific files load only for their matching NODE_ENV, so development-only values are absent in production.",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1016,
+    "type": "practical",
+    "question": "A teammate commits .env.local containing a payments secret. What should happen to that file and the secret?",
+    "options": [
+      "Remove it from version control and rotate the exposed secret",
+      "Nothing; .env.local is safe in git",
+      "Rename it to NEXT_PUBLIC_.env.local",
+      "Move it into the public folder"
+    ],
+    "correctIndex": 0,
+    "explanation": "Committed secrets are compromised permanently, so rotation is required alongside ignoring the file going forward.",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1017,
+    "type": "practical",
+    "question": "A startup module parses process.env with a schema and throws when API_URL is missing. The container crashes on boot with a clear message. What did validation buy the team?",
+    "options": [
+      "Faster page rendering",
+      "A fail-fast error instead of requests failing later with undefined URLs",
+      "Automatic secret generation",
+      "Client bundle inlining"
+    ],
+    "correctIndex": 1,
+    "explanation": "Booting with invalid configuration shifts failures to deploy time, where they are cheaper and easier to diagnose.",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1018,
+    "type": "practical",
+    "question": "NEXT_PUBLIC_REGION=eu is in .env.local and =us in .env.production.local. A production build inlines which region?",
+    "options": [
+      "eu, because local files always win",
+      "Neither; prefixed vars cannot be overridden",
+      "us, because production-specific files outrank generic local ones in production",
+      "undefined, because production ignores files"
+    ],
+    "correctIndex": 2,
+    "explanation": "Priority combines environment specificity with locality, so the production local file wins for a production build.",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1019,
+    "type": "practical",
+    "question": "A page fetches process.env.NEXT_PUBLIC_API_URL in a Server Component and passes it to a client fetch. Visitors later see requests fail after the variable was removed from .env.local but before a rebuild. Why?",
+    "options": [
+      "The server kept serving the old inlined client value",
+      "The fetch reads .env.example instead",
+      "Browsers cache fetch URLs indefinitely",
+      "Removal only matters at the next build; the deployed bundle still contains the old string"
+    ],
+    "correctIndex": 3,
+    "explanation": "Client-visible values are compile-time substitutions, so the shipped bundle retains the value from its build moment.",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1020,
+    "type": "practical",
+    "question": "A .env file is placed in public/ and referenced as /.env from browser code. What goes wrong first?",
+    "options": [
+      "It is served as a readable static file, leaking its contents",
+      "The framework loads it as config with top priority",
+      "Browsers refuse to fetch plain text files",
+      "The variable becomes server-only automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Everything under public is downloadable, so secrets placed there are exposed even if the framework ignores them as config.",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 1021,
+    "type": "practical",
+    "question": "app/page.tsx assigns a string to a number variable and `next build` runs with default settings. What happens?\n\n```\nconst count: number = \"three\";\n```",
+    "options": [
+      "Type checking fails the build on the assignment",
+      "The string is coerced and the build passes",
+      "SWC silently removes the annotation and all checks",
+      "Only the editor underline appears, never CI"
+    ],
+    "correctIndex": 0,
+    "explanation": "Type validation is part of the build, so a plain mismatch stops deployment unless ignoreBuildErrors is set.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 1022,
+    "type": "practical",
+    "question": "An import `@/lib/format` fails to resolve while relative imports work. The tsconfig paths block was deleted. What fixes the alias?",
+    "options": [
+      "Adding a NEXT_PUBLIC_ variable",
+      "Restoring a paths mapping such as \"@/*\": [\"./src/*\"]",
+      "Moving the file into public",
+      "Disabling strict mode"
+    ],
+    "correctIndex": 1,
+    "explanation": "The compiler resolves @ through the paths table, so removing it breaks every aliased import at once.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 1023,
+    "type": "practical",
+    "question": "A page reads slug without awaiting params in a current version:\n\n```\nexport default function Page({ params }: { params: Promise<{ slug: string }> }) {\n  return <h1>{params.slug}</h1>;\n}\n```",
+    "options": [
+      "It works because Promise has a slug property",
+      "Next.js awaits params automatically for synchronous pages",
+      "TypeScript reports slug does not exist on Promise, and the value would be undefined",
+      "The annotation is stripped, hiding the bug in production"
+    ],
+    "correctIndex": 2,
+    "explanation": "Params arrive as a Promise in current versions, so the code must await before reading segment values.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1024,
+    "type": "practical",
+    "question": "A Route Handler is annotated `(request: NextRequest)` and reads request.nextUrl.pathname. What type error disappears compared with a plain Request?",
+    "options": [
+      "pathname must be awaited like params",
+      "nextUrl requires a Client Component",
+      "Headers become unavailable",
+      "nextUrl does not exist on the standard Request type"
+    ],
+    "correctIndex": 3,
+    "explanation": "NextRequest adds the parsed nextUrl property, so accessing it type-checks without casts.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1025,
+    "type": "practical",
+    "question": "A Server Action is typed `(id: string)` but the client passes a number 42. What protects users at compile time?",
+    "options": [
+      "The client call site errors because the argument does not match the declared type",
+      "Nothing; types are erased before bundling",
+      "The server coerces numbers to strings",
+      "Serialisation converts it automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "Shared types between caller and action catch mismatches in the editor and build before runtime.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 1026,
+    "type": "practical",
+    "question": "next-env.d.ts was deleted accidentally, then `npm run dev` starts cleanly. What most likely happened?",
+    "options": [
+      "Dev server ignored TypeScript entirely",
+      "Next.js regenerated the declaration file during startup",
+      "tsconfig.json was deleted as compensation",
+      "SWC created a route for the file"
+    ],
+    "correctIndex": 1,
+    "explanation": "Generated type references are recreated by the tooling, so a missing next-env.d.ts is self-healing.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 1027,
+    "type": "practical",
+    "question": "With strict enabled, this code fails type checking:\n\n```\nconst user: { name: string } | undefined = maybeUser();\nreturn <p>{user.name}</p>;\n```",
+    "options": [
+      "Because JSX cannot read object properties",
+      "Because maybeUser is a Server Action",
+      "Because user may be undefined, and strict null checks flag user.name",
+      "Because the annotation uses a union"
+    ],
+    "correctIndex": 2,
+    "explanation": "Strict null checking forces a guard for possibly-undefined values, catching a crash before runtime.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 1028,
+    "type": "practical",
+    "question": "A legacy .js helper is checked with checkJs: true and JSDoc types. A wrong argument type in a .tsx caller now yields what?",
+    "options": [
+      "A runtime crash only",
+      "Silent coercion to the JSDoc type",
+      "A CSS warning",
+      "A type error at the call site during build"
+    ],
+    "correctIndex": 3,
+    "explanation": "Enabling checkJs subjects JavaScript to the same checker, so typed callers surface mismatches early.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 1029,
+    "type": "practical",
+    "question": "ignoreBuildErrors: true is set and the string-to-number assignment from earlier deploys. What is the production risk?",
+    "options": [
+      "Broken code can ship because the safety net was deliberately removed",
+      "None, because SWC also validates types",
+      "TypeScript rewrites the value at runtime",
+      "Only editors stop underlining"
+    ],
+    "correctIndex": 0,
+    "explanation": "Transpilation strips types without checking them, so ignoring errors trades a safety net for build speed.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 1030,
+    "type": "practical",
+    "question": "A metadata export is annotated with the Metadata type and a title number is supplied. What happens?",
+    "options": [
+      "Numbers are stringified for titles",
+      "Type checking rejects the numeric title for a string field",
+      "The title is dropped silently at runtime",
+      "Next.js generates a Client Component"
+    ],
+    "correctIndex": 1,
+    "explanation": "Typing metadata lets the checker enforce the expected shape before any page renders.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "metadata"
+    ]
+  },
+  {
+    "id": 1031,
+    "type": "practical",
+    "question": "Both app/blog/about/page.tsx and app/blog/[slug]/page.tsx exist. Which page answers /blog/about?",
+    "options": [
+      "The [slug] page with slug \"about\"",
+      "The static about page, because literal segments win",
+      "Neither; the build rejects the pair",
+      "Whichever was imported last by a layout"
+    ],
+    "correctIndex": 1,
+    "explanation": "Exact static matches outrank dynamic captures, reserving parameterised pages for values without a dedicated folder.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1032,
+    "type": "practical",
+    "question": "app/shop/shoes/page.tsx renders \"Shoes\" and app/shop/[category]/page.tsx renders the captured category. What does /shop/hats show?",
+    "options": [
+      "The Shoes page",
+      "A 404, because hats has no folder",
+      "The dynamic page with category \"hats\"",
+      "A redirect to /shop/shoes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Unmatched literal values fall through to the dynamic sibling, which captures hats as its segment parameter.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1033,
+    "type": "practical",
+    "question": "Only app/reports/layout.tsx and app/reports/Summary.tsx exist, with no page. A request to /reports receives what?",
+    "options": [
+      "Summary rendered inside the layout",
+      "The layout alone as a complete page",
+      "A redirect to /",
+      "A not-found response, because the segment has no terminal page"
+    ],
+    "correctIndex": 3,
+    "explanation": "Layouts wrap pages rather than replacing them, so without a page file the route has no leaf UI and falls to not-found.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1034,
+    "type": "practical",
+    "question": "app/docs/_drafts/page.tsx sits beside app/docs/page.tsx. Which URLs does the drafts page answer?",
+    "options": [
+      "None; the underscore folder is private to routing",
+      "/docs/_drafts",
+      "/drafts",
+      "Both /docs and /docs/_drafts"
+    ],
+    "correctIndex": 0,
+    "explanation": "Underscore-prefixed folders are excluded from the route table even when they contain a page file.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 1035,
+    "type": "practical",
+    "question": "app/(store)/cart/page.tsx and app/checkout/page.tsx are visited. What are their URLs?",
+    "options": [
+      "/(store)/cart and /checkout",
+      "/cart and /checkout",
+      "/store/cart and /checkout",
+      "/cart/store and /checkout"
+    ],
+    "correctIndex": 1,
+    "explanation": "The parenthesised group contributes no path text, while ordinary folder names become segments.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "route-groups"
+    ]
+  },
+  {
+    "id": 1036,
+    "type": "practical",
+    "question": "app/api/stock/route.ts exports GET returning JSON. A browser navigates to /api/stock expecting a page. What happens?",
+    "options": [
+      "The root layout wraps the JSON in HTML",
+      "A compiler error prevents deployment",
+      "The JSON response is displayed as the document",
+      "Next.js renders an empty page shell"
+    ],
+    "correctIndex": 2,
+    "explanation": "Route handlers answer directly with their response, so navigating there surfaces the raw JSON payload.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1037,
+    "type": "practical",
+    "question": "app/a/b/c/page.tsx renders \"Deep\". Which request reaches it?",
+    "options": [
+      "/c",
+      "/a/c",
+      "/a/b",
+      "/a/b/c"
+    ],
+    "correctIndex": 3,
+    "explanation": "Each ordinary folder contributes a segment, so nested folders concatenate into the full deep path.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 1038,
+    "type": "practical",
+    "question": "A segment ends up with both page.tsx and route.ts after a refactor. What does `next build` do?",
+    "options": [
+      "Fails with a conflict error for that segment",
+      "Serves the page for browsers and JSON for fetch calls",
+      "Merges both contracts automatically",
+      "Picks route.ts because it sorts later"
+    ],
+    "correctIndex": 0,
+    "explanation": "The framework rejects the ambiguity at build time instead of guessing which contract a request intended.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1039,
+    "type": "practical",
+    "question": "app/files/[name]/page.tsx is requested at /files/report.pdf. What is params.name?",
+    "options": [
+      "\"report\"",
+      "\"report.pdf\"",
+      "[\"files\", \"report.pdf\"]",
+      "undefined, because dots break segments"
+    ],
+    "correctIndex": 1,
+    "explanation": "A single dynamic segment captures the entire piece between slashes, including any dot in the filename.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1040,
+    "type": "practical",
+    "question": "app/@panel/page.tsx and app/page.tsx coexist under app/layout.tsx. Visiting / shows the panel?",
+    "options": [
+      "At /@panel",
+      "Nowhere, because slots need route groups",
+      "Inside the layout slot prop named panel, without changing the URL",
+      "Only after a hard reload to /panel"
+    ],
+    "correctIndex": 2,
+    "explanation": "At-sign folders fill layout slots rather than segments, so their content appears in place while the URL stays at the parent route.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 1041,
+    "type": "practical",
+    "question": "For /shop/cart, in what order do these render?\n\n```\napp/layout.tsx renders Root{children}\napp/shop/layout.tsx renders Shop{children}\napp/shop/cart/page.tsx renders Cart\n```",
+    "options": [
+      "Root inside Shop inside Cart",
+      "Shop only; root layouts do not nest",
+      "Cart inside Shop inside Root",
+      "Cart inside Root, with Shop beside it"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ancestor layouts wrap descendant content, so the leaf page sits innermost.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "routing"
+    ]
+  },
+  {
+    "id": 1042,
+    "type": "practical",
+    "question": "A team-id layout reads params to show the team name. For /teams/alpha/settings, what does it receive?\n\n```\nexport default async function Layout({ children, params }) {\n  const { id } = await params;\n  return <section>{id}{children}</section>;\n}\n```",
+    "options": [
+      "{ id: \"settings\" } from the leaf page",
+      "No params; layouts never receive them",
+      "The full URL string",
+      "{ id: \"alpha\" } from its own dynamic segment"
+    ],
+    "correctIndex": 3,
+    "explanation": "A dynamic layout captures its own segment value, so the team id is available to shared chrome.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1043,
+    "type": "practical",
+    "question": "A counter lives in app/catalog/template.tsx. Navigating from /catalog/shoes to /catalog/hats does what to the count?",
+    "options": [
+      "Resets it because templates remount per child navigation",
+      "Preserves it like a layout",
+      "Moves it into the page component",
+      "Throws because templates cannot hold state"
+    ],
+    "correctIndex": 0,
+    "explanation": "Templates receive a fresh instance on each sibling navigation, unlike layouts which persist.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts"
+    ]
+  },
+  {
+    "id": 1044,
+    "type": "practical",
+    "question": "The root layout returns only\n\n```\n<div>{children}</div>\n```\n\nwith no html or body. What does the build report?",
+    "options": [
+      "Nothing; the framework injects a document",
+      "An error that the root layout must define html and body",
+      "A warning that is safe to ignore in production",
+      "Pages render as fragments without documents"
+    ],
+    "correctIndex": 1,
+    "explanation": "The root layout replaces the document template, so missing document tags are a structural error.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 1045,
+    "type": "practical",
+    "question": "app/shell.tsx is a Client Component layout receiving children from a server page, and the child fetches database rows on the server. Where does the fetch run?",
+    "options": [
+      "In the browser, because the layout is client",
+      "Nowhere; children of client layouts cannot fetch",
+      "On the server in the child component, passed through as rendered children",
+      "In a Route Handler created automatically"
+    ],
+    "correctIndex": 2,
+    "explanation": "Server content passed as children executes server-side before the client layout wraps it.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1046,
+    "type": "practical",
+    "question": "While /orders/invoice loads, app/orders/loading.tsx shows a skeleton but the orders sidebar from its layout stays visible. Why?",
+    "options": [
+      "Loading files replace the whole document",
+      "Sidebars are rendered by the browser cache",
+      "Loading only applies to hard navigations",
+      "The boundary sits inside the layout, so shared chrome remains"
+    ],
+    "correctIndex": 3,
+    "explanation": "Segment fallbacks nest inside layouts, preserving ancestor UI while the leaf streams in.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "loading-ui"
+    ]
+  },
+  {
+    "id": 1047,
+    "type": "practical",
+    "question": "app/(marketing)/layout.tsx provides a header root layout and app/(app)/layout.tsx a sidebar root layout. Visiting /pricing, defined under (marketing), shows?",
+    "options": [
+      "The marketing header only",
+      "Both headers stacked",
+      "The sidebar, because app trees outrank groups",
+      "No layout, because groups cannot hold roots"
+    ],
+    "correctIndex": 0,
+    "explanation": "Each group supplies its own root layout, so pricing inherits only its group shell.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "route-groups"
+    ]
+  },
+  {
+    "id": 1048,
+    "type": "practical",
+    "question": "An async layout awaits the current user and renders their name above every settings page. Sibling pages avoid refetching because:",
+    "options": [
+      "Pages inherit layout variables magically",
+      "The shared fetch happens once in the common ancestor layout",
+      "Async pages cannot fetch at all",
+      "The user is stored in the URL"
+    ],
+    "correctIndex": 1,
+    "explanation": "Fetching in an ancestor makes the result available to the whole subtree through rendered output and shared helpers.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 1049,
+    "type": "practical",
+    "question": "A layout for /docs/[section] renders a breadcrumb using the section param. Navigating from /docs/guides/intro to /docs/guides/advanced does what to that layout?",
+    "options": [
+      "Unmounted permanently after first navigation",
+      "Receives section \"advanced\" because it is the leaf segment name",
+      "Remounts with section still \"guides\" and updates only the page",
+      "Throws, because layouts cannot read params"
+    ],
+    "correctIndex": 2,
+    "explanation": "The layout stays mounted for children sharing the same section value, while the leaf page slot changes.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "dynamic-routes",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1050,
+    "type": "practical",
+    "question": "app/dashboard/layout.tsx renders a nav plus {children}. A click from /dashboard/home to /dashboard/billing keeps the nav because:",
+    "options": [
+      "Layouts are cached in the browser verbatim",
+      "The nav is copied into each page",
+      "Next.js reloads the document but restores scroll",
+      "The shared layout stays mounted during client navigation"
+    ],
+    "correctIndex": 3,
+    "explanation": "Partial rendering preserves common ancestors, so navigation swaps only the differing child segment.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1051,
+    "type": "practical",
+    "question": "For /authors/mina/books/42, what does this page receive?\n\n```\napp/authors/[author]/books/[bookId]/page.tsx\nexport default async function Page({ params }) {\n  const p = await params;\n  return <p>{p.author}:{p.bookId}</p>;\n}\n```",
+    "options": [
+      "{ slug: \"mina/books/42\" }",
+      "{ author: \"books\", bookId: \"42\" }",
+      "{ id: \"42\" }",
+      "{ author: \"mina\", bookId: \"42\" }"
+    ],
+    "correctIndex": 3,
+    "explanation": "Each bracketed folder contributes a named field, so both captured values are available distinctly.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1052,
+    "type": "practical",
+    "question": "generateStaticParams returns\n\n```\n[{ slug: \"red\" }, { slug: \"blue\" }]\n```\n\nand dynamicParams is false. What does /colors/green produce?",
+    "options": [
+      "A 404, because green was not enumerated",
+      "A page generated then cached",
+      "The red page under the green URL",
+      "A redirect to /colors/blue"
+    ],
+    "correctIndex": 0,
+    "explanation": "With on-demand generation disabled, only build-time enumerated values exist.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1053,
+    "type": "practical",
+    "question": "With default dynamicParams, /colors/green is requested for the first time and generates successfully. The second request is served how?",
+    "options": [
+      "Regenerated from scratch every time",
+      "From the cached generated output",
+      "As a 404 until redeploy",
+      "By the nearest static sibling"
+    ],
+    "correctIndex": 1,
+    "explanation": "On-demand generation caches its result, so later requests reuse the materialized page.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "caching"
+    ]
+  },
+  {
+    "id": 1054,
+    "type": "practical",
+    "question": "A layout in app/teams/[team] renders the team name from params. For /teams/blue/members, the layout shows?",
+    "options": [
+      "\"members\"",
+      "undefined",
+      "\"blue\"",
+      "The leaf page title"
+    ],
+    "correctIndex": 2,
+    "explanation": "The layout captures its own segment value, which remains \"blue\" for all children below it.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1055,
+    "type": "practical",
+    "question": "generateMetadata awaits params and uppercases the slug. For /notes/hello-world, the emitted title is?",
+    "options": [
+      "\"hello-world\"",
+      "\"Notes\"",
+      "undefined",
+      "\"HELLO-WORLD\""
+    ],
+    "correctIndex": 3,
+    "explanation": "Metadata generation receives the same captured params, so transformations apply to the captured slug.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "metadata"
+    ]
+  },
+  {
+    "id": 1056,
+    "type": "practical",
+    "question": "A request arrives for /products/gaming%20laptop against app/products/[name]/page.tsx. What is params.name?",
+    "options": [
+      "\"gaming laptop\"",
+      "\"gaming%20laptop\" literally",
+      "[\"gaming\", \"laptop\"]",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "Routing decodes the segment before capture, so the page receives the human-readable value.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1057,
+    "type": "practical",
+    "question": "A page looks up params.id in the database, finds nothing, and calls notFound(). For /items/missing the visitor sees?",
+    "options": [
+      "An empty product page",
+      "The nearest not-found UI with a 404 status",
+      "A redirect to the items index",
+      "The previously viewed item"
+    ],
+    "correctIndex": 1,
+    "explanation": "Missing entities are a normal dynamic-route outcome handled by notFound() rather than rendering empty UI.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "not-found"
+    ]
+  },
+  {
+    "id": 1058,
+    "type": "practical",
+    "question": "generateStaticParams in a parent layout returns\n\n```\n[{ lang: \"en\" }, { lang: \"fr\" }]\n```\n\nfor app/[lang]/page.tsx. Which URLs pre-render?",
+    "options": [
+      "/lang/en and /lang/fr",
+      "Only /en",
+      "/en and /fr",
+      "Every possible language"
+    ],
+    "correctIndex": 2,
+    "explanation": "Parent-declared parameters enumerate the dynamic values for descendant pages at build time.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "static-generation",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1059,
+    "type": "practical",
+    "question": "app/shop/[category]/page.tsx exists but app/shop/page.tsx does not. Visiting /shop produces?",
+    "options": [
+      "The dynamic page with an empty category",
+      "A redirect to the first category",
+      "The last visited category from the session",
+      "A not-found response, because the parent segment has no page"
+    ],
+    "correctIndex": 3,
+    "explanation": "A single-segment dynamic child does not satisfy its parent path, so /shop has no terminal page.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "routing"
+    ]
+  },
+  {
+    "id": 1060,
+    "type": "practical",
+    "question": "Two segments are captured and the page returns `${p.region}-${p.city}` for /geo/eu/paris. The rendered text is?",
+    "options": [
+      "\"eu-paris\"",
+      "\"paris-eu\"",
+      "\"geo-eu-paris\"",
+      "\"undefined-undefined\""
+    ],
+    "correctIndex": 0,
+    "explanation": "Named captures preserve folder order as distinct fields, so region is eu and city is paris.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1061,
+    "type": "practical",
+    "question": "For /files/a/b/c.txt against app/files/[...parts]/page.tsx, what is params.parts?",
+    "options": [
+      "[\"a\", \"b\", \"c.txt\"]",
+      "\"a/b/c.txt\"",
+      "[\"files\", \"a\", \"b\", \"c.txt\"]",
+      "\"c.txt\""
+    ],
+    "correctIndex": 0,
+    "explanation": "A required catch-all collects every remaining segment into an array under the chosen name.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 1062,
+    "type": "practical",
+    "question": "app/wiki/[[...path]]/page.tsx renders \"Index\" when path is undefined. Visiting /wiki shows?",
+    "options": [
+      "A 404 because optional catch-alls skip the parent",
+      "\"Index\", because the optional segment matches zero pieces",
+      "The home page",
+      "An error page for undefined params"
+    ],
+    "correctIndex": 1,
+    "explanation": "Optional catch-alls match their parent path with undefined params, which the page branches on.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 1063,
+    "type": "practical",
+    "question": "For /wiki/react/hooks against app/wiki/[[...path]]/page.tsx, what does the page receive?",
+    "options": [
+      "path = \"react/hooks\"",
+      "path = \"hooks\"",
+      "path = [\"react\", \"hooks\"]",
+      "path = undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "Present segments arrive as an array even in the optional form; only the bare parent yields undefined.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 1064,
+    "type": "practical",
+    "question": "app/assets/[...name]/page.tsx is requested at /assets alone. What happens?",
+    "options": [
+      "It renders with an empty array",
+      "It renders the assets index from the catch-all",
+      "It redirects to /assets/name",
+      "It does not match; the parent has no page"
+    ],
+    "correctIndex": 3,
+    "explanation": "A required catch-all needs at least one trailing segment, so the bare parent falls through.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 1065,
+    "type": "practical",
+    "question": "generateStaticParams returns.\n\n```\n\n[{ parts: [\"a\", \"b\"] }, { parts: [\"a\"] }]\n\n```\n\nWhich paths pre-render?",
+    "options": [
+      "/x/a/b and /x/a for the files segment",
+      "/x/a and /x/b",
+      "Only /x/a/b",
+      "Every two-piece path"
+    ],
+    "correctIndex": 0,
+    "explanation": "Each returned array becomes one concrete trailing path when joined under the parent segment.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1066,
+    "type": "practical",
+    "question": "A handler at app/api/proxy/[...path]/route.ts reads params.path for /api/proxy/img/logo.png. What does it hold?",
+    "options": [
+      "\"img/logo.png\"",
+      "[\"img\", \"logo.png\"]",
+      "undefined",
+      "[\"api\", \"proxy\"]"
+    ],
+    "correctIndex": 1,
+    "explanation": "Route handlers receive the same catch-all array, enabling wildcard proxy endpoints.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1067,
+    "type": "practical",
+    "question": "For /docs/getting%20started against app/docs/[...slug]/page.tsx, the joined slug renders?",
+    "options": [
+      "\"getting%20started\"",
+      "\"docs/getting started\"",
+      "\"getting started\"",
+      "An error for encoded segments"
+    ],
+    "correctIndex": 2,
+    "explanation": "Pieces are decoded before capture, so joining yields the readable topic path.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 1068,
+    "type": "practical",
+    "question": "A developer renames [...slug] to [...topic] but leaves page code reading params.slug. For /guides/react, what renders?",
+    "options": [
+      "\"react\" under the old key",
+      "A build error forcing the rename to be fixed",
+      "Both keys with the same value",
+      "undefined topic text, because the capture now lives under params.topic"
+    ],
+    "correctIndex": 3,
+    "explanation": "The folder name is the param key, so renaming it moves the value and stale reads become undefined.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes",
+      "typescript"
+    ]
+  },
+  {
+    "id": 1069,
+    "type": "practical",
+    "question": "app/blog/[[...slug]]/page.tsx and app/blog/page.tsx both exist. Visiting /blog is a problem because:",
+    "options": [
+      "Both pages claim the /blog URL ambiguously",
+      "Catch-alls cannot have static siblings",
+      "The blog folder needs a layout first",
+      "Optional catch-alls require dynamicParams false"
+    ],
+    "correctIndex": 0,
+    "explanation": "One URL needs one terminal page, so the overlapping claim must be resolved by removing one.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes",
+      "routing"
+    ]
+  },
+  {
+    "id": 1070,
+    "type": "practical",
+    "question": "app/shop/[[...category]]/page.tsx joins params.category with \"/\" or shows \"All\". For /shop/shoes/red, it displays?",
+    "options": [
+      "\"All\"",
+      "\"shoes/red\"",
+      "\"shoes\"",
+      "[\"shoes\", \"red\"] as raw text"
+    ],
+    "correctIndex": 1,
+    "explanation": "Joining the captured array reconstructs the trailing path for display or lookup.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 1071,
+    "type": "practical",
+    "question": "app/(help)/faq/page.tsx renders \"FAQ\". Which URL serves it?",
+    "options": [
+      "/(help)/faq",
+      "/faq",
+      "/help/faq",
+      "/faq/help"
+    ],
+    "correctIndex": 1,
+    "explanation": "The parenthesised folder adds no path text, so only the faq segment appears in the URL.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "routing"
+    ]
+  },
+  {
+    "id": 1072,
+    "type": "practical",
+    "question": "app/(a)/pricing/page.tsx and app/(b)/pricing/page.tsx both exist. Starting the app produces what?",
+    "options": [
+      "The a version wins",
+      "Both render in sequence",
+      "A conflict because /pricing would have two pages",
+      "One is served only over HTTPS"
+    ],
+    "correctIndex": 2,
+    "explanation": "Groups do not disambiguate identical URLs, so the duplicate terminal page is a build-time conflict.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "routing"
+    ]
+  },
+  {
+    "id": 1073,
+    "type": "practical",
+    "question": "Moving app/about/page.tsx into app/(company)/about/page.tsx without moving its layout changes the page how?",
+    "options": [
+      "URL becomes /company/about",
+      "It becomes unroutable",
+      "It becomes a parallel slot",
+      "URL stays /about; group ancestors now wrap it"
+    ],
+    "correctIndex": 3,
+    "explanation": "The group is URL-transparent but structural, so only layout inheritance can change.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1074,
+    "type": "practical",
+    "question": "app/(shop)/[id]/page.tsx is visited at /42. What does the page receive?",
+    "options": [
+      "{ id: \"42\" }, with the group invisible",
+      "{ group: \"shop\", id: \"42\" }",
+      "Nothing, because groups block dynamics",
+      "{ slug: \"shop/42\" }"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dynamic segments inside groups behave normally; only the group name vanishes from the path.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1075,
+    "type": "practical",
+    "question": "app/(admin)/layout.tsx shows a sidebar and app/(admin)/users/page.tsx exists. Visiting /users displays?",
+    "options": [
+      "Nothing, because admin groups are private",
+      "Sidebar wrapping the users page at /users",
+      "The sidebar at /(admin)/users",
+      "A redirect to /admin/users"
+    ],
+    "correctIndex": 1,
+    "explanation": "Group layouts apply to descendants while the group name stays out of the address.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1076,
+    "type": "practical",
+    "question": "A developer renames (_internal) to (internal) expecting privacy. Pages that were hidden now?",
+    "options": [
+      "Stay hidden because parentheses also opt out",
+      "Become parallel slots",
+      "Become routable at their inner paths",
+      "Return 404 by design"
+    ],
+    "correctIndex": 2,
+    "explanation": "Parentheses organize but do not exclude, unlike the underscore prefix which existed before the rename.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 1077,
+    "type": "practical",
+    "question": "app/(public)/page.tsx renders the landing page and app/page.tsx is removed. Visiting / shows?",
+    "options": [
+      "A 404 because the root page moved",
+      "The (public) layout alone",
+      "A redirect to /public",
+      "The group page, because groups can hold the root segment"
+    ],
+    "correctIndex": 3,
+    "explanation": "A page directly inside a top-level group still defines the root URL, since the group adds no segment.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "routing"
+    ]
+  },
+  {
+    "id": 1078,
+    "type": "practical",
+    "question": "app/docs/(guides)/install/page.tsx and app/docs/(reference)/api/page.tsx coexist. Their URLs are?",
+    "options": [
+      "/docs/install and /docs/api",
+      "/docs/guides/install and /docs/reference/api",
+      "Only one of them routes",
+      "/install and /api"
+    ],
+    "correctIndex": 0,
+    "explanation": "Nested groups are also transparent, so the docs prefix plus leaf segment forms each address.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "routing"
+    ]
+  },
+  {
+    "id": 1079,
+    "type": "practical",
+    "question": "app/(one)/layout.tsx and app/(two)/layout.tsx are different root layouts. A page in (two) renders under?",
+    "options": [
+      "Both root layouts nested",
+      "Only the (two) root layout",
+      "The alphabetically first root",
+      "No root layout; groups cannot be roots"
+    ],
+    "correctIndex": 1,
+    "explanation": "Each group supplies its own root, and routing selects the shell for the group containing the page.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1080,
+    "type": "practical",
+    "question": "app/(help)/loading.tsx shows help-specific skeletons. Navigating to a help page displays the skeleton?",
+    "options": [
+      "For every route in the app",
+      "Never; loading files cannot live in groups",
+      "Only while that grouped segment loads",
+      "Only on hard refreshes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Fallback conventions scope to their subtree, including when a group defines them.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "loading-ui"
+    ]
+  },
+  {
+    "id": 1081,
+    "type": "practical",
+    "question": "app/layout.tsx destructures { children, sidebar, footer }. Which prop receives app/@sidebar/page.tsx?",
+    "options": [
+      "children",
+      "footer",
+      "sidebar",
+      "None unless imported"
+    ],
+    "correctIndex": 2,
+    "explanation": "The folder name minus @ becomes the layout prop, so sidebar is filled by that slot subtree.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1082,
+    "type": "practical",
+    "question": "app/@modal/default.tsx returns null and an intercepted photo opens on soft navigation. Closing the modal soft-navigates back to the feed. What fills @modal then?",
+    "options": [
+      "The photo dialog again",
+      "A 404 page",
+      "The children slot content",
+      "null from default.tsx, leaving the feed page alone"
+    ],
+    "correctIndex": 3,
+    "explanation": "With no matching modal subpage at the feed URL, the slot fallback renders nothing.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 1083,
+    "type": "practical",
+    "question": "Hard-loading /feed/photo/4 with @modal/default.tsx returning an empty panel and a full photo page in children shows?",
+    "options": [
+      "The full photo page, with the modal slot using its fallback",
+      "The modal dialog over a blank feed",
+      "Both stacked twice",
+      "A parallel-route conflict error"
+    ],
+    "correctIndex": 0,
+    "explanation": "Direct loads cannot know a modal was intended, so children render the canonical page and the slot falls back.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 1084,
+    "type": "practical",
+    "question": "app/@analytics/loading.tsx exists while app/@team/page.tsx is slow. Navigating the dashboard does what?",
+    "options": [
+      "Blocks the whole page on analytics data",
+      "Shows the analytics skeleton in its slot while team content streams separately",
+      "Shows both loading files merged",
+      "Fails because slots cannot load independently"
+    ],
+    "correctIndex": 1,
+    "explanation": "Slot boundaries are independent, so each region streams or falls back on its own schedule.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "loading-ui",
+      "streaming"
+    ]
+  },
+  {
+    "id": 1085,
+    "type": "practical",
+    "question": "A layout receives a slot prop but never renders it. The slot page exists under @filters. What does the visitor see?",
+    "options": [
+      "The filters content above the page automatically",
+      "A build error for the unused prop",
+      "Nothing from that slot, because rendering is the layout’s choice",
+      "The filters content in the URL bar"
+    ],
+    "correctIndex": 2,
+    "explanation": "Slot props are composition points; omitting one simply drops that region from the result.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1086,
+    "type": "practical",
+    "question": "app/@panel/settings/page.tsx exists beside app/page.tsx. Which URL reaches the settings panel?",
+    "options": [
+      "/@panel/settings",
+      "/panel/settings",
+      "None; panels only render with children changes",
+      "/settings with the panel slot active in its layout"
+    ],
+    "correctIndex": 3,
+    "explanation": "The parent route determines the URL while the layout route fills the panel slot for matching subpaths.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "routing"
+    ]
+  },
+  {
+    "id": 1087,
+    "type": "practical",
+    "question": "app/@modal/(.)photo/[id]/page.tsx and app/feed/photo/[id]/page.tsx are paired. Soft-navigating from /feed to /feed/photo/7 shows?",
+    "options": [
+      "The feed page with the photo dialog in the modal slot",
+      "Only the full photo page",
+      "Two stacked feeds",
+      "A 404 because routes conflict"
+    ],
+    "correctIndex": 0,
+    "explanation": "Interception fills the slot on soft navigation while children keep the underlying feed.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 1088,
+    "type": "practical",
+    "question": "app/@sidebar/error.tsx exists. The sidebar page throws while the main page is fine. What renders?",
+    "options": [
+      "The whole app error page",
+      "The sidebar error UI in its slot, main content intact",
+      "A blank document",
+      "The not-found page for /"
+    ],
+    "correctIndex": 1,
+    "explanation": "Per-slot error boundaries contain failures to their region, matching independent navigation.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1089,
+    "type": "practical",
+    "question": "A user types /@team into the address bar expecting the team slot page. The result is?",
+    "options": [
+      "The team slot rendered full-screen",
+      "The layout with team forced into children",
+      "A 404, because @team is not a URL segment",
+      "A redirect to /team"
+    ],
+    "correctIndex": 2,
+    "explanation": "Slot names never form path segments, so that address matches no route.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "routing"
+    ]
+  },
+  {
+    "id": 1090,
+    "type": "practical",
+    "question": "app/@chart/default.tsx renders \"No chart\" and the current dashboard URL has no chart subpage. The chart region shows?",
+    "options": [
+      "An unmatched-slot error",
+      "The main page duplicated",
+      "Nothing until a subpage is added by hand",
+      "\"No chart\" from the fallback file"
+    ],
+    "correctIndex": 3,
+    "explanation": "default.tsx is the designated filler for slots with no matching route at the current URL.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 1091,
+    "type": "practical",
+    "question": "app/feed/(.)photo/[id]/page.tsx intercepts which canonical route?",
+    "options": [
+      "/photo/[id]",
+      "/feed/[id]",
+      "/[id]",
+      "/feed/photo/[id]"
+    ],
+    "correctIndex": 3,
+    "explanation": "(.) targets the same level as feed, so the intercepted segment resolves under /feed.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes",
+      "routing"
+    ]
+  },
+  {
+    "id": 1092,
+    "type": "practical",
+    "question": "Inside app/feed/gallery, (..)photo/[id] targets which canonical route?",
+    "options": [
+      "/feed/photo/[id]",
+      "/feed/gallery/photo/[id]",
+      "/photo/[id]",
+      "/gallery/photo/[id]"
+    ],
+    "correctIndex": 0,
+    "explanation": "One climb from gallery lands at feed level before descending into photo.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 1093,
+    "type": "practical",
+    "question": "Inside app/a/b/c, (..)(..)item/[id] intercepts which route?",
+    "options": [
+      "/a/b/c/item/[id]",
+      "/a/item/[id]",
+      "/item/[id]",
+      "/b/item/[id]"
+    ],
+    "correctIndex": 1,
+    "explanation": "Two climbs from c reach the a level, then item is appended.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 1094,
+    "type": "practical",
+    "question": "Inside app/deep/nested/view, (...)photo/[id] intercepts which route?",
+    "options": [
+      "/deep/nested/view/photo/[id]",
+      "/deep/photo/[id]",
+      "/photo/[id]",
+      "/nested/photo/[id]"
+    ],
+    "correctIndex": 2,
+    "explanation": "Three dots are absolute, targeting the root-level photo segment from any depth.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 1095,
+    "type": "practical",
+    "question": "A user soft-clicks from /feed to /feed/photo/3, then refreshes. After refresh they see?",
+    "options": [
+      "The modal still open over the feed",
+      "The feed without any photo",
+      "A 404 from the intercepting folder",
+      "The full photo page at /feed/photo/3"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hard loads bypass interception and resolve the canonical photo page directly.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1096,
+    "type": "practical",
+    "question": "Closing the photo modal returns to /feed. The feed scroll position is?",
+    "options": [
+      "Preserved, because the background page never unmounted",
+      "Reset to the top",
+      "Lost because the URL changed",
+      "Restored from localStorage by the framework"
+    ],
+    "correctIndex": 0,
+    "explanation": "The underlying children content stayed mounted behind the slot, so its UI state survives the overlay.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes",
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 1097,
+    "type": "practical",
+    "question": "app/@modal/(.)login/page.tsx sits under app. Clicking a login link from /pricing soft-navigates to?",
+    "options": [
+      "/pricing/login",
+      "/login as a modal over pricing",
+      "/(.)login",
+      "Nowhere; interception needs a feed segment"
+    ],
+    "correctIndex": 1,
+    "explanation": "Same-level interception from the root slot overlays login while pricing remains the background page.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes",
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 1098,
+    "type": "practical",
+    "question": "A shareable link to /feed/photo/9 is opened in a new tab by a friend. They see?",
+    "options": [
+      "The modal over someone else’s feed",
+      "The feed with a dialog forced open",
+      "The standalone photo page",
+      "A redirect to /feed"
+    ],
+    "correctIndex": 2,
+    "explanation": "Cold loads have no background context to preserve, so the canonical page is the correct result.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 1099,
+    "type": "practical",
+    "question": "app/feed/modal/(..)photo/[id] was placed intending /feed/photo/[id]. The extra modal folder makes (..) climb to?",
+    "options": [
+      "/photo/[id] at the root",
+      "/feed/modal/photo/[id]",
+      "The layout file",
+      "/feed/photo/[id]"
+    ],
+    "correctIndex": 3,
+    "explanation": "Counting is relative to the containing folder, so from feed/modal one climb reaches feed before photo.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 1100,
+    "type": "practical",
+    "question": "The intercepted dialog contains a link to the canonical photo. Following it with a hard navigation intent via a plain anchor would?",
+    "options": [
+      "Load the full photo page because it is a document request",
+      "Still be intercepted automatically",
+      "409 conflict with the slot",
+      "Remove the URL entirely"
+    ],
+    "correctIndex": 0,
+    "explanation": "Interception is tied to soft client routing; document requests resolve the canonical route.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1101,
+    "type": "practical",
+    "question": "A login form succeeds and renders.\n\n```\n\n<Link href=\"/dashboard\" replace>\n\n```\n\nThe user presses Back. What appears?",
+    "options": [
+      "The page before login, because replace overwrote the form entry",
+      "The login page from history",
+      "/dashboard again",
+      "A blank history state"
+    ],
+    "correctIndex": 0,
+    "explanation": "Replace swaps the current history entry, so Back skips the transient login screen.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1102,
+    "type": "practical",
+    "question": "A product grid link uses object href.\n\n```\n\n{ pathname: \"/item/[id]\", query: { id: \"kb-9\", ref: \"sale\" } }\n\n```\n\nWhich URL is produced?",
+    "options": [
+      "/item/[id]?id=kb-9&ref=sale",
+      "/item/kb-9?ref=sale",
+      "/kb-9?ref=sale",
+      "/item?id=kb-9"
+    ],
+    "correctIndex": 1,
+    "explanation": "The id fills the bracketed segment while remaining query values become search parameters.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1103,
+    "type": "practical",
+    "question": "In production, a footer link to a static /pricing page scrolls into view. What does Link do before any click?",
+    "options": [
+      "Waits for the click, then fetches everything",
+      "Rejects navigation until hover",
+      "Downloads the pricing assets in the background via prefetch",
+      "Prefetches only after submission"
+    ],
+    "correctIndex": 2,
+    "explanation": "Visible static links are prefetched in production so the subsequent navigation feels instant.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "performance"
+    ]
+  },
+  {
+    "id": 1104,
+    "type": "practical",
+    "question": "A server-rendered article list maps posts to Link components without any use client file. Clicking one still soft-navigates because:",
+    "options": [
+      "The whole page secretly became a client component",
+      "Anchors always soft-navigate in React",
+      "The browser caches the destination",
+      "Link is provided as a client component by the framework"
+    ],
+    "correctIndex": 3,
+    "explanation": "Importing a framework client component does not flip its server parent into the client bundle.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "server-components"
+    ]
+  },
+  {
+    "id": 1105,
+    "type": "practical",
+    "question": "A Link to /docs#install is clicked from the top of /docs. What does the browser do with the hash?",
+    "options": [
+      "Navigates to the install anchor on the same page",
+      "Ignores the hash and reloads",
+      "Prefetches the fragment as a separate page",
+      "Strips the hash from the URL"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hash hrefs target in-page anchors, so the existing document scrolls instead of routing.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1106,
+    "type": "practical",
+    "question": "A middle-click on a Link opens a new tab. Why does that work correctly?",
+    "options": [
+      "Link manually calls window.open",
+      "The rendered element is a real anchor with an href the browser handles natively",
+      "Middle-click is converted to router.push",
+      "Prefetch opens the tab early"
+    ],
+    "correctIndex": 1,
+    "explanation": "Real anchors preserve native browser gestures that a button-based fake link would break.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking"
+    ]
+  },
+  {
+    "id": 1107,
+    "type": "practical",
+    "question": "A Link href is \"https://example.com/docs\". What navigation occurs on click?",
+    "options": [
+      "Client-side routing to an internal mirror",
+      "A build-time rewrite to /docs",
+      "A normal external document navigation",
+      "Prefetch of the external site"
+    ],
+    "correctIndex": 2,
+    "explanation": "Absolute external URLs are left to the browser instead of the internal router.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking"
+    ]
+  },
+  {
+    "id": 1108,
+    "type": "practical",
+    "question": "A tab bar uses\n\n```\n<Link href=\"/tab/a\" scroll={false}>\n```\n\nto preserve inner scroll. Clicking it keeps?",
+    "options": [
+      "The previous page vertical position",
+      "The footer pinned",
+      "The browser zoom level",
+      "Nothing; scroll opt-out disables the scroll-to-top step"
+    ],
+    "correctIndex": 3,
+    "explanation": "scroll={false} opts out of the default top reset for interfaces managing their own scroll containers.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1109,
+    "type": "practical",
+    "question": "Query values in an object href contain a space:\n\n```\n\n{ q: \"hello world\" }\n\n```\n\nThe produced URL contains?",
+    "options": [
+      "Hello%20world encoded safely by the router",
+      "A literal space",
+      "A plus-only path breaking the route",
+      "A truncated query"
+    ],
+    "correctIndex": 0,
+    "explanation": "Structured hrefs serialise and encode values, avoiding invalid URLs from raw interpolation.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking"
+    ]
+  },
+  {
+    "id": 1110,
+    "type": "practical",
+    "question": "A dynamic /reports link enters the viewport in production. Prefetch warms what before the click?",
+    "options": [
+      "The entire dynamic report data permanently",
+      "The route shell up to its loading boundary, not stale final data",
+      "Every linked report on the page",
+      "Nothing, because dynamic routes never prefetch"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dynamic prefetch is partial by design, warming navigation chrome while keeping data fresh at click time.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "loading-ui"
+    ]
+  },
+  {
+    "id": 1111,
+    "type": "practical",
+    "question": "A filter button runs.\n\n```\n\nrouter.replace(`/catalog?sort=${value}`, { scroll: false })\n\n```\n\nWhat happens to the grid and scroll?",
+    "options": [
+      "Full reload to the top",
+      "Soft navigation re-rendering with new searchParams while scroll stays put",
+      "Only the address bar text changes, data stays stale",
+      "A new history entry is stacked"
+    ],
+    "correctIndex": 1,
+    "explanation": "Replace drives a client navigation without a history push or scroll reset, matching filter-style updates.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating"
+    ]
+  },
+  {
+    "id": 1112,
+    "type": "practical",
+    "question": "On hover, a menu calls router.prefetch(\"/checkout\"). The later click benefits because:",
+    "options": [
+      "Checkout data is frozen forever",
+      "Forms are auto-submitted",
+      "The route was warmed in advance, reducing navigation latency",
+      "The router cache is bypassed"
+    ],
+    "correctIndex": 2,
+    "explanation": "Prefetching moves route work earlier, so the click resolves against an already-warm payload.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "linking"
+    ]
+  },
+  {
+    "id": 1113,
+    "type": "practical",
+    "question": "After editing a profile in a client form, success calls router.refresh(). The header name updates but form state stays because:",
+    "options": [
+      "Refresh reloads the document",
+      "The form was hidden from React",
+      "Cookies were cleared",
+      "Server payloads are re-requested while the client tree is preserved"
+    ],
+    "correctIndex": 3,
+    "explanation": "Refresh invalidates router/server caches for current data without unmounting client components.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating"
+    ]
+  },
+  {
+    "id": 1114,
+    "type": "practical",
+    "question": "A nav link compares usePathname() to \"/billing\" on the billing page. The comparison yields?",
+    "options": [
+      "true, because the current pathname is /billing",
+      "\"/invoices\", the next route",
+      "null during every client navigation",
+      "An object with pathname fields"
+    ],
+    "correctIndex": 0,
+    "explanation": "The hook returns the current path string, enabling straightforward active-state checks.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating"
+    ]
+  },
+  {
+    "id": 1115,
+    "type": "practical",
+    "question": "For /search?q=react&page=2, a client component logs useSearchParams().get(\"q\"). It logs?",
+    "options": [
+      "\"page\"",
+      "\"react\"",
+      "\"2\"",
+      "null"
+    ],
+    "correctIndex": 1,
+    "explanation": "The hook exposes the live query string as read-only params for client-side reads.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating"
+    ]
+  },
+  {
+    "id": 1116,
+    "type": "practical",
+    "question": "A button calls router.back() after a successful checkout. The user lands on?",
+    "options": [
+      "The home page always",
+      "A refreshed checkout page",
+      "The previous history entry, as with a browser Back gesture",
+      "The login screen"
+    ],
+    "correctIndex": 2,
+    "explanation": "Programmatic back mirrors history traversal, reusing the prior entry and its scroll restoration.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating"
+    ]
+  },
+  {
+    "id": 1117,
+    "type": "practical",
+    "question": "A statically prerendered page uses useSearchParams with no Suspense boundary around that client component. `next build` reports?",
+    "options": [
+      "Nothing; static pages opt out automatically",
+      "A type error in the layout",
+      "Only a performance warning",
+      "A missing-suspense error for the client component using search params"
+    ],
+    "correctIndex": 3,
+    "explanation": "Static generation cannot resolve live search params during prerender, so a boundary is required to stream that part.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "streaming"
+    ]
+  },
+  {
+    "id": 1118,
+    "type": "practical",
+    "question": "A progress bar needs route-change events like Pages Router. In the App Router the team instead uses?",
+    "options": [
+      "A transition/pending state watching navigation to the slow segment",
+      "router.events.on(\"routeChangeStart\")",
+      "window.onpopstate exclusively",
+      "Link onClick timestamps"
+    ],
+    "correctIndex": 0,
+    "explanation": "App Router models pending navigation with React transitions and loading boundaries rather than a singleton event emitter.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "loading-ui"
+    ]
+  },
+  {
+    "id": 1119,
+    "type": "practical",
+    "question": "Clicking push from /a to /b, then Back, returns scroll to?",
+    "options": [
+      "The top of /a always",
+      "The position held when leaving /a",
+      "The footer of /b",
+      "A random offset from prefetch"
+    ],
+    "correctIndex": 1,
+    "explanation": "History entries retain scroll positions, so back navigation restores where the user was.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "linking"
+    ]
+  },
+  {
+    "id": 1120,
+    "type": "practical",
+    "question": "A server page tries useRouter from next/navigation in a file without use client. The build fails because:",
+    "options": [
+      "Routers cannot be used with links",
+      "Server pages cannot read URLs at all",
+      "Navigation hooks require a Client Component boundary",
+      "next/navigation is Pages-only"
+    ],
+    "correctIndex": 2,
+    "explanation": "Browser router state is client-only, so imperative navigation must live behind a use client boundary.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1121,
+    "type": "practical",
+    "question": "With config { source: \"/blog/:slug\", destination: \"/posts/:slug\", permanent: true }, a GET to /blog/hello responds?",
+    "options": [
+      "200 with the blog content",
+      "a rewrite keeping /blog/hello visible",
+      "308 redirect to /posts/hello",
+      "404 because :slug is literal"
+    ],
+    "correctIndex": 2,
+    "explanation": "Permanent config redirects substitute captures and use a cacheable permanent status for the new URL.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "configuration"
+    ]
+  },
+  {
+    "id": 1122,
+    "type": "practical",
+    "question": "A Server Component calls permanentRedirect(\"/new-home\") for a moved landing page. The browser receives?",
+    "options": [
+      "307 to /new-home",
+      "302 to /new-home",
+      "200 rendering the old page",
+      "308 to /new-home"
+    ],
+    "correctIndex": 3,
+    "explanation": "The permanent variant signals a durable move with 308, preserving the request method semantics.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1123,
+    "type": "practical",
+    "question": "A request to /api/data is rewritten to https://backend.internal/data. The address bar shows?",
+    "options": [
+      "/api/data, while content comes from the backend",
+      "https://backend.internal/data",
+      "/data",
+      "A redirect chain warning"
+    ],
+    "correctIndex": 0,
+    "explanation": "External rewrites proxy invisibly, so users keep the first-party URL.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1124,
+    "type": "practical",
+    "question": "A real app/promo/page.tsx exists and an afterFiles rewrite maps /promo to /sale. GET /promo serves?",
+    "options": [
+      "The rewrite, overriding the filesystem",
+      "The real promo page, because afterFiles run only when no file matches",
+      "A redirect to /sale",
+      "A 409 conflict"
+    ],
+    "correctIndex": 1,
+    "explanation": "afterFiles is the phase for filling gaps, so existing pages take precedence.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1125,
+    "type": "practical",
+    "question": "The same real page is targeted by a beforeFiles rewrite to /sale. GET /promo now serves?",
+    "options": [
+      "The real page",
+      "A permanent redirect",
+      "/sale content at the /promo URL",
+      "The fallback page"
+    ],
+    "correctIndex": 2,
+    "explanation": "beforeFiles runs ahead of filesystem checks, deliberately shadowing the real page.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1126,
+    "type": "practical",
+    "question": "A Route Handler runs.\n\n```\n\nNextResponse.redirect(new URL(\"/home\", request.url))\n\n```\n\nFor a request at shop.example.com/old, Location is?",
+    "options": [
+      "Relative \"/home\"",
+      "http://localhost:3000/home",
+      "Undefined because handlers need absolute paths typed manually",
+      "https://shop.example.com/home"
+    ],
+    "correctIndex": 3,
+    "explanation": "Anchoring to request.url produces an absolute Location on the request origin.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1127,
+    "type": "practical",
+    "question": "A Server Action saves an order then calls redirect(\"/orders/9\"). Refreshing the result page does what?",
+    "options": [
+      "Loads the order view without repeating the mutation",
+      "Reposts the order form",
+      "Returns to the form",
+      "Duplicates the order"
+    ],
+    "correctIndex": 0,
+    "explanation": "Redirect-after-post turns the follow-up into a safe GET, so refreshes are idempotent viewing.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 1128,
+    "type": "practical",
+    "question": "An unauthenticated Server Component calls redirect(\"/login?next=/billing\"). The response is?",
+    "options": [
+      "A 200 login form inlined",
+      "A temporary redirect carrying the next query",
+      "A rewrite to /login",
+      "The billing page with a warning"
+    ],
+    "correctIndex": 1,
+    "explanation": "redirect() aborts rendering with a 307 to the supplied relative destination including its query.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1129,
+    "type": "practical",
+    "question": "Proxy redirects /en/* requests lacking a cookie to /en/login before routing. A matching request receives?",
+    "options": [
+      "The page render, then a client redirect",
+      "A rewrite to the login page content",
+      "An immediate redirect from proxy code",
+      "A 404 from the router"
+    ],
+    "correctIndex": 2,
+    "explanation": "Proxy executes before the route, so its redirect response short-circuits rendering.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1130,
+    "type": "practical",
+    "question": "A config redirect uses permanent: false from /event to /event-2026. Browsers and caches treat it as?",
+    "options": [
+      "Permanent and immutable",
+      "A rewrite that hides the destination",
+      "Invalid because destinations must be permanent by default",
+      "Temporary, so the mapping can later be changed safely"
+    ],
+    "correctIndex": 3,
+    "explanation": "Non-permanent redirects are not cached as durable moves, preserving flexibility for campaigns.",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "configuration"
+    ]
+  },
+  {
+    "id": 1131,
+    "type": "practical",
+    "question": "app/page.tsx (server) imports app/widget.tsx marked \"use client\" and passes { title: \"Hi\" }. Where does Widget run?",
+    "options": [
+      "Entirely on the server including its hooks",
+      "Only during static generation",
+      "Nowhere until the user clicks",
+      "As a client leaf receiving serializable props"
+    ],
+    "correctIndex": 3,
+    "explanation": "The directive creates a boundary, so Widget hydrates in the browser with the title prop serialized from the server.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1132,
+    "type": "practical",
+    "question": "A server page tries to pass an open database connection object to a client badge. What happens?",
+    "options": [
+      "The boundary rejects non-serializable props; pass plain data instead",
+      "It works because objects serialize fully",
+      "The connection is recreated in the browser",
+      "React warns but ships the socket code"
+    ],
+    "correctIndex": 0,
+    "explanation": "Only serializable shapes cross the wire, so extract the needed fields on the server first.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1133,
+    "type": "practical",
+    "question": "app/chart.tsx is \"use client\" and imports ./db to query rows directly. The build reports?",
+    "options": [
+      "Success; client code may query databases",
+      "An error because db is server code pulled into the client graph",
+      "Automatic conversion of db to an API route",
+      "A warning only in development"
+    ],
+    "correctIndex": 1,
+    "explanation": "Client modules cannot import server-only implementations, so fetching must move to a server parent or handler.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1134,
+    "type": "practical",
+    "question": "A server layout renders <ClientShell>{serverArticle}</ClientShell>, where serverArticle is composed in the layout file. The article data fetch runs?",
+    "options": [
+      "In the browser inside ClientShell",
+      "In a service worker",
+      "On the server while composing children for the client wrapper",
+      "After hydration via effect"
+    ],
+    "correctIndex": 2,
+    "explanation": "Children passed from a server parent execute server-side before crossing as rendered content.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1135,
+    "type": "practical",
+    "question": "app/page.tsx imports a heavy charting library only to transform rows on the server and passes plain arrays to a small client chart. Browser bundle impact is?",
+    "options": [
+      "The heavy library ships to every visitor",
+      "Doubled by duplication",
+      "Undefined until analyzed",
+      "Minimal, because server-only imports stay off the client bundle"
+    ],
+    "correctIndex": 3,
+    "explanation": "Keeping transformation server-side is the standard way to use heavy libraries without client cost.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "performance"
+    ]
+  },
+  {
+    "id": 1136,
+    "type": "practical",
+    "question": "A server page passes a Server Action function as a prop to a client form. Why is this allowed when ordinary functions are not?",
+    "options": [
+      "Server Actions are framework references the client can invoke over the network",
+      "Functions serialize like strings",
+      "The form becomes a server component",
+      "Props are evaluated in the browser"
+    ],
+    "correctIndex": 0,
+    "explanation": "Actions cross as invocable references, the designed exception to plain-data prop rules.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 1137,
+    "type": "practical",
+    "question": "app/page.tsx (server) renders\n\n```\n<Sidebar>{title}</Sidebar>\n```\n\nwhere Sidebar is a server component importing ./menu-data. The menu fetch runs?",
+    "options": [
+      "In the browser after mount",
+      "On the server as part of the server tree",
+      "Only when the sidebar is clicked",
+      "In the client router cache"
+    ],
+    "correctIndex": 1,
+    "explanation": "Direct server composition keeps the whole subtree server-executed.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components"
+    ]
+  },
+  {
+    "id": 1138,
+    "type": "practical",
+    "question": "A component calls window.addEventListener without a directive in a page file. In the App Router this page is a Server Component, so the build?",
+    "options": [
+      "Allows it because window is polyfilled",
+      "Moves the component to the client automatically",
+      "Fails because browser globals and hooks are unavailable on the server",
+      "Only warns in production"
+    ],
+    "correctIndex": 2,
+    "explanation": "Interactivity must be extracted into a Client Component instead of relying on automatic conversion.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1139,
+    "type": "practical",
+    "question": "Importing server-only at the top of a data module and then importing that module from a client file produces?",
+    "options": [
+      "Silent success with the guard removed",
+      "Automatic API route generation",
+      "Encryption of the module contents",
+      "A build error exposing the boundary violation"
+    ],
+    "correctIndex": 3,
+    "explanation": "The guard exists precisely to fail loudly when server code leaks toward the browser.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1140,
+    "type": "practical",
+    "question": "An async server page awaits db.products() and maps rows to <Price products={rows} />, rows being plain objects. The Price client component receives?",
+    "options": [
+      "Serialized product data it can render and interact with",
+      "Live database cursors",
+      "The server functions used to query",
+      "Nothing until hydration fetches again"
+    ],
+    "correctIndex": 0,
+    "explanation": "Plain result data is the intended payload crossing to interactive leaves.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 1141,
+    "type": "practical",
+    "question": "A large article page is server-rendered, but its like button needs useState. The smallest correct change is?",
+    "options": [
+      "Extract the button into its own client leaf file",
+      "Add use client to the page file",
+      "Convert the article body to client code",
+      "Move fetching into the button"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pushing the boundary down to the interactive leaf keeps the article server-side and minimises shipped JS.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "performance"
+    ]
+  },
+  {
+    "id": 1142,
+    "type": "practical",
+    "question": "app/shell.tsx (\"use client\") imports app/data-row.tsx which has no directive, and data-row imports a chart library. What ships to the browser?",
+    "options": [
+      "Only shell.tsx source",
+      "Shell plus data-row and the chart library as the client graph",
+      "Nothing, because data-row lacked a directive",
+      "Only the chart library from CDN"
+    ],
+    "correctIndex": 1,
+    "explanation": "Imports below a boundary join the client bundle transitively, directive or not.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "performance"
+    ]
+  },
+  {
+    "id": 1143,
+    "type": "practical",
+    "question": "A server page passes\n\n```\nonClick={() => db.log()}\n```\n\nto a client button prop. The boundary reports?",
+    "options": [
+      "Success, functions serialize fine",
+      "Automatic Server Action conversion",
+      "An error: non-serializable prop crossing server to client",
+      "A warning only when clicked"
+    ],
+    "correctIndex": 2,
+    "explanation": "Closures cannot cross by value; use a Server Action reference or a plain serializable prop instead.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "server-components"
+    ]
+  },
+  {
+    "id": 1144,
+    "type": "practical",
+    "question": "A client accordion wraps server-rendered article content passed as children. Where was the article fetched?",
+    "options": [
+      "In the accordion after mount",
+      "In a route handler auto-created for it",
+      "Nowhere; children cannot carry fetched content",
+      "On the server parent, then passed through the boundary as rendered children"
+    ],
+    "correctIndex": 3,
+    "explanation": "Composition lets interactive chrome surround server content without importing server modules client-side.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "server-components"
+    ]
+  },
+  {
+    "id": 1145,
+    "type": "practical",
+    "question": "A \"use client\" theme toggle in the root layout keeps its dark-mode state while navigating between child pages because:",
+    "options": [
+      "The shared client layout remains mounted during soft navigation",
+      "State is stored in cookies",
+      "Each page re-reads localStorage on mount",
+      "Layouts are static HTML"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mounted ancestors preserve client state across child route changes.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1146,
+    "type": "practical",
+    "question": "A server component imports a client Tabs component and passes tabsdata as plain arrays. Tabs hydrates because its file begins with?",
+    "options": [
+      "\"use server\"",
+      "\"use client\"",
+      "No directive is ever needed for hydration",
+      "\"use cache\""
+    ],
+    "correctIndex": 1,
+    "explanation": "The directive on the Tabs module itself makes it the client boundary within the server page.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "server-components"
+    ]
+  },
+  {
+    "id": 1147,
+    "type": "practical",
+    "question": "A client file imports node:fs to read a config at module scope. Production build outcome?",
+    "options": [
+      "Succeeds; Node APIs are polyfilled",
+      "Converts fs to a fetch call",
+      "Fails because Node built-ins are unavailable in the browser bundle",
+      "Only fails in development"
+    ],
+    "correctIndex": 2,
+    "explanation": "Client graph code runs in browsers where filesystem APIs do not exist, so the bundler rejects it.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "server-components"
+    ]
+  },
+  {
+    "id": 1148,
+    "type": "practical",
+    "question": "A client counter shows 5 in server-rendered HTML, then after hydration still shows 5 before any click. That is because:",
+    "options": [
+      "useState initialisers run only on the client after load",
+      "The counter was converted to static HTML",
+      "Hydration was skipped entirely",
+      "Hydration replays initial state from the server render"
+    ],
+    "correctIndex": 3,
+    "explanation": "Client components render once on the server for first paint, then hydrate with matching initial state.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components"
+    ]
+  },
+  {
+    "id": 1149,
+    "type": "practical",
+    "question": "A Pages Router page uses useState with no directive anywhere. It works because:",
+    "options": [
+      "Pages Router pages are client components by default",
+      "Directives are optional in App Router pages too",
+      "useState was polyfilled by the router",
+      "The file is actually a Server Component"
+    ],
+    "correctIndex": 0,
+    "explanation": "The directive only exists to opt out of the App Router server default; Pages pages start client-side.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "pages-router"
+    ]
+  },
+  {
+    "id": 1150,
+    "type": "practical",
+    "question": "A client widget imports a server component file to render inside itself. The correct restructure is?",
+    "options": [
+      "Keep the import; boundaries are advisory",
+      "Render the server component in a server parent and pass it as children",
+      "Add use server to the widget",
+      "Move the widget into public"
+    ],
+    "correctIndex": 1,
+    "explanation": "Server content must be composed outside the client graph and handed in as already-rendered children.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "server-components"
+    ]
+  },
+  {
+    "id": 1151,
+    "type": "practical",
+    "question": "A page needs product and reviews, both independent:\n\n```\nconst [p, r] = await Promise.all([fetchProduct(id), fetchReviews(id)]);\n```\nHow do the requests run?",
+    "options": [
+      "Strictly one after the other",
+      "In parallel, both started before awaiting",
+      "Only if the component is client-side",
+      "Reviews waits for the product render"
+    ],
+    "correctIndex": 1,
+    "explanation": "Promise.all starts independent work together, eliminating an avoidable waterfall.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 1152,
+    "type": "practical",
+    "question": "A page calls preload(id) without awaiting, renders a header, and the child awaits getItem(id) built with React cache(). Why preload?",
+    "options": [
+      "To refetch twice for consistency",
+      "To disable memoization",
+      "To start the request during header work so the child await resolves sooner",
+      "To move the fetch to the browser"
+    ],
+    "correctIndex": 2,
+    "explanation": "Preloading overlaps network latency with rendering, and cache() guarantees both sides share one result.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "caching"
+    ]
+  },
+  {
+    "id": 1153,
+    "type": "practical",
+    "question": "Two sibling server components fetch the same product URL with identical GET options in one render. How many network requests occur?",
+    "options": [
+      "Two, one per component",
+      "Zero, because siblings share props",
+      "One per browser tab",
+      "One, due to request memoization"
+    ],
+    "correctIndex": 3,
+    "explanation": "Identical GETs are memoised per render pass, collapsing duplicates into a single request.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "caching"
+    ]
+  },
+  {
+    "id": 1154,
+    "type": "practical",
+    "question": "A page must fetch the user, then that user’s orders using the user id. Awaiting user first is?",
+    "options": [
+      "Necessary because orders depend on the user result",
+      "A bug that Promise.all fixes",
+      "Required only in client components",
+      "Avoidable by fetching orders with no filter"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dependent queries cannot start until their input exists, so the sequence is intrinsic, not accidental.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 1155,
+    "type": "practical",
+    "question": "A server fetch returns status 500 with a JSON error body, and the code never checks res.ok. The page likely renders?",
+    "options": [
+      "The error boundary automatically",
+      "Error fields as if they were product data",
+      "A blank page from React",
+      "A redirect to /500"
+    ],
+    "correctIndex": 1,
+    "explanation": "fetch resolves on HTTP errors, so unchecked code mistakes error payloads for successful data.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1156,
+    "type": "practical",
+    "question": "A server page starts fetch(url) without await and passes the promise to a client component using use(). The client shows?",
+    "options": [
+      "undefined permanently",
+      "The server source code",
+      "A suspended fallback, then the resolved data",
+      "A hydration error by design"
+    ],
+    "correctIndex": 2,
+    "explanation": "Handing over the in-flight promise lets the client suspend on the same server-started request.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "client-components",
+      "streaming"
+    ]
+  },
+  {
+    "id": 1157,
+    "type": "practical",
+    "question": "A dashboard client component uses SWR to poll notifications every 30 seconds, while marketing pages fetch on the server. The split is justified because:",
+    "options": [
+      "SWR is required by the framework",
+      "Server fetching cannot read URLs",
+      "Polling disables static generation everywhere",
+      "Per-user live data suits client fetching; public content suits server rendering"
+    ],
+    "correctIndex": 3,
+    "explanation": "Freshness and personalisation needs differ per surface, so the fetching side should differ too.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1158,
+    "type": "practical",
+    "question": "A layout fetches the session user once with a cached helper and every settings page reads the same helper. Underlying queries per request?",
+    "options": [
+      "One, shared through cache()",
+      "One per page plus one per layout",
+      "Zero, because layouts cannot fetch",
+      "Two, because memoization is per component"
+    ],
+    "correctIndex": 0,
+    "explanation": "Wrapping the query in React cache() shares the result across the whole render tree.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "caching",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1159,
+    "type": "practical",
+    "question": "A slow recommendations component fetches inside itself under Suspense, while hero content above it is static. Visitors first see?",
+    "options": [
+      "Nothing until recommendations finish",
+      "The hero immediately, falling back only around recommendations",
+      "An error for the whole page",
+      "The recommendations skeleton replacing the hero"
+    ],
+    "correctIndex": 1,
+    "explanation": "Component-level fetching with a nearby boundary streams fast sections without waiting for slow ones.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "streaming"
+    ]
+  },
+  {
+    "id": 1160,
+    "type": "practical",
+    "question": "After a Server Action mutation, the page must show fresh server data. The action commonly calls revalidatePath because:",
+    "options": [
+      "Client fetching is banned after mutations",
+      "Actions cannot return data",
+      "Cached server reads need invalidation to reflect the write",
+      "The router must be rebuilt"
+    ],
+    "correctIndex": 2,
+    "explanation": "Writes must invalidate the reads that would otherwise serve stale cached content.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "revalidation",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 1161,
+    "type": "practical",
+    "question": "Two components in one render fetch https://api.example.com/config with cache: \"force-cache\". On the second fetch in the same production request sequence, what happens?",
+    "options": [
+      "A second network request is issued",
+      "The response is rejected for duplication",
+      "The memoised/cached response is reused without another fetch",
+      "The page becomes dynamic"
+    ],
+    "correctIndex": 2,
+    "explanation": "Identical fetches collapse through memoization and the force-cache Data Cache entry established by the first.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 1162,
+    "type": "practical",
+    "question": "A \"use cache\" helper getMenu(locale) is called with \"en\" then \"fr\" in one deployment. How many underlying queries run at most?",
+    "options": [
+      "One total, first locale wins",
+      "Unlimited, caching ignores arguments",
+      "Zero after the first build",
+      "One per distinct argument while fresh"
+    ],
+    "correctIndex": 3,
+    "explanation": "Serialised arguments key separate entries, so each locale computes once and caches independently.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching"
+    ]
+  },
+  {
+    "id": 1163,
+    "type": "practical",
+    "question": "A page renders Date.now() but also reads headers(). In production, why is every request fresh?",
+    "options": [
+      "headers() is a dynamic API, opting the route out of static caching",
+      "Date.now disables caching",
+      "Static routes are never cached",
+      "The clock bypasses React cache"
+    ],
+    "correctIndex": 0,
+    "explanation": "Per-request inputs force dynamic rendering, so no build-time payload can be reused for all visitors.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "headers",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1164,
+    "type": "practical",
+    "question": "A static page prerendered at build shows the build timestamp to every visitor until revalidation. Which cache holds that rendering?",
+    "options": [
+      "Browser HTTP cache only",
+      "The Full Route Cache storing the static payload",
+      "Request memoization",
+      "The image optimizer cache"
+    ],
+    "correctIndex": 1,
+    "explanation": "Full Route Cache serves the identical prerendered result, which is why the build-time value persists.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1165,
+    "type": "practical",
+    "question": "Entries tagged \"products\" are cached on three pages. revalidateTag(\"products\") runs. What refreshes next time?",
+    "options": [
+      "Only the calling page",
+      "The entire server cache including sessions",
+      "All entries sharing the products tag",
+      "Nothing, tags need path calls too"
+    ],
+    "correctIndex": 2,
+    "explanation": "Tag invalidation is group-based, expiring every matching entry across routes at once.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 1166,
+    "type": "practical",
+    "question": "Soft-navigating away and pressing Back returns instantly to a previously viewed page. Which layer enables that speed?",
+    "options": [
+      "Database query cache",
+      "The image cache",
+      "Service worker precaching",
+      "The client Router Cache holding the visited route payload"
+    ],
+    "correctIndex": 3,
+    "explanation": "Visited route payloads retained client-side make history traversal reuse the earlier tree.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1167,
+    "type": "practical",
+    "question": "cacheLife(\"hours\") is applied to a stats helper. Compared with \"days\", its entries are expected to?",
+    "options": [
+      "Expire sooner, matching a shorter freshness profile",
+      "Never expire",
+      "Cache only in the browser",
+      "Skip tag invalidation"
+    ],
+    "correctIndex": 0,
+    "explanation": "Profiles encode different stale windows, so hourly data refreshes more frequently than daily data.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 1168,
+    "type": "practical",
+    "question": "A \"use cache\" function returns the current user’s orders keyed only by function name. Two logged-in users risk?",
+    "options": [
+      "Twice the cache hits",
+      "Seeing whichever user’s orders were cached first if identity is not in the key",
+      "Automatic per-user partitioning by the framework",
+      "A build error in production"
+    ],
+    "correctIndex": 1,
+    "explanation": "Shared caching without identity-aware keys is a correctness and privacy hazard for per-user data.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "cookies"
+    ]
+  },
+  {
+    "id": 1169,
+    "type": "practical",
+    "question": "```\nfetch(url, { cache: \"force-cache\" })\n```\n\nis called first at build for a config endpoint. A later production request reuses it because:",
+    "options": [
+      "Browsers cache server fetches",
+      "React memoizes across processes",
+      "The Data Cache persists the response across requests",
+      "The URL is added to public assets"
+    ],
+    "correctIndex": 2,
+    "explanation": "force-cache stores the response in the server Data Cache for reuse by subsequent renders.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 1170,
+    "type": "practical",
+    "question": "Within a single render, getUser() wrapped in React cache() is invoked by layout and page. Underlying user queries?",
+    "options": [
+      "One per component",
+      "Zero, cache() fetches itself",
+      "One per navigation forever",
+      "One total for that request"
+    ],
+    "correctIndex": 3,
+    "explanation": "React cache memoizes per request, so all consumers share the first computation.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 1171,
+    "type": "practical",
+    "question": "A Server Action updates a post then calls revalidatePath(\"/blog/[slug]\", \"page\"). Which pages regenerate on next visit?",
+    "options": [
+      "Only the literal /blog/[slug] URL",
+      "The home page only",
+      "Every route in the app",
+      "All generated blog post pages matching the template"
+    ],
+    "correctIndex": 3,
+    "explanation": "The dynamic template targets the whole family of generated post pages for regeneration.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1172,
+    "type": "practical",
+    "question": "After revalidateTag(\"products\"), the next visitor to a product list sees?",
+    "options": [
+      "Regenerated product data fetched fresh",
+      "Stale products until the deploy",
+      "A 404 for tagged pages",
+      "The tag name rendered as content"
+    ],
+    "correctIndex": 0,
+    "explanation": "Invalidated tagged entries are regenerated on demand at the next request.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "caching"
+    ]
+  },
+  {
+    "id": 1173,
+    "type": "practical",
+    "question": "A webhook POST /api/revalidate checks a secret header, then calls revalidatePath(\"/news\"). A request with a wrong secret receives?",
+    "options": [
+      "Successful invalidation anyway",
+      "Rejection without invalidating, because verification failed",
+      "A redirect to /news",
+      "The news page content"
+    ],
+    "correctIndex": 1,
+    "explanation": "Authenticated webhooks are the guardrail that keeps strangers from forcing cache churn.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1174,
+    "type": "practical",
+    "question": "ISR page with revalidate 60 is requested at t=61, then again after background work completes. What do the two visitors see?",
+    "options": [
+      "Both see brand-new content blocking",
+      "First sees 404, second sees content",
+      "First sees stale content instantly, second sees regenerated content",
+      "Both see the build-time version forever"
+    ],
+    "correctIndex": 2,
+    "explanation": "Stale-while-revalidate serves the aged copy first and swaps in the regeneration for later requests.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "isr"
+    ]
+  },
+  {
+    "id": 1175,
+    "type": "practical",
+    "question": "A product appears in a cached fetch tagged \"catalog\" and in a header also tagged \"catalog\". One revalidateTag(\"catalog\") refreshes?",
+    "options": [
+      "Only the fetch response, not rendered pages",
+      "Only the header",
+      "Nothing until timers expire",
+      "Both surfaces sharing the tag on their next renders"
+    ],
+    "correctIndex": 3,
+    "explanation": "Tag groups unite every dependent entry, regardless of which component fetched it.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "caching"
+    ]
+  },
+  {
+    "id": 1176,
+    "type": "practical",
+    "question": "An action saves a settings change and revalidates the path, but the open tab still shows old values until:",
+    "options": [
+      "A refresh or navigation re-requests the route payload",
+      "The tab is closed forever",
+      "The server restarts",
+      "CSS is recompiled"
+    ],
+    "correctIndex": 0,
+    "explanation": "Invalidation affects future requests; mounted client trees need a refresh to pull the new payload.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1177,
+    "type": "practical",
+    "question": "revalidatePath(\"/dashboard\", \"page\") runs after a billing action. The billing leaf page regenerates next visit, while about pages?",
+    "options": [
+      "Also regenerate",
+      "Are unaffected, because invalidation was page-scoped",
+      "Return 404",
+      "Lose their layouts"
+    ],
+    "correctIndex": 1,
+    "explanation": "Page scope limits the blast radius to the named route’s leaf.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation"
+    ]
+  },
+  {
+    "id": 1178,
+    "type": "practical",
+    "question": "A fetch uses.\n\n```\n\nnext: { revalidate: 30, tags: [\"menu\"] }\n\n```\n\nThirty seconds pass with no tag invalidation. The next request?",
+    "options": [
+      "Must wait for redeploy",
+      "Throws because tags expired",
+      "Regenerates after serving or fetching fresh per the stale window",
+      "Reads the tag as data"
+    ],
+    "correctIndex": 2,
+    "explanation": "Time-based expiry and tags are independent triggers for the same entry’s regeneration.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 1179,
+    "type": "practical",
+    "question": "An editor changes content in an external CMS with no webhook. The ISR page eventually updates because:",
+    "options": [
+      "The CMS pushes to browsers",
+      "Tags detect external edits automatically",
+      "Static pages poll the CMS directly",
+      "Its revalidation interval expires and regeneration refetches"
+    ],
+    "correctIndex": 3,
+    "explanation": "Time-based revalidation is the safety net for changes the app did not originate.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "isr"
+    ]
+  },
+  {
+    "id": 1180,
+    "type": "practical",
+    "question": "A mutation action updates the database, revalidates the list path, then redirects to it. The destination shows?",
+    "options": [
+      "Fresh data, because invalidation precedes the redirect render",
+      "Pre-mutation cached data",
+      "An error from the redirect-after-write",
+      "The form again"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ordering invalidation before the follow-up GET guarantees the viewed page reflects the write.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "server-actions",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1181,
+    "type": "practical",
+    "question": "A build prerenders a marketing page with no dynamic APIs. In production the build output marks it static, meaning requests are served from?",
+    "options": [
+      "The pre-rendered payload without re-rendering",
+      "A fresh server render per visitor",
+      "The browser cache only",
+      "A client-side replica"
+    ],
+    "correctIndex": 0,
+    "explanation": "Static routes skip per-request rendering because their payload already exists from build time.",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "caching"
+    ]
+  },
+  {
+    "id": 1182,
+    "type": "practical",
+    "question": "output: \"export\" plus a default-optimised remote Image in a page. `next build`?",
+    "options": [
+      "Succeeds silently with optimised images",
+      "Errors/reminds that the image optimizer needs unoptimized or a custom loader for exports",
+      "Converts the image to a route handler",
+      "Downloads the image into public automatically"
+    ],
+    "correctIndex": 1,
+    "explanation": "Request-time optimization cannot run on a static host, so exports require opting out or supplying a loader.",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "images"
+    ]
+  },
+  {
+    "id": 1183,
+    "type": "practical",
+    "question": "A page reads (await headers()).get(\"x-region\") to choose content. Its production type is?",
+    "options": [
+      "Fully static",
+      "Client-only",
+      "Dynamic, because the header varies per request",
+      "Export-only"
+    ],
+    "correctIndex": 2,
+    "explanation": "Per-request headers cannot be known at build, so such routes render dynamically.",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "headers"
+    ]
+  },
+  {
+    "id": 1184,
+    "type": "practical",
+    "question": "A statically generated page contains a client counter. A visitor can click the counter because:",
+    "options": [
+      "Static pages ship no JavaScript",
+      "The counter is re-rendered per click on the server",
+      "Static generation includes a SPA fallback",
+      "Client components hydrate on top of the pre-rendered HTML"
+    ],
+    "correctIndex": 3,
+    "explanation": "Static refers to HTML production, not an absence of client interactivity.",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1185,
+    "type": "practical",
+    "question": "generateStaticParams enumerates locales \"en\" and \"fr\" for app/[lang]/page.tsx. After build, which responses are served from prerendered payloads?",
+    "options": [
+      "/en and /fr",
+      "Only /en",
+      "Any language the visitor prefers",
+      "None until first request"
+    ],
+    "correctIndex": 0,
+    "explanation": "Each enumerated combination produces a concrete pre-rendered page.",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1186,
+    "type": "practical",
+    "question": "After `next build` with output export, a static host is pointed at which folder?",
+    "options": [
+      ".next/server",
+      "out/",
+      "public/",
+      "The project root"
+    ],
+    "correctIndex": 1,
+    "explanation": "The export writes a self-contained static site to out/, ready for any static file host.",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1187,
+    "type": "practical",
+    "question": "A page branches on searchParams.q to show results. At build time its type becomes?",
+    "options": [
+      "Static for the empty query",
+      "A client component automatically",
+      "Dynamic, because q arrives per request",
+      "An export-only route"
+    ],
+    "correctIndex": 2,
+    "explanation": "Unbounded query values cannot be prerendered, so the route renders per request.",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1188,
+    "type": "practical",
+    "question": "```\nexport const dynamic = \"force-static\"\n```\n\nis added to a fetch-backed page. In production the fetch result is treated as?",
+    "options": [
+      "Refetched for every visitor",
+      "Sent only to the browser",
+      "Blocked by the router",
+      "Cached as static build data"
+    ],
+    "correctIndex": 3,
+    "explanation": "Force-static asserts the route’s payload is build-time data, heavily caching its fetches.",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "caching"
+    ]
+  },
+  {
+    "id": 1189,
+    "type": "practical",
+    "question": "A static shell shows the user’s name fetched client-side after load. The name was not in build output because:",
+    "options": [
+      "Per-user data must arrive client-side on a shared static page",
+      "Builds cannot contain text",
+      "Names are encrypted at build",
+      "Static pages forbid personalization entirely"
+    ],
+    "correctIndex": 0,
+    "explanation": "Shared prerenders exclude identity; client deltas personalise after delivery.",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1190,
+    "type": "practical",
+    "question": "A catalogue generateStaticParams returns 500 slugs and the build takes minutes generating pages. The cost driver is?",
+    "options": [
+      "Browser hydration speed",
+      "Producing 500 concrete prerenders at build time",
+      "CDN cache misses",
+      "Client router cache size"
+    ],
+    "correctIndex": 1,
+    "explanation": "Build time scales with enumerated routes because each one is rendered up front.",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1191,
+    "type": "practical",
+    "question": "A page exports revalidate = 45 and shows a build counter. Visits at t=0, t=20, t=46, and after regeneration show counters?",
+    "options": [
+      "0, 20, 46, 46 with blocking at 46",
+      "0, 0, 0 stale-triggering, then the regenerated value",
+      "0, 20, 46, 47 all fresh blocking",
+      "0 until redeploy"
+    ],
+    "correctIndex": 1,
+    "explanation": "Inside the window the cached copy serves; the first post-expiry request serves stale while regenerating for the next.",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 1192,
+    "type": "practical",
+    "question": "revalidate = false is exported and the database changes. Visitors see new data only after?",
+    "options": [
+      "45 seconds automatically",
+      "Their next click",
+      "A redeploy or explicit on-demand invalidation",
+      "Browser cache expiry"
+    ],
+    "correctIndex": 2,
+    "explanation": "False disables timed regeneration, so freshness requires a rebuild or deliberate invalidation.",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 1193,
+    "type": "practical",
+    "question": "revalidate = 0 on a weather page makes each visit?",
+    "options": [
+      "Serve build-time weather forever",
+      "Regenerate in the background only",
+      "Return the static export",
+      "Render fresh server data per request"
+    ],
+    "correctIndex": 3,
+    "explanation": "Zero turns off the ISR window, effectively requesting dynamic rendering.",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr"
+    ]
+  },
+  {
+    "id": 1194,
+    "type": "practical",
+    "question": "A new slug /posts/launch is requested after deploy with default dynamicParams. It is generated, then:",
+    "options": [
+      "Cached and subject to the route’s ISR expiry",
+      "Deleted after one view",
+      "Served only to the requester forever uncached",
+      "Redirected to a static sibling"
+    ],
+    "correctIndex": 0,
+    "explanation": "On-demand generation feeds the same ISR cache lifecycle as build-time pages.",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1195,
+    "type": "practical",
+    "question": "At t=10 inside a 600s window, a webhook calls revalidateTag for the page’s tag. The next request sees?",
+    "options": [
+      "Old content until t=600",
+      "Freshly regenerated content, because on-demand bypasses the timer",
+      "A 404 trigger page",
+      "Only the webhook response"
+    ],
+    "correctIndex": 1,
+    "explanation": "On-demand invalidation expedites regeneration regardless of where the timer stands.",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 1196,
+    "type": "practical",
+    "question": "The same ISR config is deployed as output: \"export\" to a file host. Regeneration after expiry?",
+    "options": [
+      "Works from the static files",
+      "Happens in each visitor’s browser",
+      "Cannot run, because no server exists to regenerate",
+      "Triggers a GitHub Actions build"
+    ],
+    "correctIndex": 2,
+    "explanation": "ISR needs a runtime to re-render expired routes; static exports freeze at build output.",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "static-generation",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1197,
+    "type": "practical",
+    "question": "Two visitors arrive just after expiry. What does the second typically receive if regeneration already finished?",
+    "options": [
+      "The same stale copy always",
+      "A loading skeleton forever",
+      "A redirect to home",
+      "The regenerated page"
+    ],
+    "correctIndex": 3,
+    "explanation": "Once background regeneration completes, the cache holds the fresh payload for subsequent requests.",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr"
+    ]
+  },
+  {
+    "id": 1198,
+    "type": "practical",
+    "question": "A catalogue page uses revalidate = 3600 and editors publish corrections hourly with a tag webhook. Typical freshness is?",
+    "options": [
+      "Hourly at worst, but webhook-tagged changes appear on the next request after invalidation",
+      "Exactly one hour always",
+      "Never, because tags override timers permanently",
+      "Real-time per keystroke"
+    ],
+    "correctIndex": 0,
+    "explanation": "Combining both triggers gives a bounded staleness window with instant known-change updates.",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 1199,
+    "type": "practical",
+    "question": "A visitor at expiry receives stale content and immediately complains the fix is missing. The correct explanation is:",
+    "options": [
+      "ISR failed silently",
+      "Their request triggered background regeneration; the following request gets the fix",
+      "The page was never cached",
+      "Timers run only at midnight"
+    ],
+    "correctIndex": 1,
+    "explanation": "Stale-while-revalidate intentionally trades that one response’s freshness for zero added latency.",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr"
+    ]
+  },
+  {
+    "id": 1200,
+    "type": "practical",
+    "question": "A page exports revalidate = 120 but reads cookies to personalise a banner. The personalised part forces?",
+    "options": [
+      "Pure static serving for everyone",
+      "Automatic output export",
+      "Dynamic rendering for the personalised route",
+      "Client-only routing"
+    ],
+    "correctIndex": 2,
+    "explanation": "Per-request cookie input conflicts with one cached payload, so ISR alone cannot personalise it.",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "cookies",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1201,
+    "type": "practical",
+    "question": "A page has a static header and a slow async chart inside Suspense. The first flushed chunk contains?",
+    "options": [
+      "The finished chart only",
+      "Nothing until the chart resolves",
+      "The header and the chart fallback",
+      "An error boundary message"
+    ],
+    "correctIndex": 2,
+    "explanation": "The shell and fallback flush early; the chart chunk replaces the fallback when ready.",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming"
+    ]
+  },
+  {
+    "id": 1202,
+    "type": "practical",
+    "question": "app/reports/loading.tsx exists and /reports page awaits data. Soft-navigating from /home shows immediately?",
+    "options": [
+      "A blank browser window",
+      "The home page frozen forever",
+      "A full document reload spinner",
+      "The reports skeleton inside the shared layout"
+    ],
+    "correctIndex": 3,
+    "explanation": "Segment loading boundaries provide instant feedback while the destination streams.",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "loading-ui"
+    ]
+  },
+  {
+    "id": 1203,
+    "type": "practical",
+    "question": "One giant Suspense wraps both a fast title and a slow table. The title’s first paint is delayed by?",
+    "options": [
+      "The slow table, because both share the fallback",
+      "Nothing, boundaries are per component automatically",
+      "The layout only",
+      "Client hydration"
+    ],
+    "correctIndex": 0,
+    "explanation": "Coarse boundaries couple siblings to the slowest member; splitting them restores independent streaming.",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming"
+    ]
+  },
+  {
+    "id": 1204,
+    "type": "practical",
+    "question": "A slow async layout awaits a menu fetch before returning children. Visitors see the shell only after?",
+    "options": [
+      "The page resolves, menus stream later by default",
+      "The menu resolves, because descendants wait on the layout",
+      "Hydration completes",
+      "The router cache expires"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ancestor awaits gate the subtree; wrapping the slow menu itself in Suspense inside the layout fixes the stall.",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1205,
+    "type": "practical",
+    "question": "Two sibling sections each have Suspense; the left resolves in 100ms, the right in 2s. At 150ms the screen shows?",
+    "options": [
+      "Nothing at all",
+      "Both fallbacks",
+      "Left content plus the right fallback",
+      "Right content only"
+    ],
+    "correctIndex": 2,
+    "explanation": "Independent boundaries stream completions as they finish, not in lockstep.",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming"
+    ]
+  },
+  {
+    "id": 1206,
+    "type": "practical",
+    "question": "A streamed recommendations component throws and app/error.tsx wraps the segment. The user sees?",
+    "options": [
+      "The shell replaced by a browser error",
+      "The fallback skeleton forever",
+      "A redirect to /500 route handler",
+      "The error UI for that region while the shell remains"
+    ],
+    "correctIndex": 3,
+    "explanation": "Error boundaries participate in streaming, swapping just the failed subtree.",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1207,
+    "type": "practical",
+    "question": "A static shell is prerendered and a personalised greeting streams in a Suspense hole. This is the Partial Prerendering shape because:",
+    "options": [
+      "The shell caches while the dynamic hole resolves per request",
+      "The whole page is static",
+      "The greeting is client-only",
+      "The shell is exported to files"
+    ],
+    "correctIndex": 0,
+    "explanation": "Static shell plus streamed dynamic holes is the defining hybrid of partial prerendering.",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "static-generation",
+      "caching"
+    ]
+  },
+  {
+    "id": 1208,
+    "type": "practical",
+    "question": "Total page data still takes 3s, but the header paints at 100ms via streaming. Which metric improves most directly?",
+    "options": [
+      "Total transfer size",
+      "Time to first byte/first paint perception",
+      "Database latency",
+      "JavaScript bundle size"
+    ],
+    "correctIndex": 1,
+    "explanation": "Streaming front-loads visible progress even when completion time is unchanged.",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "performance"
+    ]
+  },
+  {
+    "id": 1209,
+    "type": "practical",
+    "question": "loading.tsx is placed in app/feed but navigation targets /orders without one. The clicked link shows?",
+    "options": [
+      "The feed skeleton on orders",
+      "A global error",
+      "No segment skeleton, because orders defines none",
+      "The feed page itself"
+    ],
+    "correctIndex": 2,
+    "explanation": "Loading files scope to their own segment subtree only.",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "loading-ui",
+      "routing"
+    ]
+  },
+  {
+    "id": 1210,
+    "type": "practical",
+    "question": "A fallback renders a server component skeleton with the same dimensions as the coming table. Its purpose beyond spinners is?",
+    "options": [
+      "To cache the table data",
+      "To start the fetch twice",
+      "To disable hydration",
+      "To reserve layout space and reduce shift when content lands"
+    ],
+    "correctIndex": 3,
+    "explanation": "Size-matched fallbacks keep layout stable while streamed content replaces the placeholder.",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "performance"
+    ]
+  },
+  {
+    "id": 1211,
+    "type": "practical",
+    "question": "An edge handler imports node:fs to read a template. In production it fails because:",
+    "options": [
+      "fs needs a Client Component",
+      "Handlers cannot read files ever",
+      "The import name forgot .js",
+      "The Edge Runtime lacks Node filesystem APIs"
+    ],
+    "correctIndex": 3,
+    "explanation": "Edge isolates expose Web standards, not Node’s filesystem, so file work belongs on the Node runtime.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1212,
+    "type": "practical",
+    "question": "A geo-redirect handler with runtime \"edge\" reads forwarded region headers and returns a redirect near the user. Why edge fits?",
+    "options": [
+      "The work is tiny, latency-sensitive and uses Web APIs only",
+      "It needs a database socket",
+      "It renders a full page per country",
+      "It stores state in globals"
+    ],
+    "correctIndex": 0,
+    "explanation": "Header reads and redirects are exactly the lightweight, proximity-sensitive work isolates excel at.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1213,
+    "type": "practical",
+    "question": "An edge handler signs payloads with crypto.subtle.digest. This works because:",
+    "options": [
+      "Node crypto is polyfilled by Next.js",
+      "Web Crypto is part of the Edge Runtime API surface",
+      "Ciphers are disabled at the edge",
+      "Handlers run ReactDOMServer"
+    ],
+    "correctIndex": 1,
+    "explanation": "Standard Web Crypto replaces Node crypto for digest and signing tasks at the edge.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime"
+    ]
+  },
+  {
+    "id": 1214,
+    "type": "practical",
+    "question": "A minute-long report computation is moved to an edge handler and times out. The better home is?",
+    "options": [
+      "A Client Component",
+      "A static export",
+      "The Node.js runtime or a background job designed for long work",
+      "Proxy middleware"
+    ],
+    "correctIndex": 2,
+    "explanation": "Edge CPU budgets suit short work; sustained computation belongs on Node or queued workers.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "performance"
+    ]
+  },
+  {
+    "id": 1215,
+    "type": "practical",
+    "question": "Module-level mutable counters in an edge handler give inconsistent totals across requests because:",
+    "options": [
+      "Counters are encrypted",
+      "React strict mode resets them",
+      "Fetch clears module state",
+      "Isolates are ephemeral, so globals do not reliably persist"
+    ],
+    "correctIndex": 3,
+    "explanation": "Never store authoritative state in edge globals; use an external store instead.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime"
+    ]
+  },
+  {
+    "id": 1216,
+    "type": "practical",
+    "question": "A handler uses a TCP Postgres driver with runtime \"edge\". The deploy fails or errors because:",
+    "options": [
+      "Raw TCP sockets are not available in the Edge Runtime",
+      "Postgres forbids edge regions",
+      "Drivers require TypeScript",
+      "Handlers cannot query databases anywhere"
+    ],
+    "correctIndex": 0,
+    "explanation": "Socket-based drivers need Node networking; edge data access goes through HTTP-based clients or stays on Node.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 1217,
+    "type": "practical",
+    "question": "Removing runtime = \"edge\" from a handler that reads local files makes it run on?",
+    "options": [
+      "The browser",
+      "The default Node.js runtime, restoring Node APIs",
+      "A static host",
+      "The Pages Router worker"
+    ],
+    "correctIndex": 1,
+    "explanation": "Node is the default runtime, so dropping the export moves execution back to full Node APIs.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1218,
+    "type": "practical",
+    "question": "An edge A/B handler buckets users by a cookie header and rewrites to a variant. Latency benefits come from:",
+    "options": [
+      "Rendering variants in the browser",
+      "Caching variants in globals",
+      "Deciding at the edge before origin work begins",
+      "Disabling TLS termination"
+    ],
+    "correctIndex": 2,
+    "explanation": "Request shaping near the user avoids an origin round trip for a header-sized decision.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1219,
+    "type": "practical",
+    "question": "A native Node addon is imported by an edge route. The build/deployment problem is:",
+    "options": [
+      "Native addons need client hydration",
+      "Addons only work in Pages Router",
+      "The addon must be moved to public",
+      "Native modules are unsupported in isolates"
+    ],
+    "correctIndex": 3,
+    "explanation": "Isolates run sandboxed Web-standard code, excluding native Node binaries.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime"
+    ]
+  },
+  {
+    "id": 1220,
+    "type": "practical",
+    "question": "An edge route returns Response.json({ region }) from request headers for a nearby CDN probe. Its advantage over Node is mostly?",
+    "options": [
+      "Lower cold-start and closer execution for a trivial response",
+      "Stronger consistency guarantees",
+      "Automatic database access",
+      "Static generation of JSON"
+    ],
+    "correctIndex": 0,
+    "explanation": "Trivial, latency-sensitive responses are where isolate startup wins matter most.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "headers"
+    ]
+  },
+  {
+    "id": 1221,
+    "type": "practical",
+    "question": "app/api/users/[id]/route.ts GET awaits params for /api/users/8 and returns { id }. The JSON body is?",
+    "options": [
+      "{ \"id\": \"8\" }",
+      "{ \"id\": 8 }",
+      "{}",
+      "{ \"id\": \"users\" }"
+    ],
+    "correctIndex": 0,
+    "explanation": "Captured segment values are strings, so the handler echoes id as \"8\".",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1222,
+    "type": "practical",
+    "question": "Only GET is exported in app/items/route.ts. A DELETE request to /items receives?",
+    "options": [
+      "The GET handler’s response",
+      "405 Method Not Allowed",
+      "A page render error",
+      "A redirect to /items"
+    ],
+    "correctIndex": 1,
+    "explanation": "Unimplemented verbs do not inherit the GET export; the framework rejects them explicitly.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1223,
+    "type": "practical",
+    "question": "A POST handler awaits request.json() for body {\"qty\":2} and returns total qty*10. The response body is?",
+    "options": [
+      "{ \"qty\": 2 }",
+      "The raw request text",
+      "{ \"total\": 20 }",
+      "An empty 204"
+    ],
+    "correctIndex": 2,
+    "explanation": "Handlers parse the incoming body and compute the outgoing JSON themselves.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 1224,
+    "type": "practical",
+    "question": "GET /api/search?q=shoes reaches a handler reading request.nextUrl.searchParams.get(\"q\"). It returns?",
+    "options": [
+      "\"search\"",
+      "null",
+      "The full URL object",
+      "\"shoes\""
+    ],
+    "correctIndex": 3,
+    "explanation": "NextRequest parses the query, so q reads shoes from the request URL.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1225,
+    "type": "practical",
+    "question": "A handler builds.\n\n```\n\nNextResponse.json({ ok: true }, { status: 201 })\n\n```\n\nThe client receives?",
+    "options": [
+      "201 with the JSON body",
+      "200 with the body",
+      "204 with no body",
+      "A redirect carrying the JSON"
+    ],
+    "correctIndex": 0,
+    "explanation": "Init options set the status while the helper serializes the payload.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1226,
+    "type": "practical",
+    "question": "A handler sets a cookie via response.cookies.set(\"session\", \"abc\"). Where is it delivered?",
+    "options": [
+      "In the JSON body",
+      "As a Set-Cookie header on the response",
+      "Into localStorage automatically",
+      "Only on the next GET by the server"
+    ],
+    "correctIndex": 1,
+    "explanation": "NextResponse cookie helpers emit proper Set-Cookie headers the browser stores.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "cookies"
+    ]
+  },
+  {
+    "id": 1227,
+    "type": "practical",
+    "question": "A GET handler returns Response.json({ version: 2 }) using no headers, cookies or request data. Production treats it as?",
+    "options": [
+      "Always dynamic per request",
+      "Client-rendered",
+      "Cacheable static by default",
+      "An error needing force-static"
+    ],
+    "correctIndex": 2,
+    "explanation": "Without dynamic APIs, GET handlers can be prerendered and cached like static routes.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "caching"
+    ]
+  },
+  {
+    "id": 1228,
+    "type": "practical",
+    "question": "The same handler reads (await cookies()).get(\"cart\"). Its caching posture becomes?",
+    "options": [
+      "Still fully static",
+      "Export-only",
+      "Client cached forever",
+      "Dynamic, because cookies vary per request"
+    ],
+    "correctIndex": 3,
+    "explanation": "Dynamic APIs opt the handler out of static caching for that resource.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "cookies",
+      "caching"
+    ]
+  },
+  {
+    "id": 1229,
+    "type": "practical",
+    "question": "A form POST handler awaits request.formData() and reads file fields. Why formData instead of json()?",
+    "options": [
+      "Multipart forms need the FormData parser to expose fields and files",
+      "Both parse identically",
+      "json() is banned in handlers",
+      "FormData auto-saves uploads"
+    ],
+    "correctIndex": 0,
+    "explanation": "Choosing the parser matching the submitted encoding is a handler responsibility.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "forms"
+    ]
+  },
+  {
+    "id": 1230,
+    "type": "practical",
+    "question": "app/api/stock/route.ts exists beside app/api/stock/page.tsx after a refactor. `next build`?",
+    "options": [
+      "Serves JSON to fetch and HTML to browsers",
+      "Fails because page and route cannot share a segment",
+      "Merges them into one contract",
+      "Picks page.tsx silently"
+    ],
+    "correctIndex": 1,
+    "explanation": "A segment must choose page rendering or endpoint responses; the conflict is a build error.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 1231,
+    "type": "practical",
+    "question": "pages/api/echo.ts branches on req.method === \"POST\" and returns req.body. A POST with JSON {\"a\":1} receives?",
+    "options": [
+      "A 404 because methods need separate files",
+      "The parsed body echoed as JSON",
+      "The raw stream object serialised",
+      "A redirect to the same path"
+    ],
+    "correctIndex": 1,
+    "explanation": "Default parsing turns JSON bodies into req.body objects before the handler runs.",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes"
+    ]
+  },
+  {
+    "id": 1232,
+    "type": "practical",
+    "question": "A handler allows only POST and otherwise calls res.status(405).end(). A GET request receives?",
+    "options": [
+      "The POST logic anyway",
+      "200 because GET is default",
+      "405 with an empty body",
+      "A rendered error page"
+    ],
+    "correctIndex": 2,
+    "explanation": "Manual method guards are how single-function handlers enforce their verb surface.",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes"
+    ]
+  },
+  {
+    "id": 1233,
+    "type": "practical",
+    "question": "pages/api/docs/[...slug].ts handles /api/docs/a/b. req.query.slug is?",
+    "options": [
+      "\"a/b\"",
+      "\"b\"",
+      "undefined",
+      "[\"a\", \"b\"]"
+    ],
+    "correctIndex": 3,
+    "explanation": "Catch-all API files collect the remainder into a query array under the folder name.",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 1234,
+    "type": "practical",
+    "question": "A create handler runs.\n\n```\n\nres.status(201).json({ id: \"7\" })\n\n```\n\nThe client sees?",
+    "options": [
+      "201 Created with the JSON body",
+      "200 with an id field",
+      "A redirect to /api",
+      "An empty response"
+    ],
+    "correctIndex": 0,
+    "explanation": "The helper chain sets status and serialises the payload in one call.",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes"
+    ]
+  },
+  {
+    "id": 1235,
+    "type": "practical",
+    "question": "```\nconfig = { api: { bodyParser: false } }\n```\n\nis exported. Inside the handler, req.body is?",
+    "options": [
+      "Parsed JSON as usual",
+      "Undefined; the raw stream must be read manually",
+      "A FormData object",
+      "The query string"
+    ],
+    "correctIndex": 1,
+    "explanation": "Disabling the parser is for raw payload cases such as verifying webhook signatures.",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "configuration"
+    ]
+  },
+  {
+    "id": 1236,
+    "type": "practical",
+    "question": "A handler sets res.setHeader(\"Set-Cookie\", \"theme=dark; Path=/\"). The browser stores theme because:",
+    "options": [
+      "React hydration reads res headers",
+      "Cookies are derived from the JSON body",
+      "The response carries a standard Set-Cookie header",
+      "req.cookies is writable server state"
+    ],
+    "correctIndex": 2,
+    "explanation": "Header-based cookie setting is the Pages API mechanism for login-style responses.",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "cookies"
+    ]
+  },
+  {
+    "id": 1237,
+    "type": "practical",
+    "question": "For GET /api/items/42?verbose=true, req.query in pages/api/items/[id].ts contains?",
+    "options": [
+      "{ id: \"42\" } only",
+      "{ verbose: \"true\" } only",
+      "{}",
+      "{ id: \"42\", verbose: \"true\" }"
+    ],
+    "correctIndex": 3,
+    "explanation": "Segment values and real query parameters merge into one req.query object.",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1238,
+    "type": "practical",
+    "question": "A handler wraps logic in try/catch and on failure calls.\n\n```\n\nres.status(500).json({ error })\n\n```\n\nA database throw yields?",
+    "options": [
+      "A controlled 500 JSON response",
+      "A crashed server process",
+      "The nearest error.tsx boundary",
+      "A hang with no response"
+    ],
+    "correctIndex": 0,
+    "explanation": "API routes manage their own errors because no React boundary renders their output.",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1239,
+    "type": "practical",
+    "question": "res.redirect(307, \"/new-home\") runs in a Pages API handler. The client receives?",
+    "options": [
+      "A rendered page at /new-home",
+      "A 307 redirect response to that location",
+      "JSON describing the redirect",
+      "A rewrite keeping the URL"
+    ],
+    "correctIndex": 1,
+    "explanation": "The res helper emits a real redirect response unlike in-page navigation calls.",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1240,
+    "type": "practical",
+    "question": "During migration, pages/api/ping.ts (req, res) becomes app/api/ping/route.ts. Its GET export must now?",
+    "options": [
+      "Keep res.status().json()",
+      "Render JSX into a layout",
+      "Return a Response such as Response.json({ pong: true })",
+      "Export a default component"
+    ],
+    "correctIndex": 2,
+    "explanation": "Route Handlers return web Responses from named method exports, replacing the res helper style.",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1241,
+    "type": "practical",
+    "question": "Each row renders.\n\n```\n\n<form action={deletePost.bind(null, post.id)}>\n\n```\n\nClicking Delete on post 9 runs the action with?",
+    "options": [
+      "No id; the row is unknown to the server",
+      "The whole post object from the browser",
+      "Id 9 bound before the submitted form fields",
+      "A query string id"
+    ],
+    "correctIndex": 2,
+    "explanation": "Bound arguments travel with the action reference, identifying the target row server-side.",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "forms"
+    ]
+  },
+  {
+    "id": 1242,
+    "type": "practical",
+    "question": "An inline action inside a server page captures a productId prop and deletes that product. The client never sends productId because:",
+    "options": [
+      "It is read from cookies",
+      "Forms inject props automatically",
+      "URLs always contain ids",
+      "The closure captured it on the server when defined"
+    ],
+    "correctIndex": 3,
+    "explanation": "Inline server actions close over server scope, avoiding trust in client-supplied identifiers.",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "server-components"
+    ]
+  },
+  {
+    "id": 1243,
+    "type": "practical",
+    "question": "useOptimistic shows a new todo instantly, then the action rejects it for a duplicate. The UI ends up?",
+    "options": [
+      "Reverting to the authoritative list without the optimistic item",
+      "Stuck showing the phantom todo",
+      "Duplicating the todo",
+      "Redirecting to an error page"
+    ],
+    "correctIndex": 0,
+    "explanation": "Optimistic state is provisional; the server result reconciles or rolls it back.",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1244,
+    "type": "practical",
+    "question": "An action validates input and returns { error: \"Title required\" } consumed by useActionState. The form displays?",
+    "options": [
+      "A thrown framework error page",
+      "The returned error state beside the input",
+      "Nothing, because actions cannot return state",
+      "A silent success"
+    ],
+    "correctIndex": 1,
+    "explanation": "Returning serializable validation state is the designed feedback channel for action forms.",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "forms"
+    ]
+  },
+  {
+    "id": 1245,
+    "type": "practical",
+    "question": "With JavaScript disabled, submitting a Server Action form still works because the browser performs?",
+    "options": [
+      "An RPC websocket call",
+      "Nothing until scripts load",
+      "A native form POST to the action endpoint",
+      "A prefetched GET navigation"
+    ],
+    "correctIndex": 2,
+    "explanation": "Progressive enhancement means the no-JS path is a plain HTTP submission.",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "forms"
+    ]
+  },
+  {
+    "id": 1246,
+    "type": "practical",
+    "question": "A save action updates the database, revalidates the list, then calls redirect(\"/posts\"). The user lands on?",
+    "options": [
+      "The form with values intact",
+      "An error because redirect follows a write",
+      "The same URL reposting the form",
+      "The refreshed posts list after the mutation"
+    ],
+    "correctIndex": 3,
+    "explanation": "Redirect-after-post is the canonical completion flow for action mutations.",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "redirects-rewrites",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 1247,
+    "type": "practical",
+    "question": "An action checks currentUser() and throws when the resource belongs to someone else. A crafted direct invocation receives?",
+    "options": [
+      "The authorisation failure, because checks live in the endpoint",
+      "The other user’s data anyway",
+      "A client render of the form",
+      "Automatic ownership transfer"
+    ],
+    "correctIndex": 0,
+    "explanation": "Endpoint-level authorisation is the only boundary a direct caller cannot bypass.",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions"
+    ]
+  },
+  {
+    "id": 1248,
+    "type": "practical",
+    "question": "A client button wraps the action call in startTransition and reads isPending. During the server round trip the button?",
+    "options": [
+      "Freezes the whole UI thread",
+      "Shows pending/disabled state while staying responsive",
+      "Navigates away immediately",
+      "Retries the action repeatedly"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pending state from transitions is how slow actions communicate without blocking interaction.",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1249,
+    "type": "practical",
+    "question": "An action module marked \"use server\" also exports const VERSION = 1. The build outcome?",
+    "options": [
+      "VERSION is shared with the client",
+      "VERSION becomes an action argument",
+      "An error: only async functions may be exported",
+      "The directive is ignored for constants"
+    ],
+    "correctIndex": 2,
+    "explanation": "Module-wide action files expose functions only; constants have no endpoint representation.",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "typescript"
+    ]
+  },
+  {
+    "id": 1250,
+    "type": "practical",
+    "question": "A client component imports saveName from a \"use server\" file and calls it on click. Where does saveName execute?",
+    "options": [
+      "In the browser bundle",
+      "In a service worker",
+      "During static prerendering",
+      "On the server via the action endpoint"
+    ],
+    "correctIndex": 3,
+    "explanation": "Imported actions are remote references; execution stays server-side regardless of the caller.",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1251,
+    "type": "practical",
+    "question": "matcher is [\"/admin/:path*\"]. Which requests run the proxy?",
+    "options": [
+      "Only /admin exactly",
+      "Every request except admin",
+      "No requests; arrays disable matching",
+      "/admin and everything beneath it"
+    ],
+    "correctIndex": 3,
+    "explanation": "The :path* pattern covers the admin subtree while leaving other routes ungated.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 1252,
+    "type": "practical",
+    "question": "Proxy reads a session cookie; absent on /dashboard it returns a redirect to /login?next=/dashboard. An anonymous visit gets?",
+    "options": [
+      "A redirect before dashboard renders",
+      "The dashboard page with a warning",
+      "A rewrite showing login content at /dashboard",
+      "A 404 for missing cookies"
+    ],
+    "correctIndex": 0,
+    "explanation": "Auth gating at the proxy short-circuits rendering with a redirect response.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "cookies",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1253,
+    "type": "practical",
+    "question": "Proxy sets x-locale from Accept-Language via NextResponse.next request headers. A server page reads it with headers() and gets?",
+    "options": [
+      "The original browser Language header name changed arbitrarily",
+      "The proxy-set x-locale value for this request",
+      "undefined always, headers are read-only everywhere",
+      "The locale from CSS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Overwritten request headers flow downstream, handing locale context to server components.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "headers"
+    ]
+  },
+  {
+    "id": 1254,
+    "type": "practical",
+    "question": "matcher \"/((?!api|_next/static|_next/image|favicon.ico).*)\" — a request for /_next/static/chunk.js runs proxy?",
+    "options": [
+      "Yes, all requests run it",
+      "Only in development",
+      "No, the negative lookahead excludes static chunks",
+      "Only for POST"
+    ],
+    "correctIndex": 2,
+    "explanation": "The exclusion pattern keeps asset traffic away from request gating entirely.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "performance"
+    ]
+  },
+  {
+    "id": 1255,
+    "type": "practical",
+    "question": "Proxy rewrites /old-home internally to /home. The visitor’s address bar after loading shows?",
+    "options": [
+      "/home",
+      "A blank URL",
+      "The proxy file path",
+      "/old-home while home content renders"
+    ],
+    "correctIndex": 3,
+    "explanation": "Rewrites map destinations server-side without changing the visible URL.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1256,
+    "type": "practical",
+    "question": "Proxy adds X-Frame-Options via response.headers.set before NextResponse.next(). Every matched page receives?",
+    "options": [
+      "The security header on its response",
+      "The header only in dev",
+      "A cookie named X-Frame-Options",
+      "Nothing, response headers are ignored"
+    ],
+    "correctIndex": 0,
+    "explanation": "Response-header setting is how proxy hardens all matched responses centrally.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "headers"
+    ]
+  },
+  {
+    "id": 1257,
+    "type": "practical",
+    "question": "Based on a theme cookie, proxy rewrites /page to /page-dark. Two visitors with different cookies see?",
+    "options": [
+      "Identical content always",
+      "Different internal variants under the same visible URL",
+      "A redirect loop",
+      "Their cookies deleted"
+    ],
+    "correctIndex": 1,
+    "explanation": "Cookie-driven rewrites personalise routing invisibly while metadata stays in headers.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "cookies",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1258,
+    "type": "practical",
+    "question": "A heavy database check runs in proxy without a matcher on a mostly static site. The cost lands on?",
+    "options": [
+      "Build time only",
+      "Only logged-in routes",
+      "Every matched request, including assets and pages that never needed it",
+      "Image optimization"
+    ],
+    "correctIndex": 2,
+    "explanation": "Unscoped interception multiplies per-request work; matchers exist to bound that blast radius.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "performance"
+    ]
+  },
+  {
+    "id": 1259,
+    "type": "practical",
+    "question": "Proxy returns NextResponse.next() unchanged for /about. Rendering proceeds because:",
+    "options": [
+      "The proxy rendered the page itself",
+      "A redirect was issued internally",
+      "The matcher excluded /about",
+      "Passing through lets routing and rendering continue normally"
+    ],
+    "correctIndex": 3,
+    "explanation": "next() is the explicit continue signal in the interception flow.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 1260,
+    "type": "practical",
+    "question": "Two matcher patterns are [\"/account/:path*\", \"/checkout/:path*\"]. A request to /pricing runs proxy?",
+    "options": [
+      "No, it matches neither pattern",
+      "Yes, arrays always run everywhere",
+      "Only on POST",
+      "Only after login"
+    ],
+    "correctIndex": 0,
+    "explanation": "Array matchers are a union of their patterns; unmatched paths skip the proxy.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 1261,
+    "type": "practical",
+    "question": "Two checked checkboxes share name=\"tag\" with values \"a\" and \"b\". The action collects them via?",
+    "options": [
+      "formData.getAll(\"tag\") returning [\"a\", \"b\"]",
+      "formData.get(\"tag\") returning both",
+      "formData.tags array",
+      "Cookies named tag"
+    ],
+    "correctIndex": 0,
+    "explanation": "Repeated names form a multi-value entry that getAll materialises as an array.",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 1262,
+    "type": "practical",
+    "question": "A file input named avatar submits photo.png. formData.get(\"avatar\") yields?",
+    "options": [
+      "The string \"photo.png\"",
+      "A File object describing the upload",
+      "A server filesystem path",
+      "undefined until stored"
+    ],
+    "correctIndex": 1,
+    "explanation": "File fields arrive as File entries carrying name, type and content for validation.",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 1263,
+    "type": "practical",
+    "question": "A tampered hidden input changes id from 5 to 9 before submit. A safe delete action responds by?",
+    "options": [
+      "Deleting post 9 because the form said so",
+      "Ignoring ids entirely",
+      "Verifying the current user owns the target and rejecting otherwise",
+      "Redirecting without checking"
+    ],
+    "correctIndex": 2,
+    "explanation": "Hidden inputs are client-controlled, so ownership validation is part of the action.",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 1264,
+    "type": "practical",
+    "question": "A Submit component using useFormStatus is rendered beside, not inside, the form. Its pending flag reads?",
+    "options": [
+      "True during submission from context sharing",
+      "An error thrown by the hook",
+      "The server action return value",
+      "False, because status only flows to descendants"
+    ],
+    "correctIndex": 3,
+    "explanation": "Form status is scoped to descendants; siblings above the form see the default idle state.",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1265,
+    "type": "practical",
+    "question": "A signup action signature is (prevState, formData) returning { error }. After a bad submit, useActionState exposes?",
+    "options": [
+      "The returned error object as current state",
+      "The thrown error only",
+      "The previous form DOM",
+      "A fresh redirect"
+    ],
+    "correctIndex": 0,
+    "explanation": "State threading turns returned validation results into renderable feedback.",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 1266,
+    "type": "practical",
+    "question": "Save and Delete buttons in one form carry name=\"intent\". Clicking Delete submits intent as?",
+    "options": [
+      "\"save\", the first button",
+      "\"delete\", the clicked submitter’s value",
+      "Both values",
+      "Nothing, buttons need JS"
+    ],
+    "correctIndex": 1,
+    "explanation": "Native submission includes only the activated submitter, distinguishing the two intents.",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 1267,
+    "type": "practical",
+    "question": "An uncontrolled title input uses defaultValue=\"Draft\" and no onChange. Typing works and submission sends?",
+    "options": [
+      "Nothing until React state syncs",
+      "The defaultValue forever",
+      "The current DOM value as FormData",
+      "A controlled-component warning"
+    ],
+    "correctIndex": 2,
+    "explanation": "Uncontrolled inputs keep values in the DOM, which FormData reads at submit time.",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 1268,
+    "type": "practical",
+    "question": "A search page uses <form action=\"/search\"> with method get and input name=\"q\". Submitting navigates to?",
+    "options": [
+      "A Server Action endpoint",
+      "The same page without a URL change",
+      "A POST body page",
+      "/search?q=typed-value as a new URL"
+    ],
+    "correctIndex": 3,
+    "explanation": "GET forms encode fields into the query string, producing a shareable results URL.",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1269,
+    "type": "practical",
+    "question": "Iterating formData.entries() after submitting name=Ada and role=admin visits?",
+    "options": [
+      "Both name and role entries in submission order",
+      "Only the name entry",
+      "Headers first, then fields",
+      "Nothing, entries are client-only"
+    ],
+    "correctIndex": 0,
+    "explanation": "The entries iterator exposes every successful control’s name/value pair.",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 1270,
+    "type": "practical",
+    "question": "A client Submit child inside the form disables itself from useFormStatus pending while the action runs. The server parent renders the form because:",
+    "options": [
+      "Pending requires server components",
+      "The boundary child handles interactivity while the form structure stays server-composed",
+      "Forms cannot contain client children",
+      "useFormStatus works without nesting"
+    ],
+    "correctIndex": 1,
+    "explanation": "Splitting the button into a client descendant pairs server form ownership with live pending UI.",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1271,
+    "type": "practical",
+    "question": "A Server Action runs.\n\n```\n\n(await cookies()).set(\"session\", \"tok\", { httpOnly: true, secure: true, sameSite: \"lax\", path: \"/\" })\n\n```\n\nThe browser response carries?",
+    "options": [
+      "A localStorage entry",
+      "A Set-Cookie with those flags protecting the session",
+      "A query parameter",
+      "Nothing, actions cannot set cookies"
+    ],
+    "correctIndex": 1,
+    "explanation": "Actions produce responses, so hardened cookie flags travel back as Set-Cookie instructions.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 1272,
+    "type": "practical",
+    "question": "A page reads (await cookies()).get(\"theme\")?.value with no theme cookie sent. It renders?",
+    "options": [
+      "The string \"theme\"",
+      "A build error",
+      "undefined through optional chaining, handled by the UI",
+      "The default cookie from public"
+    ],
+    "correctIndex": 2,
+    "explanation": "Absent cookies read as undefined, so optional chaining yields a safe empty branch.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 1273,
+    "type": "practical",
+    "question": "A logout handler calls (await cookies()).delete(\"session\"). Browsers remove it when path and domain?",
+    "options": [
+      "Are ignored entirely",
+      "Are replaced with /logout",
+      "Cannot be known, so deletion fails",
+      "Match the values used when it was set"
+    ],
+    "correctIndex": 3,
+    "explanation": "Cookie identity includes path and domain, so deletion must target the same identity.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1274,
+    "type": "practical",
+    "question": "A Server Component attempts (await cookies()).set(\"x\", \"1\") during render. The framework?",
+    "options": [
+      "Errors because server components cannot set cookies while rendering",
+      "Sends the cookie with the streamed HTML",
+      "Defers it to the client",
+      "Stores it in the Router Cache"
+    ],
+    "correctIndex": 0,
+    "explanation": "Response-mutating cookie writes belong in handlers or actions, not render functions.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "server-components"
+    ]
+  },
+  {
+    "id": 1275,
+    "type": "practical",
+    "question": "Proxy reads request.cookies.get(\"locale\")?.value to pick a rewrite. The value came from?",
+    "options": [
+      "localStorage synced by React",
+      "The Cookie header parsed by the wrapped request",
+      "A build-time constant",
+      "The response being constructed"
+    ],
+    "correctIndex": 1,
+    "explanation": "Proxy inspects incoming cookies before routing to decide the request’s path.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1276,
+    "type": "practical",
+    "question": "getAll() on the cookie store for a request with theme and cart returns?",
+    "options": [
+      "Only the first cookie",
+      "An array of raw header strings",
+      "Both cookie entries by name",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "The store enumerates every parsed cookie rather than just singular lookups.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 1277,
+    "type": "practical",
+    "question": "A cookie is set with path \"/shop\". A request to /admin carries that cookie?",
+    "options": [
+      "Yes, paths are decorative",
+      "Only for POST",
+      "Only with secure: true removed",
+      "No, browsers scope sending by the cookie path"
+    ],
+    "correctIndex": 3,
+    "explanation": "Path scoping is enforced by the browser when deciding which URLs receive the cookie.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 1278,
+    "type": "practical",
+    "question": "A Route Handler reads theme via (await cookies()).get(\"theme\") to personalise JSON. That read opts the handler into?",
+    "options": [
+      "Dynamic per-request handling",
+      "Static caching",
+      "Output export",
+      "Client rendering"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cookie-dependent responses vary per visitor and cannot be one cached payload.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "route-handlers",
+      "caching"
+    ]
+  },
+  {
+    "id": 1279,
+    "type": "practical",
+    "question": "Setting maxAge: 0 in\n\n```\ncookies().set(\"promo\", \"\", { maxAge: 0, path: \"/\" })\n```\n\neffectively?",
+    "options": [
+      "Makes the cookie permanent",
+      "Expires the promo cookie immediately",
+      "Doubles its lifetime",
+      "Marks it httpOnly"
+    ],
+    "correctIndex": 1,
+    "explanation": "Zero max-age is the standard immediate-expiry instruction to browsers.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 1280,
+    "type": "practical",
+    "question": "Client code tries document.cookie to read a session cookie set with httpOnly: true. It finds?",
+    "options": [
+      "The session value",
+      "An encrypted token",
+      "No readable entry for that cookie in document.cookie",
+      "The server logs"
+    ],
+    "correctIndex": 2,
+    "explanation": "HttpOnly deliberately hides cookies from JavaScript while browsers still send them to the server.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1281,
+    "type": "practical",
+    "question": "Config headers() sets X-Content-Type-Options: nosniff for source \"/:path*\". A page response carries it because:",
+    "options": [
+      "Pages must opt in per component",
+      "Browsers add it by default",
+      "Config headers apply to matching responses centrally",
+      "The header only applies in dev"
+    ],
+    "correctIndex": 2,
+    "explanation": "Declarative config attaches the header to every matching response without page code.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "configuration"
+    ]
+  },
+  {
+    "id": 1282,
+    "type": "practical",
+    "question": "A Server Component calls (await headers()).set(\"x-frame-options\", \"DENY\") to harden output. What happens?",
+    "options": [
+      "The response gains the header",
+      "The header is queued for the next render",
+      "It becomes a cookie",
+      "It fails: the returned headers are read-only for incoming requests"
+    ],
+    "correctIndex": 3,
+    "explanation": "Response hardening lives in config, proxy or handler responses, not render-time mutation.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "server-components"
+    ]
+  },
+  {
+    "id": 1283,
+    "type": "practical",
+    "question": "Behind a trusted proxy, a handler reads x-forwarded-for as \"203.0.113.7, 10.0.0.2\". The originating client is best identified as?",
+    "options": [
+      "203.0.113.7, the first entry appended by the trusted chain",
+      "10.0.0.2, the last hop",
+      "The Host header",
+      "undefined behind proxies"
+    ],
+    "correctIndex": 0,
+    "explanation": "Trusted proxies append hops, so the first address represents the original client.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers"
+    ]
+  },
+  {
+    "id": 1284,
+    "type": "practical",
+    "question": "A handler logs (await headers()).get(\"USER-AGENT\") for a client sending User-Agent: Bot/1. Header name casing?",
+    "options": [
+      "Must match exactly or return null",
+      "Is case-insensitive per Headers semantics",
+      "Throws on uppercase names",
+      "Only lowercase names exist"
+    ],
+    "correctIndex": 1,
+    "explanation": "Header lookup normalises case, so conventional uppercase constants are safe.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1285,
+    "type": "practical",
+    "question": "h.get(\"x-missing\") with no such request header returns and `?? \"anon\"` yields?",
+    "options": [
+      "\"\" then \"\"",
+      "undefined then \"anon\" despite types",
+      "null then \"anon\"",
+      "An exception"
+    ],
+    "correctIndex": 2,
+    "explanation": "Nullish fallback handles the documented null for absent headers.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers"
+    ]
+  },
+  {
+    "id": 1286,
+    "type": "practical",
+    "question": "A route handler returns NextResponse.json(body) after response.headers.set(\"Cache-Control\", \"public, max-age=60\"). Clients receive?",
+    "options": [
+      "JSON without caching hints",
+      "A redirect instead of JSON",
+      "The header only on POST",
+      "The JSON with the explicit Cache-Control header"
+    ],
+    "correctIndex": 3,
+    "explanation": "Handler-constructed responses are where per-endpoint cache headers belong.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "route-handlers",
+      "caching"
+    ]
+  },
+  {
+    "id": 1287,
+    "type": "practical",
+    "question": "A page branches on Accept-Language from headers() however the same URL previously was static. Now production renders it?",
+    "options": [
+      "Dynamic per request",
+      "Static with the first visitor’s language",
+      "Client-only always",
+      "As an exported file"
+    ],
+    "correctIndex": 0,
+    "explanation": "Language-dependent output varies per request, defeating one shared prerender.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "caching"
+    ]
+  },
+  {
+    "id": 1288,
+    "type": "practical",
+    "question": "Proxy sets request header x-user-role=admin for a trusted session. A page reading headers().get(\"x-user-role\") sees?",
+    "options": [
+      "The browser’s original role header",
+      "admin, overwritten by proxy for downstream code",
+      "null, because proxies cannot set headers",
+      "Only the cookie value"
+    ],
+    "correctIndex": 1,
+    "explanation": "Request-header overwriting is the sanctioned proxy-to-render channel.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1289,
+    "type": "practical",
+    "question": "Config headers apply Cache-Control only to source \"/api/:path*\". A page at /about receives that header?",
+    "options": [
+      "Yes, config headers are global",
+      "Only in development",
+      "No, the pattern scopes it to API responses",
+      "Only after a redirect"
+    ],
+    "correctIndex": 2,
+    "explanation": "Path patterns bound the policy to the intended response family.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "configuration"
+    ]
+  },
+  {
+    "id": 1290,
+    "type": "practical",
+    "question": "A Route Handler reads request.headers.get(\"content-type\") for \"application/json\" before parsing. Where did it come from?",
+    "options": [
+      "next/headers() store",
+      "A cookie",
+      "The response it will build",
+      "The incoming web Request delivered to the handler"
+    ],
+    "correctIndex": 3,
+    "explanation": "Handlers inspect the raw request directly, including its content type.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1291,
+    "type": "practical",
+    "question": "Layout metadata title is\n\n```\n{ default: \"Trail Shop\", template: \"%s · Trail Shop\" }\n```\n\nand a page sets title \"Boots\". The rendered <title> is?",
+    "options": [
+      "\"Trail Shop\"",
+      "\"%s · Trail Shop\"",
+      "\"Boots\"",
+      "\"Boots · Trail Shop\""
+    ],
+    "correctIndex": 3,
+    "explanation": "Child string titles flow through the ancestor template while defaults serve title-less pages.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1292,
+    "type": "practical",
+    "question": "A page sets title: { absolute: \"Checkout\" } under that same template layout. The title becomes?",
+    "options": [
+      "\"Checkout\"",
+      "\"Checkout · Trail Shop\"",
+      "\"Trail Shop\"",
+      "\"%s Checkout\""
+    ],
+    "correctIndex": 0,
+    "explanation": "Absolute titles deliberately bypass ancestor templates for exact control.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata"
+    ]
+  },
+  {
+    "id": 1293,
+    "type": "practical",
+    "question": "metadataBase is https://shop.example.com and openGraph.images is \"/og/boots.png\". Crawlers receive?",
+    "options": [
+      "\"/og/boots.png\"",
+      "https://shop.example.com/og/boots.png",
+      "Relative to the current page path",
+      "Nothing, images need absolute literals"
+    ],
+    "correctIndex": 1,
+    "explanation": "metadataBase resolves relative asset paths against the site origin.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata"
+    ]
+  },
+  {
+    "id": 1294,
+    "type": "practical",
+    "question": "generateMetadata uses parent to read the layout title and appends the slug. Why pass parent?",
+    "options": [
+      "To mutate the layout component",
+      "To fetch cookies",
+      "To build the child title from resolved ancestor metadata",
+      "To skip params"
+    ],
+    "correctIndex": 2,
+    "explanation": "The parent argument delivers the already-resolved ancestor metadata for composition.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata"
+    ]
+  },
+  {
+    "id": 1295,
+    "type": "practical",
+    "question": "A page exports.\n\n```\n\nmetadata = { robots: { index: false, follow: false } }\n\n```\n\nSearch engines are told to?",
+    "options": [
+      "Index it with nofollow links",
+      "Cache it forever",
+      "Render it statically",
+      "Not index the page and not follow its links"
+    ],
+    "correctIndex": 3,
+    "explanation": "Robots fields become crawler directives for that segment specifically.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata"
+    ]
+  },
+  {
+    "id": 1296,
+    "type": "practical",
+    "question": "Layout sets description \"All gear\", a page sets only title \"Tents\". The emitted description is?",
+    "options": [
+      "\"All gear\" inherited from the layout",
+      "Empty",
+      "\"Tents\"",
+      "The slug"
+    ],
+    "correctIndex": 0,
+    "explanation": "Field-level merging keeps ancestor defaults the page did not override.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1297,
+    "type": "practical",
+    "question": "alternates.canonical is \"/gear\" with metadataBase set. The canonical link resolves to?",
+    "options": [
+      "A relative href with no host",
+      "The absolute canonical URL on the metadataBase origin",
+      "The page title",
+      "The nearest parent URL"
+    ],
+    "correctIndex": 1,
+    "explanation": "Canonical alternates resolve against metadataBase like other relative metadata URLs.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata"
+    ]
+  },
+  {
+    "id": 1298,
+    "type": "practical",
+    "question": "A separate\n\n```\nexport const viewport = { themeColor: \"#111827\", width: \"device-width\" }\n```\n\nis added. Its theme-color belongs where?",
+    "options": [
+      "Inside metadata.title",
+      "In a CSS variable only",
+      "In the viewport meta generated by the viewport export",
+      "In robots metadata"
+    ],
+    "correctIndex": 2,
+    "explanation": "Viewport settings live in their own export in current App Router conventions.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata"
+    ]
+  },
+  {
+    "id": 1299,
+    "type": "practical",
+    "question": "generateImageMetadata returns three ids for an opengraph-image segment. Social meta includes?",
+    "options": [
+      "Only the first image",
+      "No images because generation is static-only",
+      "Images from the public folder instead",
+      "Three generated image variants for the segment"
+    ],
+    "correctIndex": 3,
+    "explanation": "Multiple descriptors expand the convention into several social image assets.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata",
+      "images"
+    ]
+  },
+  {
+    "id": 1300,
+    "type": "practical",
+    "question": "A page and its generateMetadata both call a React-cache()wrapped getPost(slug). Database queries run?",
+    "options": [
+      "Once per render, shared by both",
+      "Twice, once per consumer",
+      "Zero, metadata runs at build only",
+      "Once per visitor forever"
+    ],
+    "correctIndex": 0,
+    "explanation": "Memoised helpers align metadata and body on a single underlying fetch.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata",
+      "data-fetching",
+      "caching"
+    ]
+  },
+  {
+    "id": 1301,
+    "type": "practical",
+    "question": "A 1200x800 hero Image declares width={1200} height={800}. Before the file arrives, the space reserved matches?",
+    "options": [
+      "The 3:2 aspect ratio, preventing a shift",
+      "A square placeholder",
+      "The full viewport",
+      "Nothing until dimensions are measured by JS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Known dimensions reserve the true aspect box, so late pixels do not push surrounding content.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 1302,
+    "type": "practical",
+    "question": "With fill, the parent is position:relative, width 100%, aspect-ratio 16/9. The image behaves as?",
+    "options": [
+      "Its natural pixel size, overflowing the box",
+      "Covering the parent box while object-fit governs cropping",
+      "A floated thumbnail",
+      "hidden until hover"
+    ],
+    "correctIndex": 1,
+    "explanation": "Fill pins the image to the positioned parent, whose aspect box now drives layout.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 1303,
+    "type": "practical",
+    "question": "remotePatterns allows https cdn.example.com pathname \"/media/**\". Which src is permitted?",
+    "options": [
+      "http://cdn.example.com/media/a.png",
+      "https://cdn.example.com/private/a.png",
+      "https://cdn.example.com/media/a.png",
+      "https://other.example.com/media/a.png"
+    ],
+    "correctIndex": 2,
+    "explanation": "Every pattern field must match, so only the https media path on that host qualifies.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "next-config"
+    ]
+  },
+  {
+    "id": 1304,
+    "type": "practical",
+    "question": "A remote hero uses placeholder=\"blur\" with no blurDataURL. Production reports?",
+    "options": [
+      "A generated blur automatically",
+      "Silent removal of the prop",
+      "A client-rendered skeleton instead",
+      "An error that remote blur placeholders need blurDataURL"
+    ],
+    "correctIndex": 3,
+    "explanation": "The optimizer cannot invent a blur sample for arbitrary remote files, so the prop requires data.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 1305,
+    "type": "practical",
+    "question": "A statically imported PNG is rendered without width or height props. That is allowed because:",
+    "options": [
+      "The import carries intrinsic dimensions known at build time",
+      "Dimensions are optional everywhere",
+      "fill mode is implied",
+      "The browser measures after load"
+    ],
+    "correctIndex": 0,
+    "explanation": "Static imports expose width and height from the asset itself, satisfying layout reservation without props.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 1306,
+    "type": "practical",
+    "question": "A thumbnail grid below the fold uses default loading. On initial load the browser tends to?",
+    "options": [
+      "Download every thumbnail eagerly",
+      "Defer offscreen thumbnails until near the viewport",
+      "Block first paint on all of them",
+      "Use priority for each one"
+    ],
+    "correctIndex": 1,
+    "explanation": "Lazy-by-default spends bandwidth on visible content first.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 1307,
+    "type": "practical",
+    "question": "An LCP hero sets quality={50} instead of the default. Expected effect versus default quality?",
+    "options": [
+      "Larger files, sharper edges",
+      "No change to bytes",
+      "Smaller payload with possible compression artifacts",
+      "Conversion to SVG"
+    ],
+    "correctIndex": 2,
+    "explanation": "Quality directly trades fidelity for transferred bytes in optimized variants.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 1308,
+    "type": "practical",
+    "question": "A user-uploaded SVG is passed to next/image remote src without enabling SVG support. The optimizer?",
+    "options": [
+      "Serves it sanitised automatically",
+      "Converts it to PNG",
+      "Renders it as a Client Component",
+      "Rejects it because SVG serving is opt-in for security"
+    ],
+    "correctIndex": 3,
+    "explanation": "Potential script content in SVG makes framework serving an explicit, cautious opt-in.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 1309,
+    "type": "practical",
+    "question": "A decorative divider image uses alt=\"\". Screen readers treat it as?",
+    "options": [
+      "Decorative and skipped",
+      "An image named empty",
+      "A broken image error",
+      "A heading"
+    ],
+    "correctIndex": 0,
+    "explanation": "Empty alt is the semantic signal for purely decorative images.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 1310,
+    "type": "practical",
+    "question": "sizes=\"(max-width: 768px) 100vw, 50vw\" is set on a two-column desktop card image. A phone favours candidates near?",
+    "options": [
+      "50vw of phone width",
+      "100vw, the full-width mobile slot",
+      "The largest candidate always",
+      "A blurred placeholder only"
+    ],
+    "correctIndex": 1,
+    "explanation": "The media condition matches the phone layout, telling the browser the image renders full width.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 1311,
+    "type": "practical",
+    "question": "Greek text renders in the system fallback despite a loaded Latin font. The loader declared subsets: [\"latin\"] only. The fix is?",
+    "options": [
+      "Disable adjustment",
+      "Add the \"greek\" subset for those glyphs",
+      "Increase display block time",
+      "Move the font to public"
+    ],
+    "correctIndex": 1,
+    "explanation": "Subsets gate which glyph ranges are generated; missing ranges necessarily fall back.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts"
+    ]
+  },
+  {
+    "id": 1312,
+    "type": "practical",
+    "question": "A loader requests only weight \"400\" but headings use font-weight 700. Headings render with?",
+    "options": [
+      "Real 700 glyphs from the same file",
+      "An error at build",
+      "Synthesised or fallback bold, because no 700 face was generated",
+      "Automatic variable-font expansion"
+    ],
+    "correctIndex": 2,
+    "explanation": "Weights are generated only as declared, so undeclared weights cannot appear magically.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts"
+    ]
+  },
+  {
+    "id": 1313,
+    "type": "practical",
+    "question": "localFont gets src entries for Regular.woff2 weight 400 and Bold.woff2 weight 700. CSS font-weight 700 resolves to?",
+    "options": [
+      "Regular stretched artificially only",
+      "A Google Fonts download",
+      "The system bold always",
+      "The declared Bold local file"
+    ],
+    "correctIndex": 3,
+    "explanation": "Multi-src descriptors map each weight to its file within one font family.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts"
+    ]
+  },
+  {
+    "id": 1314,
+    "type": "practical",
+    "question": "className={inter.className} is applied to <body>. Text in children becomes?",
+    "options": [
+      "Inter throughout the subtree through inherited font-family",
+      "Inter only for the body element itself",
+      "Monospace from the loader default",
+      "Unstyled until hydration"
+    ],
+    "correctIndex": 0,
+    "explanation": "font-family inherits, so a body-level class styles the whole rendered tree.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "css"
+    ]
+  },
+  {
+    "id": 1315,
+    "type": "practical",
+    "question": "variable: \"--font-display\" is configured but no CSS uses var(--font-display). The visible effect is?",
+    "options": [
+      "The font applies everywhere automatically",
+      "Only the custom property is defined; no element changes family until CSS consumes it",
+      "A build error",
+      "Tailwind detects it without config"
+    ],
+    "correctIndex": 1,
+    "explanation": "Variables are tokens waiting for CSS to reference them on chosen elements.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "css"
+    ]
+  },
+  {
+    "id": 1316,
+    "type": "practical",
+    "question": "display: \"optional\" is used on a slow network hero font. First paint likely shows?",
+    "options": [
+      "Blank text until the font",
+      "The font from a CDN instantly",
+      "Fallback text, possibly never swapping in that view",
+      "A layout error"
+    ],
+    "correctIndex": 2,
+    "explanation": "Optional accepts fallback rendering instead of risking FOUT delays on poor connections.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 1317,
+    "type": "practical",
+    "question": "adjustFontFallback: false is set on a swapping font. Compared with the default, text swap shift is?",
+    "options": [
+      "Eliminated entirely",
+      "Unaffected because metrics never matter",
+      "Converted to FOIT",
+      "Likely larger because fallback metrics are no longer matched"
+    ],
+    "correctIndex": 3,
+    "explanation": "Metric adjustment exists to tame that shift, so disabling it returns to plain fallback sizing.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 1318,
+    "type": "practical",
+    "question": "The font loader is instantiated inside a component body on every render rather than module scope. The cost is?",
+    "options": [
+      "Unstable loader identity and missed sharing across renders",
+      "Fonts are downloaded per render",
+      "A different family name each time",
+      "Server components become clients"
+    ],
+    "correctIndex": 0,
+    "explanation": "Top-level loader creation is the documented stable pattern for shared font objects.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts"
+    ]
+  },
+  {
+    "id": 1319,
+    "type": "practical",
+    "question": "preload: false is set on a rarely used display font. Primary text fonts are unaffected because:",
+    "options": [
+      "Preload is global",
+      "Preload applies per loader, so only this font defers",
+      "All fonts share one preload queue",
+      "Display fonts cannot preload"
+    ],
+    "correctIndex": 1,
+    "explanation": "Per-font preload control lets critical text stay early while decorative faces wait.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 1320,
+    "type": "practical",
+    "question": "A variable font is loaded with axes { wght: [\"100..900\"] }. font-weight 650 in CSS renders?",
+    "options": [
+      "The nearest static file only",
+      "A build error for fractional weights",
+      "An interpolated weight from the variable axis",
+      "System bold"
+    ],
+    "correctIndex": 2,
+    "explanation": "Variable axes interpolate smoothly across the declared range in one file.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts"
+    ]
+  },
+  {
+    "id": 1321,
+    "type": "practical",
+    "question": "A theme script must set a class before first paint. It is placed as an inline beforeInteractive Script in the root layout. Why there?",
+    "options": [
+      "Any page would work equally",
+      "Scripts in pages run at build",
+      "Only root-layout beforeInteractive injection reaches the initial HTML early enough",
+      "Inline scripts forbid ids"
+    ],
+    "correctIndex": 2,
+    "explanation": "Pre-paint execution needs document-level placement that page-level scripts cannot provide.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1322,
+    "type": "practical",
+    "question": "An analytics Script uses strategy=\"lazyOnload\". Visitors interact before it loads because:",
+    "options": [
+      "The script is broken",
+      "Analytics runs only on servers",
+      "lazyOnload blocks hydration",
+      "It intentionally waits for browser idle after critical work"
+    ],
+    "correctIndex": 3,
+    "explanation": "Idle deferral is the strategy’s purpose for non-critical third parties.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "performance"
+    ]
+  },
+  {
+    "id": 1323,
+    "type": "practical",
+    "question": "A Server Component passes onLoad to Script and the build fails. The fix is to render that Script inside?",
+    "options": [
+      "A Client Component wrapper",
+      "A route handler",
+      "The public folder",
+      "A metadata export"
+    ],
+    "correctIndex": 0,
+    "explanation": "Load callbacks are client event handlers, so the hosting component needs the client boundary.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1324,
+    "type": "practical",
+    "question": "An inline Script sets window.__analytics = true but omits id. Next.js reports?",
+    "options": [
+      "Silent success with a generated name",
+      "An error that inline scripts require an id for identification",
+      "Automatic conversion to JSON-LD",
+      "A CSS warning"
+    ],
+    "correctIndex": 1,
+    "explanation": "Inline content is keyed by id, and the framework enforces that identity.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts"
+    ]
+  },
+  {
+    "id": 1325,
+    "type": "practical",
+    "question": "The same analytics Script id=\"analytics\" is rendered by two layout branches shown together. Execution count is?",
+    "options": [
+      "Two, one per branch",
+      "Zero on soft navigation",
+      "One, deduped by id",
+      "One per browser tab forever"
+    ],
+    "correctIndex": 2,
+    "explanation": "Stable ids let the component collapse duplicates into a single managed load.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts"
+    ]
+  },
+  {
+    "id": 1326,
+    "type": "practical",
+    "question": "A chat widget that must be ready after hydration uses the default strategy. When does it load?",
+    "options": [
+      "Before HTML",
+      "At browser idle days later",
+      "Only on click",
+      "After the page becomes interactive"
+    ],
+    "correctIndex": 3,
+    "explanation": "afterInteractive is the default balance for widgets needed soon after load.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts"
+    ]
+  },
+  {
+    "id": 1327,
+    "type": "practical",
+    "question": "A plain <script src> tag is dropped into JSX in a server page instead of next/script. The managed benefit lost is?",
+    "options": [
+      "Strategy scheduling, deduplication and load callbacks",
+      "The script stops working entirely",
+      "React rendering",
+      "HTTPS delivery"
+    ],
+    "correctIndex": 0,
+    "explanation": "Raw tags execute unmanaged, losing the scheduling guarantees the component exists to provide.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts"
+    ]
+  },
+  {
+    "id": 1328,
+    "type": "practical",
+    "question": "onReady logs \"ready\" both on first load and after a client navigation back to the page. That matches onReady’s purpose because:",
+    "options": [
+      "It fires at build time too",
+      "It signals readiness on mount across navigations",
+      "It replaces strategy config",
+      "It runs on the server"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ready callbacks cover the repeated-mount lifecycle that one-time load hooks miss.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1329,
+    "type": "practical",
+    "question": "A beforeInteractive Script is mistakenly placed in a leaf page. The framework outcome is?",
+    "options": [
+      "It works like afterInteractive",
+      "It moves to the head automatically from any component",
+      "It errors because pre-interactive injection is root-layout-only",
+      "It is converted to lazyOnload"
+    ],
+    "correctIndex": 2,
+    "explanation": "Placement restrictions protect the early-injection contract from accidental misuse deep in the tree.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1330,
+    "type": "practical",
+    "question": "A marketing tag with strategy=\"afterInteractive\" competes with hydration on a slow phone. Switching to lazyOnload mainly improves?",
+    "options": [
+      "Analytics accuracy to the millisecond",
+      "Script execution order guarantees",
+      "Server rendering speed",
+      "Initial interactivity by deferring non-critical work to idle time"
+    ],
+    "correctIndex": 3,
+    "explanation": "Deferring deferrable third parties is a direct INP and LCP budget trade.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "performance"
+    ]
+  },
+  {
+    "id": 1331,
+    "type": "practical",
+    "question": "A component uses styles.card from card.module.css. The rendered class attribute contains?",
+    "options": [
+      "The literal string \"card\" globally",
+      "Nothing, modules render style objects",
+      "The filename card.module.css",
+      "A generated scoped class name unique to that module"
+    ],
+    "correctIndex": 3,
+    "explanation": "CSS Modules hash local names, so styles.card resolves to the generated scoped selector.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 1332,
+    "type": "practical",
+    "question": "The root layout stops importing globals.css after a refactor. Existing pages lose?",
+    "options": [
+      "The global resets and base styles everywhere",
+      "Only server rendering",
+      "Client hydration",
+      "Font loading"
+    ],
+    "correctIndex": 0,
+    "explanation": "Removing the single global entry point strips the shared baseline from all routes.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1333,
+    "type": "practical",
+    "question": "A marketing group layout imports marketing.css with a section reset, while the app group does not. The reset applies to?",
+    "options": [
+      "Every route in the site",
+      "Only marketing-group routes carrying that layout",
+      "Only server components",
+      "No routes; group CSS is ignored"
+    ],
+    "correctIndex": 1,
+    "explanation": "Placement scopes global payloads to the subtree whose layout imports them.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css",
+      "route-groups",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1334,
+    "type": "practical",
+    "question": "A .scss file uses $brand-color defined in variables.scss imported at its top. After installing sass, the compiled CSS uses?",
+    "options": [
+      "The literal \"$brand-color\" text",
+      "A runtime CSS variable automatically",
+      "The resolved variable value in declarations",
+      "Nothing, SCSS imports are ignored"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sass compilation substitutes variables before the browser ever sees the stylesheet.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 1335,
+    "type": "practical",
+    "question": ":root defines --surface: white and a dark media query overrides it to #111. A component using var(--surface) in dark mode gets?",
+    "options": [
+      "white always",
+      "An empty value because variables need modules",
+      "The light value until reload",
+      "#111 from the matching media override"
+    ],
+    "correctIndex": 3,
+    "explanation": "Custom properties cascade by media conditions just like ordinary declarations.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 1336,
+    "type": "practical",
+    "question": "A carousel package CSS is imported once in the root layout. Pages using the carousel get?",
+    "options": [
+      "The vendor styles bundled with the global import",
+      "No styles until a link tag is added",
+      "Inline styles generated per slide",
+      "A build error for vendor CSS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Package CSS imports are the standard way to bring third-party component styles.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 1337,
+    "type": "practical",
+    "question": "Two global files set body margin; reset.css is imported before theme.css in the root layout. With equal specificity, the winner is?",
+    "options": [
+      "reset.css always",
+      "theme.css, later in source order",
+      "Alphabetical order",
+      "Whichever the browser fetched first"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tied specificity falls to cascade order, making import sequence the override mechanism.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 1338,
+    "type": "practical",
+    "question": "A Tailwind class dark:bg-black is used with class strategy configured. It applies when?",
+    "options": [
+      "The OS prefers dark, automatically",
+      "JavaScript toggles a cookie",
+      "A dark class is present on an ancestor per the configured strategy",
+      "The page is statically generated"
+    ],
+    "correctIndex": 2,
+    "explanation": "Variant strategy decides the trigger; class strategy keys off an ancestor class.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 1339,
+    "type": "practical",
+    "question": "Inside a CSS module,\n\n```\n:global(.no-scroll) { overflow: hidden; }\n```\n\ntargets?",
+    "options": [
+      "A scoped generated class",
+      "Only elements with a data attribute",
+      "Nothing; :global is invalid",
+      "The global .no-scroll class from anywhere"
+    ],
+    "correctIndex": 3,
+    "explanation": ":global is the explicit escape hatch from module scoping for shared hooks.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 1340,
+    "type": "practical",
+    "question": "Autoprefixer processes user-select: none in the pipeline. Older WebKit browsers receive?",
+    "options": [
+      "Prefixed variants such as -webkit-user-select alongside the standard property",
+      "No declarations at all",
+      "A JavaScript polyfill instead",
+      "An error demanding manual prefixes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Prefix automation keeps authored modern CSS working across the supported browser matrix.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css",
+      "configuration"
+    ]
+  },
+  {
+    "id": 1341,
+    "type": "practical",
+    "question": "app/settings/page.tsx throws; app/settings/error.tsx exists. Visiting /settings shows?",
+    "options": [
+      "The settings error UI while the root layout remains",
+      "A blank document",
+      "The global not-found page",
+      "The /about page content"
+    ],
+    "correctIndex": 0,
+    "explanation": "The segment boundary replaces only its page subtree, leaving surrounding chrome usable.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1342,
+    "type": "practical",
+    "question": "app/billing/layout.tsx itself throws, with app/billing/error.tsx beside it. Which boundary can catch it?",
+    "options": [
+      "billing/error.tsx, same segment",
+      "A boundary higher up such as the root segment’s error handling",
+      "No boundary ever catches layouts",
+      "The billing loading file"
+    ],
+    "correctIndex": 1,
+    "explanation": "A segment boundary sits inside its layout, so layout failures need an ancestor boundary.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1343,
+    "type": "practical",
+    "question": "The root layout throws during render and app/global-error.tsx exists. What still renders?",
+    "options": [
+      "Nothing at all",
+      "The settings error fallback",
+      "Global error UI with its own html and body",
+      "A partially styled root layout"
+    ],
+    "correctIndex": 2,
+    "explanation": "Global error replaces the failed root document, which is why file supplies the skeleton.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1344,
+    "type": "practical",
+    "question": "A transient database outage fails a page; after recovery the user clicks the boundary’s retry. The segment?",
+    "options": [
+      "Reloads the whole document necessarily",
+      "Redirects to login",
+      "Stays broken until redeploy",
+      "Attempts to re-render and can now succeed"
+    ],
+    "correctIndex": 3,
+    "explanation": "Retry re-executes the failed segment rather than forcing a full document lifecycle.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1345,
+    "type": "practical",
+    "question": "A page throws inside a Suspense-streamed child component. Visitors get?",
+    "options": [
+      "The already-sent shell plus the segment error replacement for that region",
+      "A truncated page with no recovery",
+      "A route-handler JSON error",
+      "The browser error console only"
+    ],
+    "correctIndex": 0,
+    "explanation": "Streamed boundaries swap failed regions in place after the shell has painted.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "streaming"
+    ]
+  },
+  {
+    "id": 1346,
+    "type": "practical",
+    "question": "A Route Handler throws while fetching and returns no catch. API callers receive?",
+    "options": [
+      "error.tsx HTML",
+      "A 500 response handled at HTTP level, not by page boundaries",
+      "The nearest layout",
+      "A streamed fallback"
+    ],
+    "correctIndex": 1,
+    "explanation": "Endpoints own their error responses because no UI tree renders their output.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1347,
+    "type": "practical",
+    "question": "Production error UI displays a digest code from the error object. Where is the detailed stack?",
+    "options": [
+      "In the HTML source for debugging",
+      "In a cookie",
+      "In server logs correlated by that digest",
+      "Sent to the next visitor"
+    ],
+    "correctIndex": 2,
+    "explanation": "Digests support log correlation without exposing sensitive internals in the browser.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1348,
+    "type": "practical",
+    "question": "A page calls redirect(\"/login\") inside a try block whose catch renders an error banner. Correct pattern requires the catch to?",
+    "options": [
+      "Convert redirects to banners",
+      "Return the login JSX there",
+      "Swallow all throws",
+      "Rethrow navigation signals so redirect still happens"
+    ],
+    "correctIndex": 3,
+    "explanation": "Navigation signals are control flow, and catching them generically would break redirects.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1349,
+    "type": "practical",
+    "question": "A child page under app/shop throws while the shop layout header is healthy. With shop/error.tsx, visitors see?",
+    "options": [
+      "Shop header intact with the error UI in the content area",
+      "The header gone with a global crash",
+      "Only the footer",
+      "A redirect to /shop"
+    ],
+    "correctIndex": 0,
+    "explanation": "Boundaries nest inside layouts, preserving healthy ancestor chrome around the failure.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1350,
+    "type": "practical",
+    "question": "instrumentation registers onRequestError logging digests with request context. Its role versus error.tsx is?",
+    "options": [
+      "It renders fallbacks",
+      "It reports errors centrally while boundaries handle UI recovery",
+      "It replaces server logging",
+      "It runs in the browser"
+    ],
+    "correctIndex": 1,
+    "explanation": "Observability and user-facing recovery are complementary layers of error handling.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 1351,
+    "type": "practical",
+    "question": "app/invoices/loading.tsx renders a table skeleton and the invoice page awaits data. Clicking its nav link soft-navigates to?",
+    "options": [
+      "A frozen invoices-free screen",
+      "The invoices URL with the skeleton inside the app layout",
+      "A full reload spinner from the browser",
+      "The previous page until data is ready"
+    ],
+    "correctIndex": 1,
+    "explanation": "Instant loading states update the URL and show the segment skeleton while data streams.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1352,
+    "type": "practical",
+    "question": "app/docs/loading.tsx and app/docs/guides/loading.tsx both exist. Navigating to /docs/guides/install falls back to?",
+    "options": [
+      "The docs skeleton always",
+      "Both skeletons stacked",
+      "The guides skeleton, nearest to the target segment",
+      "No skeleton because nesting conflicts"
+    ],
+    "correctIndex": 2,
+    "explanation": "The closest loading boundary wins for its subtree.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "routing"
+    ]
+  },
+  {
+    "id": 1353,
+    "type": "practical",
+    "question": "While /orders loads behind its skeleton, the sidebar nav from the orders layout remains clickable because:",
+    "options": [
+      "Skeletons are interactive pages",
+      "The browser caches the sidebar",
+      "Loading only delays images",
+      "The layout sits outside the loading boundary and stays mounted"
+    ],
+    "correctIndex": 3,
+    "explanation": "Boundary placement inside the layout preserves shared chrome during pending states.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1354,
+    "type": "practical",
+    "question": "A fully static /about page is visited with app/loading.tsx present at root. The skeleton generally?",
+    "options": [
+      "Does not meaningfully appear because content is ready immediately",
+      "Blocks the static page for seconds",
+      "Replaces about permanently",
+      "Only shows on error"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pending UI appears only when there is pending work to bridge.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1355,
+    "type": "practical",
+    "question": "In a dashboard with @panel loading.tsx, navigating changes only the panel data. The main page shows?",
+    "options": [
+      "A global skeleton replacing everything",
+      "A panel skeleton in its region while main stays",
+      "The panel content duplicated into main",
+      "An error boundary"
+    ],
+    "correctIndex": 1,
+    "explanation": "Slot-scoped loading keeps pending regions independent.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 1356,
+    "type": "practical",
+    "question": "A hard load of a slow /feed page returns streamed HTML. The first paint contains?",
+    "options": [
+      "Nothing until data completes",
+      "The old home page cached",
+      "Layout and feed skeleton from loading.tsx",
+      "A browser-native spinner only"
+    ],
+    "correctIndex": 2,
+    "explanation": "Initial documents stream the shell with segment fallbacks before data resolves.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "streaming"
+    ]
+  },
+  {
+    "id": 1357,
+    "type": "practical",
+    "question": "After the skeleton, the page fetch throws. Which UI takes over?",
+    "options": [
+      "The skeleton forever",
+      "The layout alone with blank content",
+      "A redirect to loading",
+      "The nearest error boundary’s fallback"
+    ],
+    "correctIndex": 3,
+    "explanation": "Pending and error states hand off between their respective boundaries.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1358,
+    "type": "practical",
+    "question": "Revisiting /feed after its data is router-cached shows the skeleton?",
+    "options": [
+      "Generally not, because the payload is ready instantly",
+      "For the full fetch duration each time",
+      "Only on Tuesdays in dev",
+      "As a permanent overlay"
+    ],
+    "correctIndex": 0,
+    "explanation": "Cached route payloads remove the pending interval the skeleton exists to cover.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "caching",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1359,
+    "type": "practical",
+    "question": "A skeleton matches the incoming table’s row heights exactly. When data lands, layout shift is?",
+    "options": [
+      "Maximal",
+      "Minimised because geometry was reserved",
+      "Unchanged by skeleton design",
+      "Determined by image sizes only"
+    ],
+    "correctIndex": 1,
+    "explanation": "Size-matched placeholders are a deliberate CLS remedy.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "performance"
+    ]
+  },
+  {
+    "id": 1360,
+    "type": "practical",
+    "question": "A page wraps only its slow chart in Suspense while the rest renders server-side at once. Compared with segment loading.tsx, the fallback scope is?",
+    "options": [
+      "The whole page segment",
+      "The root layout",
+      "Only the chart region",
+      "The entire application"
+    ],
+    "correctIndex": 2,
+    "explanation": "Manual in-page boundaries give finer streaming granularity than segment-level loading files.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "streaming"
+    ]
+  },
+  {
+    "id": 1361,
+    "type": "practical",
+    "question": "app/products/[id]/not-found.tsx exists and the page calls notFound() for a missing id. The visitor sees?",
+    "options": [
+      "A blank page",
+      "The product page with empty fields",
+      "The products not-found UI inside surrounding layouts",
+      "A redirect to /products"
+    ],
+    "correctIndex": 2,
+    "explanation": "The nearest not-found boundary renders for the failed product lookup.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1362,
+    "type": "practical",
+    "question": "No segment not-found exists under app/teams, but a root app/not-found.tsx does. Visiting /teams/missing/extra shows?",
+    "options": [
+      "A framework default ignoring the root file",
+      "The teams layout alone",
+      "A 500 error",
+      "The root not-found UI after bubbling up"
+    ],
+    "correctIndex": 3,
+    "explanation": "Unmatched rendering bubbles to the nearest defined boundary, here the root.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "routing"
+    ]
+  },
+  {
+    "id": 1363,
+    "type": "practical",
+    "question": "A page wraps its lookup in try/catch and renders <p>No error</p> for every catch. notFound() for a missing slug then yields?",
+    "options": [
+      "A 200 page hiding the missing resource because the signal was swallowed",
+      "The proper 404 page",
+      "A redirect loop",
+      "A build error in production"
+    ],
+    "correctIndex": 0,
+    "explanation": "Generic catches must rethrow navigation signals or the 404 never renders.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1364,
+    "type": "practical",
+    "question": "A hard refresh lands on /does-not-exist/deep with only a root custom not-found. The response includes?",
+    "options": [
+      "Status 200 with home content",
+      "Status 404 with the custom root UI in the root layout",
+      "A redirect to /",
+      "The nearest loading skeleton"
+    ],
+    "correctIndex": 1,
+    "explanation": "Unmatched hard loads render the bubbled not-found boundary with a 404 status.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1365,
+    "type": "practical",
+    "question": "globalNotFound is enabled and a random /nope matches nothing. Which file can fully own that response?",
+    "options": [
+      "app/products/not-found.tsx",
+      "app/error.tsx",
+      "app/global-not-found.tsx",
+      "public/404.html only"
+    ],
+    "correctIndex": 2,
+    "explanation": "Global not-found exists for requests outside every segment boundary.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "configuration"
+    ]
+  },
+  {
+    "id": 1366,
+    "type": "practical",
+    "question": "An API handler for a missing order returns.\n\n```\n\nNextResponse.json({ error: \"not found\" }, { status: 404 })\n\n```\n\nAPI clients see?",
+    "options": [
+      "An HTML not-found page",
+      "A redirect to the order page",
+      "The segment error boundary",
+      "A JSON 404 appropriate to the endpoint contract"
+    ],
+    "correctIndex": 3,
+    "explanation": "Handlers signal missing resources with HTTP responses, not page boundaries.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1367,
+    "type": "practical",
+    "question": "app/docs/[slug]/page.tsx finds no doc and calls notFound(); app/docs/not-found.tsx renders a search box. The docs layout header remains because:",
+    "options": [
+      "Not-found renders inside ancestor layouts",
+      "The boundary replaces the document",
+      "Docs pages are client components",
+      "Search boxes are global"
+    ],
+    "correctIndex": 0,
+    "explanation": "Segment boundaries nest within their layouts, preserving shared chrome around the message.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1368,
+    "type": "practical",
+    "question": "A Pages Router project customises missing URLs with pages/404.tsx. Which App Router analogue replaces it?",
+    "options": [
+      "app/404/page.tsx",
+      "Segment not-found.tsx files",
+      "public/404.html",
+      "app/global-error.tsx"
+    ],
+    "correctIndex": 1,
+    "explanation": "The App Router renamed the convention to a bubbling boundary file.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "pages-router"
+    ]
+  },
+  {
+    "id": 1369,
+    "type": "practical",
+    "question": "The lookup succeeds for /products/7. notFound() is never called and the page renders product 7 with status?",
+    "options": [
+      "404 because dynamic",
+      "500 from the lookup",
+      "200 normally",
+      "302 to not-found"
+    ],
+    "correctIndex": 2,
+    "explanation": "Found resources render normally; only the explicit signal changes the outcome.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1370,
+    "type": "practical",
+    "question": "A crawler requests /old-article after its page was deleted and notFound() runs. It receives?",
+    "options": [
+      "200 to avoid penalties",
+      "500",
+      "A soft redirect home",
+      "404 signalling removal"
+    ],
+    "correctIndex": 3,
+    "explanation": "Correct 404 status is the machine-readable signal that the resource is gone.",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found"
+    ]
+  },
+  {
+    "id": 1371,
+    "type": "practical",
+    "question": "Playwright config sets webServer command \"npm run build && npm run start\" with reuseExistingServer false in CI. Each CI run therefore?",
+    "options": [
+      "Reuses a stale laptop server",
+      "Skips building because tests compile",
+      "Runs the dev server instead",
+      "Builds production output fresh and starts its own server"
+    ],
+    "correctIndex": 3,
+    "explanation": "CI should not inherit mystery processes; a fresh production build matches deployment conditions.",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1372,
+    "type": "practical",
+    "question": "A Vitest component test does render(<Nav/>) then screen.getByRole(\"link\", { name: \"Billing\" }). It relies on?",
+    "options": [
+      "jsdom DOM queries matching accessibility roles",
+      "A real router in a browser",
+      "Playwright’s page fixture",
+      "Server rendering on a port"
+    ],
+    "correctIndex": 0,
+    "explanation": "Testing Library queries the simulated DOM by role, mirroring how users perceive controls.",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1373,
+    "type": "practical",
+    "question": "A client component calls usePathname from next/navigation. Its unit test stubs the module to return \"/billing\" so it can assert?",
+    "options": [
+      "A database row",
+      "The billing link gets active styling",
+      "Static generation mode",
+      "Playwright traces"
+    ],
+    "correctIndex": 1,
+    "explanation": "Mocking the hook supplies router context the isolated render cannot provide.",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1374,
+    "type": "practical",
+    "question": "An integration test fetches GET /api/health from a started test server and expects { ok: true }. The suite is exercising?",
+    "options": [
+      "A jsdom component",
+      "A Playwright browser page",
+      "The real Route Handler over HTTP in Node",
+      "A snapshot of source code"
+    ],
+    "correctIndex": 2,
+    "explanation": "HTTP-level tests verify handlers and serialization without browser overhead.",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1375,
+    "type": "practical",
+    "question": "Two E2E tests share one admin account and rename the same organisation. They intermittently fail in parallel. The fix is?",
+    "options": [
+      "Increase timeouts blindly",
+      "Delete assertions",
+      "Run only in dev mode",
+      "Isolate fixtures per test or worker"
+    ],
+    "correctIndex": 3,
+    "explanation": "Shared mutable fixtures are the classic parallel-flake source; isolation removes interference.",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1376,
+    "type": "practical",
+    "question": "A logged-in flow test reuses an authenticated browser context saved as storageState. It verifies?",
+    "options": [
+      "Pages behind login using the saved session state",
+      "Static export contents",
+      "Font subset generation",
+      "Image optimizer output"
+    ],
+    "correctIndex": 0,
+    "explanation": "Persisted auth state lets suites enter protected areas without repeating login steps.",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "cookies"
+    ]
+  },
+  {
+    "id": 1377,
+    "type": "practical",
+    "question": "An axe assertion in Playwright flags a button with no accessible name on /cart. The failure is a?",
+    "options": [
+      "Type error",
+      "Accessibility violation caught before users hit it",
+      "Cache miss",
+      "Routing conflict"
+    ],
+    "correctIndex": 1,
+    "explanation": "Automated audits surface missing names and labels during the test run, not after release.",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "performance"
+    ]
+  },
+  {
+    "id": 1378,
+    "type": "practical",
+    "question": "NODE_ENV=test loads API_URL from .env.test.local. A component test reading it gets?",
+    "options": [
+      "The production URL always",
+      "undefined because tests skip env files",
+      "The test-file value by environment priority",
+      "A browser-injected value"
+    ],
+    "correctIndex": 2,
+    "explanation": "Test-specific dotenv layers keep suites pointed at fixtures instead of real services.",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1379,
+    "type": "practical",
+    "question": "A test needs to verify an async Server Component page with database fetching and Suspense boundaries. The most realistic level is?",
+    "options": [
+      "Pure jsdom render with no server",
+      "A snapshot of the source file",
+      "A CSS lint only",
+      "An integration or Playwright E2E test against the running app"
+    ],
+    "correctIndex": 3,
+    "explanation": "Framework server execution and streaming are represented faithfully only by running the app.",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "server-components",
+      "streaming"
+    ]
+  },
+  {
+    "id": 1380,
+    "type": "practical",
+    "question": "A Server Action test mocks the action module in a client form test to return { error: \"Taken\" }. It asserts?",
+    "options": [
+      "The form renders the returned error state",
+      "Database uniqueness rules",
+      "HTTP status codes",
+      "Static generation output"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mocking at the action boundary isolates form-state behaviour from persistence.",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "server-actions",
+      "forms"
+    ]
+  },
+  {
+    "id": 1381,
+    "type": "practical",
+    "question": "A Dockerfile copies .next/standalone and runs CMD [\"node\", \"server.js\"]. Which command does the container effectively execute?",
+    "options": [
+      "The standalone traced Node server entry",
+      "next start",
+      "next build",
+      "npm install next"
+    ],
+    "correctIndex": 0,
+    "explanation": "Standalone output is served directly by its generated server with node, no next CLI needed at runtime.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "next-config"
+    ]
+  },
+  {
+    "id": 1382,
+    "type": "practical",
+    "question": "The standalone container serves pages but /_next/static chunks 404. The missing deployment step is copying?",
+    "options": [
+      "src back into the image",
+      ".next/static into the standalone tree",
+      "tests into production",
+      "package-lock.json"
+    ],
+    "correctIndex": 1,
+    "explanation": "Traced output excludes static assets, which the image must place beside the server manually.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 1383,
+    "type": "practical",
+    "question": "Public images referenced at /logo.png also 404 in the standalone image. The fix mirrors the static step by copying?",
+    "options": [
+      "node_modules",
+      "app/global-error.tsx",
+      "public/ into the runtime tree",
+      "next-env.d.ts"
+    ],
+    "correctIndex": 2,
+    "explanation": "Public files are not part of traced server output and must be shipped explicitly.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 1384,
+    "type": "practical",
+    "question": "A platform assigns PORT=9000 and the start command is updated with -p 9000. Without it the server binds?",
+    "options": [
+      "9000 from the platform automatically",
+      "Port 80 always",
+      "No port, only unix sockets",
+      "Default 3000 where platform traffic never arrives"
+    ],
+    "correctIndex": 3,
+    "explanation": "next start defaults to 3000 unless told otherwise, so platform ports must be passed explicitly when needed.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 1385,
+    "type": "practical",
+    "question": "An exported out/ site is deployed to a static host, but a Route Handler /api/feed returns 404. Why?",
+    "options": [
+      "Static hosts have no server to execute route handlers",
+      "Handlers need TypeScript",
+      "The handler file was misnamed",
+      "CDNs block JSON"
+    ],
+    "correctIndex": 0,
+    "explanation": "Exports freeze HTML at build; request-time endpoints require a server runtime.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "route-handlers",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1386,
+    "type": "practical",
+    "question": "NEXT_PUBLIC_API_URL must differ per deployment platform and is set as a platform variable before build. Changing it later for existing clients requires?",
+    "options": [
+      "Only a restart",
+      "A rebuild and redeploy because values inline at build",
+      "Clearing cookies",
+      "A DNS change"
+    ],
+    "correctIndex": 1,
+    "explanation": "Prefixed variables freeze into bundles at compile time, making redeploy part of the change.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1387,
+    "type": "practical",
+    "question": "The app mounts under https://example.com/portal via a proxy and basePath is \"/portal\". Generated links point to?",
+    "options": [
+      "Bare paths that 404 outside the proxy root",
+      "The proxy host root always",
+      "/portal/... consistently",
+      "Relative hashes"
+    ],
+    "correctIndex": 2,
+    "explanation": "basePath makes the framework prefix every generated URL for subpath deployments.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "configuration"
+    ]
+  },
+  {
+    "id": 1388,
+    "type": "practical",
+    "question": "A load balancer polls GET /api/health returning { ok: true } from a tiny handler. Probes avoid?",
+    "options": [
+      "TLS entirely",
+      "All networking",
+      "Authentication headers",
+      "Rendering expensive pages just to test liveness"
+    ],
+    "correctIndex": 3,
+    "explanation": "A dedicated cheap endpoint separates readiness checks from page rendering cost.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1389,
+    "type": "practical",
+    "question": "Hashed chunk /_next/static/chunk-abc123.js is cached immutably for a year. A later deploy changes that code, so clients fetch?",
+    "options": [
+      "A new hashed URL emitted by the new build",
+      "The same URL with stale bytes forever",
+      "Nothing, chunks are never cached",
+      "The image optimizer instead"
+    ],
+    "correctIndex": 0,
+    "explanation": "Content hashing makes long cache lifetimes safe across deployments.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "caching"
+    ]
+  },
+  {
+    "id": 1390,
+    "type": "practical",
+    "question": "A bad release is rolled back by pointing traffic to the previous deployment artifact. Safe rollback depends on?",
+    "options": [
+      "Rebuilding from memory",
+      "Immutable build artifacts retained per release",
+      "Editing .next in place",
+      "Deleting environment variables"
+    ],
+    "correctIndex": 1,
+    "explanation": "Retained immutable artifacts turn rollback into routing traffic back, not reconstruction.",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 1391,
+    "type": "practical",
+    "question": "Bundle analyzer shows a 400KB chart library inside the home chunk though charts appear only after scrolling. The targeted fix is?",
+    "options": [
+      "Increase all cache times",
+      "Lazy-load the chart with next/dynamic or code splitting",
+      "Mark every image priority",
+      "Disable minification"
+    ],
+    "correctIndex": 1,
+    "explanation": "Deferring below-fold heavy widgets removes them from the critical initial payload.",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 1392,
+    "type": "practical",
+    "question": "A map component uses window at module scope and is dynamically imported with ssr: false from a client page. Why ssr false here?",
+    "options": [
+      "To speed the server",
+      "To cache it in public",
+      "Because the component is client-only and cannot render on the server",
+      "To skip TypeScript"
+    ],
+    "correctIndex": 2,
+    "explanation": "Browser-only code must not execute during server rendering, so client-only dynamic loading fits.",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1393,
+    "type": "practical",
+    "question": "Every gallery image gains priority and LCP worsens. The cause is?",
+    "options": [
+      "Images became static",
+      "Fonts subsets grew",
+      "The router cache cleared",
+      "Preloads compete and delay the true largest content"
+    ],
+    "correctIndex": 3,
+    "explanation": "Blanket priority dilutes the early-network budget that the hero needed most.",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "images"
+    ]
+  },
+  {
+    "id": 1394,
+    "type": "practical",
+    "question": "A heavy date library is imported wholesale from its barrel in a client leaf. optimizePackageImports or direct imports mainly improve?",
+    "options": [
+      "Tree-shaking so unused modules leave the bundle",
+      "Server TTFB",
+      "Image formats",
+      "Cache tags"
+    ],
+    "correctIndex": 0,
+    "explanation": "Exact imports let the bundler drop unused code from large barrel packages.",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "next-config"
+    ]
+  },
+  {
+    "id": 1395,
+    "type": "practical",
+    "question": "useReportWebVitals logs CLS spikes on a page with late images. The structural fix most likely needed is?",
+    "options": [
+      "More priority images",
+      "Reserved dimensions or aspect boxes for media",
+      "Disabling vitals reporting",
+      "Static export"
+    ],
+    "correctIndex": 1,
+    "explanation": "Late-arriving media without reserved space is the classic shift source the metric exposes.",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "images"
+    ]
+  },
+  {
+    "id": 1396,
+    "type": "practical",
+    "question": "Moving a statistics transform (not its interactive chart) into a Server Component shrinks the client chunk because:",
+    "options": [
+      "React caches transforms",
+      "Charts render without data",
+      "The transform library now stays server-only",
+      "Bundles ignore imports"
+    ],
+    "correctIndex": 2,
+    "explanation": "Keeping heavy processing server-side while shipping plain results is a standard bundle diet.",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "server-components"
+    ]
+  },
+  {
+    "id": 1397,
+    "type": "practical",
+    "question": "ANALYZE=true npm run build with a bundle-analyzer wrapper produces?",
+    "options": [
+      "A faster production server",
+      "Automatic code removal",
+      "New static pages",
+      "An interactive report of chunk composition for inspection"
+    ],
+    "correctIndex": 3,
+    "explanation": "The analyzer visualises where bytes went so optimization targets evidence, not guesses.",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1398,
+    "type": "practical",
+    "question": "A phone downloads a 3000px hero for a 380px slot, hurting LCP. The missing piece is correct?",
+    "options": [
+      "sizes and responsive candidates matching rendered width",
+      "priority on every image",
+      "A custom server",
+      "Disabling lazy loading everywhere"
+    ],
+    "correctIndex": 0,
+    "explanation": "Candidate selection tied to display size is what prevents oversized hero downloads.",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "images"
+    ]
+  },
+  {
+    "id": 1399,
+    "type": "practical",
+    "question": "Fetch logging shows three sequential uncached API calls per page render. The performance smells are?",
+    "options": [
+      "Too much parallelism",
+      "A waterfall plus missed caching opportunities",
+      "Fonts being subset",
+      "Images being optimized"
+    ],
+    "correctIndex": 1,
+    "explanation": "Logs turn vague slowness into identified orchestration and cache problems.",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "data-fetching",
+      "caching"
+    ]
+  },
+  {
+    "id": 1400,
+    "type": "practical",
+    "question": "Field vitals worsen only on low-end Android while lab desktop scores stay green. Acting on lab data alone misses?",
+    "options": [
+      "Type errors",
+      "Route names",
+      "Real device and network diversity in production",
+      "Font family names"
+    ],
+    "correctIndex": 2,
+    "explanation": "Real-user telemetry is the corrective lens for conditions labs do not reproduce.",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance"
+    ]
   }
 ];

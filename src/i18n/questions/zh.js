@@ -8886,5 +8886,16014 @@ export const questions = [
       "configuration",
       "redirects-rewrites"
     ]
+  },
+  {
+    "id": 501,
+    "type": "theoretical",
+    "question": "在单页应用中，为什么选择 Next.js 这样的 React 框架，而不是纯 React？",
+    "options": [
+      "因为它把路由、渲染、数据获取和部署约定打包进同一个工具链",
+      "因为纯 React 无法渲染组件",
+      "因为它用另一种语言取代了 JavaScript",
+      "因为它完全消除了对构建步骤的需要"
+    ],
+    "correctIndex": 0,
+    "explanation": "Next.js 补上了单靠 React 并不提供的周边机制，因此路由和渲染的选择由约定来处理，而不是手工拼装。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro"
+    ]
+  },
+  {
+    "id": 502,
+    "type": "theoretical",
+    "question": "对 Next.js 应用来说，混合渲染意味着什么？",
+    "options": [
+      "每个页面都必须使用同一种渲染方式",
+      "渲染按路由选择，混合了静态、动态、服务端和客户端渲染",
+      "服务端和浏览器必须渲染出完全相同的树",
+      "只有首页在服务端渲染"
+    ],
+    "correctIndex": 1,
+    "explanation": "不同路由对数据新鲜度和交互性的需求各不相同，因此 Next.js 让每条路由挑选合适的渲染策略，而不是全局强制一种模式。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 503,
+    "type": "theoretical",
+    "question": "与手写路由相比，文件系统路由如何减少配置？",
+    "options": [
+      "路由存储在数据库表中",
+      "路由由组件中的注释生成",
+      "通过在约定目录中添加文件来声明路由",
+      "路由必须在 next.config.js 中注册"
+    ],
+    "correctIndex": 2,
+    "explanation": "把页面文件放在预期的目录中就会自动创建路由，因为框架扫描的是文件夹结构，而不是读取一份集中的路由列表。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "routing"
+    ]
+  },
+  {
+    "id": 504,
+    "type": "theoretical",
+    "question": "create-next-app 本身是生成的应用的运行时依赖吗？",
+    "options": [
+      "是的，每个页面都导入它",
+      "是的，生产服务器会运行它",
+      "不需要，生成的应用完全不需要依赖",
+      "不需要，它只负责生成项目文件；应用在运行时依赖 next 和 react"
+    ],
+    "correctIndex": 3,
+    "explanation": "脚手架工具负责写入模板并安装依赖，但运行中的服务器使用的是 next 和 React，而不是脚手架工具。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro"
+    ]
+  },
+  {
+    "id": 505,
+    "type": "theoretical",
+    "question": "在大版本升级时，Next.js 升级指南和 codemod 的主要用途是什么？",
+    "options": [
+      "重命名或移除现有代码和配置中已弃用的 API",
+      "自动重新设计应用界面",
+      "替换包管理器",
+      "迁移托管服务商"
+    ],
+    "correctIndex": 0,
+    "explanation": "大版本发布会移除旧 API，因此 codemod 机械地转换调用处，而指南则说明工具无法完成的那些手动修改。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "configuration"
+    ]
+  },
+  {
+    "id": 506,
+    "type": "theoretical",
+    "question": "为什么 next、react 和 react-dom 的包版本应该一起升级？",
+    "options": [
+      "因为一个包就包含了这三者",
+      "因为 Next.js 会校验并依赖兼容的 React 版本",
+      "因为它们使用同一个版本号发布",
+      "因为 npm 会拒绝分开的版本"
+    ],
+    "correctIndex": 1,
+    "explanation": "Next.js 自身负责渲染 React Server Components，因此它是针对特定的 React 构建版本测试的，版本不匹配可能破坏渲染协议。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro"
+    ]
+  },
+  {
+    "id": 507,
+    "type": "theoretical",
+    "question": "在 Next.js 部署中，构建期工作和运行时工作有什么区别？",
+    "options": [
+      "构建期工作只在浏览器中运行",
+      "运行时工作必须在部署前完成",
+      "构建期工作编译页面；运行时工作处理请求，并可以按请求获取数据",
+      "没有区别；每个请求都会重新构建"
+    ],
+    "correctIndex": 2,
+    "explanation": "将这两个阶段分开，就能在构建时一次性生成静态输出，同时在请求到来时再对动态路由求值。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "deployment"
+    ]
+  },
+  {
+    "id": 508,
+    "type": "theoretical",
+    "question": "next build 生成的 .next 文件夹有什么用途？",
+    "options": [
+      "它是源代码仓库",
+      "它存储用户上传的文件",
+      "它取代 package.json",
+      "它存放生产服务器在运行时读取的构建输出"
+    ],
+    "correctIndex": 3,
+    "explanation": "生产服务器从 .next 中的编译输出提供路由，这就是 next start 需要先有一次成功构建的原因。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "deployment"
+    ]
+  },
+  {
+    "id": 509,
+    "type": "theoretical",
+    "question": "如今创建新应用时，除非通过参数另行指定，create-next-app 默认选择哪种路由？",
+    "options": [
+      "app 目录中的 App Router",
+      "pages 目录中的 Pages Router",
+      "在安装之前不使用任何路由",
+      "浏览器中的基于哈希的路由"
+    ],
+    "correctIndex": 0,
+    "explanation": "App Router 是新项目的默认选择，因为它支持 Server Components、流式渲染和嵌套布局。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "app-router"
+    ]
+  },
+  {
+    "id": 510,
+    "type": "theoretical",
+    "question": "同一个 Next.js 应用可以混合使用 JavaScript 和 TypeScript 文件吗？",
+    "options": [
+      "不可以，一个项目必须选择单一语言",
+      "可以，TypeScript 支持是渐进式的，类型化文件可以与普通 JavaScript 并存",
+      "仅限测试文件",
+      "仅限 pages/api 下"
+    ],
+    "correctIndex": 1,
+    "explanation": "Next.js 不会强制推倒重来式迁移，因此团队可以给新模块加上类型，而遗留的 JavaScript 文件仍能继续工作。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "typescript"
+    ]
+  },
+  {
+    "id": 511,
+    "type": "theoretical",
+    "question": "当项目使用 src 目录时，App Router 的根文件夹可以放在哪里？",
+    "options": [
+      "只能放在 src 内，这样路由会变成 /src/...",
+      "作为 src/app，与 components 和 lib 文件夹并列",
+      "只能在仓库根目录，绝不在 src 中",
+      "放在 public 中以便静态提供"
+    ],
+    "correctIndex": 1,
+    "explanation": "Next.js 会在根目录或 src 内检测 app 目录，而 app 这个文件夹名是约定标记，而不是 URL 片段。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure"
+    ]
+  },
+  {
+    "id": 512,
+    "type": "theoretical",
+    "question": "为什么像辅助函数和组件这样的非路由文件可以放在 app 文件夹中而不会变成页面？",
+    "options": [
+      "Next.js 会忽略所有不是 page 或 layout 的文件",
+      "只有 route.ts 文件会创建路由",
+      "只有当文件夹包含 page.js 或 route.js 时才会成为公开路由",
+      "app 内的文件总是私有的"
+    ],
+    "correctIndex": 2,
+    "explanation": "路由的创建由特殊文件驱动，因此同目录存放的组件和工具函数可以通过导入访问，但无法通过 URL 访问。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "routing"
+    ]
+  },
+  {
+    "id": 513,
+    "type": "theoretical",
+    "question": "给 app 文件夹加上下划线前缀（例如 _components）有什么作用？",
+    "options": [
+      "它让该文件夹在字母排序中排在前面",
+      "它让其中的每个文件都变为公开",
+      "它为那个文件夹启用 Edge Runtime",
+      "它将该文件夹标记为私有，从而排除在路由之外"
+    ],
+    "correctIndex": 3,
+    "explanation": "下划线前缀的文件夹是一种排除机制，用于把绝不能被视为路由片段的代码放在一起。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "routing"
+    ]
+  },
+  {
+    "id": 514,
+    "type": "theoretical",
+    "question": "在项目树中，以 @ 符号命名的文件夹（例如 @sidebar）代表什么？",
+    "options": [
+      "一个并行路由插槽，而不是 URL 片段",
+      "一个私有文件夹",
+      "一个路由组",
+      "一个公共资源文件夹"
+    ],
+    "correctIndex": 0,
+    "explanation": "@ 前缀会创建一个由父级 layout 填充的具名插槽，因此该文件夹用来组织并行 UI，而不会在路径中添加文本。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 515,
+    "type": "theoretical",
+    "question": "哪一组只包含 App Router 的特殊文件，而不是普通的组件名？",
+    "options": [
+      "Header、Sidebar、Footer、Card",
+      "page、layout、loading、error、not-found",
+      "index、main、home、root",
+      "styles、utils、hooks、types"
+    ],
+    "correctIndex": 1,
+    "explanation": "这些保留的文件名会为某个路由片段触发框架行为，而普通名称只是开发者导入的模块。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "app-router"
+    ]
+  },
+  {
+    "id": 516,
+    "type": "theoretical",
+    "question": "哪种文件约定为 App Router 片段提供 Web 应用清单（manifest）？",
+    "options": [
+      "项目根目录下的 app.json",
+      "手动引用的 public/config.json",
+      "片段中的 manifest.json 或 manifest.ts",
+      "layout 文件夹中的 meta.json"
+    ],
+    "correctIndex": 2,
+    "explanation": "manifest 文件约定会生成清单并为其建立链接，因此可安装应用的元数据与其他约定一样遵循相同的基于文件夹的模型。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "metadata"
+    ]
+  },
+  {
+    "id": 517,
+    "type": "theoretical",
+    "question": "从 src/assets 导入图片与引用 public 中的文件有何不同？",
+    "options": [
+      "public 导入会进行类型检查，资源导入则不会",
+      "public 文件只能在 Client Components 中使用",
+      "导入的资源需要 remotePatterns 条目",
+      "导入的资源可以由打包器优化并生成哈希，而 public 文件按原样提供"
+    ],
+    "correctIndex": 3,
+    "explanation": "模块导入会经过构建流水线进行尺寸处理和哈希，而 public 文件绕过处理并保持稳定的 URL。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "images"
+    ]
+  },
+  {
+    "id": 518,
+    "type": "theoretical",
+    "question": "为了让 Next.js 发现 proxy 文件，它相对于 app 目录必须放在哪里？",
+    "options": [
+      "项目根目录，或使用 src 目录时的 src 根目录",
+      "app 内的根片段",
+      "public 内，与静态文件放在一起",
+      "嵌套在任意路由片段内"
+    ],
+    "correctIndex": 0,
+    "explanation": "proxy 在路由之前运行，因此它位于 app 根目录旁边，而不是在可路由的片段内。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "middleware"
+    ]
+  },
+  {
+    "id": 519,
+    "type": "theoretical",
+    "question": "对于生成的 Next.js 项目，哪些条目通常应放在 .gitignore 中？",
+    "options": [
+      "src/app 和 package.json",
+      "node_modules、.next 和 .env.local",
+      "public 文件夹和 next.config.js",
+      "只有 README 文件"
+    ],
+    "correctIndex": 1,
+    "explanation": "依赖、构建输出和本地机密要么会被重新生成，要么与具体机器相关，提交它们会造成无谓的变动并泄露凭据。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 520,
+    "type": "theoretical",
+    "question": "next-env.d.ts 在项目树中的作用是什么？",
+    "options": [
+      "它是手写的入口文件，必须导出一个组件",
+      "它把请求路由到 app 目录",
+      "它是自动生成的，用于为 TypeScript 引用 Next.js 和 React 的类型",
+      "它存储环境变量的值"
+    ],
+    "correctIndex": 2,
+    "explanation": "这个生成的声明文件为编辑器和编译器提供框架类型，无需手动编辑。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "typescript"
+    ]
+  },
+  {
+    "id": 521,
+    "type": "theoretical",
+    "question": "App Router 如何表示 dashboard 文件夹与其内部的 billing 文件夹之间的嵌套关系？",
+    "options": [
+      "作为没有共享 UI 的兄弟路由",
+      "作为配置文件中的单一扁平路由列表",
+      "作为嵌套片段，父级 layout 包裹子页面",
+      "作为从父到子的重定向"
+    ],
+    "correctIndex": 2,
+    "explanation": "文件夹的嵌套与路由的嵌套相对应，因此每个父级片段都能为其子级提供 layout 以及 loading 或 error 边界。",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "routing"
+    ]
+  },
+  {
+    "id": 522,
+    "type": "theoretical",
+    "question": "为什么 App Router 应用可以为不同的顶层区块使用不同的根 layout？",
+    "options": [
+      "根 layout 会按请求随机生成",
+      "只有字母顺序最靠前的根 layout 会加载",
+      "根 layout 必须在 pages 中重复",
+      "路由组允许每个组提供自己的根 layout，而无需共享同一个外壳"
+    ],
+    "correctIndex": 3,
+    "explanation": "当通过路由组分隔时，多个根 layout 是合法的，这样营销页面和应用页面可以拥有不同的文档外壳。",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "route-groups",
+      "layouts"
+    ]
+  },
+  {
+    "id": 523,
+    "type": "theoretical",
+    "question": "在 App Router 的软导航期间，局部渲染会做什么？",
+    "options": [
+      "只发送发生变化的片段数据，并复用共享的 layout",
+      "重新下载新页面上的每个资源",
+      "每次点击都强制浏览器完全重新加载",
+      "完全在客户端渲染新页面"
+    ],
+    "correctIndex": 0,
+    "explanation": "由于 layout 会保持存在，服务器只需流式发送有差异的片段，使共享的外壳保持挂载、状态保持完整。",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "navigating"
+    ]
+  },
+  {
+    "id": 524,
+    "type": "theoretical",
+    "question": "哪些能力是 App Router 独有而非 Pages Router 具备的？",
+    "options": [
+      "基于文件的 URL",
+      "并行路由和拦截路由",
+      "服务端渲染",
+      "/api 下的 API 端点"
+    ],
+    "correctIndex": 1,
+    "explanation": "插槽和拦截依赖嵌套的片段组合，而扁平的 Pages Router 文件映射无法表达这一点。",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 525,
+    "type": "theoretical",
+    "question": "在 App Router 的组合中，没有指令的组件默认属于哪种类型？",
+    "options": [
+      "Client Component",
+      "Web Component",
+      "Server Component",
+      "静态 HTML 文件"
+    ],
+    "correctIndex": 2,
+    "explanation": "默认在服务端渲染，是与 Pages Router 页面相比最核心的反转：交互性必须显式开启，而服务端代码不会进入客户端包。",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "server-components"
+    ]
+  },
+  {
+    "id": 526,
+    "type": "theoretical",
+    "question": "哪些按片段生效的文件让文件夹无需集中式路由配置就能定义降级 UI？",
+    "options": [
+      "_app.tsx 和 _document.tsx",
+      "每个文件夹中的 index.tsx",
+      "main.tsx 和 router.tsx",
+      "loading.tsx、error.tsx 和 not-found.tsx"
+    ],
+    "correctIndex": 3,
+    "explanation": "每个片段都可以声明自己的 loading、error 和 not-found UI，因此降级界面会自然而然地按文件夹层级划定范围。",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "loading-ui"
+    ]
+  },
+  {
+    "id": 527,
+    "type": "theoretical",
+    "question": "在 App Router 中，叶子页面的数据获取通常位于哪里？",
+    "options": [
+      "与渲染结果的 Server Component 放在一起",
+      "在每个页面都必须调用的独立 API 层中",
+      "默认在浏览器 URL 查询参数中",
+      "在 _app 中初始化的全局存储里"
+    ],
+    "correctIndex": 0,
+    "explanation": "就近放置让需要数据的组件可以直接 await 它，避免额外的客户端往返以及通过 API 层层传递 props。",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 528,
+    "type": "theoretical",
+    "question": "在 App Router 中，如何管理文档元数据，而无需编辑共享的 head 组件？",
+    "options": [
+      "仅通过 pages/_document.tsx",
+      "通过每个片段的 metadata 导出和 generateMetadata",
+      "通过单个 index.html 模板",
+      "通过 layout 中的 CSS 注释"
+    ],
+    "correctIndex": 1,
+    "explanation": "元数据从与 UI 相同的片段文件中导出，因此标题可以动态生成并限定作用域，无需全局文档组件。",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "metadata"
+    ]
+  },
+  {
+    "id": 529,
+    "type": "theoretical",
+    "question": "什么文件会在 App Router 片段内创建 HTTP 端点？",
+    "options": [
+      "导出组件的 api.tsx",
+      "返回 JSX 的 page.ts",
+      "导出 HTTP 方法函数的 route.ts",
+      "handlers 文件夹中的 handler.js"
+    ],
+    "correctIndex": 2,
+    "explanation": "route 文件会将其片段变成一个端点，它导出的 GET 或 POST 函数直接处理请求。",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 530,
+    "type": "theoretical",
+    "question": "为什么 App Router 在迁移期间支持与 Pages Router 路由共存？",
+    "options": [
+      "因为两种路由都必须把每个 URL 渲染两次",
+      "因为 App Router 还不能定义页面",
+      "这样旧页面可以按文件名顺序覆盖新页面",
+      "这样团队可以一次迁移一个片段，而不必重写整个应用"
+    ],
+    "correctIndex": 3,
+    "explanation": "渐进式迁移可以降低风险：未改动的页面继续在 Pages Router 中工作，而重建的部分则采用 App Router 的特性。",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "pages-router"
+    ]
+  },
+  {
+    "id": 531,
+    "type": "theoretical",
+    "question": "Pages Router 的文件映射是如何形成嵌套 URL 的？",
+    "options": [
+      "只来自传给 _app 的 routes 数组",
+      "来自组件的显示名称",
+      "来自首页渲染的链接",
+      "来自嵌套的文件夹和文件，每个片段都会增加一段路径文本"
+    ],
+    "correctIndex": 3,
+    "explanation": "文件夹结构就是 Pages Router 中的路由表，因此 pages/docs/intro.tsx 自然就对应 /docs/intro。",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "routing"
+    ]
+  },
+  {
+    "id": 532,
+    "type": "theoretical",
+    "question": "除了页面组件之外，Pages Router 中还有哪些保留文件？",
+    "options": [
+      "_app、_document、404 和 500 这些特殊文件",
+      "layout、template 和 loading 文件",
+      "global-error 和 default 文件",
+      "route.ts 和 proxy.ts 文件"
+    ],
+    "correctIndex": 0,
+    "explanation": "Pages Router 使用以下划线开头的特殊文件和状态页，这与 App Router 的片段约定不同。",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router"
+    ]
+  },
+  {
+    "id": 533,
+    "type": "theoretical",
+    "question": "Pages Router 页面组件的默认组件模型是什么？",
+    "options": [
+      "禁用了 hooks 的 Server Component",
+      "在服务端 HTML 之后于浏览器中渲染的 Client Component",
+      "无法导入 React 的静态 HTML",
+      "需要注册的 Web Component"
+    ],
+    "correctIndex": 1,
+    "explanation": "页面是普通的 React 组件，在客户端进行水合，因为这个路由器中没有 Server Component 边界。",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "client-components"
+    ]
+  },
+  {
+    "id": 534,
+    "type": "theoretical",
+    "question": "getStaticPaths 为 Pages Router 的动态路由提供了什么？",
+    "options": [
+      "用于 API 响应的运行时缓存标签",
+      "针对这些路径的中间件匹配器",
+      "在构建时预渲染的具体路径列表",
+      "提交给搜索引擎的站点地图"
+    ],
+    "correctIndex": 2,
+    "explanation": "在构建时枚举参数，可以告诉生成器在任何请求到达之前要输出哪些动态页面。",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 535,
+    "type": "theoretical",
+    "question": "哪一项陈述准确地描述了 getStaticProps？",
+    "options": [
+      "它在每个请求上运行，并可访问请求头",
+      "它在水合之后于浏览器中运行",
+      "它可以返回 JSX 元素作为 props",
+      "它在构建机器上运行，其返回值必须可序列化为页面 props"
+    ],
+    "correctIndex": 3,
+    "explanation": "由于 props 会被嵌入生成的 HTML 和 JSON 中，只有可序列化的数据才能跨越构建边界。",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 536,
+    "type": "theoretical",
+    "question": "getServerSideProps 会收到哪些 getStaticProps 收不到的上下文？",
+    "options": [
+      "其上下文字段中包含传入的请求和响应对象",
+      "只有构建输出文件夹",
+      "挂载后的客户端组件状态",
+      "仅限生成的静态参数"
+    ],
+    "correctIndex": 0,
+    "explanation": "按请求执行的数据方法可以检查 Cookie 和请求头，因为它们运行在处理该具体请求的服务器内部。",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 537,
+    "type": "theoretical",
+    "question": "为什么在 Pages Router 的指南中 getInitialProps 被视为遗留用法？",
+    "options": [
+      "它只在 App Router 中可用",
+      "它既在服务端运行，也在客户端导航时运行，并使页面退出自动静态优化",
+      "它是一个 CSS 预处理器钩子",
+      "它需要单独的 API 服务器"
+    ],
+    "correctIndex": 1,
+    "explanation": "一个可能在客户端运行的数据方法无法以同样方式静态优化，因此现代指南更倾向于使用拆分的静态方法和服务器方法。",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 538,
+    "type": "theoretical",
+    "question": "Pages Router 页面如何在不使用数据方法的情况下，于水合后获取最新数据？",
+    "options": [
+      "在 effect 中调用 getStaticProps",
+      "在同一文件中定义路由处理器",
+      "在 effect 中使用 SWR 之类的客户端数据库进行请求",
+      "导出 generateMetadata"
+    ],
+    "correctIndex": 2,
+    "explanation": "客户端请求用服务端预渲染换取挂载后的数据新鲜度，这适合数据因用户而异的面板。",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 539,
+    "type": "theoretical",
+    "question": "哪个特殊状态页可以让 Pages Router 项目自定义服务器错误输出？",
+    "options": [
+      "pages/error.tsx",
+      "pages/500.tsx",
+      "app/global-error.tsx",
+      "作为文档记载的页面级选项，用 pages/_error.tsx 处理所有错误"
+    ],
+    "correctIndex": 3,
+    "explanation": "Pages Router 项目通过 _error 约定处理生产环境中的 500 错误，而 404.tsx 专门处理未匹配的路由。",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 540,
+    "type": "theoretical",
+    "question": "为什么 Pages Router 页面通常在 _app 中以 pageProps 的形式接收数据？",
+    "options": [
+      "_app 包裹每个页面，并转发数据方法提供的 props",
+      "pageProps 是合并到页面中的 CSS 类",
+      "路由器会自动将 URL 片段作为 props 注入",
+      "pageProps 完全取代了 Component prop"
+    ],
+    "correctIndex": 0,
+    "explanation": "App 组件的签名暴露了 Component 和 pageProps，使共享的 Provider 能够统一传递服务端获取的数据。",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router"
+    ]
+  },
+  {
+    "id": 541,
+    "type": "theoretical",
+    "question": "在生产部署中，next.config.js 通常在什么时候被求值？",
+    "options": [
+      "在构建和服务器启动时，而不是每个请求都持续求值",
+      "每个传入请求一次，每次都重新求值",
+      "仅在 Client Component 内部",
+      "仅在生产环境中页面文件发生变化时"
+    ],
+    "correctIndex": 0,
+    "explanation": "配置会影响服务器和构建过程，因此它在这两个阶段加载，而不会为单个请求重新读取。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration"
+    ]
+  },
+  {
+    "id": 542,
+    "type": "theoretical",
+    "question": "Next.js 的主配置可以采用哪些形式？",
+    "options": [
+      "仅 JSON 文件",
+      "JavaScript 或 TypeScript 模块，包括返回配置的异步函数",
+      "CSS 自定义属性块",
+      "只能在 package.json 中硬编码的设置"
+    ],
+    "correctIndex": 1,
+    "explanation": "支持函数和 Promise 使配置可以依赖环境或阶段，而普通对象仍是常见情况。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "next-config"
+    ]
+  },
+  {
+    "id": 543,
+    "type": "theoretical",
+    "question": "为什么人们会谨慎对待 experimental 键下的选项？",
+    "options": [
+      "它们在生产构建中会被忽略",
+      "它们需要 Pages Router",
+      "它们的行为和结构可能在版本之间变化，且没有稳定性保证",
+      "它们会全局禁用 TypeScript 检查"
+    ],
+    "correctIndex": 2,
+    "explanation": "实验性标志用于预览尚未完成的功能，因此依赖它们的生产代码在升级时有被破坏的风险。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration"
+    ]
+  },
+  {
+    "id": 544,
+    "type": "theoretical",
+    "question": "如果 next.config.js 读取 process.env.BASE_PATH，该值会在什么时候被捕获？",
+    "options": [
+      "每次浏览器访问时",
+      "用户点击 Link 时",
+      "从不；配置无法读取环境变量",
+      "在构建或启动时配置模块在服务器上加载的时候"
+    ],
+    "correctIndex": 3,
+    "explanation": "配置代码在加载时于 Node.js 中运行，因此当时存在的环境决定了最终的设置。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 545,
+    "type": "theoretical",
+    "question": "distDir 选项控制什么？",
+    "options": [
+      "接收构建输出的文件夹，用来替代 .next",
+      "public 中的静态资源被复制到哪里",
+      "包含路由文件的目录",
+      "上传的媒体存储在何处"
+    ],
+    "correctIndex": 0,
+    "explanation": "重命名输出目录会影响那些期望使用惯例位置 .next 的工具和部署脚本。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "deployment"
+    ]
+  },
+  {
+    "id": 546,
+    "type": "theoretical",
+    "question": "pageExtensions 自定义什么？",
+    "options": [
+      "优化器输出哪些图像格式",
+      "哪些文件扩展名被视为路由页面",
+      "next/font 下载哪些字体",
+      "路由器支持哪些语言区域"
+    ],
+    "correctIndex": 1,
+    "explanation": "扩展该列表可以让 .mdx 之类的文件成为页面，因为路由器只识别已配置的扩展名。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "routing"
+    ]
+  },
+  {
+    "id": 547,
+    "type": "theoretical",
+    "question": "团队为什么会在 next.config.js 中设置 compress: false？",
+    "options": [
+      "为了禁用图像优化",
+      "为了强制动态渲染",
+      "为了让上游代理而不是 Next.js 来处理 gzip",
+      "为了关闭 JavaScript 压缩"
+    ],
+    "correctIndex": 2,
+    "explanation": "当 CDN 或反向代理已经压缩响应时，重复压缩会浪费 CPU，因此禁用内置步骤是有意为之。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "performance"
+    ]
+  },
+  {
+    "id": 548,
+    "type": "theoretical",
+    "question": "如果 next.config.js 在启动时导出了无效的选项结构，会发生什么？",
+    "options": [
+      "Next.js 会在每个请求中静默忽略整个文件",
+      "只有 Client Component 无法水合",
+      "无效选项会被当作路由处理",
+      "启动或构建时的校验会报告该配置错误"
+    ],
+    "correctIndex": 3,
+    "explanation": "配置在提供服务之前会被校验，因此格式错误的文件会快速失败，而不会产生不可预测的运行时行为。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration"
+    ]
+  },
+  {
+    "id": 549,
+    "type": "theoretical",
+    "question": "开发构建和生产构建中的配置如何做到不同？",
+    "options": [
+      "根据传给配置函数的 phase 值进行分支判断",
+      "按环境编辑页面组件",
+      "仅通过更改 CSS 变量",
+      "无法做到；一份静态配置同时服务两者"
+    ],
+    "correctIndex": 0,
+    "explanation": "配置函数会收到当前阶段，因此像 rewrites 这样的设置可以针对开发环境的 API，与生产环境分开。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 550,
+    "type": "theoretical",
+    "question": "poweredByHeader 的默认值是什么，为什么要更改它？",
+    "options": [
+      "默认 false；设为 true 可启用压缩",
+      "默认 true；设为 false 可停止在响应中暴露所用的框架",
+      "默认 true；禁用它可加快水合",
+      "默认 false；启用它会添加安全响应头"
+    ],
+    "correctIndex": 1,
+    "explanation": "抑制 X-Powered-By 响应头可以减少指纹识别，且不影响路由或渲染。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "next-config"
+    ]
+  },
+  {
+    "id": 551,
+    "type": "theoretical",
+    "question": "next.config.js 中的 images.formats 控制什么？",
+    "options": [
+      "被视为页面的文件扩展名",
+      "图像优化器可以输出哪些现代格式，例如 avif 或 webp",
+      "预加载哪些字体",
+      "静态导出的输出文件夹"
+    ],
+    "correctIndex": 1,
+    "explanation": "限制格式是以更小的传输体积换取编码成本，因此优化器只协商列出的类型。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "images"
+    ]
+  },
+  {
+    "id": 552,
+    "type": "theoretical",
+    "question": "deviceSizes 和 imageSizes 为 next/image 自定义什么？",
+    "options": [
+      "上传文件的最大大小",
+      "开发覆盖层的显示尺寸",
+      "用于生成响应式候选宽度的断点",
+      "并行工作进程的数量"
+    ],
+    "correctIndex": 2,
+    "explanation": "候选宽度来自这些列表，因此调整它们可以避免生成布局永远不会显示的尺寸。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "images"
+    ]
+  },
+  {
+    "id": 553,
+    "type": "theoretical",
+    "question": "eslint.ignoreDuringBuilds: true 会改变什么？",
+    "options": [
+      "TypeScript 检查也会被禁用",
+      "页面仅在开发环境中免于 ESLint 检查",
+      "ESLint 规则会从项目中删除",
+      "next build 在不运行 ESLint 的情况下产出结果，把代码检查交给 CI"
+    ],
+    "correctIndex": 3,
+    "explanation": "将代码检查与构建分离可以加快部署流水线，代价是可能发布 ESLint 本会标记的代码。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config"
+    ]
+  },
+  {
+    "id": 554,
+    "type": "theoretical",
+    "question": "next.config.js 中的 env 选项与 .env 文件有何不同？",
+    "options": [
+      "它从配置对象本身把值内联到打包产物中",
+      "它只在服务器上存储密钥",
+      "浏览器从 JSON 端点读取它",
+      "它完全取代 dotenv 的加载"
+    ],
+    "correctIndex": 0,
+    "explanation": "放入 env 的值会在构建时替换进代码，因此除非只在服务端使用，否则它们实际上是公开的。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 555,
+    "type": "theoretical",
+    "question": "reactStrictMode:true 在开发期间会暴露什么？",
+    "options": [
+      "额外的生产打包体积",
+      "通过在开发环境双重调用渲染和 effect 来暴露不良副作用",
+      "到处都被禁用的水合",
+      "Server Component 变成客户端组件"
+    ],
+    "correctIndex": 1,
+    "explanation": "严格模式会有意在开发环境中重复执行工作，让不纯的组件在生产之前就明显报错。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "client-components"
+    ]
+  },
+  {
+    "id": 556,
+    "type": "theoretical",
+    "question": "productionBrowserSourceMaps: true 会影响什么？",
+    "options": [
+      "仅服务器堆栈跟踪",
+      "开发环境中的 CSS 源码映射",
+      "浏览器源码映射是否随生产环境发布，在付出体积代价的同时有助于调试",
+      "图像元数据提取"
+    ],
+    "correctIndex": 2,
+    "explanation": "发布源码映射有助于在浏览器中进行生产调试，但会增加每位访问者的下载体积。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config"
+    ]
+  },
+  {
+    "id": 557,
+    "type": "theoretical",
+    "question": "assetPrefix 与 basePath 有何不同？",
+    "options": [
+      "basePath 只给资源 URL 加前缀",
+      "它们是完全的同义词",
+      "assetPrefix 会重写页面 URL",
+      "assetPrefix 从 CDN 前缀加载构建资源，而路由保持无前缀"
+    ],
+    "correctIndex": 3,
+    "explanation": "将资源托管与路由分离，可以让静态文件放在 CDN 上，而 HTML 路由保持正常路径。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config"
+    ]
+  },
+  {
+    "id": 558,
+    "type": "theoretical",
+    "question": "skipTrailingSlashRedirect 控制什么？",
+    "options": [
+      "启用 trailingSlash 时是否发生尾斜杠修正重定向",
+      "图像 URL 是否保留尾部斜杠",
+      "开发服务器是否给 API 路由添加斜杠",
+      "静态导出是否以 index.html 结束文件夹"
+    ],
+    "correctIndex": 0,
+    "explanation": "它会阻止自动重定向步骤，以便 rewrites 或代理自行处理斜杠规范化。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 559,
+    "type": "theoretical",
+    "question": "onDemandEntries 用于调整什么？",
+    "options": [
+      "ISR 页面的缓存 TTL",
+      "编译后的页面在被释放之前留在开发服务器内存中的时长",
+      "预渲染工作进程的数量",
+      "代理匹配器排除项"
+    ],
+    "correctIndex": 1,
+    "explanation": "在开发环境中，entries 控制已编译页面的内存保留，在重新计算的速度与内存占用之间取得平衡。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config"
+    ]
+  },
+  {
+    "id": 560,
+    "type": "theoretical",
+    "question": "logging.fetches.fullUrl 在开发环境中会显示什么？",
+    "options": [
+      "每个请求的客户端 IP 地址",
+      "仅图像优化 URL",
+      "服务器 fetch 日志中的完整请求 URL，有助于缓存调试",
+      "数据库查询文本"
+    ],
+    "correctIndex": 2,
+    "explanation": "详细的 fetch 日志会暴露渲染期间请求了哪些 URL，有助于发现意外未走缓存的调用。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 561,
+    "type": "theoretical",
+    "question": "在 next dev 期间，同名变量在多个 dotenv 文件之间按什么顺序解析？",
+    "options": [
+      ".env 总是胜过所有更具体的文件",
+      "文件按文件名首字母顺序合并",
+      ".env.local 高于 .env.development.local，其次是 .env.development，最后是 .env",
+      "开发环境中只加载 .env.local"
+    ],
+    "correctIndex": 2,
+    "explanation": "针对当前环境和机器的更具体文件优先，因此本地覆盖无需修改共享文件。",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 562,
+    "type": "theoretical",
+    "question": "对于 process.env 中仅限服务端的变量名，客户端组件会收到什么？",
+    "options": [
+      "真实的密钥值",
+      "带警告的空字符串",
+      ".env.example 中的值",
+      "undefined，因为只有 NEXT_PUBLIC_ 开头的名称才会内联到浏览器"
+    ],
+    "correctIndex": 3,
+    "explanation": "打包过程决定变量是否暴露，因此不带前缀的名称永远不会进入客户端代码，在那里求值为 undefined。",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables",
+      "client-components"
+    ]
+  },
+  {
+    "id": 563,
+    "type": "theoretical",
+    "question": "为什么修改 NEXT_PUBLIC_ 的值后必须重新构建才能影响浏览器？",
+    "options": [
+      "该值在编译时被替换进客户端打包产物",
+      "浏览器会缓存 .env 文件",
+      "服务器按路由缓存环境变量",
+      "NEXT_PUBLIC_ 变量是从 cookie 读取的"
+    ],
+    "correctIndex": 0,
+    "explanation": "内联会把值固化进交付的 JavaScript，因此只有重新编译打包产物后新值才会存在。",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 564,
+    "type": "theoretical",
+    "question": ".env.production 和 .env.development 在什么时候加载？",
+    "options": [
+      "只要有任何服务器运行",
+      "仅当 NODE_ENV 与该环境匹配时",
+      "仅在测试期间",
+      "每次客户端导航时"
+    ],
+    "correctIndex": 1,
+    "explanation": "按环境区分的文件让共享默认值在生产与开发之间不同，而无需代码分支。",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 565,
+    "type": "theoretical",
+    "question": "提交到仓库的 .env.example 文件起什么作用？",
+    "options": [
+      "它提供真实的生产密钥",
+      "它在运行时覆盖 .env.local",
+      "它用占位值记录必需的变量名，供团队成员参考",
+      "它作为配置被发送给浏览器"
+    ],
+    "correctIndex": 2,
+    "explanation": "示例文件说明配置的结构，而真实值保留在被忽略的本地文件中。",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 566,
+    "type": "theoretical",
+    "question": "为什么要在服务器启动时校验环境变量？",
+    "options": [
+      "因为浏览器要求校验",
+      "为了自动加密这些值",
+      "为了把它们复制到公共资源中",
+      "为了快速失败并给出清晰的错误，而不是日后出现难以理解的运行时故障"
+    ],
+    "correctIndex": 3,
+    "explanation": "在启动时捕获缺失或格式错误的环境变量，能把部署失误变成即时且可诊断的失败。",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 567,
+    "type": "theoretical",
+    "question": "路由处理器中仅限服务端的密钥能否在不重新构建客户端打包产物的情况下轮换？",
+    "options": [
+      "可以，因为服务端代码在运行时读取进程环境",
+      "不行，每次环境变更都需要重新构建",
+      "只有当名称以 NEXT_PUBLIC_ 开头时",
+      "只有在修改 next.config.js 之后"
+    ],
+    "correctIndex": 0,
+    "explanation": "服务端打包产物按进程求值 process.env，因此用新值重启即可轮换密钥，无需重新编译浏览器代码。",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 568,
+    "type": "theoretical",
+    "question": "开发时同一变量同时在 .env.local 和 .env 中定义会发生什么？",
+    "options": [
+      "两个值会被拼接",
+      ".env.local 的值因优先级而胜出",
+      ".env 的值胜出，因为它最后加载",
+      "Next.js 因重复而拒绝启动"
+    ],
+    "correctIndex": 1,
+    "explanation": "优先级顺序以确定的方式解决重复，本地文件覆盖共享默认值。",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 569,
+    "type": "theoretical",
+    "question": "为什么 NEXT_PUBLIC_ 变量绝不能存放 API 密钥？",
+    "options": [
+      "它们在传输中被加密",
+      "它们在一次请求后过期",
+      "它们会被内联到可公开下载的 JavaScript 中",
+      "它们只对已登录用户可见"
+    ],
+    "correctIndex": 2,
+    "explanation": "任何为浏览器内联的内容都能被每位访问者读取，因此密钥只能放在服务端环境中。",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 570,
+    "type": "theoretical",
+    "question": "Next.js 会自动把 public 文件夹中的 .env 文件作为配置加载吗？",
+    "options": [
+      "会，public 文件就是配置来源",
+      "只加载名为 .env.public 的文件",
+      "仅在生产构建中",
+      "不会，dotenv 加载遵循项目根目录的约定"
+    ],
+    "correctIndex": 3,
+    "explanation": "按照约定，配置文件放在根目录；把它们放进 public 反而会使其作为静态文件被下载。",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 571,
+    "type": "theoretical",
+    "question": "Next.js 在构建时如何编译 TypeScript？",
+    "options": [
+      "让浏览器去除类型",
+      "仅通过 tsc 输出 JavaScript 文件",
+      "完全忽略类型注解",
+      "使用 SWC 转译，而类型检查作为单独的校验步骤运行"
+    ],
+    "correctIndex": 3,
+    "explanation": "转译与类型检查是分开的，因此类型错误可以让本可编译的代码构建失败。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 572,
+    "type": "theoretical",
+    "question": "默认情况下，当 `next build` 遇到真正的类型错误时会发生什么？",
+    "options": [
+      "构建会失败，直到错误被修复或被明确忽略",
+      "构建只发出警告，仍然照常交付",
+      "只静默跳过该页面",
+      "TypeScript 会自动重写该文件"
+    ],
+    "correctIndex": 0,
+    "explanation": "让构建失败可以避免交付违反项目类型的代码，除非团队有意选择退出。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 573,
+    "type": "theoretical",
+    "question": "为什么生成的 tsconfig.json 在初始设置之后仍可能改变？",
+    "options": [
+      "编辑器根据格式设置重写它",
+      "Next.js 可能随路由和插件的需要调整编译器选项",
+      "Git 钩子每晚重新生成它",
+      "npm install 每次都会替换它"
+    ],
+    "correctIndex": 1,
+    "explanation": "框架掌管其插件和路由类型所需的配置部分，因此手动修改后应预期它会被重新生成。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 574,
+    "type": "theoretical",
+    "question": "要让 \"@/lib/db\" 这样的导入别名正确解析，什么必须保持同步？",
+    "options": [
+      "只有 package.json 依赖",
+      "每个别名都要在 app/ 中有对应路由",
+      "编译器与打包工具共用的 tsconfig.json 中的 paths 映射",
+      "NEXT_PUBLIC_ 前缀列表"
+    ],
+    "correctIndex": 2,
+    "explanation": "别名是一种编译器约定，因此 tsconfig 中的映射同时告诉类型检查和模块解析 @ 指向何处。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 575,
+    "type": "theoretical",
+    "question": "如果从 TypeScript 项目中删除 next-env.d.ts 会发生什么？",
+    "options": [
+      "TypeScript 支持将永久丢失",
+      "开发服务器将永远无法启动",
+      "所有 .tsx 文件都变成 JavaScript",
+      "它会在下一次 dev 或 build 运行时重新生成"
+    ],
+    "correctIndex": 3,
+    "explanation": "该文件是引用框架类型的生成样板，因此工具会重新创建它，而非把它当作源码。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 576,
+    "type": "theoretical",
+    "question": "在当前的 App Router 中，动态页面的 params 是如何类型化的？",
+    "options": [
+      "作为解析为路径段值的 Promise",
+      "作为同步的字符串记录",
+      "作为原始请求 URL",
+      "按设计不加类型"
+    ],
+    "correctIndex": 0,
+    "explanation": "较新的版本以异步方式建模 params，因此页面会 await 它们并显式标注解析后的形状。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 577,
+    "type": "theoretical",
+    "question": "将路由处理器的请求标注为 NextRequest 有什么好处？",
+    "options": [
+      "自动身份验证",
+      "可访问标准 Request 之外的 nextUrl 解析辅助方法",
+      "转换为客户端组件",
+      "处理器的静态渲染"
+    ],
+    "correctIndex": 1,
+    "explanation": "NextRequest 在 Web 标准 Request 基础上增加了已解析的 URL 和 cookie 辅助方法，该类型让它们无需类型断言即可使用。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 578,
+    "type": "theoretical",
+    "question": "为什么要在边界处为服务端操作的参数标注类型？",
+    "options": [
+      "仅靠类型就授权了调用方",
+      "它们会加密载荷",
+      "它们记录预期的可序列化形状，并在编译时捕获不匹配",
+      "它们取代运行时校验"
+    ],
+    "correctIndex": 2,
+    "explanation": "编译时类型能及早捕获开发者的失误，但不可信输入仍需要在服务端进行运行时检查。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 579,
+    "type": "theoretical",
+    "question": "在 TypeScript 的 Next.js 项目中，JavaScript 文件能参与类型检查吗？",
+    "options": [
+      "永远不能；tsc 看不到 JS 文件",
+      "只有重命名为 .tsx 才行",
+      "只在测试文件夹中",
+      "可以，通过 checkJs 和 JSDoc 或 allowJs 设置"
+    ],
+    "correctIndex": 3,
+    "explanation": "渐进式类型化让团队逐步检查遗留 JavaScript，而不是一次性转换整个代码库。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 580,
+    "type": "theoretical",
+    "question": "生成的 tsconfig.json 中的 strict 编译器选项启用了什么？",
+    "options": [
+      "严格的 null 检查及相关安全标志",
+      "React 中的严格模式双重渲染",
+      "强制动态渲染",
+      "强制的服务端组件"
+    ],
+    "correctIndex": 0,
+    "explanation": "严格设置能及早暴露 null 安全性和隐式 any 问题，因此生成的项目一开始就启用严格模式。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 581,
+    "type": "theoretical",
+    "question": "在 App Router 中，叶子 URL 的界面由什么决定？",
+    "options": [
+      "该路径段中的 page.js 文件，由祖先布局包裹",
+      "仅由最近的布局文件",
+      "文件夹中按字母顺序的第一个组件",
+      "next.config.js 中的路由条目"
+    ],
+    "correctIndex": 0,
+    "explanation": "页面是叶子界面，而布局围绕它们进行组合，因此 URL 会解析到其文件夹层级中的页面文件。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "app-router"
+    ]
+  },
+  {
+    "id": 582,
+    "type": "theoretical",
+    "question": "哪些文件夹修饰不会向 URL 添加文本？",
+    "options": [
+      "方括号中的动态路径段",
+      "圆括号中的路由组以及以 @ 为前缀的并行槽位",
+      "带省略号的通配路径段",
+      "普通的命名文件夹"
+    ],
+    "correctIndex": 1,
+    "explanation": "路由组和槽位只用于组织组合结构，因此它们可以在不改变地址的情况下重组布局。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "route-groups",
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 583,
+    "type": "theoretical",
+    "question": "方括号路径段与通配路径段有何不同？",
+    "options": [
+      "方括号路径段不能出现在布局中",
+      "通配路径段只用于 API 路由",
+      "方括号只匹配一个路径片段；通配则匹配剩余的所有片段",
+      "它们在 params 中的行为完全相同"
+    ],
+    "correctIndex": 2,
+    "explanation": "单段动态路由捕获一个值，而通配路由收集后续所有段组成的数组。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "dynamic-routes",
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 584,
+    "type": "theoretical",
+    "question": "如果一个文件夹只有 layout.tsx 一个文件，它在路由上会有什么效果？",
+    "options": [
+      "它在该路径创建一个公开页面",
+      "它重定向到父路径段",
+      "它变成静态公共资源",
+      "它为子路由提供包裹界面，但自身不创建叶子页面"
+    ],
+    "correctIndex": 3,
+    "explanation": "布局围绕页面进行组合，因此只有布局的文件夹没有可提供的终端界面，除非存在后代页面。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "layouts"
+    ]
+  },
+  {
+    "id": 585,
+    "type": "theoretical",
+    "question": "哪种约定能让同目录下的文件夹不进入路由表？",
+    "options": [
+      "给文件夹加上下划线前缀",
+      "将其命名为 index",
+      "用圆括号包裹它",
+      "添加一个 loading 文件"
+    ],
+    "correctIndex": 0,
+    "explanation": "私有文件夹让组件与路由并存而不被匹配，不同于路由组：路由组仍会为其子级建立路由。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 586,
+    "type": "theoretical",
+    "question": "当静态文件夹和动态同级文件夹都能匹配同一个 URL 时，哪一个胜出？",
+    "options": [
+      "先创建的那个文件",
+      "静态路径段，因为精确匹配优先",
+      "总是动态同级，以便捕获值",
+      "Next.js 在构建时抛出歧义错误"
+    ],
+    "correctIndex": 1,
+    "explanation": "具体性排序优先选择字面量路径段而非参数，因此对于该精确路径，/blog/about 胜过 /blog/[slug]。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 587,
+    "type": "theoretical",
+    "question": "route.ts 文件为其所在路径段的路由表条目贡献什么？",
+    "options": [
+      "一个在布局内渲染的页面",
+      "一个复制到 public 的静态资源",
+      "在该路径响应请求的 HTTP 方法处理器",
+      "客户端导航状态"
+    ],
+    "correctIndex": 2,
+    "explanation": "路由文件以响应而非界面终止路由，因此它们与 API 风格的端点相配。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 588,
+    "type": "theoretical",
+    "question": "对于深层嵌套的页面，文件夹如何映射到 URL 路径段？",
+    "options": [
+      "URL 中只出现最深的文件夹名",
+      "文件夹顺序在 URL 中反转",
+      "嵌套深度最多为两层",
+      "每个普通文件夹按层级顺序添加一个路径段"
+    ],
+    "correctIndex": 3,
+    "explanation": "路径文本与文件夹层级一致，因此 app/a/b/c/page.tsx 自然地对应 /a/b/c。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 589,
+    "type": "theoretical",
+    "question": "为什么 page.tsx 和 route.ts 不能共存于同一个路径段？",
+    "options": [
+      "该路径段不能既是被渲染的页面又是裸端点",
+      "它们使用不同的语言",
+      "总会有一个文件被静默忽略",
+      "它们会使 URL 深度翻倍"
+    ],
+    "correctIndex": 0,
+    "explanation": "一个路径段只有一种终端约定：要么是 HTML 界面，要么是原始响应，而此处的歧义将无法解决。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 590,
+    "type": "theoretical",
+    "question": "如果一个 URL 在其路径段链中没有匹配的 page 或 route 文件，会发生什么？",
+    "options": [
+      "最近的布局单独作为页面渲染",
+      "路由落入 not-found 处理",
+      "自动替换为首页",
+      "发出到父路径段的重定向"
+    ],
+    "correctIndex": 1,
+    "explanation": "没有终端文件就没有可渲染的内容，因此框架转而调用 not-found 约定。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "not-found"
+    ]
+  },
+  {
+    "id": 591,
+    "type": "theoretical",
+    "question": "布局的 children 属性代表什么？",
+    "options": [
+      "路由器的一组路由名称列表",
+      "在该布局内部渲染的页面和嵌套段",
+      "仅同一文件中编写的直接子组件",
+      "该段的查询参数"
+    ],
+    "correctIndex": 1,
+    "explanation": "children 是布局下方渲染的子树，正因如此，布局才是可组合的包装器，而不是终端页面。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts"
+    ]
+  },
+  {
+    "id": 592,
+    "type": "theoretical",
+    "question": "App Router 树的根布局受什么约束？",
+    "options": [
+      "如果页面提供了 html 和 body，它可以省略它们",
+      "每个文件夹都需要自己的根布局",
+      "它必须定义 html 和 body 标签，并且每个根需要一个",
+      "它必须是客户端组件"
+    ],
+    "correctIndex": 2,
+    "explanation": "因为根布局取代了旧的文档模板，所以文档骨架只由它负责一次。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 593,
+    "type": "theoretical",
+    "question": "在当前版本中，动态段中的布局可以作为 props 接收哪些值？",
+    "options": [
+      "只有最终页面组件",
+      "直接接收请求头",
+      "来自 Pages Router 的路由实例",
+      "其所在段的 params 和 children"
+    ],
+    "correctIndex": 3,
+    "explanation": "布局与页面遵循相同的段模型，因此动态布局可以按参数值为共享 UI 划定范围。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "dynamic-routes",
+      "typescript"
+    ]
+  },
+  {
+    "id": 594,
+    "type": "theoretical",
+    "question": "在兄弟段之间导航时，模板与布局有何不同？",
+    "options": [
+      "段变化时布局会重新挂载；模板在每次导航时都会获得新实例",
+      "模板保持挂载，而布局以新的 key 重新挂载",
+      "它们是名称不同但内容相同的文件",
+      "模板不能包含服务端组件"
+    ],
+    "correctIndex": 0,
+    "explanation": "模板的重新挂载会为每个子级重置客户端状态和副作用，这适合需要在每个段获得全新 UI 的页面。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts"
+    ]
+  },
+  {
+    "id": 595,
+    "type": "theoretical",
+    "question": "在层级结构中，loading 和 error 文件相对于段布局位于何处？",
+    "options": [
+      "在布局之外且位于其上方",
+      "在布局内部，包裹它所包含的页面部分",
+      "仅在应用根目录",
+      "在 page.tsx 文件内部"
+    ],
+    "correctIndex": 1,
+    "explanation": "段边界嵌套在其布局内部，因此回退内容会替换内部内容，而共享外壳仍然保留。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "loading-ui",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 596,
+    "type": "theoretical",
+    "question": "为什么在布局中获取共享数据，而不是在每个子页面中获取？",
+    "options": [
+      "布局禁止子级获取数据",
+      "子级不能是异步的",
+      "在共同祖先中获取一次，可避免在兄弟节点间重复相同的查询",
+      "布局数据会自动公开"
+    ],
+    "correctIndex": 2,
+    "explanation": "在祖先处获取数据可以集中处理当前用户等公共需求，而叶子页面只获取其独有的数据。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 597,
+    "type": "theoretical",
+    "question": "客户端组件布局如何渲染服务端组件子级？",
+    "options": [
+      "服务端子级在被包裹后会变成客户端代码",
+      "布局必须是服务端组件才能接收子级",
+      "子级必须序列化为 JSON",
+      "从服务端组件父级把它们作为 children 传入，而不要把它们导入客户端文件"
+    ],
+    "correctIndex": 3,
+    "explanation": "组合方式将已渲染的服务端内容作为 prop 穿过客户端边界传递，从而保持服务端与客户端的划分。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "client-components",
+      "server-components"
+    ]
+  },
+  {
+    "id": 598,
+    "type": "theoretical",
+    "question": "在其子级之间进行软导航时，嵌套布局的 UI 会发生什么？",
+    "options": [
+      "共享布局保持挂载，只有发生变化的那段重新渲染",
+      "每次都会替换整个布局子树",
+      "布局会作为 HTML 从服务器重新获取",
+      "在布局卸载之前导航会被阻塞"
+    ],
+    "correctIndex": 0,
+    "explanation": "局部渲染会复用祖先布局，从而保留其状态并避免重新发送共享外壳。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "navigating"
+    ]
+  },
+  {
+    "id": 599,
+    "type": "theoretical",
+    "question": "一个路由树可以有多个根布局吗？",
+    "options": [
+      "不可以，构建会直接拒绝",
+      "可以，当路由组把树划分为独立的根时",
+      "仅在启用 Pages Router 时",
+      "仅当一个根布局位于 src 中时"
+    ],
+    "correctIndex": 1,
+    "explanation": "独立的组可以各自定义文档外壳，从而为公开区域和需要认证的区域提供不同的外壳。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "route-groups"
+    ]
+  },
+  {
+    "id": 600,
+    "type": "theoretical",
+    "question": "没有指令的布局文件适用哪些默认设置？",
+    "options": [
+      "它会成为客户端组件",
+      "它只在边缘渲染",
+      "它是服务端组件，并且可以是异步的",
+      "它不能接收 children"
+    ],
+    "correctIndex": 2,
+    "explanation": "默认作为服务端的布局可以直接获取数据，交互性则通过提取小的客户端片段来添加。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "server-components"
+    ]
+  },
+  {
+    "id": 601,
+    "type": "theoretical",
+    "question": "在 App Router 段中，名为 [productId] 的文件夹声明了什么？",
+    "options": [
+      "用于产品代码的私有文件夹",
+      "用于产品页面的路由组",
+      "捕获一个名为 productId 的值的动态段",
+      "从 public 提供的静态文件夹"
+    ],
+    "correctIndex": 2,
+    "explanation": "方括号把文件夹变成参数化段，因此任意单个路径片段都能匹配，并会暴露给页面。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 602,
+    "type": "theoretical",
+    "question": "嵌套的动态段在 params 对象中如何呈现？",
+    "options": [
+      "作为一个拼接后的字符串",
+      "只暴露叶子值",
+      "按文件夹顺序组成数组",
+      "作为以各文件夹名称为键的独立属性"
+    ],
+    "correctIndex": 3,
+    "explanation": "每个带方括号的文件夹都会贡献一个命名字段，因此嵌套路由会分别收到每个捕获的值。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 603,
+    "type": "theoretical",
+    "question": "对于名为 [slug] 的段，generateStaticParams 必须返回什么？",
+    "options": [
+      "一个对象数组，每个路径对应一个包含 slug 值的对象",
+      "完整 URL 的数组",
+      "单个 slug 字符串",
+      "第一个请求的 params"
+    ],
+    "correctIndex": 0,
+    "explanation": "生成器会枚举参数组合，不完整的对象会由父段的值补全。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 604,
+    "type": "theoretical",
+    "question": "dynamicParams: false 对已生成的动态路由有什么改变？",
+    "options": [
+      "所有动态值都会变成静态资源",
+      "只存在已枚举的路径；其他路径返回 404，而不是按需生成",
+      "该段不再接受 params",
+      "生成在浏览器中进行"
+    ],
+    "correctIndex": 1,
+    "explanation": "关闭按需生成后，构建时枚举的结果就是完整的，这适合有限的目录集合。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 605,
+    "type": "theoretical",
+    "question": "在默认的 dynamicParams 行为下，一个从未生成过的值在首次请求时会发生什么？",
+    "options": [
+      "在重新部署之前返回 404",
+      "重定向到最近的静态兄弟路径",
+      "按需生成，然后被缓存",
+      "渲染首页"
+    ],
+    "correctIndex": 2,
+    "explanation": "默认行为允许惰性生成，因此新值会在请求时生成，随后被缓存。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 606,
+    "type": "theoretical",
+    "question": "动态段中的哪些文件可以读取捕获的 params？",
+    "options": [
+      "只有根布局",
+      "只有通过 hook 的客户端组件",
+      "只有 route.ts 文件",
+      "该段的 page、layout 和 generateMetadata"
+    ],
+    "correctIndex": 3,
+    "explanation": "按段限定的文件共享相同的参数上下文，使布局和元数据能够对捕获的值作出反应。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "layouts",
+      "metadata"
+    ]
+  },
+  {
+    "id": 607,
+    "type": "theoretical",
+    "question": "在当前版本中，捕获的值如何传递给页面组件？",
+    "options": [
+      "通过一个需要 await 的 params promise",
+      "以普通字符串同步传递",
+      "仅通过 useSearchParams",
+      "作为由 next/link 注入的 props"
+    ],
+    "correctIndex": 0,
+    "explanation": "promise 建模的是可能动态变化的值，因此 await params 是有类型支持的标准访问方式。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "typescript"
+    ]
+  },
+  {
+    "id": 608,
+    "type": "theoretical",
+    "question": "动态段如何处理包含编码为 %20 的空格的值？",
+    "options": [
+      "完全匹配失败",
+      "捕获解码后包含空格的 \" \" 值",
+      "把 %20 当作新的段",
+      "自动重定向到经过 slug 化的 URL"
+    ],
+    "correctIndex": 1,
+    "explanation": "URL 解码在捕获之前进行，因此编码字符会以真实值出现在 params 中。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 609,
+    "type": "theoretical",
+    "question": "为什么在把动态参数用作数据库键之前要先验证它？",
+    "options": [
+      "因为路由检查过，params 总是可信的",
+      "params 从服务器加密到达",
+      "路由只捕获形状；攻击者可以提供任意值",
+      "验证会改变 URL 结构"
+    ],
+    "correctIndex": 2,
+    "explanation": "动态段会匹配任何人的输入，因此是否存在的检查和授权检查仍然应该放在页面中。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 610,
+    "type": "theoretical",
+    "question": "generateStaticParams 可以放在布局中，以预渲染子级动态页面吗？",
+    "options": [
+      "不可以，只能放在 page 文件中",
+      "只能放在路由处理器中",
+      "只能放在客户端组件中",
+      "可以，布局可以为动态子级导出它"
+    ],
+    "correctIndex": 3,
+    "explanation": "静态生成参数可以在祖先处声明，从而覆盖布局下方嵌套的页面。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "layouts",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 611,
+    "type": "theoretical",
+    "question": "必需的捕获所有参数在页面中是什么类型？",
+    "options": [
+      "包含整个剩余部分的单个字符串",
+      "记录段数量的数字",
+      "始终为 undefined",
+      "捕获到的段字符串组成的数组"
+    ],
+    "correctIndex": 3,
+    "explanation": "捕获多个片段自然会得到列表，因此页面通常会对数组进行 join 或 map。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 612,
+    "type": "theoretical",
+    "question": "可选的捕获所有参数在父路径处有何不同？",
+    "options": [
+      "没有额外段时为 undefined",
+      "它是空数组",
+      "它是父文件夹名称",
+      "匹配失败并返回 404"
+    ],
+    "correctIndex": 0,
+    "explanation": "可选性通过缺失来表示，因此代码必须为裸父级 URL 处理 undefined。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 613,
+    "type": "theoretical",
+    "question": "捕获所有段可以出现在路由处理器路由中吗？",
+    "options": [
+      "仅限 Pages Router 的 API 文件",
+      "可以，捕获所有文件夹下的 route.ts 会收到数组参数",
+      "不可以，处理器不能是动态的",
+      "仅限 POST 请求"
+    ],
+    "correctIndex": 1,
+    "explanation": "处理器遵循相同的段模型，因此通配 API 端点会像页面一样捕获剩余部分。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 614,
+    "type": "theoretical",
+    "question": "对于捕获所有段，generateStaticParams 必须返回什么？",
+    "options": [
+      "每个路径一个扁平字符串",
+      "完整的 URL 路径",
+      "参数值为段字符串数组的对象",
+      "带数字索引的对象"
+    ],
+    "correctIndex": 2,
+    "explanation": "每个生成的组合都会提供整个数组，与运行时参数形状一致。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 615,
+    "type": "theoretical",
+    "question": "[...name] 中的名称是由框架固定的吗？",
+    "options": [
+      "它必须始终命名为 slug",
+      "它必须与父文件夹匹配",
+      "它在运行时被忽略",
+      "任何合法的标识符名称都可以，并会成为参数键"
+    ],
+    "correctIndex": 3,
+    "explanation": "文件夹名称由开发者选择，params 会以完全相同的键暴露捕获的值。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 616,
+    "type": "theoretical",
+    "question": "必需的捕获所有段与可选的捕获所有段在匹配上有何不同？",
+    "options": [
+      "必需的需要至少一个尾部段；可选的还能匹配裸父路径",
+      "必需的匹配更少的 URL，但速度更快",
+      "可选的仅适用于路由组",
+      "它们是同义词"
+    ],
+    "correctIndex": 0,
+    "explanation": "双方括号使尾部部分变为可选，这是唯一的匹配差异。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 617,
+    "type": "theoretical",
+    "question": "捕获所有段在其文件夹层级中位于哪里？",
+    "options": [
+      "它后面可以跟普通子段",
+      "作为终端文件夹，其子级不会被单独路由",
+      "仅在应用根目录",
+      "仅在路由组内部"
+    ],
+    "correctIndex": 1,
+    "explanation": "因为它会消耗剩余部分，其下方的任何内容都无法再匹配，所以它是叶子约定。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 618,
+    "type": "theoretical",
+    "question": "如果索引页面和可选的捕获所有段都声明父路径，会发生什么？",
+    "options": [
+      "可选的捕获所有段总是胜出",
+      "索引页面会被静默忽略",
+      "两者都声明 /docs，产生冲突，必须由开发者解决",
+      "路由会在请求之间交替"
+    ],
+    "correctIndex": 2,
+    "explanation": "一个 URL 对应两个终端页面会产生歧义，因此项目会为父路径选择其中一个。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes",
+      "routing"
+    ]
+  },
+  {
+    "id": 619,
+    "type": "theoretical",
+    "question": "编码的片段在捕获所有数组中如何传递？",
+    "options": [
+      "原始的百分号编码字符串",
+      "一个拼接后的解码字符串",
+      "仅第一个片段被解码",
+      "解码后的段字符串"
+    ],
+    "correctIndex": 3,
+    "explanation": "解码在捕获前按段进行，因此数组元素包含可读的值。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 620,
+    "type": "theoretical",
+    "question": "可选的捕获所有段在文档路由中的典型用途是什么？",
+    "options": [
+      "用一个组件提供文档索引和所有嵌套主题页面",
+      "仅匹配 API 动词",
+      "替换根布局",
+      "处理静态资源请求"
+    ],
+    "correctIndex": 0,
+    "explanation": "一个页面可以在 params 缺失时渲染索引，并在 params 存在时解析嵌套路径。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 621,
+    "type": "theoretical",
+    "question": "路由组文件夹的主要用途是什么？",
+    "options": [
+      "在不影响 URL 的情况下组织路由和布局",
+      "添加一个写在括号中的 URL 段",
+      "使其页面变为私有",
+      "将路由标记为 Edge Runtime"
+    ],
+    "correctIndex": 0,
+    "explanation": "路由组会为了结构和布局作用域而划分路由树，同时保持地址不变。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "routing"
+    ]
+  },
+  {
+    "id": 622,
+    "type": "theoretical",
+    "question": "路由组与下划线私有文件夹有什么区别？",
+    "options": [
+      "路由组会隐藏其页面；私有文件夹则发布它们",
+      "路由组的子项仍可路由；下划线文件夹则被排除在路由之外",
+      "它们是可以互换的名称",
+      "私有文件夹改为创建插槽"
+    ],
+    "correctIndex": 1,
+    "explanation": "括号用于组织而不会退出路由，而下划线前缀则有意将整个子树从路由表中移除。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 623,
+    "type": "theoretical",
+    "question": "为什么路由组能够启用多个根布局？",
+    "options": [
+      "根布局会按文件夹自动复制",
+      "路由组会禁用默认根布局",
+      "每个组在共享同一 URL 空间的同时形成独立的根",
+      "仅在组内部允许多个根"
+    ],
+    "correctIndex": 2,
+    "explanation": "按组划分使得互不相交的 URL 区域各自终结于自己的文档外壳。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "layouts"
+    ]
+  },
+  {
+    "id": 624,
+    "type": "theoretical",
+    "question": "当同一层级的两个组为相同的 URL 定义页面时会发生什么？",
+    "options": [
+      "按字母顺序排在最前的组会静默胜出",
+      "两个页面会堆叠渲染",
+      "请求会在两者之间交替",
+      "出现路由冲突错误，因为一个 URL 将对应两个页面"
+    ],
+    "correctIndex": 3,
+    "explanation": "URL 唯一性是不变的前提，因此重叠的组页面会被拒绝，而不是含糊地解析。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "routing"
+    ]
+  },
+  {
+    "id": 625,
+    "type": "theoretical",
+    "question": "路由组可以嵌套在其他文件夹或动态段内部吗？",
+    "options": [
+      "可以，路由组能出现在任意层级，以限定组织和布局的作用域",
+      "不可以，路由组只存在于应用根目录",
+      "仅存在于并行插槽内部",
+      "仅存在于根布局旁边"
+    ],
+    "correctIndex": 0,
+    "explanation": "路由组是适用于任意段的命名约定，因此只要结构有帮助，就能对大型子树进行分段。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups"
+    ]
+  },
+  {
+    "id": 626,
+    "type": "theoretical",
+    "question": "在没有任何其他修改的情况下，将现有页面移入路由组会发生什么变化？",
+    "options": [
+      "其 URL 会增加组名",
+      "其 URL 保持不变，但该组的祖先布局现在可能生效",
+      "它不再可路由",
+      "它变成一个并行插槽"
+    ],
+    "correctIndex": 1,
+    "explanation": "这种移动对 URL 是中性的，但具有结构性，正因如此它能在不破坏链接的情况下重新限定布局的作用域。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "layouts"
+    ]
+  },
+  {
+    "id": 627,
+    "type": "theoretical",
+    "question": "路由组可以包含自己的加载和错误边界吗？",
+    "options": [
+      "不可以，边界必须位于根目录",
+      "组内只允许存在错误文件",
+      "可以，共享回退可以限定到分组子树的作用域内",
+      "组内的边界会应用于整个应用"
+    ],
+    "correctIndex": 2,
+    "explanation": "段约定会在组内组合，因此回退 UI 可以按区域定制。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "loading-ui",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 628,
+    "type": "theoretical",
+    "question": "为什么要给组取描述性的名称，例如 (marketing) 和 (dashboard)？",
+    "options": [
+      "这些名称会成为读者看到的 URL 段",
+      "名称决定渲染模式",
+      "括号要求使用描述性名称才能路由",
+      "它们向开发者记录意图，同时不会泄漏到面向用户的路径中"
+    ],
+    "correctIndex": 3,
+    "explanation": "由于组在 URL 中不可见，有意义的名称只向维护者传达结构。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups"
+    ]
+  },
+  {
+    "id": 629,
+    "type": "theoretical",
+    "question": "路由组文件夹本身会响应对其父路径的请求吗？",
+    "options": [
+      "不会，仍由子段中的 page 文件提供该 URL",
+      "会，它将其布局作为页面渲染",
+      "仅当它包含布局时",
+      "它会重定向到其第一个子项"
+    ],
+    "correctIndex": 0,
+    "explanation": "组是透明的容器，因此其中的终端页面决定 URL 提供的内容。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "routing"
+    ]
+  },
+  {
+    "id": 630,
+    "type": "theoretical",
+    "question": "当各个区域需要不同的共享外围界面时，路由组如何提供帮助？",
+    "options": [
+      "通过为每个页面复制根布局",
+      "通过让每个区域在 URL 中性的文件夹下拥有自己的布局",
+      "通过全局禁用布局",
+      "通过强制每个区域使用客户端组件"
+    ],
+    "correctIndex": 1,
+    "explanation": "按组限定布局作用域是主要的结构收益，使公开与私有的外壳保持分离。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "layouts"
+    ]
+  },
+  {
+    "id": 631,
+    "type": "theoretical",
+    "question": "带插槽的布局中特殊的 children 属性代表什么？",
+    "options": [
+      "插槽文件夹名称的列表",
+      "主页面内容的默认插槽",
+      "仅限客户端组件的子项",
+      "匹配到的 route.ts 响应"
+    ],
+    "correctIndex": 1,
+    "explanation": "children 是隐式的主插槽，而 @ 文件夹则作为额外的具名属性与之并存。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "layouts"
+    ]
+  },
+  {
+    "id": 632,
+    "type": "theoretical",
+    "question": "default.tsx 在并行插槽文件夹内起什么作用？",
+    "options": [
+      "它成为插槽的 URL 页面",
+      "它永久禁用该插槽",
+      "当没有子路由匹配该插槽时，它提供回退 UI",
+      "它为插槽导出元数据"
+    ],
+    "correctIndex": 2,
+    "explanation": "回退文件会填充其 URL 未匹配的插槽，从而防止硬导航出现空缺。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 633,
+    "type": "theoretical",
+    "question": "每个并行插槽都可以有独立的加载和错误文件吗？",
+    "options": [
+      "不可以，插槽共享同一个边界",
+      "只有 children 插槽可以优雅地失败",
+      "只允许错误文件，绝不允许加载文件",
+      "可以，插槽是拥有各自约定的独立子树"
+    ],
+    "correctIndex": 3,
+    "explanation": "每个插槽独立导航意味着独立的回退，因此一个缓慢的面板不必阻塞整个页面。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "loading-ui",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 634,
+    "type": "theoretical",
+    "question": "为什么要把并行路由与拦截路由结合起来实现模态框？",
+    "options": [
+      "为了在不同插槽中同时渲染页面及其模态覆盖层",
+      "为了完全禁用 URL 变化",
+      "因为模态框不能是组件",
+      "为了避免需要布局"
+    ],
+    "correctIndex": 0,
+    "explanation": "页面插槽保留底层内容，而被拦截的插槽显示对话框，这与照片流用户体验相符。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 635,
+    "type": "theoretical",
+    "question": "在硬导航时，如果某个插槽既没有匹配的子页面也没有 default.tsx，会发生什么？",
+    "options": [
+      "之前的插槽内容会被永久保留",
+      "该插槽会渲染其回退要求，通常会导致未匹配状态返回 404",
+      "URL 会增加插槽名称",
+      "该插槽会静默克隆 children 页面"
+    ],
+    "correctIndex": 1,
+    "explanation": "没有回退时，框架无法为请求的 URL 填充该插槽，因此会发出未找到的信号。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "not-found"
+    ]
+  },
+  {
+    "id": 636,
+    "type": "theoretical",
+    "question": "插槽文件夹名称如何才能在父布局中使用？",
+    "options": [
+      "通过直接导入文件夹路径",
+      "通过 useSearchParams",
+      "作为以该文件夹命名、但不含 @ 符号的属性",
+      "作为页面上的 CSS 类"
+    ],
+    "correctIndex": 2,
+    "explanation": "@ 前缀会被去除以形成属性名，按约定将文件夹接入布局组合。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "layouts"
+    ]
+  },
+  {
+    "id": 637,
+    "type": "theoretical",
+    "question": "并行插槽可以包含自己的嵌套布局和页面吗？",
+    "options": [
+      "不可以，插槽只容纳单个组件",
+      "只允许加载文件",
+      "插槽不能包含页面",
+      "可以，每个插槽都是一个拥有自身约定的完整子树"
+    ],
+    "correctIndex": 3,
+    "explanation": "插槽的行为类似独立的路由树，包括自己的页面、布局和边界。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 638,
+    "type": "theoretical",
+    "question": "在软导航中，插槽独立导航意味着什么？",
+    "options": [
+      "每个插槽都可以更改其子页面而不干扰其他插槽",
+      "所有插槽必须一起导航",
+      "插槽会被普通锚点替换",
+      "只有浏览器 URL 变化"
+    ],
+    "correctIndex": 0,
+    "explanation": "每个插槽各自维持状态，使得模态框打开时主信息流的滚动位置和内容保持不变。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "navigating"
+    ]
+  },
+  {
+    "id": 639,
+    "type": "theoretical",
+    "question": "每个具名插槽都必须由父布局渲染吗？",
+    "options": [
+      "是的，未渲染的插槽会导致构建错误",
+      "不，布局自行选择要放置哪些插槽属性",
+      "只有 children 可以省略",
+      "插槽会自动渲染在 children 上方"
+    ],
+    "correctIndex": 1,
+    "explanation": "属性是可选的组合点，因此布局在某些视口下可以完全忽略某个插槽。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "layouts"
+    ]
+  },
+  {
+    "id": 640,
+    "type": "theoretical",
+    "question": "在斜杠后输入插槽文件夹名称能直接访问插槽页面吗？",
+    "options": [
+      "能，/@team 就是它的 URL",
+      "仅在开发环境中",
+      "不能，@ 文件夹在任何层级都不是 URL 段",
+      "仅对 GET 请求"
+    ],
+    "correctIndex": 2,
+    "explanation": "插槽是为布局内部的组合而存在的，因此其名称永远不会出现在浏览器地址中。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "routing"
+    ]
+  },
+  {
+    "id": 641,
+    "type": "theoretical",
+    "question": "在拦截文件夹名称中，(.) 前缀是什么意思？",
+    "options": [
+      "匹配应用根",
+      "匹配向上两级",
+      "匹配同一路由层级的段",
+      "匹配所有剩余的段"
+    ],
+    "correctIndex": 2,
+    "explanation": "点号约定从当前段开始计算相对层级，因此 (.) 指向它自己所在的层级。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 642,
+    "type": "theoretical",
+    "question": "(..) 前缀指向什么？",
+    "options": [
+      "同一层级的段",
+      "仅限根段",
+      "捕获所有剩余部分",
+      "当前文件夹上一层级的段"
+    ],
+    "correctIndex": 3,
+    "explanation": "每多一个 .. 就会先上升一个层级，再进入指定的段。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 643,
+    "type": "theoretical",
+    "question": "从深度嵌套的文件夹出发，(..)(..) 指向什么？",
+    "options": [
+      "当前段之上两级",
+      "同一层级",
+      "同时指向每个父级",
+      "根布局文件"
+    ],
+    "correctIndex": 0,
+    "explanation": "重复上升会组合出相对定位，从而到达向上两个祖先的段。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 644,
+    "type": "theoretical",
+    "question": "无论嵌套多深，(...) 前缀指向什么？",
+    "options": [
+      "仅同级段",
+      "应用根处的段",
+      "最近的动态段",
+      "任意位置所有同名的段"
+    ],
+    "correctIndex": 1,
+    "explanation": "三个点表示绝对目标，无需再数祖先层级。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 645,
+    "type": "theoretical",
+    "question": "拦截在什么时候生效？",
+    "options": [
+      "在硬加载和软导航中同样生效",
+      "仅在构建期间",
+      "仅在客户端软导航时",
+      "仅在 Pages Router 中"
+    ],
+    "correctIndex": 2,
+    "explanation": "服务器在冷加载时无法知道用户想要打开模态框，因此拦截是一种客户端导航行为。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes",
+      "navigating"
+    ]
+  },
+  {
+    "id": 646,
+    "type": "theoretical",
+    "question": "被拦截的文件夹会替换其 URL 对应的规范页面吗？",
+    "options": [
+      "会，它会删除真实路由",
+      "仅在生产构建中",
+      "它在所有地方都会替换",
+      "不会，规范页面仍会服务硬加载；拦截只在软导航时叠加"
+    ],
+    "correctIndex": 3,
+    "explanation": "可分享、可收藏的 URL 必须在冷加载时完整渲染，因此两条路由在设计上共存。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 647,
+    "type": "theoretical",
+    "question": "哪些前缀是相对于包含拦截路由的文件夹的？",
+    "options": [
+      "(.) 和 (..) 从所在的段开始计算",
+      "(...) 也从所在的段开始计算",
+      "所有前缀都是绝对 URL",
+      "前缀从根布局开始计算"
+    ],
+    "correctIndex": 0,
+    "explanation": "相对前缀基于文件夹所在的位置解析，这决定了规范目标。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 648,
+    "type": "theoretical",
+    "question": "拦截路由为模态框解决了什么用户体验问题？",
+    "options": [
+      "模态框无法更新 URL",
+      "打开模态框时可以保留底层页面及其状态，同时显示可分享的 URL",
+      "模态框需要独立的应用",
+      "对话框不能包含链接"
+    ],
+    "correctIndex": 1,
+    "explanation": "拦截会保留普通导航会破坏的背景上下文，同时保持深链接有效。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 649,
+    "type": "theoretical",
+    "question": "在插槽布局中，被拦截的内容通常渲染在哪里？",
+    "options": [
+      "取代根布局的位置",
+      "公共文件夹内部",
+      "@modal 并行插槽内部",
+      "作为 route.ts 响应"
+    ],
+    "correctIndex": 2,
+    "explanation": "具名插槽是挂载点，使页面插槽能够保持背景路由不受影响。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes",
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 650,
+    "type": "theoretical",
+    "question": "当用户通过软导航返回关闭被拦截的模态框时会发生什么？",
+    "options": [
+      "浏览器卸载应用",
+      "规范页面替换背景信息流",
+      "URL 被清除到根路径",
+      "底层页面保留，其状态完好无损"
+    ],
+    "correctIndex": 3,
+    "explanation": "因为背景从未卸载，返回时会恢复此前完全相同的上下文。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes",
+      "navigating"
+    ]
+  },
+  {
+    "id": 651,
+    "type": "theoretical",
+    "question": "为什么 next/link 渲染的是真正的 anchor 元素？",
+    "options": [
+      "因为 React 要求使用宿主元素",
+      "为了完全避免客户端导航",
+      "仅用于样式目的",
+      "为了让链接在无 JavaScript 时、中键点击时以及辅助技术下都能正常工作"
+    ],
+    "correctIndex": 3,
+    "explanation": "渐进增强意味着 href 仍作为普通文档链接工作，而 JavaScript 会将其升级为软导航。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "navigating"
+    ]
+  },
+  {
+    "id": 652,
+    "type": "theoretical",
+    "question": "生产环境中静态路由和动态路由的预取有什么不同？",
+    "options": [
+      "静态路由会完整预取；动态路由只预取到最近的加载边界",
+      "两者都从不预取",
+      "动态路由预取得更激进",
+      "预取只在开发环境中发生"
+    ],
+    "correctIndex": 0,
+    "explanation": "预取深度与渲染成本相对应，因此动态页面预热的是外壳，而不是过期数据。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "performance"
+    ]
+  },
+  {
+    "id": 653,
+    "type": "theoretical",
+    "question": "通过 Link 导航到新页面后，默认的滚动行为是什么？",
+    "options": [
+      "滚动位置被精确保留",
+      "新页面从顶部开始",
+      "页面滚动到页脚",
+      "生产环境中禁用滚动"
+    ],
+    "correctIndex": 1,
+    "explanation": "回到页面顶部符合人们对文档的常见预期，同时为类似标签页的界面提供了可选项来关闭该行为。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "navigating"
+    ]
+  },
+  {
+    "id": 654,
+    "type": "theoretical",
+    "question": "现代 Link 组件如何处理它的子 anchor？",
+    "options": [
+      "开发者必须手动嵌套 a 元素",
+      "除非设置 legacyBehavior，否则子元素会被忽略",
+      "Link 在提供的内容外自行渲染 anchor",
+      "Link 改为渲染一个 button"
+    ],
+    "correctIndex": 2,
+    "explanation": "当前的 Link 负责渲染 anchor，因此手动嵌套 <a> 既无必要，还可能导致无效的标记。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking"
+    ]
+  },
+  {
+    "id": 655,
+    "type": "theoretical",
+    "question": "Link 的 href 属性可以取哪些形式？",
+    "options": [
+      "只能是绝对的外部 URL",
+      "只能是动态模式",
+      "返回路径的函数",
+      "字符串路径，或带有 pathname 和 query 的对象"
+    ],
+    "correctIndex": 3,
+    "explanation": "对象形式会根据模式和结构化的查询值构建 URL，并对它们进行安全的编码。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 656,
+    "type": "theoretical",
+    "question": "对于内部路由，为什么优先使用 Link 而不是普通 anchor？",
+    "options": [
+      "Link 支持客户端导航、预取和共享布局复用",
+      "anchor 无法指向内部路径",
+      "anchor 渲染更慢",
+      "Link 会加密目标地址"
+    ],
+    "correctIndex": 0,
+    "explanation": "这些框架特性依附于 Link，因此内部导航避免了整页重载，并复用已挂载的布局。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "navigating"
+    ]
+  },
+  {
+    "id": 657,
+    "type": "theoretical",
+    "question": "当 Link 指向外部绝对 URL 时会发生什么？",
+    "options": [
+      "它会被重写为内部路由",
+      "它渲染指向该 URL 的普通 anchor，不进行客户端路由",
+      "预取会下载该外部页面",
+      "外部链接会导致构建失败"
+    ],
+    "correctIndex": 1,
+    "explanation": "外部目标会绕过路由器，表现得像普通 anchor，而内部目标则获得软导航。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking"
+    ]
+  },
+  {
+    "id": 658,
+    "type": "theoretical",
+    "question": "Server Component 能否在不变成客户端文件的情况下渲染 Link？",
+    "options": [
+      "不能，Link 会强制导入方使用 use client",
+      "只能在 route handler 中使用",
+      "可以，Link 是框架提供给服务端树使用的客户端构建块",
+      "只能在 Pages Router 文件中使用"
+    ],
+    "correctIndex": 2,
+    "explanation": "框架提供的客户端组件可以被服务端组件导入，因此导航链接无需改变边界。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 659,
+    "type": "theoretical",
+    "question": "什么时候 Link 更适合使用 replace？",
+    "options": [
+      "对于应当堆叠历史记录的页脚链接",
+      "仅适用于外部 URL",
+      "只要目标是静态的就适用",
+      "在登录或登出之后，此时返回不应重新进入认证页面"
+    ],
+    "correctIndex": 3,
+    "explanation": "替换历史记录条目所建模的是一次状态转换，而不是用户选择访问的新位置。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "navigating"
+    ]
+  },
+  {
+    "id": 660,
+    "type": "theoretical",
+    "question": "对象形式 href 中的查询值必须以什么形式编码？",
+    "options": [
+      "由路由器为你序列化和编码的结构化值",
+      "把带空格的原始字符串直接拼进 URL",
+      "一个 JSON 数据块",
+      "每个参数一个单独的 Link"
+    ],
+    "correctIndex": 0,
+    "explanation": "结构化的 href 消除了手动编码的错误，包括值中保留字符带来的问题。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking"
+    ]
+  },
+  {
+    "id": 661,
+    "type": "theoretical",
+    "question": "App Router 的导航对象暴露了哪些方法？",
+    "options": [
+      "push、replace、back、forward、refresh 和 prefetch",
+      "只有 push 和旧式的 reload",
+      "getInitialProps 和浅层路由",
+      "静态参数生成的控制手段"
+    ],
+    "correctIndex": 0,
+    "explanation": "该钩子返回一个小巧的命令式接口，涵盖历史记录移动、缓存刷新和手动预取。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "client-components"
+    ]
+  },
+  {
+    "id": 662,
+    "type": "theoretical",
+    "question": "在悬停时调用 router.prefetch 能达到什么效果？",
+    "options": [
+      "在点击之前没有任何作用",
+      "它会预热目标路由，使之后的导航更快",
+      "它会提交所有待处理的表单",
+      "它会清空路由器缓存"
+    ],
+    "correctIndex": 1,
+    "explanation": "手动预取用提前消耗的带宽换取可预期的下一步操作中的感知速度。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "linking"
+    ]
+  },
+  {
+    "id": 663,
+    "type": "theoretical",
+    "question": "router.refresh 与整页重载有何不同？",
+    "options": [
+      "它只清除浏览器缓存",
+      "它会重新构建生产包",
+      "它为当前路由重新请求服务端数据，同时保留客户端状态",
+      "它会导航到首页"
+    ],
+    "correctIndex": 2,
+    "explanation": "刷新会使过期的服务端载荷失效，而不会像文档重载那样卸载客户端树。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating"
+    ]
+  },
+  {
+    "id": 664,
+    "type": "theoretical",
+    "question": "为什么 App Router 中没有与 router.events 等价的机制？",
+    "options": [
+      "事件被移除了，且没有替代方案",
+      "导航总是即时的",
+      "事件只是碰巧仅存在于 Pages Router 文件中",
+      "进度改用过渡、待定状态和 pathname 副作用来建模"
+    ],
+    "correctIndex": 3,
+    "explanation": "并发渲染通过 React 原语而非单例路由器上的生命周期回调来暴露待定界面。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "pages-router"
+    ]
+  },
+  {
+    "id": 665,
+    "type": "theoretical",
+    "question": "在 App Router 中，筛选界面应如何在不重载文档的情况下更新搜索参数？",
+    "options": [
+      "调用 router.replace 并传入新的查询，同时禁用滚动",
+      "修改 window.location.search",
+      "仅通过表单 GET 编辑地址栏",
+      "将参数存入 cookie"
+    ],
+    "correctIndex": 0,
+    "explanation": "编程式 replace 会触发软导航，让服务端组件以新的 searchParams 重新渲染，同时保留滚动位置。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 666,
+    "type": "theoretical",
+    "question": "useSearchParams 返回什么，它可以用在哪里？",
+    "options": [
+      "一个可在服务端组件中使用的可变 URL 对象",
+      "在 Client Component 内返回 ReadonlyURLSearchParams，静态页面最好放在 Suspense 之下",
+      "完整的请求头",
+      "参数组成的 Promise"
+    ],
+    "correctIndex": 1,
+    "explanation": "客户端钩子读取当前 URL，而静态生成需要一个边界，以便周围内容能预渲染。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "client-components",
+      "streaming"
+    ]
+  },
+  {
+    "id": 667,
+    "type": "theoretical",
+    "question": "前进和后退的历史导航会采用什么滚动行为？",
+    "options": [
+      "总是像新的 push 一样重置到顶部",
+      "永久禁用滚动",
+      "恢复该历史记录条目之前的位置",
+      "滚动到页脚"
+    ],
+    "correctIndex": 2,
+    "explanation": "历史记录恢复符合浏览器的预期，不同于默认从顶部开始的崭新导航。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "linking"
+    ]
+  },
+  {
+    "id": 668,
+    "type": "theoretical",
+    "question": "为什么导航钩子必须放在 Client Component 中？",
+    "options": [
+      "服务端组件无法渲染链接",
+      "钩子是布局专用的",
+      "路由器只存在于构建时",
+      "钩子会读取浏览器位置和路由器状态，这些在服务端不可用"
+    ],
+    "correctIndex": 3,
+    "explanation": "当前 URL 和命令式导航属于客户端关注点，因此服务端父组件改为传递回调或渲染 Link。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "client-components"
+    ]
+  },
+  {
+    "id": 669,
+    "type": "theoretical",
+    "question": "在缓慢的软导航过程中，导航进行中的界面依赖什么？",
+    "options": [
+      "过渡以及让旧界面保持到准备就绪的分段加载边界",
+      "来自 Pages Router 的路由器事件订阅",
+      "window load 事件",
+      "手动轮询 pathname"
+    ],
+    "correctIndex": 0,
+    "explanation": "React 在下一分段流式传输时保持当前屏幕可交互，因此加载指示来自边界而非回调。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "loading-ui"
+    ]
+  },
+  {
+    "id": 670,
+    "type": "theoretical",
+    "question": "usePathname 如何帮助实现活动链接的样式？",
+    "options": [
+      "它在导航前返回下一个预期路径",
+      "它返回当前 pathname，让链接可以自我比较",
+      "它会在不导航的情况下修改 URL",
+      "它还会提供查询参数"
+    ],
+    "correctIndex": 1,
+    "explanation": "将实时 pathname 与链接目标进行比较，是标记活动路由的可靠方式。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "client-components"
+    ]
+  },
+  {
+    "id": 671,
+    "type": "theoretical",
+    "question": "在 App Router 服务端代码中，redirect() 和 permanentRedirect() 使用哪些状态码？",
+    "options": [
+      "两者都用 301",
+      "redirect 使用临时的 307，permanentRedirect 使用永久的 308",
+      "两者都用 302",
+      "200 并附带一个 Location 脚本"
+    ],
+    "correctIndex": 1,
+    "explanation": "保留方法语义对表单提交很重要，因此 Next.js 的默认值区分了临时重定向和永久重定向。",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "navigating"
+    ]
+  },
+  {
+    "id": 672,
+    "type": "theoretical",
+    "question": "redirect() 是如何在 Server Component 中停止渲染的？",
+    "options": [
+      "通过返回一个特殊元素",
+      "通过设置 window.location",
+      "通过抛出控制流信号，框架将其转换为重定向响应",
+      "通过结束 Node 进程"
+    ],
+    "correctIndex": 2,
+    "explanation": "抛出异常让调用代码自然地中止；不加区分地捕获它会破坏导航约定。",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "server-components"
+    ]
+  },
+  {
+    "id": 673,
+    "type": "theoretical",
+    "question": "配置中的重写相对于文件系统的应用顺序是什么？",
+    "options": [
+      "所有重写都在每次文件检查之后运行",
+      "文件系统总是优先于每个阶段",
+      "阶段只影响外部 URL",
+      "beforeFiles 在文件系统之前，afterFiles 在其之后，fallback 最后"
+    ],
+    "correctIndex": 3,
+    "explanation": "这些阶段让较早的规则可以覆盖真实页面，或干净地回退到它们，从而实现有意的优先级控制。",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "configuration"
+    ]
+  },
+  {
+    "id": 674,
+    "type": "theoretical",
+    "question": "外部重写目标会对浏览器 URL 做什么？",
+    "options": [
+      "在代理内容的同时保持可见 URL 不变",
+      "将其改为外部主机",
+      "总是把主机追加为查询参数",
+      "在开发环境之外会失败"
+    ],
+    "correctIndex": 0,
+    "explanation": "重写是透明的服务端映射，这正是它们适合在一方路径背后代理 API 的原因。",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 675,
+    "type": "theoretical",
+    "question": "为什么 NextResponse.redirect 在 Route Handler 中需要绝对 URL？",
+    "options": [
+      "相对响应是无效的 HTTP",
+      "该辅助函数会基于请求来源，从 URL 对象构建 Location 响应头",
+      "重定向只在跨域时有效",
+      "处理程序无法得知当前路径"
+    ],
+    "correctIndex": 1,
+    "explanation": "传入 new URL(path, request.url) 可明确且安全地将目标锚定到传入请求的来源。",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 676,
+    "type": "theoretical",
+    "question": "为什么 Server Action 常在成功的变更之后进行重定向？",
+    "options": [
+      "为了自动重新提交表单",
+      "为了隐藏 action 端点",
+      "为了遵循 Post/Redirect/Get，使刷新不会重复变更",
+      "为了绕过重新验证"
+    ],
+    "correctIndex": 2,
+    "explanation": "PRG 将变更请求与查看请求分离，防止刷新时意外重复提交。",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 677,
+    "type": "theoretical",
+    "question": "在配置的重定向目标中如何使用捕获的值？",
+    "options": [
+      "只能复用数字索引",
+      "捕获内容会自动作为查询追加",
+      "目标必须与来源完全相同",
+      "来源中的名称会被替换到匹配的目标占位符中"
+    ],
+    "correctIndex": 3,
+    "explanation": "模式参数会延续，从而以声明式的方式实现类似从 /old/:slug 到 /new/:slug 的迁移。",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "configuration"
+    ]
+  },
+  {
+    "id": 678,
+    "type": "theoretical",
+    "question": "对浏览器和缓存而言，临时重定向与永久重定向的实际区别是什么？",
+    "options": [
+      "永久重定向可能被激进地缓存，并可能变得难以撤销",
+      "没有区别；浏览器对二者一视同仁",
+      "临时重定向从不通过 HTTPS 发送",
+      "永久重定向只保留 GET"
+    ],
+    "correctIndex": 0,
+    "explanation": "缓存会遵循永久性，因此一个错误设置的永久重定向可能在配置修复很久之后仍然存在。",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 679,
+    "type": "theoretical",
+    "question": "代理代码可以在路由之前的哪里进行重定向？",
+    "options": [
+      "只在页面渲染之后",
+      "在请求到达其路由之前，于代理执行期间",
+      "只在 Client Component 中",
+      "仅在构建时"
+    ],
+    "correctIndex": 1,
+    "explanation": "代理在路由器之前运行，因此适合放置认证网关和语言环境规范化重定向。",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "middleware"
+    ]
+  },
+  {
+    "id": 680,
+    "type": "theoretical",
+    "question": "重写与代理到外部 API 的 route handler 有何区别？",
+    "options": [
+      "重写会改变可见 URL",
+      "处理程序无法返回外部内容",
+      "重写是声明式的配置映射；处理程序是带请求处理逻辑的代码",
+      "重写需要认证请求头"
+    ],
+    "correctIndex": 2,
+    "explanation": "对简单的映射选择配置重写、对逻辑选择处理程序，可以让关注点分离且更易读。",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 681,
+    "type": "theoretical",
+    "question": "服务端组件子树由服务器发送什么内容？",
+    "options": [
+      "仅发送它的 JavaScript 打包文件",
+      "用于水合的源文件",
+      "渲染后的 HTML，以及供客户端边界使用的序列化组件负载",
+      "用于后续渲染的 WebSocket 连接"
+    ],
+    "correctIndex": 2,
+    "explanation": "服务端组件负载描述了整棵组件树，使客户端组件能在正确的位置挂载，而无需把服务端代码发送到浏览器。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 682,
+    "type": "theoretical",
+    "question": "为什么服务端组件处理自身数据时不需要基于副作用的加载状态？",
+    "options": [
+      "该框架禁止使用副作用",
+      "数据总是通过 props 传入",
+      "浏览器会预加载它们的查询",
+      "它们在组件主体中用 await 等待数据解析完成后再运行"
+    ],
+    "correctIndex": 3,
+    "explanation": "异步服务端渲染在渲染期间获取数据，因此由 Suspense 边界负责处理等待，而不是客户端副作用。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 683,
+    "type": "theoretical",
+    "question": "跨边界时哪种导入方向是有效的？",
+    "options": [
+      "服务端组件导入客户端组件",
+      "客户端组件导入服务端数据库模块",
+      "两个方向始终都有效",
+      "服务端组件导入路由处理程序"
+    ],
+    "correctIndex": 0,
+    "explanation": "服务端的父级可以渲染客户端的叶子节点，但客户端代码不得把仅限服务端的模块带入浏览器打包文件。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 684,
+    "type": "theoretical",
+    "question": "server-only 包在被导入时能起到什么作用？",
+    "options": [
+      "它为浏览器 API 提供兼容实现",
+      "如果被误导入客户端代码，它会抛出错误",
+      "它加密数据库凭据",
+      "它取代 use client 指令"
+    ],
+    "correctIndex": 1,
+    "explanation": "这种防护性导入会把边界错误变成构建错误，而不是泄漏服务端代码。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 685,
+    "type": "theoretical",
+    "question": "哪些值可以作为 props 从服务端组件传到客户端组件？",
+    "options": [
+      "任意类实例和打开的连接",
+      "DOM 节点",
+      "可序列化的数据，函数方面只有服务端操作是例外",
+      "带有套接字的请求对象"
+    ],
+    "correctIndex": 2,
+    "explanation": "props 会通过网络序列化，因此只有数据形状能保留下来；操作由框架以特殊方式引用。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 686,
+    "type": "theoretical",
+    "question": "服务端渲染的内容怎样才能出现在客户端包装组件内部？",
+    "options": [
+      "在客户端模块中导入服务端文件",
+      "通过编译器标志转换它",
+      "从 public 资源中加载它",
+      "由服务端父级作为 children 传入"
+    ],
+    "correctIndex": 3,
+    "explanation": "通过 children 组合，执行仍留在服务器上，而客户端包装组件在其周围提供交互式外壳。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "client-components",
+      "layouts"
+    ]
+  },
+  {
+    "id": 687,
+    "type": "theoretical",
+    "question": "动态服务端组件何时渲染？",
+    "options": [
+      "取决于路由：在服务器上按请求渲染，或在静态生成期间渲染",
+      "只在浏览器中水合之后",
+      "在 npm install 时",
+      "只在 service worker 内部"
+    ],
+    "correctIndex": 0,
+    "explanation": "两种模型下的渲染位置都在服务端；静态生成只是把这项工作前移到构建时。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 688,
+    "type": "theoretical",
+    "question": "服务端组件内部无法使用哪种浏览器能力？",
+    "options": [
+      "等待 fetch 结果",
+      "读取 window.location 或 localStorage",
+      "导入 CSS",
+      "渲染 Link 组件"
+    ],
+    "correctIndex": 1,
+    "explanation": "服务器上不存在浏览器全局对象，因此仅限客户端的 API 应放在客户端组件中。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 689,
+    "type": "theoretical",
+    "question": "为什么服务端组件可以导入大型服务端库而不会使浏览器膨胀？",
+    "options": [
+      "打包器会把它们从所有打包文件中摇树移除",
+      "大型库会自动从 CDN 提供",
+      "它们的代码永远不会进入客户端打包文件",
+      "导入默认是惰性的"
+    ],
+    "correctIndex": 2,
+    "explanation": "被排除在客户端依赖图之外是架构上的保证，这让直接访问数据库的模式成为可能。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "performance"
+    ]
+  },
+  {
+    "id": 690,
+    "type": "theoretical",
+    "question": "服务端组件可以通过直接导入来渲染另一个服务端组件吗？",
+    "options": [
+      "不能，组合需要客户端包装组件",
+      "只能通过路由处理程序",
+      "只能在页面路由器的页面中",
+      "可以，服务端组件树在服务器上就像普通 React 一样组合"
+    ],
+    "correctIndex": 3,
+    "explanation": "同一环境内的组合不受限制，这正是数据密集的子树能自然地嵌套在页面之下的原因。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components"
+    ]
+  },
+  {
+    "id": 691,
+    "type": "theoretical",
+    "question": "把客户端组件导入服务端组件会对导入方产生什么影响？",
+    "options": [
+      "它也会把导入方变成客户端文件",
+      "它强制整个页面进行水合",
+      "它禁用父级的服务端数据获取",
+      "没有影响；只有被导入的模块及其自身的导入会加入客户端依赖图"
+    ],
+    "correctIndex": 3,
+    "explanation": "边界是有方向的：该指令标记的是被导入的子树，而不是导入它的服务端父级。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "server-components"
+    ]
+  },
+  {
+    "id": 692,
+    "type": "theoretical",
+    "question": "在应用路由器中，哪些能力需要客户端组件？",
+    "options": [
+      "钩子、事件处理程序和浏览器 API",
+      "从数据库获取数据",
+      "渲染静态标记",
+      "导入 CSS 模块"
+    ],
+    "correctIndex": 0,
+    "explanation": "交互性和浏览器状态存在于浏览器运行时，而这正是该边界选择加入的内容。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components"
+    ]
+  },
+  {
+    "id": 693,
+    "type": "theoretical",
+    "question": "页面请求时，客户端组件最初是如何交付的？",
+    "options": [
+      "只作为 JavaScript 交付，没有初始 HTML",
+      "作为在服务器上渲染的 HTML，然后在浏览器中水合",
+      "作为 public 中的静态文件",
+      "由 service worker 在加载后交付"
+    ],
+    "correctIndex": 1,
+    "explanation": "服务端渲染客户端叶子节点能带来即时的首次绘制，随后水合再补充交互性。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components"
+    ]
+  },
+  {
+    "id": 694,
+    "type": "theoretical",
+    "question": "为什么要把指令放在小的叶子节点上而不是大的父级上？",
+    "options": [
+      "叶子节点不能持有状态",
+      "该指令只在叶子文件中有效",
+      "更低的边界能让组件树中更多的部分留在服务端渲染，并排除在打包文件之外",
+      "父级不能导入子级"
+    ],
+    "correctIndex": 2,
+    "explanation": "最小化客户端子树是主要的打包优化，因此交互性被隔离在真正需要的地方。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "performance"
+    ]
+  },
+  {
+    "id": 695,
+    "type": "theoretical",
+    "question": "客户端组件导入的普通模块会怎样？",
+    "options": [
+      "它们保持仅限服务端",
+      "它们从 CDN 加载",
+      "它们在两端同等执行",
+      "它们成为客户端依赖图和打包文件的一部分"
+    ],
+    "correctIndex": 3,
+    "explanation": "客户端依赖图从边界开始是传递的，这就是为什么不能在那里导入服务端工具。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components"
+    ]
+  },
+  {
+    "id": 696,
+    "type": "theoretical",
+    "question": "客户端组件可以直接导入并渲染服务端组件模块吗？",
+    "options": [
+      "不能；服务端内容必须作为 children 或 props 从服务端父级传入",
+      "可以，导入不受限制",
+      "只有当它是异步的时候",
+      "只用于布局"
+    ],
+    "correctIndex": 0,
+    "explanation": "直接导入会把服务端代码拉进浏览器依赖图，因此组合改为把渲染好的内容向内传递。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "server-components"
+    ]
+  },
+  {
+    "id": 697,
+    "type": "theoretical",
+    "question": "为什么服务端父级不能把普通的 onClick 函数传给客户端子级？",
+    "options": [
+      "函数总是可序列化的",
+      "跨边界的 props 必须可序列化；服务端函数不是普通数据",
+      "客户端子级禁止回调",
+      "React 禁止内联处理程序"
+    ],
+    "correctIndex": 1,
+    "explanation": "传输格式携带的是数据和操作引用，而不是来自服务器的任意闭包。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "server-components"
+    ]
+  },
+  {
+    "id": 698,
+    "type": "theoretical",
+    "question": "在子级软导航期间，客户端组件布局中的状态会怎样？",
+    "options": [
+      "它会重置，因为布局会随页面一起重新挂载",
+      "它会被复制到新页面",
+      "它会保留，因为共享布局保持挂载",
+      "它会被存储在 URL 中"
+    ],
+    "correctIndex": 2,
+    "explanation": "持久化的祖先组件正是交互式外壳能在路由变化后继续存在的机制。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "layouts",
+      "navigating"
+    ]
+  },
+  {
+    "id": 699,
+    "type": "theoretical",
+    "question": "在组件库中，指令文件的导出边界对其导入意味着什么？",
+    "options": [
+      "包内的指令会被忽略",
+      "库中的每个文件都需要该指令",
+      "包必须改标记为仅限服务端",
+      "带有该指令的库组件会被视为客户端入口点"
+    ],
+    "correctIndex": 3,
+    "explanation": "发布出去的客户端组件带有该指令，因此使用方可以安全地从服务端组件树中导入它们。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components"
+    ]
+  },
+  {
+    "id": 700,
+    "type": "theoretical",
+    "question": "为什么页面路由器中的组件不需要该指令？",
+    "options": [
+      "页面路由器模型默认就是客户端渲染的页面，没有需要声明的服务端边界",
+      "它们不能使用钩子",
+      "在那里指令会导致构建错误",
+      "页面始终是静态文件"
+    ],
+    "correctIndex": 0,
+    "explanation": "该指令的作用是在默认服务端的组件树中选择加入客户端渲染，这是旧版路由器所没有的区别。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "pages-router"
+    ]
+  },
+  {
+    "id": 701,
+    "type": "theoretical",
+    "question": "自动的 fetch 记忆化与数据缓存有何不同？",
+    "options": [
+      "记忆化在一次服务端渲染中去除相同 GET 请求的重复；数据缓存则跨请求持久化",
+      "它们是同一个缓存",
+      "记忆化持续一天",
+      "数据缓存只适用于变更操作"
+    ],
+    "correctIndex": 0,
+    "explanation": "请求范围内的去重可防止组件树中的重复工作，而持久缓存则完全服务于后续的渲染。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "caching"
+    ]
+  },
+  {
+    "id": 702,
+    "type": "theoretical",
+    "question": "预加载模式借助已缓存的 fetch 函数能实现什么？",
+    "options": [
+      "它为该资源禁用缓存",
+      "它提前发起 fetch 而不等待，这样子级稍后可以等待同一个进行中的 Promise",
+      "它把获取数据移到浏览器",
+      "它强制动态渲染"
+    ],
+    "correctIndex": 1,
+    "explanation": "提前调用加上稍后的等待，让网络时间与其他渲染工作重叠，从而消除人为的瀑布流。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 703,
+    "type": "theoretical",
+    "question": "在应用路由器中，为什么要在渲染数据的组件内部获取数据？",
+    "options": [
+      "为了把所有数据获取集中到根布局",
+      "因为页面无法接收 props",
+      "这样加载边界就恰好作用于需要该数据的那个区块",
+      "为了完全避开服务端组件"
+    ],
+    "correctIndex": 2,
+    "explanation": "就近获取数据与按区块的 Suspense 天然配对，让较快的区块先于较慢的区块流式输出。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "streaming"
+    ]
+  },
+  {
+    "id": 704,
+    "type": "theoretical",
+    "question": "尽管有服务端获取，何时仍适合用 SWR 这类库进行客户端获取？",
+    "options": [
+      "始终用于公开的产品页面",
+      "在 Next.js 应用中从不适用",
+      "只用于页面路由器的 API 路由",
+      "用于高度交互、按用户轮询或依赖浏览器状态的视图"
+    ],
+    "correctIndex": 3,
+    "explanation": "新鲜度和交互性需求决定在哪一侧获取；两种方式都不是普遍正确的。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "client-components"
+    ]
+  },
+  {
+    "id": 705,
+    "type": "theoretical",
+    "question": "服务端组件中，在信任响应体之前，代码在 fetch 之后必须做什么？",
+    "options": [
+      "检查 res.ok，并处理错误或抛出错误交给错误边界",
+      "假定成功，因为 fetch 从不拒绝",
+      "先解析 JSON，稍后再检查",
+      "只在浏览器中重试"
+    ],
+    "correctIndex": 0,
+    "explanation": "HTTP 错误会作为已完成的 fetch 结果返回，因此显式处理状态码可以防止把错误负载当作数据渲染。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 706,
+    "type": "theoretical",
+    "question": "服务端组件如何把 fetch 的 Promise 传给客户端组件？",
+    "options": [
+      "通过闭包捕获服务端的 fetch 函数",
+      "在服务器上发起请求，并把 Promise 交给客户端的 use() 调用",
+      "通过序列化 Response 对象",
+      "通过在浏览器中加载服务端模块"
+    ],
+    "correctIndex": 1,
+    "explanation": "流式传输 Promise 让请求时间与外壳渲染重叠，同时客户端在同一个结果上挂起等待。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "client-components",
+      "streaming"
+    ]
+  },
+  {
+    "id": 707,
+    "type": "theoretical",
+    "question": "何时顺序的 fetch 链是不可避免的，而不是瀑布流缺陷？",
+    "options": [
+      "当独立的调用用 await 一行行书写时",
+      "从不；一切总能并行",
+      "当第二个请求确实需要第一个结果作为输入时",
+      "当组件是兄弟节点时"
+    ],
+    "correctIndex": 2,
+    "explanation": "依赖关系决定顺序；被串行等待的独立兄弟请求才是需要修复的意外瀑布流。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 708,
+    "type": "theoretical",
+    "question": "cache: \"no-store\" 让 fetch 选择退出什么？",
+    "options": [
+      "仅请求记忆化",
+      "完全退出服务端渲染",
+      "JSON 解析",
+      "数据缓存和长期复用，将数据标记为按请求获取"
+    ],
+    "correctIndex": 3,
+    "explanation": "no-store 是对必须在请求时读取的数据的显式新鲜度退出。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "caching"
+    ]
+  },
+  {
+    "id": 709,
+    "type": "theoretical",
+    "question": "在应用路由器的数据模式中，变更操作相对于读取应放在哪里？",
+    "options": [
+      "读取放在服务端组件；变更放在服务端操作或路由处理程序中",
+      "读取只放在路由处理程序；变更放在副作用中",
+      "两者都只放在客户端组件中",
+      "读取只放在中间件中"
+    ],
+    "correctIndex": 0,
+    "explanation": "把读取与写入分离，能让渲染保持纯净，同时让变更拥有显式的服务端端点。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 710,
+    "type": "theoretical",
+    "question": "为什么在布局和页面之间共享一个已缓存的 getUser 函数，而不是获取两次？",
+    "options": [
+      "React 要求获取两次",
+      "React cache() 让一次渲染中的重复调用共享同一个底层查询",
+      "布局数据无法到达页面",
+      "获取两次能提高一致性"
+    ],
+    "correctIndex": 1,
+    "explanation": "对数据函数进行记忆化，使所有使用方在同一个结果上对齐，而无需重复查询。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "caching"
+    ]
+  },
+  {
+    "id": 711,
+    "type": "theoretical",
+    "question": "在 App Router 中，fetch 结果在概念上会依次经过哪些缓存层？",
+    "options": [
+      "仅浏览器 HTTP 缓存",
+      "请求记忆化、Data Cache、Full Route Cache 和客户端 Router Cache",
+      "仅 CDN 边缘缓存",
+      "仅 React 状态"
+    ],
+    "correctIndex": 1,
+    "explanation": "每一层优化的复用范围各不相同，从单次渲染过程一直到客户端导航。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching"
+    ]
+  },
+  {
+    "id": 712,
+    "type": "theoretical",
+    "question": "客户端 Router Cache 存储什么？",
+    "options": [
+      "服务器源文件",
+      "数据库凭据",
+      "用于软导航的路由负载，实现即时前进和后退",
+      "仅图片变体"
+    ],
+    "correctIndex": 2,
+    "explanation": "在客户端缓存已导航的路由，使历史记录回退感觉即时，而无需重新获取未变化的树。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "navigating"
+    ]
+  },
+  {
+    "id": 713,
+    "type": "theoretical",
+    "question": "对 fetch 而言，Data Cache 条目的身份由什么构成？",
+    "options": [
+      "仅域名",
+      "首个请求它的组件",
+      "用户 IP 地址",
+      "URL 以及相关 fetch 选项，例如标签和重新验证设置"
+    ],
+    "correctIndex": 3,
+    "explanation": "选项会改变响应的新鲜度语义，因此必须参与条目的键控和失效方式。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 714,
+    "type": "theoretical",
+    "question": "对于静态路由，Full Route Cache 保存什么？",
+    "options": [
+      "构建时生成的渲染 HTML 和 RSC 负载",
+      "仅 JavaScript 包",
+      "实时的数据库连接",
+      "客户端组件状态"
+    ],
+    "correctIndex": 0,
+    "explanation": "存储整条已渲染的路由，使静态页面无需每次请求都重新渲染即可提供。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 715,
+    "type": "theoretical",
+    "question": "诸如 \"hours\" 或 \"days\" 的 cacheLife 配置提供什么？",
+    "options": [
+      "缓存行的数据库索引",
+      "打包了重新验证窗口和过期行为的命名预设",
+      "仅客户端路由 TTL",
+      "图片格式选择"
+    ],
+    "correctIndex": 1,
+    "explanation": "预设用经过验证的陈旧窗口和过期窗口取代手工调整的数字，适配数据的波动性。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 716,
+    "type": "theoretical",
+    "question": "\"use cache\" 指令可以放在哪里？",
+    "options": [
+      "任意同步客户端函数内部",
+      "仅在 route.ts 的 GET 处理函数中",
+      "服务器上异步函数或组件体的开头",
+      "CSS 文件内部"
+    ],
+    "correctIndex": 2,
+    "explanation": "缓存是一项服务器渲染特性，应用于异步工作产生可复用结果的地方。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching"
+    ]
+  },
+  {
+    "id": 717,
+    "type": "theoretical",
+    "question": "对于以不同参数调用的 \"use cache\" 函数，缓存键的差异由什么决定？",
+    "options": [
+      "参数被忽略，首个结果始终生效",
+      "只有函数名重要",
+      "每次调用条目都会过期",
+      "序列化后的参数为每次不同调用形成不同条目"
+    ],
+    "correctIndex": 3,
+    "explanation": "感知参数的键让一个缓存辅助函数安全地服务多种参数值。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching"
+    ]
+  },
+  {
+    "id": 718,
+    "type": "theoretical",
+    "question": "为什么 headers() 之类的动态 API 会让路由退出静态 Full Route 缓存？",
+    "options": [
+      "它们的值每次请求都不同，构建时渲染无法代表每位访问者",
+      "它们只存在于开发环境",
+      "它们会在全局禁用 Data Cache",
+      "它们在生成环境中被禁止"
+    ],
+    "correctIndex": 0,
+    "explanation": "每请求的输入与单一共享的预渲染负载冲突，因而被迫采用动态渲染。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "headers"
+    ]
+  },
+  {
+    "id": 719,
+    "type": "theoretical",
+    "question": "缓存数据上的标签与重新验证有何关系？",
+    "options": [
+      "标签只是装饰性标记",
+      "revalidateTag 可在一次操作中使共享该标签的每个条目失效",
+      "标签仅对图片有效",
+      "标签名必须与路由名一致"
+    ],
+    "correctIndex": 1,
+    "explanation": "基于标签的失效把跨页面的相关数据分组，避免逐路径的簿记。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 720,
+    "type": "theoretical",
+    "question": "若缓存依赖当前用户的 \"use cache\" 结果，会带来什么风险？",
+    "options": [
+      "没有风险，用户安全地共享结果",
+      "缓存会自动禁用自身",
+      "若键忽略身份，一个用户的数据可能被提供给另一个用户",
+      "用户必须按请求逐次选择加入"
+    ],
+    "correctIndex": 2,
+    "explanation": "共享缓存要求键和作用域尊重每个用户的差异，否则私有数据会在访问者之间泄漏。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "cookies"
+    ]
+  },
+  {
+    "id": 721,
+    "type": "theoretical",
+    "question": "调用 revalidatePath 实际上会对缓存内容做什么？",
+    "options": [
+      "立即在浏览器中重建每个页面",
+      "删除路由文件",
+      "将目标缓存条目标记为陈旧，使下一次请求重新生成它们",
+      "强制所有用户硬刷新"
+    ],
+    "correctIndex": 2,
+    "explanation": "失效是惰性的：昂贵的重新生成发生在下一次访问时，而不是在变更请求内部。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "caching"
+    ]
+  },
+  {
+    "id": 722,
+    "type": "theoretical",
+    "question": "fetch 级与段级重新验证的范围有何不同？",
+    "options": [
+      "它们是相同的设置",
+      "段级 revalidate 只影响图片",
+      "Fetch 级 revalidate 仅在构建时生效",
+      "fetch 的 next.revalidate 使单个响应老化；导出的 revalidate 使整个路由段老化"
+    ],
+    "correctIndex": 3,
+    "explanation": "选择更窄的范围可避免重新生成未变化的同级数据。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "data-fetching",
+      "caching"
+    ]
+  },
+  {
+    "id": 723,
+    "type": "theoretical",
+    "question": "revalidatePath(path, \"page\") 的作用范围是什么？",
+    "options": [
+      "该路径上的特定页面",
+      "应用中的每条路由",
+      "仅该路径下的布局",
+      "仅 API 路由处理函数"
+    ],
+    "correctIndex": 0,
+    "explanation": "页面范围的失效只刷新叶子，而不必要地丢弃周围已缓存的布局。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation"
+    ]
+  },
+  {
+    "id": 724,
+    "type": "theoretical",
+    "question": "为什么要在重新验证 webhook 端点上校验共享密钥？",
+    "options": [
+      "校验只是装饰",
+      "能调用它的任何人都可能强制重新生成或探测内部端点",
+      "Next.js 始终信任 webhook",
+      "密钥能提高缓存命中率"
+    ],
+    "correctIndex": 1,
+    "explanation": "未认证的失效会带来拒绝服务和完整性风险，因此 webhook 必须像其他管理操作一样进行认证。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 725,
+    "type": "theoretical",
+    "question": "对 ISR 访问者而言，过期后的 stale-while-revalidate 行为意味着什么？",
+    "options": [
+      "首个陈旧请求会阻塞直到重新生成完成",
+      "所有访问者看到加载页面",
+      "陈旧内容即时提供，同时后台进行重新生成",
+      "路由在重建前返回 404"
+    ],
+    "correctIndex": 2,
+    "explanation": "提供陈旧内容保护了延迟，接受在短暂窗口内显示上一版本。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "isr"
+    ]
+  },
+  {
+    "id": 726,
+    "type": "theoretical",
+    "question": "对于共享数据，标签相比仅按路径失效有何改进？",
+    "options": [
+      "标签取代认证",
+      "标签只标记 HTML 文件",
+      "标签会禁用基于时间的过期",
+      "标签把跨众多页面复用的数据归为一组失效目标"
+    ],
+    "correctIndex": 3,
+    "explanation": "共享组件在许多路由上渲染，因此按数据而非路径分组更符合依赖结构。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "caching"
+    ]
+  },
+  {
+    "id": 727,
+    "type": "theoretical",
+    "question": "用户要看到变化时，除了服务器重新验证，操作何时还应调用 router.refresh？",
+    "options": [
+      "当当前客户端路由负载已被缓存且必须重新请求时",
+      "从不；服务器失效会自动更新已打开的客户端",
+      "仅在编辑 CSS 之后",
+      "仅适用于 Pages Router 页面"
+    ],
+    "correctIndex": 0,
+    "explanation": "服务器的新鲜度不会重写已挂载的客户端树，因此显式刷新会获取新的负载。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "navigating"
+    ]
+  },
+  {
+    "id": 728,
+    "type": "theoretical",
+    "question": "对 /blog/[slug] 这类动态模板，带 type \"page\" 的 revalidatePath 会做什么？",
+    "options": [
+      "只使包含方括号的字面 URL 失效",
+      "重新生成所有匹配的已生成博客页面",
+      "删除动态段",
+      "只影响首页"
+    ],
+    "correctIndex": 1,
+    "explanation": "模板匹配已生成页面的整个家族，这就是一次调用能刷新每篇文章的方式。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 729,
+    "type": "theoretical",
+    "question": "哪种模式能让变更及其可见结果保持一致？",
+    "options": [
+      "变更并依赖浏览器重新获取",
+      "仅在客户端状态中变更",
+      "变更后重新验证受影响的路径或标签",
+      "在渲染后变更"
+    ],
+    "correctIndex": 2,
+    "explanation": "使依赖该写入的读取失效，会在变更后立即关闭陈旧读取的窗口。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 730,
+    "type": "theoretical",
+    "question": "按需重新验证是否消除了基于时间的重新验证的必要？",
+    "options": [
+      "是，标签使定时器过时",
+      "定时器只存在于 Pages Router",
+      "按需调用会按计划自动发生",
+      "否；定时器覆盖你变更之外发生的变化，标签覆盖你自己的变化"
+    ],
+    "correctIndex": 3,
+    "explanation": "外部编辑需要最终过期，而已知的写入可即时失效；两者相辅相成。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "isr"
+    ]
+  },
+  {
+    "id": 731,
+    "type": "theoretical",
+    "question": "在 Next.js 中静态生成期间会发生什么？",
+    "options": [
+      "页面在每位访问者的浏览器中渲染",
+      "只生成 JavaScript 包",
+      "路由在请求时由 CDN 生成",
+      "HTML 在构建时预渲染并提供给请求"
+    ],
+    "correctIndex": 3,
+    "explanation": "把渲染移到构建时消除了每请求的工作，这就是静态页面在 CDN 之后能廉价扩展的原因。",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "caching"
+    ]
+  },
+  {
+    "id": 732,
+    "type": "theoretical",
+    "question": "哪种条件使路由保持可静态生成的资格？",
+    "options": [
+      "它只依赖构建时已知的数据，且没有每请求输入",
+      "它为每位访问者使用 cookies",
+      "它包含客户端组件",
+      "它用 TypeScript 编写"
+    ],
+    "correctIndex": 0,
+    "explanation": "静态输出对所有访问者必须是相同的，因此每请求的差异会强制动态渲染。",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation"
+    ]
+  },
+  {
+    "id": 733,
+    "type": "theoretical",
+    "question": "静态生成的页面仍然可以具有交互性吗？",
+    "options": [
+      "不可以，静态意味着没有 JavaScript",
+      "可以，客户端组件在预渲染的外壳上进行水合",
+      "只能通过单独的 SPA",
+      "仅在部署之前"
+    ],
+    "correctIndex": 1,
+    "explanation": "生成描述的是 HTML 从何而来；水合仍在浏览器中接通客户端的交互性。",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "client-components"
+    ]
+  },
+  {
+    "id": 734,
+    "type": "theoretical",
+    "question": "output: \"export\" 会从部署中移除什么？",
+    "options": [
+      "对 HTML 文件的需求",
+      "客户端组件",
+      "服务器特性，例如按需 ISR、动态路由处理函数和中间件行为",
+      "静态生成本身"
+    ],
+    "correctIndex": 2,
+    "explanation": "纯静态主机无法运行服务器代码，因此需要 Node 服务器的特性在导出中不可用。",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "deployment"
+    ]
+  },
+  {
+    "id": 735,
+    "type": "theoretical",
+    "question": "为什么在静态导出中 next/image 默认必须使用 unoptimized 模式？",
+    "options": [
+      "导出禁止 Image 组件",
+      "CDN 无法提供图片",
+      "静态页面无法引用远程文件",
+      "优化器在请求时需要服务器"
+    ],
+    "correctIndex": 3,
+    "explanation": "按需调整尺寸是服务器工作，因此导出的站点要么禁用它，要么自行处理图片。",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "images"
+    ]
+  },
+  {
+    "id": 736,
+    "type": "theoretical",
+    "question": "静态生成如何与个性化交互？",
+    "options": [
+      "个性化部分必须在静态外壳到达后于客户端获取或渲染",
+      "个性化 HTML 为所有人预先烘焙",
+      "静态页面在构建时读取 cookies",
+      "每位用户获得单独的构建"
+    ],
+    "correctIndex": 0,
+    "explanation": "一个共享外壳加客户端增量，是大部分为静态的页面的标准混合方案。",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "client-components"
+    ]
+  },
+  {
+    "id": 737,
+    "type": "theoretical",
+    "question": "在页面中读取 searchParams 会对其渲染模式产生什么影响？",
+    "options": [
+      "没有影响；查询字符串在构建时已知",
+      "它使路由选择动态渲染，因为值在每次请求时到达",
+      "它自动使路由成为客户端组件",
+      "它要求 output export"
+    ],
+    "correctIndex": 1,
+    "explanation": "依赖查询的输出无法在构建时完全确定，因此每次请求提供自己的值。",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "navigating"
+    ]
+  },
+  {
+    "id": 738,
+    "type": "theoretical",
+    "question": "为什么在自动检测之外还存在 force-static？",
+    "options": [
+      "为了禁用所有缓存",
+      "为了把页面转换为客户端组件",
+      "为了断言静态意图，缓存 fetch 并相应地对待动态 API",
+      "为了跳过 TypeScript 检查"
+    ],
+    "correctIndex": 2,
+    "explanation": "显式的静态意图能稳定那些即使触及 API、数据也应在构建时冻结的路由。",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "caching"
+    ]
+  },
+  {
+    "id": 739,
+    "type": "theoretical",
+    "question": "output: \"export\" 的输出写入哪里？",
+    "options": [
+      "写入 .next 供服务器使用",
+      "写入 public/ 与源资源并列",
+      "写入 node_modules",
+      "写入 out/ 作为可部署的静态文件"
+    ],
+    "correctIndex": 3,
+    "explanation": "out 文件夹是静态主机直接提供的交付产物。",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "deployment"
+    ]
+  },
+  {
+    "id": 740,
+    "type": "theoretical",
+    "question": "当 generateStaticParams 返回 1,000 个 slug 时，构建数量会怎样？",
+    "options": [
+      "构建时生成 1,000 个预渲染页面",
+      "所有 slug 共用一个页面",
+      "页面仅在浏览器中生成",
+      "在 slug 分页之前构建会失败"
+    ],
+    "correctIndex": 0,
+    "explanation": "枚举是字面的：每种组合都会成为一个生成的路由，因此目录规模决定构建时间。",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 741,
+    "type": "theoretical",
+    "question": "增量静态再生成（ISR）的定义是什么？",
+    "options": [
+      "静态页面在过期后或按需在后台重新生成，无需完整重新构建",
+      "每次请求都重新构建整个站点",
+      "对预构建的 JSON 进行客户端渲染",
+      "每次编辑内容都部署一次新构建"
+    ],
+    "correctIndex": 0,
+    "explanation": "增量再生成按需更新单个过期的路由，既避免了持续重新构建，也避免了内容永远过期。",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 742,
+    "type": "theoretical",
+    "question": "对路由导出 revalidate = false 意味着什么？",
+    "options": [
+      "它每秒都会重新生成",
+      "它永不按时间过期；内容仅通过重新构建或按需失效而改变",
+      "它会禁用该路由",
+      "它会强制客户端渲染"
+    ],
+    "correctIndex": 1,
+    "explanation": "false 会退出定时过期机制，同时保留主动失效的能力。",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 743,
+    "type": "theoretical",
+    "question": "对某个路由段来说，revalidate = 0 表示什么？",
+    "options": [
+      "在构建时永久冻结它",
+      "只在周二重新生成",
+      "退出静态缓存，使渲染变为动态",
+      "仅使用路由缓存"
+    ],
+    "correctIndex": 2,
+    "explanation": "零会禁用过期窗口，使每次请求都渲染新的服务器输出。",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr"
+    ]
+  },
+  {
+    "id": 744,
+    "type": "theoretical",
+    "question": "哪些部署类型支持 ISR？",
+    "options": [
+      "仅托管文件的纯静态导出",
+      "仅浏览器端的部署",
+      "完全没有运行时的任意主机",
+      "能够重新生成并缓存路由、具备服务器能力的部署"
+    ],
+    "correctIndex": 3,
+    "explanation": "再生成是部署后触发的服务器工作，因此除静态文件之外必须存在运行时。",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "deployment"
+    ]
+  },
+  {
+    "id": 745,
+    "type": "theoretical",
+    "question": "按需触发与基于时间的 ISR 触发之间是什么关系？",
+    "options": [
+      "定时器捕获外部的漂移；标签和路径则立即失效已知的变更",
+      "按需触发取代了设置定时器的必要",
+      "按需触发只能通过重新构建实现",
+      "定时器向 CMS 发送 webhook"
+    ],
+    "correctIndex": 0,
+    "explanation": "两者叠加，既覆盖你已知的变更，也覆盖只有通过轮询过期才得知的变更。",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 746,
+    "type": "theoretical",
+    "question": "部署后才首次出现的动态值能否被 ISR 缓存？",
+    "options": [
+      "不能，未出现的值在重新部署前会返回 404",
+      "能，按需生成会像其他 ISR 页面一样创建它，然后让它过期",
+      "仅在 output export 时",
+      "仅当它与某个静态同级项匹配时"
+    ],
+    "correctIndex": 1,
+    "explanation": "惰性生成加上过期机制，对迟到的路由应用相同的生命周期。",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 747,
+    "type": "theoretical",
+    "question": "触发后台再生成的访问者是否一定能获得新内容？",
+    "options": [
+      "是，再生成会阻塞响应",
+      "他们总是收到加载外壳",
+      "否，该访问者通常会在再生成运行期间收到过期副本",
+      "他们收到 503 重试页面"
+    ],
+    "correctIndex": 2,
+    "explanation": "延迟保护正是提供过期内容的用意；新鲜度作用于后续请求。",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 748,
+    "type": "theoretical",
+    "question": "对于变化缓慢的目录，为什么倾向于较长的 revalidate 间隔？",
+    "options": [
+      "间隔越长总是意味着数据越新",
+      "它会禁用 fetch 缓存",
+      "它每小时强制完整重新构建",
+      "它在近乎静态的服务成本与可接受的过期程度之间取得平衡"
+    ],
+    "correctIndex": 3,
+    "explanation": "间隔的选择是一种新鲜度预算：罕见的变化只需罕见的再生成。",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr"
+    ]
+  },
+  {
+    "id": 749,
+    "type": "theoretical",
+    "question": "在过期的确切那一秒，并发访问者会怎样？",
+    "options": [
+      "多数访问者继续获得过期内容，同时有一个再生成在后台进行",
+      "所有人都会明显地被同一个重建锁阻塞",
+      "该路由会短暂返回 404",
+      "访问者被重定向到构建输出"
+    ],
+    "correctIndex": 0,
+    "explanation": "后台再生成将刷新与面向用户的响应解耦。",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "caching"
+    ]
+  },
+  {
+    "id": 750,
+    "type": "theoretical",
+    "question": "ISR 与 SSR 有何区别？",
+    "options": [
+      "ISR 总是按请求渲染",
+      "ISR 提供预生成的页面，并定期或按需刷新它们",
+      "SSR 不能使用缓存",
+      "ISR 只在浏览器中运行"
+    ],
+    "correctIndex": 1,
+    "explanation": "两者都是服务器模式，但 ISR 在其新鲜度窗口内将渲染分摊到多个请求上。",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 751,
+    "type": "theoretical",
+    "question": "对于 App Router 页面，流式传输会向浏览器发送什么？",
+    "options": [
+      "在每个组件完成之前什么都不发送",
+      "先发送初始外壳，随后在挂起部分解析时发送分块",
+      "仅发送 JavaScript 包",
+      "总是以一个数据包发送完整文档"
+    ],
+    "correctIndex": 1,
+    "explanation": "渐进式交付会尽早绘制已知外壳，稍后修补缓慢区域，从而提升感知速度。",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "server-components"
+    ]
+  },
+  {
+    "id": 752,
+    "type": "theoretical",
+    "question": "loading.tsx 与 Suspense 是什么关系？",
+    "options": [
+      "它完全取代 React",
+      "它只在 Pages Router 中工作",
+      "它自动将段页面包裹在 Suspense 边界中，并以该 UI 作为回退内容",
+      "它会禁用流式传输"
+    ],
+    "correctIndex": 2,
+    "explanation": "该文件约定是声明式的 Suspense 接线，作用域限于该段的页面内容。",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "loading-ui"
+    ]
+  },
+  {
+    "id": 753,
+    "type": "theoretical",
+    "question": "为什么要把 Suspense 边界放在靠近缓慢组件的位置？",
+    "options": [
+      "为了让获取开始得更晚",
+      "为了缓存回退内容",
+      "因为布局禁止边界",
+      "这样只有缓慢区域回退，而快速的同级组件立即渲染"
+    ],
+    "correctIndex": 3,
+    "explanation": "边界的粒度决定了页面中有多少内容要等待最慢的数据。",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming"
+    ]
+  },
+  {
+    "id": 754,
+    "type": "theoretical",
+    "question": "如果总数据延迟不变，流式传输改善了什么？",
+    "options": [
+      "首字节时间和感知进度，而非总完成时间",
+      "对用户而言没有可衡量的改善",
+      "数据库查询速度",
+      "打包体积"
+    ],
+    "correctIndex": 0,
+    "explanation": "即便最后一个字节在同一时刻到达，早期绘制也会改变体验和 FCP 之类的指标。",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "performance"
+    ]
+  },
+  {
+    "id": 755,
+    "type": "theoretical",
+    "question": "从流式传输的角度看，什么是部分预渲染？",
+    "options": [
+      "在客户端渲染每个路由",
+      "预渲染静态外壳，并围绕它流式传输动态空洞",
+      "禁用服务器缓存",
+      "导出为静态文件"
+    ],
+    "correctIndex": 1,
+    "explanation": "外壳从缓存中即时提供，而个性化或缓慢的空洞则按请求填充。",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "caching",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 756,
+    "type": "theoretical",
+    "question": "当流式组件在外壳已发送后抛出错误时会发生什么？",
+    "options": [
+      "整个文档中止，无法恢复",
+      "浏览器自动重新加载",
+      "最近的错误边界的流式替换内容会处理该区域",
+      "头部已发送使得错误不可能发生"
+    ],
+    "correctIndex": 2,
+    "explanation": "边界同样以流式传输，因此失败会被局部化，而不会使已刷出的内容失效。",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 757,
+    "type": "theoretical",
+    "question": "为什么缓慢的根布局会阻塞其下方页面的流式传输？",
+    "options": [
+      "布局总是最先流式传输",
+      "Suspense 无法包裹布局",
+      "页面会绕过布局",
+      "嵌套在被等待的布局中的内容，在布局解析之前无法渲染"
+    ],
+    "correctIndex": 3,
+    "explanation": "祖先先于后代渲染，因此缓慢的共享框架会拖慢一切，除非缓慢部分在内部获得自己的边界。",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "layouts"
+    ]
+  },
+  {
+    "id": 758,
+    "type": "theoretical",
+    "question": "Suspense 回退内容本身可以是服务器组件子树吗？",
+    "options": [
+      "可以，回退 UI 像其他服务器内容一样渲染",
+      "不可以，回退内容必须是字符串",
+      "仅在 Pages Router 中",
+      "仅在注水之后"
+    ],
+    "correctIndex": 0,
+    "explanation": "回退内容是普通 React 元素，在与外壳相同的服务器渲染过程中生成。",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "server-components"
+    ]
+  },
+  {
+    "id": 759,
+    "type": "theoretical",
+    "question": "流式传输对传输层和服务器时序有什么要求？",
+    "options": [
+      "每个页面都使用 WebSockets",
+      "在渲染继续进行时刷出的分块响应",
+      "仅限 HTTP/1",
+      "客户端轮询完成状态"
+    ],
+    "correctIndex": 1,
+    "explanation": "可刷出的分块交付正是将并发渲染转化为渐进式绘制的关键。",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming"
+    ]
+  },
+  {
+    "id": 760,
+    "type": "theoretical",
+    "question": "在软导航期间，loading.tsx 回退内容何时显示？",
+    "options": [
+      "仅在新页面完全加载之后",
+      "在软导航时从不显示",
+      "在目标段的页面流式传输时立即显示",
+      "仅在浏览器后退时"
+    ],
+    "correctIndex": 2,
+    "explanation": "即时加载状态正是该约定在客户端过渡中的意义所在。",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "loading-ui",
+      "navigating"
+    ]
+  },
+  {
+    "id": 761,
+    "type": "theoretical",
+    "question": "Edge Runtime 提供什么样的环境？",
+    "options": [
+      "每个路由一个完整的 Node.js 进程",
+      "服务器上的一个浏览器标签页",
+      "在靠近用户的轻量级隔离环境中提供 Web 标准 API",
+      "仅提供静态文件服务"
+    ],
+    "correctIndex": 2,
+    "explanation": "隔离环境启动迅速并运行在访问者附近，以 Node API 的广度换取延迟优势。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "performance"
+    ]
+  },
+  {
+    "id": 762,
+    "type": "theoretical",
+    "question": "Edge Runtime 代码的典型限制是什么？",
+    "options": [
+      "无法访问 fetch 或 Request 对象",
+      "禁止使用异步函数",
+      "无法进行流式响应",
+      "诸如 fs 之类的 Node.js 内置模块不可用或受限"
+    ],
+    "correctIndex": 3,
+    "explanation": "Web 标准接口有意排除了大多数 Node API，这决定了哪些工作适合放在边缘。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime"
+    ]
+  },
+  {
+    "id": 763,
+    "type": "theoretical",
+    "question": "如何让路由选择使用 Edge Runtime？",
+    "options": [
+      "从路由段导出 runtime = \"edge\"",
+      "将文件命名为 edge.ts",
+      "添加查询参数",
+      "将其移入 public"
+    ],
+    "correctIndex": 0,
+    "explanation": "段配置为该路由的处理程序和渲染选择运行时。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 764,
+    "type": "theoretical",
+    "question": "为什么在边缘运行重定向和头部重写？",
+    "options": [
+      "它们需要数据库连接",
+      "它们受益于贴近用户且冷启动成本极低",
+      "它们必须在客户端渲染 React",
+      "它们需要长期运行的进程"
+    ],
+    "correctIndex": 1,
+    "explanation": "轻量的请求整形正是边缘的优势所在，可避免回源往返。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "middleware",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 765,
+    "type": "theoretical",
+    "question": "哪种隔离特性会影响边缘的全局变量？",
+    "options": [
+      "全局变量可在所有用户之间可靠持久化",
+      "全局变量存储在 cookie 中",
+      "隔离环境生命周期短暂，请求之间不能信任共享状态",
+      "状态会即时复制到每个区域"
+    ],
+    "correctIndex": 2,
+    "explanation": "短暂存在的隔离环境使模块级缓存在跨请求的正确性上不可靠。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime"
+    ]
+  },
+  {
+    "id": 766,
+    "type": "theoretical",
+    "question": "哪些工作通常应放在 Node.js 运行时而非边缘？",
+    "options": [
+      "设置重定向头部",
+      "使用 Web Crypto 校验 JWT 签名",
+      "从请求参数返回 JSON",
+      "读取文件或使用 TCP 数据库驱动"
+    ],
+    "correctIndex": 3,
+    "explanation": "文件系统和基于套接字的库需要边缘有意省略的 Node API。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime"
+    ]
+  },
+  {
+    "id": 767,
+    "type": "theoretical",
+    "question": "团队将重型代码迁移到边缘时会遇到什么令人意外的资源限制？",
+    "options": [
+      "有限的 CPU 和内存，适合短小轻量的工作",
+      "每个请求的 CPU 时间不受限制",
+      "不允许网络出口",
+      "打包产物不能导入 React"
+    ],
+    "correctIndex": 0,
+    "explanation": "边缘隔离环境优化的是启动速度与邻近性，而非长时间运行的计算。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "performance"
+    ]
+  },
+  {
+    "id": 768,
+    "type": "theoretical",
+    "question": "哪些 API 是 Edge Runtime 模型的原生 API？",
+    "options": [
+      "node:fs 和 child_process",
+      "fetch、URL、Headers 和 Web Crypto",
+      "Express 中间件",
+      "仅 React DOM 服务器门户"
+    ],
+    "correctIndex": 1,
+    "explanation": "标准 Web API 是与浏览器和 Web Worker 共享的受支持接口。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime"
+    ]
+  },
+  {
+    "id": 769,
+    "type": "theoretical",
+    "question": "对于突发流量，为什么边缘冷启动能胜过 Node 容器？",
+    "options": [
+      "边缘禁止使用容器",
+      "边缘请求跳过 TLS",
+      "隔离环境在毫秒级启动，无需引导完整进程",
+      "Node 无法自动扩缩容"
+    ],
+    "correctIndex": 2,
+    "explanation": "轻量级隔离是为突发且对延迟敏感的入口而设计的。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "deployment"
+    ]
+  },
+  {
+    "id": 770,
+    "type": "theoretical",
+    "question": "在将 Node 路由处理程序迁移到边缘之前，必须检查什么？",
+    "options": [
+      "仅检查其导出名称",
+      "其 CSS 导入",
+      "其路由文件夹深度",
+      "其依赖中是否使用了仅 Node 提供的 API 和原生模块"
+    ],
+    "correctIndex": 3,
+    "explanation": "通常阻碍边缘迁移的是依赖兼容性，而非处理程序的形式。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 771,
+    "type": "theoretical",
+    "question": "在 App Router 中，什么会创建 Route Handler 端点？",
+    "options": [
+      "名为 api.tsx 的组件",
+      "返回 JSON 字符串的 page.tsx",
+      "带有 export const GET 的 layout",
+      "导出 HTTP 方法函数的 route.ts 文件"
+    ],
+    "correctIndex": 3,
+    "explanation": "route.ts 上的方法导出就是端点契约，它与同一目录树中的页面渲染是不同的。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 772,
+    "type": "theoretical",
+    "question": "Route Handler 可以导出哪些 HTTP 方法？",
+    "options": [
+      "GET、POST、PUT、PATCH 和 DELETE 等",
+      "永远只有 GET 和 POST",
+      "只有以 P 开头的动词",
+      "自定义动词需要 middleware"
+    ],
+    "correctIndex": 0,
+    "explanation": "每个大写方法导出都对应那个动词，从而为每个路由段提供完整的 REST 接口。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 773,
+    "type": "theoretical",
+    "question": "动态 Route Handler 如何接收路由段的值？",
+    "options": [
+      "来自全局路由单例",
+      "通过第二个 context 参数中 await 后的 params",
+      "仅来自查询字符串",
+      "自动来自 cookie"
+    ],
+    "correctIndex": 1,
+    "explanation": "Handler 与页面共用同一套路由段 params 模型，通过各自的 context 参数传递。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "dynamic-routes",
+      "typescript"
+    ]
+  },
+  {
+    "id": 774,
+    "type": "theoretical",
+    "question": "NextRequest 和 NextResponse 相比 Web 原生类型增加了什么？",
+    "options": [
+      "浏览器 DOM 访问",
+      "自动的数据库客户端",
+      "解析后的 nextUrl 辅助方法，以及 Web 类型上的 cookie 便捷操作",
+      "客户端渲染"
+    ],
+    "correctIndex": 2,
+    "explanation": "这些扩展简化了 URL 和 cookie 处理，而 handler 仍然是标准的服务端代码。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "headers",
+      "cookies"
+    ]
+  },
+  {
+    "id": 775,
+    "type": "theoretical",
+    "question": "GET Route Handler 在什么情况下可以被静态缓存？",
+    "options": [
+      "从不；handler 永远是动态的",
+      "仅在 Pages Router 中",
+      "仅在配置 force-static 路由段时",
+      "当它不使用 headers 或 cookies 之类的动态 API 时"
+    ],
+    "correctIndex": 3,
+    "explanation": "可缓存性与页面遵循相同的动态 API 规则，并按每个 handler 单独评估。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "caching"
+    ]
+  },
+  {
+    "id": 776,
+    "type": "theoretical",
+    "question": "为什么 handler 是存放密钥和进行数据库写入的天然场所？",
+    "options": [
+      "它们在服务端运行，拥有完整的环境访问权限",
+      "它们在每个访问者的浏览器中执行",
+      "它们从 public 目录提供",
+      "它们跳过身份验证"
+    ],
+    "correctIndex": 0,
+    "explanation": "正是服务端执行，才让凭据和特权操作不会落到客户端。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 777,
+    "type": "theoretical",
+    "question": "在控制流上，Route Handler 与 proxy middleware 有何不同？",
+    "options": [
+      "Handler 会自动继续到下一个路由",
+      "Handler 为其路由段返回最终响应",
+      "Middleware 渲染页面",
+      "Handler 只在路由之前运行"
+    ],
+    "correctIndex": 1,
+    "explanation": "区别在于终止与拦截：handler 给出应答，proxy 决定是否继续。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "middleware"
+    ]
+  },
+  {
+    "id": 778,
+    "type": "theoretical",
+    "question": "Route Handler 可以返回哪些响应类型？",
+    "options": [
+      "仅 React 元素",
+      "仅重定向",
+      "Web Response 对象，包括 JSON、文本和流",
+      "仅 public 目录中的文件"
+    ],
+    "correctIndex": 2,
+    "explanation": "Handler 首先是 HTTP 端点，因此标准的 Response 构造方式即可涵盖其输出。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 779,
+    "type": "theoretical",
+    "question": "为什么 route.ts 不能与 page.tsx 共存于同一路由段？",
+    "options": [
+      "文件大小限制",
+      "TypeScript 禁止 JSON 页面",
+      "Layout 会拒绝 handler",
+      "一个路由段不能既是端点又是渲染页面"
+    ],
+    "correctIndex": 3,
+    "explanation": "终态契约的冲突迫使每个路由段在 UI 与原始响应之间二选一。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 780,
+    "type": "theoretical",
+    "question": "当一个请求的方法没有对应的导出 handler 时，会发生什么？",
+    "options": [
+      "Next.js 对该路由返回 405 Method Not Allowed",
+      "它会落到 page.tsx",
+      "它会被改写为 GET",
+      "最近的 layout 会渲染"
+    ],
+    "correctIndex": 0,
+    "explanation": "缺少的方法导出是明确的，因此不支持的动词会被拒绝，而不是被猜测。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 781,
+    "type": "theoretical",
+    "question": "Pages Router API 路由的 handler 签名是什么？",
+    "options": [
+      "一个默认导出的函数，接收 req 和 res",
+      "具名的 GET 和 POST 导出",
+      "一个接收 props 的 React 组件",
+      "一个带 formData 的 Server Action"
+    ],
+    "correctIndex": 0,
+    "explanation": "一个函数处理该文件的所有方法，因此方法分支要写在 handler 内部。",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "pages-router"
+    ]
+  },
+  {
+    "id": 782,
+    "type": "theoretical",
+    "question": "在 Pages API 路由中，req.query 包含什么？",
+    "options": [
+      "仅动态路由段的值",
+      "动态路由段的值与 URL 查询字符串合并后的结果",
+      "解析为对象的 headers",
+      "仅请求体"
+    ],
+    "correctIndex": 1,
+    "explanation": "合并这两个来源很方便，但这也意味着需要小心路由段键与查询键之间的冲突。",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 783,
+    "type": "theoretical",
+    "question": "Pages API handler 如何发送带自定义状态码的 JSON 响应？",
+    "options": [
+      "return Response.json(data, { status })",
+      "通过渲染页面组件",
+      "res.status(code).json(data)",
+      "通过抛出一个对象"
+    ],
+    "correctIndex": 2,
+    "explanation": "res 辅助方法链是 Pages Router 的惯用写法，与在 handler 中返回 Web Response 不同。",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes"
+    ]
+  },
+  {
+    "id": 784,
+    "type": "theoretical",
+    "question": "Pages API 的请求体解析取决于什么？",
+    "options": [
+      "仅取决于客户端的 fetch 请求头",
+      "handler 的文件扩展名",
+      "什么都不取决于；请求体总是预先解析好",
+      "请求的内容类型，除非将 bodyParser 配置为关闭"
+    ],
+    "correctIndex": 3,
+    "explanation": "关闭解析器会暴露原始流，适用于 webhook 签名校验等场景。",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes"
+    ]
+  },
+  {
+    "id": 785,
+    "type": "theoretical",
+    "question": "Pages API 路由能把 React 组件作为响应渲染吗？",
+    "options": [
+      "不能，它通过 res 辅助方法返回 HTTP 数据",
+      "能，JSX 是常见输出",
+      "仅错误页面",
+      "仅在使用 _app 包装时"
+    ],
+    "correctIndex": 0,
+    "explanation": "API 文件是端点而非页面，因此输出是面向数据的响应。",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "pages-router"
+    ]
+  },
+  {
+    "id": 786,
+    "type": "theoretical",
+    "question": "全捕获（catch-all）的 Pages API 文件如何暴露后续的路由段？",
+    "options": [
+      "作为 req.params 数组",
+      "以全捕获名称作为数组放在 req.query 中",
+      "仅第一个路由段",
+      "完全不暴露；query 会排除它们"
+    ],
+    "correctIndex": 1,
+    "explanation": "pages/api/docs/[...slug].ts 通过同一个合并后的 query 对象公开剩余部分。",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 787,
+    "type": "theoretical",
+    "question": "通常如何在 Pages API handler 中设置 cookie？",
+    "options": [
+      "通过 React 的 cookie hook",
+      "在服务端的 localStorage 中设置",
+      "通过在 res 上设置 Set-Cookie 响应头",
+      "作为必需的 route.ts 导出"
+    ],
+    "correctIndex": 2,
+    "explanation": "在 NextResponse 辅助方法出现之前，手动控制响应头是 Pages 的惯用做法。",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "cookies",
+      "headers"
+    ]
+  },
+  {
+    "id": 788,
+    "type": "theoretical",
+    "question": "哪个 config 导出可自定义 Pages API 路由的解析器行为？",
+    "options": [
+      "export const metadata",
+      "export const runtime = \"edge\" only",
+      "export const dynamicParams",
+      "export const config = { api: { bodyParser: false } }"
+    ],
+    "correctIndex": 3,
+    "explanation": "路由 config 是文档中给出的逃生通道，用于处理原始请求体或对大小敏感的端点。",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "configuration"
+    ]
+  },
+  {
+    "id": 789,
+    "type": "theoretical",
+    "question": "为什么 Pages API 路由中的方法处理是显式的？",
+    "options": [
+      "单个 handler 接收所有动词，因此分支处理和 405 响应由开发者负责",
+      "框架会自动拒绝未知方法",
+      "每种方法对应单独的文件",
+      "GET handler 也会应答 PUT"
+    ],
+    "correctIndex": 0,
+    "explanation": "与具名方法导出不同，默认函数这种形式把动词分发完全交给用户代码。",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 790,
+    "type": "theoretical",
+    "question": "将 Pages API 文件迁移为 Route Handler 会怎样改变其形态？",
+    "options": [
+      "handler 会变成 Client Component",
+      "文件从 pages/api 移到 app 路由段，并导出方法函数",
+      "req 和 res 辅助方法原样保留",
+      "动态路由段会失效"
+    ],
+    "correctIndex": 1,
+    "explanation": "迁移本质上是一次契约转换：从单个函数加辅助方法，转为返回 Response 的具名导出。",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 791,
+    "type": "theoretical",
+    "question": "当客户端代码导入 Server Action 时会发生什么？",
+    "options": [
+      "服务端函数会被复制进浏览器打包产物",
+      "该导入会变成一个通过网络调用的远程引用",
+      "客户端文件会变成服务端文件",
+      "该函数会被内联为普通回调"
+    ],
+    "correctIndex": 1,
+    "explanation": "Action 以可调用的引用形式跨边界传递，因此其实现得以保密在服务端。",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "client-components"
+    ]
+  },
+  {
+    "id": 792,
+    "type": "theoretical",
+    "question": "Server Component 内联的 \"use server\" 函数能捕获什么？",
+    "options": [
+      "浏览器 DOM 节点",
+      "客户端组件的状态 hook",
+      "服务端作用域的变量，例如 props 和当前用户 id",
+      "LocalStorage 的值"
+    ],
+    "correctIndex": 2,
+    "explanation": "闭包在服务端形成，因此像实体 id 这样的绑定上下文无需经由客户端往返即可使用。",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "server-components"
+    ]
+  },
+  {
+    "id": 793,
+    "type": "theoretical",
+    "question": "如何为某一行的表单 action 提供额外参数？",
+    "options": [
+      "通过全局注册表",
+      "仅从 URL 读取行数据",
+      "为每一行导出一个 action",
+      "在向下传递之前用 action.bind(null, id) 绑定参数"
+    ],
+    "correctIndex": 3,
+    "explanation": "绑定会预设前置参数，使每一行的表单提交自己的标识。",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "forms"
+    ]
+  },
+  {
+    "id": 794,
+    "type": "theoretical",
+    "question": "useOptimistic 与 Server Action 配合能实现什么？",
+    "options": [
+      "立即更新 UI，并在 action 失败或对账时回滚",
+      "自动的数据库事务",
+      "服务端缓存",
+      "仅在服务端进行表单校验"
+    ],
+    "correctIndex": 0,
+    "explanation": "乐观更新是位于 action 最终权威结果之上的客户端体验层。",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "client-components"
+    ]
+  },
+  {
+    "id": 795,
+    "type": "theoretical",
+    "question": "在 Server Action 内部，redirect 和 notFound 的行为是怎样的？",
+    "options": [
+      "它们会被静默忽略",
+      "它们会抛出控制流信号，由框架作为导航处理",
+      "它们返回 JSX 元素",
+      "它们设置客户端状态"
+    ],
+    "correctIndex": 1,
+    "explanation": "Action 共用服务端的导航原语，会以预期的响应中止执行。",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 796,
+    "type": "theoretical",
+    "question": "Server Action 可以向其客户端调用方返回哪些值？",
+    "options": [
+      "数据库连接",
+      "DOM 元素",
+      "可序列化的数据或校验状态",
+      "打开的文件句柄"
+    ],
+    "correctIndex": 2,
+    "explanation": "返回值像 props 一样跨线传输，因此 action 只能返回纯数据结果。",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "server-components"
+    ]
+  },
+  {
+    "id": 797,
+    "type": "theoretical",
+    "question": "在禁用 JavaScript 的情况下，渐进增强为 Server Action 表单带来了什么？",
+    "options": [
+      "什么也没有；表单无法提交",
+      "客户端重载循环",
+      "自动转换为 GET",
+      "向 action 端点发出原生 POST，仍然能修改数据并得到响应"
+    ],
+    "correctIndex": 3,
+    "explanation": "表单 action 是真正的 HTTP POST，因此无 JS 的流程虽然不够流畅，但仍可正常工作。",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "forms"
+    ]
+  },
+  {
+    "id": 798,
+    "type": "theoretical",
+    "question": "\"use server\" 模块中哪些导出是有效的？",
+    "options": [
+      "仅异步函数，它们会变成 action 引用",
+      "混合的常量和组件",
+      "任意同步辅助函数",
+      "React 组件"
+    ],
+    "correctIndex": 0,
+    "explanation": "这个作用于整个模块的指令会把异步函数转换为端点；其他导出则没有线上的表示形式。",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions"
+    ]
+  },
+  {
+    "id": 799,
+    "type": "theoretical",
+    "question": "为什么每个 Server Action 都必须执行自己的授权检查？",
+    "options": [
+      "因为 action 会无害地继承调用者页面的权限",
+      "因为任何客户端都能直接调用该端点，绕过 UI 限制",
+      "为了满足 TypeScript",
+      "因为 action 在浏览器中运行"
+    ],
+    "correctIndex": 1,
+    "explanation": "UI 限制只是表现形式，而端点才是信任边界，必须自行校验归属。",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions"
+    ]
+  },
+  {
+    "id": 800,
+    "type": "theoretical",
+    "question": "在调用较慢的 Server Action 时，useTransition 如何提供帮助？",
+    "options": [
+      "它会缓存 action 的结果",
+      "它对请求进行授权",
+      "它会暴露 pending 标志，同时保持 UI 可响应",
+      "它将其转换为 GET"
+    ],
+    "correctIndex": 2,
+    "explanation": "Transition 会把服务端工作标记为非紧急，使当前界面在往返期间保持可交互。",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "client-components"
+    ]
+  },
+  {
+    "id": 801,
+    "type": "theoretical",
+    "question": "相对于渲染匹配的路由，proxy 代码在什么时候执行？",
+    "options": [
+      "在页面渲染完成之后",
+      "仅在构建期间",
+      "在请求完成之前，因此它可以重定向、重写或标记请求头",
+      "仅在 Client Component 内部"
+    ],
+    "correctIndex": 2,
+    "explanation": "在路由之前执行正是其全部价值所在：决策发生在昂贵的渲染或数据工作之前。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 802,
+    "type": "theoretical",
+    "question": "matcher 配置控制什么？",
+    "options": [
+      "哪些路由获取数据",
+      "生成的图片尺寸",
+      "缓存标签名称",
+      "proxy 究竟会为哪些请求路径运行"
+    ],
+    "correctIndex": 3,
+    "explanation": "收窄 matcher 的范围，可以让从未需要拦截的路由免于承担每次请求的开销。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "configuration"
+    ]
+  },
+  {
+    "id": 803,
+    "type": "theoretical",
+    "question": "在当前版本的 Next.js 中，什么取代了 middleware.ts 约定？",
+    "options": [
+      "一个导出 proxy 函数的 proxy.ts 文件",
+      "app/api 中的 Route Handler",
+      "布局级别的守卫",
+      "仅构建时重定向"
+    ],
+    "correctIndex": 0,
+    "explanation": "重命名是为了说明该文件会拦截并代理请求，而不是像 Express 中间件那样行事。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 804,
+    "type": "theoretical",
+    "question": "proxy 如何在同一请求中把信息传递给下游的服务端代码？",
+    "options": [
+      "通过 localStorage",
+      "在 NextResponse.next 上设置请求头",
+      "通过 URL 哈希",
+      "直接修改传入的请求对象"
+    ],
+    "correctIndex": 1,
+    "explanation": "被覆盖的请求头是 proxy 通向页面和处理器的官方渠道。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "headers"
+    ]
+  },
+  {
+    "id": 805,
+    "type": "theoretical",
+    "question": "为什么要把 proxy 逻辑保持轻量？",
+    "options": [
+      "因为它运行在浏览器中",
+      "为了减少 TypeScript 错误",
+      "因为它会广泛地运行在匹配的请求上，繁重的工作会成倍增加延迟",
+      "因为路由会缓存它的结果"
+    ],
+    "correctIndex": 2,
+    "explanation": "缓慢的关卡会让每位访客在获得任何页面收益之前先付出代价，因此繁重的工作应放在路由中。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "performance"
+    ]
+  },
+  {
+    "id": 806,
+    "type": "theoretical",
+    "question": "哪些请求头来源通常用于驱动 proxy 的区域设置或地区判断？",
+    "options": [
+      "仅 CSS 类名",
+      "图片替代文本",
+      "数据库行 id",
+      "Accept-Language 以及转发的 host 或地区请求头"
+    ],
+    "correctIndex": 3,
+    "explanation": "proxy 的决策正是建立在路由之前就可获得的请求元数据之上。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "headers"
+    ]
+  },
+  {
+    "id": 807,
+    "type": "theoretical",
+    "question": "为什么典型的 matcher 要排除 _next/static 和图片路径？",
+    "options": [
+      "对于不需要路由决策的静态资源，proxy 开销毫无意义",
+      "这样静态资源就无法被提供了",
+      "matcher 需要排除项才能解析",
+      "图片必须绕过认证请求头"
+    ],
+    "correctIndex": 0,
+    "explanation": "否定前瞻让从不需要把关的流量避开这道关卡。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "performance"
+    ]
+  },
+  {
+    "id": 808,
+    "type": "theoretical",
+    "question": "除了原样放行，proxy 还能对响应做什么？",
+    "options": [
+      "仅记录请求日志",
+      "重定向、重写、设置 cookie 并添加响应头",
+      "渲染 Client Component",
+      "导出静态页面"
+    ],
+    "correctIndex": 1,
+    "explanation": "返回精心构造的响应，是用于认证、i18n 和安全加固的拦截工具箱。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "headers",
+      "cookies"
+    ]
+  },
+  {
+    "id": 809,
+    "type": "theoretical",
+    "question": "proxy 的重写在视觉上与它的重定向有何不同？",
+    "options": [
+      "无论哪种方式，用户看到的都没有变化",
+      "重定向会隐藏目标主机",
+      "重写保留可见的 URL；重定向会改变它",
+      "重写在生产环境中总是失败"
+    ],
+    "correctIndex": 2,
+    "explanation": "在两者之间做选择，就是选择地址栏是否如实反映目标地址。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 810,
+    "type": "theoretical",
+    "question": "为什么在基于数据库的会话检查中要把 matcher 的范围收窄？",
+    "options": [
+      "matcher 能改善查询计划",
+      "数据库要求 matcher 语法",
+      "未匹配的路由会丢失它们的 cookie",
+      "每个匹配的请求都要承担检查成本，宽泛的模式会让无关路由也付出代价"
+    ],
+    "correctIndex": 3,
+    "explanation": "会话查询是每次请求都要付出的成本，只应为需要保护的区域把关。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "cookies"
+    ]
+  },
+  {
+    "id": 811,
+    "type": "theoretical",
+    "question": "在 Next.js 中，向表单的 action 属性传入函数会启用什么？",
+    "options": [
+      "带查询参数的普通 GET 导航",
+      "无需服务端调用的纯客户端校验",
+      "自动的文件存储",
+      "提交时调用接收 FormData 的 Server Action"
+    ],
+    "correctIndex": 3,
+    "explanation": "函数形式的 action 会把原生提交变成 Server Action 的 POST，同时保留渐进增强。",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 812,
+    "type": "theoretical",
+    "question": "哪些 FormData 操作可以按输入名称获取已提交的字段？",
+    "options": [
+      "get 用于单个值，getAll 用于重复的名称，entries 用于迭代",
+      "只能通过直接属性访问 formData.title",
+      "在服务端使用 input.value",
+      "cookies() 片段"
+    ],
+    "correctIndex": 0,
+    "explanation": "按名称读取的方式与 HTML 表单的约定一致，也包括多值分组。",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 813,
+    "type": "theoretical",
+    "question": "既然客户端校验已经做得很完善，为什么仍然需要服务端校验？",
+    "options": [
+      "客户端校验是被禁止的",
+      "直接请求可以完全绕过浏览器，因此端点必须重新检查",
+      "服务端校验更快",
+      "表单会自动序列化校验状态"
+    ],
+    "correctIndex": 1,
+    "explanation": "浏览器能访问的任何端点，脚本也能访问，因此服务端检查才是权威的一层。",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 814,
+    "type": "theoretical",
+    "question": "useActionState 的 action 签名是什么？",
+    "options": [
+      "(formData) => 仅返回 result",
+      "() => void，带有副作用",
+      "(prevState, formData) => newState",
+      "(event) => props"
+    ],
+    "correctIndex": 2,
+    "explanation": "串联前一状态，可以让连续提交的错误或草稿连贯地累积起来。",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 815,
+    "type": "theoretical",
+    "question": "使用 useFormStatus 的组件必须位于何处才能观察某个表单？",
+    "options": [
+      "同一页面中的任意位置",
+      "位于其上方服务端布局中",
+      "在 Route Handler 中",
+      "作为该表单内部的子级 Client Component"
+    ],
+    "correctIndex": 3,
+    "explanation": "表单状态的作用域由表单嵌套决定，这就是提交按钮被抽取为子组件的原因。",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "client-components"
+    ]
+  },
+  {
+    "id": 816,
+    "type": "theoretical",
+    "question": "为什么在 Server Action 表单中更偏好带 defaultValue 的非受控输入？",
+    "options": [
+      "它们避免了每次按键都触发客户端重新渲染，并且在 hydration 之前也能工作",
+      "受控输入不受支持",
+      "它们会加密提交的值",
+      "它们让 FormData 变得不必要"
+    ],
+    "correctIndex": 0,
+    "explanation": "在提交之前，原生表单状态已经足够，这让输入保持轻量，也让无 JS 流程得以保留。",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 817,
+    "type": "theoretical",
+    "question": "action 应如何对待携带记录 id 的隐藏输入？",
+    "options": [
+      "作为完全可信的身份证明",
+      "作为用户提供的数据，并据此校验归属",
+      "自动视为仅服务端的值",
+      "作为被忽略的元数据"
+    ],
+    "correctIndex": 1,
+    "explanation": "隐藏字段在标记中可见，且可在传输途中被修改，因此归属检查始终是必需的。",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 818,
+    "type": "theoretical",
+    "question": "对于已选择文件的文件输入，formData.get 会返回什么？",
+    "options": [
+      "服务器磁盘上的字符串路径",
+      "始终是 undefined",
+      "一个包含名称、类型和字节的 File 对象，供校验和存储",
+      "一个 base64 cookie"
+    ],
+    "correctIndex": 2,
+    "explanation": "文件输入会以 File 条目出现，action 在将其持久化到任何地方之前必须先校验。",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 819,
+    "type": "theoretical",
+    "question": "同一表单中两个提交按钮的 name/value 对会怎样？",
+    "options": [
+      "始终只提交第一个按钮",
+      "两个按钮始终都会提交",
+      "按钮的值需要 JavaScript",
+      "只包含被点击按钮的 name 和 value"
+    ],
+    "correctIndex": 3,
+    "explanation": "提交者身份是原生表单编码的一部分，可区分保存还是删除之类的意图。",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 820,
+    "type": "theoretical",
+    "question": "为什么搜索框更偏好使用普通 HTML 表单而不是 Server Action？",
+    "options": [
+      "GET 表单会原生地以可分享的查询 URL 进行导航",
+      "Action 无法接收文本",
+      "搜索必须是纯客户端的",
+      "Action 无法返回结果"
+    ],
+    "correctIndex": 0,
+    "explanation": "让表单方法与用途相匹配（导航还是变更），可以在需要的地方保持 URL 可收藏。",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "navigating"
+    ]
+  },
+  {
+    "id": 821,
+    "type": "theoretical",
+    "question": "在 App Router 的服务端代码中如何访问 cookie 存储？",
+    "options": [
+      "通过 await 来自 next/headers 的 cookies()",
+      "同步地从 window.document 读取",
+      "在 Server Component 中通过 useCookies",
+      "作为 route.ts 的导出"
+    ],
+    "correctIndex": 0,
+    "explanation": "异步的 headers API 是服务端的入口，返回一个基于请求 cookie 的存储。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "headers"
+    ]
+  },
+  {
+    "id": 822,
+    "type": "theoretical",
+    "question": "在哪些位置调用 cookies().set 才会生效？",
+    "options": [
+      "在 Server Component 渲染期间直接调用",
+      "在会产生响应的 Route Handler 和 Server Action 中",
+      "在 Client Component 中",
+      "仅在布局文件中"
+    ],
+    "correctIndex": 1,
+    "explanation": "设置 cookie 需要对响应的控制，而渲染 Server Component 并不具备这种控制。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "route-handlers",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 823,
+    "type": "theoretical",
+    "question": "httpOnly: true 会改变 cookie 的什么？",
+    "options": [
+      "它会加密值",
+      "它会立即过期",
+      "JavaScript 无法通过 document.cookie 读取它",
+      "它只通过 HTTPS 发送"
+    ],
+    "correctIndex": 2,
+    "explanation": "HttpOnly 是用于缓解 XSS 的会话 cookie 标志，使页面脚本无法读取它们。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 824,
+    "type": "theoretical",
+    "question": "哪个选项会把 cookie 限制为安全传输？",
+    "options": [
+      "sameSite: \"lax\"",
+      "httpOnly: true",
+      "path: \"/shop\"",
+      "secure: true"
+    ],
+    "correctIndex": 3,
+    "explanation": "Secure 会把传输限制为 HTTPS，它是对 HttpOnly 的补充而非替代。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 825,
+    "type": "theoretical",
+    "question": "在页面中读取 cookies() 会对静态渲染产生什么影响？",
+    "options": [
+      "它使该路由选择动态渲染",
+      "没有影响",
+      "它会在构建时缓存该值",
+      "它会把页面转换为 Client Component"
+    ],
+    "correctIndex": 0,
+    "explanation": "依赖请求的输入无法一次性为所有访客预渲染。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "caching"
+    ]
+  },
+  {
+    "id": 826,
+    "type": "theoretical",
+    "question": "如何可靠地让浏览器删除 cookie？",
+    "options": [
+      "仅删除服务端的存储条目",
+      "通过以匹配的 name、path 和 domain 使其过期，例如 maxAge 0",
+      "通过设置空的客户端变量",
+      "通过清空 Router Cache"
+    ],
+    "correctIndex": 1,
+    "explanation": "浏览器以 name 加上 path/domain 作为 cookie 的键，因此过期操作必须针对同一身份。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 827,
+    "type": "theoretical",
+    "question": "sameSite 有助于缓解什么？",
+    "options": [
+      "缓慢的 DNS",
+      "图片压缩开销",
+      "通过限制跨站发送来缓解跨站请求伪造",
+      "hydration 不匹配"
+    ],
+    "correctIndex": 2,
+    "explanation": "站点作用域会限制浏览器在跨站请求中附带该 cookie 的时机。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 828,
+    "type": "theoretical",
+    "question": "proxy 代码如何读写 cookie？",
+    "options": [
+      "仅通过 document.cookie",
+      "它无法操作 cookie",
+      "仅在构建时",
+      "通过 Next 对象上的请求和响应 cookie 辅助方法"
+    ],
+    "correctIndex": 3,
+    "explanation": "proxy 在服务端运行，被包装的请求/响应对象暴露了 cookie 访问能力。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "middleware"
+    ]
+  },
+  {
+    "id": 829,
+    "type": "theoretical",
+    "question": "为什么大型认证载荷不适合放在单个 cookie 中？",
+    "options": [
+      "浏览器对每个 cookie 的大小限制约为 4KB，此外还有数量限制",
+      "cookie 是未加密的文本",
+      "cookie 每分钟都会过期",
+      "服务器会拒绝 JSON cookie"
+    ],
+    "correctIndex": 0,
+    "explanation": "大小和数量的上限，使会话设计倾向于小型令牌或服务端会话。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 830,
+    "type": "theoretical",
+    "question": "对于不存在的名称，cookies().get 会返回什么？",
+    "options": [
+      "空对象",
+      "undefined",
+      "抛出的错误",
+      "字符串 \"null\""
+    ],
+    "correctIndex": 1,
+    "explanation": "可选语义让在读取 .value 之前检查是否存在变得自然。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 831,
+    "type": "theoretical",
+    "question": "在 App Router 的服务端组件中，如何读取传入的请求头？",
+    "options": [
+      "从 document.head 的链接中读取",
+      "通过 await next/headers 中的 headers()",
+      "通过 usePathname",
+      "仅从 cookies 存储中读取"
+    ],
+    "correctIndex": 1,
+    "explanation": "异步的 headers API 将请求元数据暴露给服务端渲染代码。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "server-components"
+    ]
+  },
+  {
+    "id": 832,
+    "type": "theoretical",
+    "question": "为什么服务端组件不能直接设置响应头？",
+    "options": [
+      "服务器上禁止使用头字段",
+      "只有布局可以设置响应头",
+      "渲染只返回内容，而不是响应控制；应使用配置、代理或处理程序的响应",
+      "响应头必须是静态文件"
+    ],
+    "correctIndex": 2,
+    "explanation": "修改响应头的正确层次是构造或拦截响应的位置。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "server-components"
+    ]
+  },
+  {
+    "id": 833,
+    "type": "theoretical",
+    "question": "next.config.js 中的 headers() 配置的是什么？",
+    "options": [
+      "页面读取的请求头",
+      "客户端 fetch 的请求头",
+      "图片响应格式",
+      "应用于匹配路径的响应头"
+    ],
+    "correctIndex": 3,
+    "explanation": "配置中的 headers 是按 URL 模式声明式地塑造响应。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "configuration"
+    ]
+  },
+  {
+    "id": 834,
+    "type": "theoretical",
+    "question": "读取 headers() 会对页面的渲染产生什么影响？",
+    "options": [
+      "它使该路由进入动态渲染",
+      "没有任何影响",
+      "它使页面变成客户端组件",
+      "它对路由进行静态优化"
+    ],
+    "correctIndex": 0,
+    "explanation": "每次请求的元数据无法由单个构建时产物表示。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "caching"
+    ]
+  },
+  {
+    "id": 835,
+    "type": "theoretical",
+    "question": "为什么只在已知代理之后才信任 x-forwarded-* 请求头？",
+    "options": [
+      "它们是端到端加密的",
+      "当没有可信代理覆盖它们时，客户端可以伪造这些头",
+      "它们只存在于开发环境",
+      "浏览器总是会移除它们"
+    ],
+    "correctIndex": 1,
+    "explanation": "只有当基础设施本身追加这些信息时，转发的元数据才有意义。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "deployment"
+    ]
+  },
+  {
+    "id": 836,
+    "type": "theoretical",
+    "question": "路由处理器在不使用 next/headers 的情况下如何访问请求头？",
+    "options": [
+      "无法访问",
+      "通过 document.cookie",
+      "通过 Web Request 上的 request.headers",
+      "仅通过配置中的 headers()"
+    ],
+    "correctIndex": 2,
+    "explanation": "处理程序收到的是原始请求，因此标准的请求头读取方式可直接使用。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 837,
+    "type": "theoretical",
+    "question": "headers() 返回的是什么类型的对象？",
+    "options": [
+      "一个普通的可变对象",
+      "响应对象",
+      "一个 cookies 的 Promise",
+      "用于传入请求头的只读、类 Headers 对象"
+    ],
+    "correctIndex": 3,
+    "explanation": "只读访问可防止传入的请求在渲染期间被意外修改。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers"
+    ]
+  },
+  {
+    "id": 838,
+    "type": "theoretical",
+    "question": "哪些响应头通常通过配置或代理集中设置？",
+    "options": [
+      "Cache-Control 以及 X-Content-Type-Options 等安全响应头",
+      "对每位访问者都相同的 Set-Cookie",
+      "流式页面的 Content-Length",
+      "没有重定向的 Location"
+    ],
+    "correctIndex": 0,
+    "explanation": "集中管理响应头策略，避免在每个路由处理器中重复配置缓存和安全加固。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "configuration",
+      "middleware"
+    ]
+  },
+  {
+    "id": 839,
+    "type": "theoretical",
+    "question": "内容协商如何利用请求头？",
+    "options": [
+      "通过检查图片的替代文本",
+      "通过读取 Accept-Language 来选择本地化内容",
+      "通过对 cookies 做哈希",
+      "通过全局禁用静态生成"
+    ],
+    "correctIndex": 1,
+    "explanation": "客户端能力相关的请求头让同一个端点可以提供适合该请求的变体。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers"
+    ]
+  },
+  {
+    "id": 840,
+    "type": "theoretical",
+    "question": "当请求头不存在时，h.get(name) 返回什么？",
+    "options": [
+      "空字符串",
+      "字符串 \"undefined\"",
+      "null",
+      "抛出的错误"
+    ],
+    "correctIndex": 2,
+    "explanation": "Web Headers 的语义对缺失的名称返回 null，调用方应处理这种情况。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers"
+    ]
+  },
+  {
+    "id": 841,
+    "type": "theoretical",
+    "question": "元数据如何在嵌套的段之间合并？",
+    "options": [
+      "只有根元数据保留",
+      "子元数据会整体替换祖先的每个字段",
+      "字段逐级继承，较近的段覆盖或扩展祖先",
+      "按文件名首字母顺序合并"
+    ],
+    "correctIndex": 2,
+    "explanation": "段继承让布局设置默认值，而页面可以细化具体字段。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata",
+      "layouts"
+    ]
+  },
+  {
+    "id": 842,
+    "type": "theoretical",
+    "question": "除了路由参数，generateMetadata 还能接收什么？",
+    "options": [
+      "浏览器的本地存储",
+      "客户端组件的状态",
+      "仅静态字符串",
+      "通过第二个参数接收父级已解析的元数据"
+    ],
+    "correctIndex": 3,
+    "explanation": "访问父级元数据有助于基于祖先上下文构建一致的标题。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata"
+    ]
+  },
+  {
+    "id": 843,
+    "type": "theoretical",
+    "question": "对于使用相对社交图片路径的站点，为什么要设置 metadataBase？",
+    "options": [
+      "这样相对的 OG URL 就能解析为爬虫所需的绝对 URL",
+      "为了压缩图片",
+      "为了启用静态生成",
+      "为了自动添加站点地图"
+    ],
+    "correctIndex": 0,
+    "explanation": "社交分享抓取器需要绝对 URL，而 metadataBase 提供了用于解析的源。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata"
+    ]
+  },
+  {
+    "id": 844,
+    "type": "theoretical",
+    "question": "哪些元数据字段用于声明规范 URL 和替代语言 URL？",
+    "options": [
+      "openGraph.type 和 title",
+      "alternates.canonical 和 alternates.languages",
+      "icons.shortcut",
+      "robots.index"
+    ],
+    "correctIndex": 1,
+    "explanation": "alternates 块是存放规范化信号的结构化位置。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata"
+    ]
+  },
+  {
+    "id": 845,
+    "type": "theoretical",
+    "question": "在当前 App Router 中，viewport 配置如何导出？",
+    "options": [
+      "作为 viewport 字符串放在 metadata 对象里",
+      "仅通过 CSS 媒体查询",
+      "作为独立的 viewport 导出，用于 width 和 theme-color",
+      "放在 _document 的 head 标签中"
+    ],
+    "correctIndex": 2,
+    "explanation": "viewport 相关关注点已从 metadata 中拆分出来，使每个关注点都有带类型的归属。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata"
+    ]
+  },
+  {
+    "id": 846,
+    "type": "theoretical",
+    "question": "robots 元数据控制什么？",
+    "options": [
+      "图片优化器指令",
+      "路由处理器的缓存",
+      "字体显示",
+      "搜索引擎爬虫的索引指令，例如 index 和 follow"
+    ],
+    "correctIndex": 3,
+    "explanation": "robots 字段会转换为爬虫针对某个段遵循的 meta 指令。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata"
+    ]
+  },
+  {
+    "id": 847,
+    "type": "theoretical",
+    "question": "如何为一个段生成多张社交图片？",
+    "options": [
+      "让 generateImageMetadata 为该约定文件返回多个图片描述符",
+      "仅通过重复 openGraph.images 字符串",
+      "通过 CSS 背景",
+      "通过对 public 文件夹命名"
+    ],
+    "correctIndex": 0,
+    "explanation": "图片约定可以从单个静态资源扩展到多个生成变体。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata",
+      "images"
+    ]
+  },
+  {
+    "id": 848,
+    "type": "theoretical",
+    "question": "当页面在设置了 description 的布局下仅设置 title 元数据时，会发生什么？",
+    "options": [
+      "整个布局的元数据被丢弃",
+      "title 被覆盖，而继承的 description 保留",
+      "父级的两个值总是胜出",
+      "页面变成不被索引"
+    ],
+    "correctIndex": 1,
+    "explanation": "合并是按字段进行的，这正是布局能提供持久默认值的原因。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata",
+      "layouts"
+    ]
+  },
+  {
+    "id": 849,
+    "type": "theoretical",
+    "question": "在 App Router 中，favicon 和图标声明来自哪里？",
+    "options": [
+      "仅来自 _document 中手写的 head 链接",
+      "CSS @font-face 规则",
+      "图标元数据字段以及 favicon.ico 或 icon 文件等文件约定",
+      "路由处理器的响应"
+    ],
+    "correctIndex": 2,
+    "explanation": "文件约定覆盖了常见图标，无需手写 link 标签。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 850,
+    "type": "theoretical",
+    "question": "为什么要缓存页面与其 generateMetadata 共享的数据？",
+    "options": [
+      "元数据无法获取数据",
+      "页面和元数据总是在不同的进程中运行",
+      "获取两次能提高新鲜度",
+      "React cache() 可避免元数据与渲染之间的重复查询"
+    ],
+    "correctIndex": 3,
+    "explanation": "两个使用方在同一次渲染中运行，因此带缓存的辅助函数能让它们保持一致且开销更低。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata",
+      "data-fetching",
+      "caching"
+    ]
+  },
+  {
+    "id": 851,
+    "type": "theoretical",
+    "question": "next/image 如何避免本地图片或已指定尺寸的图片产生布局偏移？",
+    "options": [
+      "它在加载后注入 CSS",
+      "它延迟渲染直到字体加载完成",
+      "它把每张图片裁剪成正方形",
+      "已知的 width 和 height 会在像素到达前预留正确的宽高比空间"
+    ],
+    "correctIndex": 3,
+    "explanation": "预留几何空间是防御 CLS 的手段，这也是普通模式下必须提供尺寸的原因。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 852,
+    "type": "theoretical",
+    "question": "fill 属性对父元素有什么要求？",
+    "options": [
+      "父元素必须定位，图片才能填满其盒子",
+      "没有要求；图片会自行定位",
+      "父元素必须是客户端组件",
+      "父元素需要在 JS 中设置固定的像素尺寸"
+    ],
+    "correctIndex": 0,
+    "explanation": "绝对定位填充以最近的已定位祖先为参照，从而确定渲染尺寸。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 853,
+    "type": "theoretical",
+    "question": "哪些图片应该设置 priority？",
+    "options": [
+      "页面上的每张图片",
+      "首屏主视觉图片或 LCP 图片，应预加载而非懒加载",
+      "仅页脚以下的图片",
+      "仅远程图片"
+    ],
+    "correctIndex": 1,
+    "explanation": "priority 把早期带宽用在首次绘制真正依赖的地方，而在其他地方则会造成浪费。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 854,
+    "type": "theoretical",
+    "question": "何时 placeholder=\"blur\" 需要 blurDataURL？",
+    "options": [
+      "对于静态导入的图片",
+      "从不需要",
+      "对于优化器无法自动推导模糊哈希的远程图片",
+      "仅在使用 fill 模式时"
+    ],
+    "correctIndex": 2,
+    "explanation": "静态导入可以在构建时生成占位符，而任意远程 URL 则需要手动提供。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 855,
+    "type": "theoretical",
+    "question": "quality 属性在哪些方面做权衡？",
+    "options": [
+      "图片尺寸与布局之间的取舍",
+      "替代文本与文件格式之间的取舍",
+      "priority 与懒加载之间的取舍",
+      "压缩伪影与传输体积之间的取舍"
+    ],
+    "correctIndex": 3,
+    "explanation": "较低的质量能减小对渐变不敏感内容的文件体积，但会在可见的保真度上付出代价。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 856,
+    "type": "theoretical",
+    "question": "remotePatterns 条目可以约束哪些字段？",
+    "options": [
+      "protocol、hostname、port、pathname 和 search",
+      "仅 hostname",
+      "仅文件大小",
+      "仅替代文本"
+    ],
+    "correctIndex": 0,
+    "explanation": "细粒度的模式让团队可以只允许某个 CDN 子树，而不放开任意远程 URL。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "next-config"
+    ]
+  },
+  {
+    "id": 857,
+    "type": "theoretical",
+    "question": "为什么 next/image 默认屏蔽 SVG？",
+    "options": [
+      "浏览器不支持 SVG",
+      "SVG 中的脚本会带来 XSS 风险，因此需要显式启用并做净化",
+      "SVG 无法调整大小",
+      "布局不能包含矢量图"
+    ],
+    "correctIndex": 1,
+    "explanation": "通过优化器提供用户上传的 SVG 是一个安全决策，而不只是格式问题。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 858,
+    "type": "theoretical",
+    "question": "什么 alt 值表示图片对辅助技术而言只是装饰性的？",
+    "options": [
+      "完全省略 alt",
+      "alt=\"image\"",
+      "alt=\"\"，表示图片不传达任何信息",
+      "在文本中重复出现的 alt=\"hero\""
+    ],
+    "correctIndex": 2,
+    "explanation": "空的 alt 告诉屏幕阅读器跳过纯装饰性的媒体，而有意义的图片则应获得描述。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 859,
+    "type": "theoretical",
+    "question": "浏览器如何为 next/image 在 srcset 候选中进行选择？",
+    "options": [
+      "它总是下载最大的",
+      "服务器永久选定其中一个",
+      "按文件名选择候选",
+      "sizes 加上视口宽度和 DPR 共同指导选择合适候选"
+    ],
+    "correctIndex": 3,
+    "explanation": "响应式提示将生成的宽度与渲染尺寸关联起来，避免在手机上下载过大的图片。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 860,
+    "type": "theoretical",
+    "question": "默认的 loading=\"lazy\" 对首屏以下的图片有什么作用？",
+    "options": [
+      "它把屏幕外的图片推迟到接近时再加载，从而节省初始带宽",
+      "它会阻塞所有渲染直到加载完成",
+      "它会禁用优化",
+      "它会紧急预加载这些图片"
+    ],
+    "correctIndex": 0,
+    "explanation": "感知视口的懒加载让网络开销与访问者实际看到的内容相匹配。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 861,
+    "type": "theoretical",
+    "question": "与 Google Fonts 的 CSS 链接相比，next/font 如何改变字体交付方式？",
+    "options": [
+      "它在构建时从应用自身的源托管经过优化的字体文件",
+      "它在运行时仍然从 Google 请求字体",
+      "它把字体转换成图片",
+      "它禁用字体缓存"
+    ],
+    "correctIndex": 0,
+    "explanation": "自托管消除了对第三方的请求和隐私依赖，同时启用了子集优化。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 862,
+    "type": "theoretical",
+    "question": "为什么要在 Google 字体加载器上指定子集和字重？",
+    "options": [
+      "为了更改字体的族名",
+      "为了把生成的文件限制在站点实际使用的字形和样式上",
+      "为了启用客户端组件",
+      "为了绕过字体文件的 TLS"
+    ],
+    "correctIndex": 1,
+    "explanation": "载荷会遵循声明的需求，因此未使用的子集和字重永远不会被打包发送。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 863,
+    "type": "theoretical",
+    "question": "next/font 结果上的 className 和 variable 有什么区别？",
+    "options": [
+      "它们是同义词",
+      "variable 会下载额外的文件",
+      "className 直接应用 font-family；variable 则暴露一个 CSS 自定义属性以便组合使用",
+      "className 仅在 Pages Router 中有效"
+    ],
+    "correctIndex": 2,
+    "explanation": "选择 variable 可以让 CSS 和工具类主题使用生成的字体族令牌。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "css"
+    ]
+  },
+  {
+    "id": 864,
+    "type": "theoretical",
+    "question": "就交付体积和兼容性而言，首选哪种本地字体格式？",
+    "options": [
+      "EOT",
+      "仅原始 TrueType",
+      "SVG 字体",
+      "WOFF2"
+    ],
+    "correctIndex": 3,
+    "explanation": "WOFF2 在现代浏览器中压缩效果最好，因此本地配置通常交付它。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts"
+    ]
+  },
+  {
+    "id": 865,
+    "type": "theoretical",
+    "question": "adjustFontFallback 对其度量匹配的回退字体做了什么？",
+    "options": [
+      "调整回退字体的尺寸以匹配网页字体，减少切换时的偏移",
+      "移除系统字体",
+      "故意减慢字体加载",
+      "禁用 preload"
+    ],
+    "correctIndex": 0,
+    "explanation": "匹配回退字体的度量是针对切换期间的 CLS 的有针对性降低。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 866,
+    "type": "theoretical",
+    "question": "在网页字体上设置 display: \"optional\" 会发生什么？",
+    "options": [
+      "文本会一直不可见，直到任意超时结束",
+      "如果字体没有及时就绪，浏览器可能在该次浏览中使用回退字体",
+      "字体会下载两次",
+      "布局总是被阻塞"
+    ],
+    "correctIndex": 1,
+    "explanation": "可选策略接受回退渲染，以在慢速网络上保护稳定性和速度。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 867,
+    "type": "theoretical",
+    "question": "在模块中，字体加载器调用应该放在哪里？",
+    "options": [
+      "放在每个组件的渲染内部",
+      "放在路由处理器内部",
+      "放在模块作用域，以便共享同一个加载器实例",
+      "放在 CSS 文件中"
+    ],
+    "correctIndex": 2,
+    "explanation": "稳定的顶层初始化可以避免每次渲染都重建字体对象。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts"
+    ]
+  },
+  {
+    "id": 868,
+    "type": "theoretical",
+    "question": "可变字体的字重范围能给站点带来什么？",
+    "options": [
+      "每个字重一个单独文件",
+      "失去粗体合成",
+      "强制使用客户端组件",
+      "用一个文件提供所声明轴范围内的所有字重"
+    ],
+    "correctIndex": 3,
+    "explanation": "可变轴把许多静态文件合并为一个灵活的资源。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts"
+    ]
+  },
+  {
+    "id": 869,
+    "type": "theoretical",
+    "question": "哪些页面会下载仅在某个布局子树中使用的字体？",
+    "options": [
+      "仅包含该字体加载器样式的路由",
+      "应用中的每个页面",
+      "仅首页",
+      "没有页面；字体从 CDN 缓存加载"
+    ],
+    "correctIndex": 0,
+    "explanation": "字体交付会跟随引用它的组件，使未使用的路由保持精简。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 870,
+    "type": "theoretical",
+    "question": "为什么 preload 的默认值适合主要正文字体？",
+    "options": [
+      "它会阻塞解析直到字体到达",
+      "它提前获取关键字体文件，使首次绘制更早使用真实字形",
+      "它禁用回退字体",
+      "它把字体存储在 Cookie 中"
+    ],
+    "correctIndex": 1,
+    "explanation": "提前获取符合常见的文本路径，而次要字体可以选择退出。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 871,
+    "type": "theoretical",
+    "question": "与 JSX 中普通的 script 标签相比，next/script 增加了什么？",
+    "options": [
+      "它在 SSR 渲染期间执行脚本",
+      "它用策略调度第三方代码，并按 id 去重",
+      "它消除了对 src URL 的需求",
+      "它在 React 状态内部运行脚本"
+    ],
+    "correctIndex": 1,
+    "explanation": "受管理的加载顺序和去重是该组件对外部脚本的核心价值。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "performance"
+    ]
+  },
+  {
+    "id": 872,
+    "type": "theoretical",
+    "question": "默认的 Script 策略相对于水合在何时加载？",
+    "options": [
+      "总是在首次绘制之前",
+      "仅在标签页关闭时",
+      "在页面变为可交互之后，即水合开始时",
+      "在静态生成期间"
+    ],
+    "correctIndex": 2,
+    "explanation": "afterInteractive 在可见性与和应用程序自身关键 JavaScript 的竞争之间取得平衡。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "performance"
+    ]
+  },
+  {
+    "id": 873,
+    "type": "theoretical",
+    "question": "lazyOnload 策略用于什么？",
+    "options": [
+      "关键的内联主题代码",
+      "水合前需要的脚本",
+      "仅服务端的 SDK 调用",
+      "将非必要的第三方脚本推迟到浏览器空闲时"
+    ],
+    "correctIndex": 3,
+    "explanation": "空闲时加载使营销和分析标签远离关键路径。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "performance"
+    ]
+  },
+  {
+    "id": 874,
+    "type": "theoretical",
+    "question": "在 App Router 中，beforeInteractive 脚本可以放在哪里？",
+    "options": [
+      "放在根布局中，以便注入到初始 HTML 的 head 中",
+      "任意页面组件",
+      "放在路由处理器内部",
+      "仅在错误边界中"
+    ],
+    "correctIndex": 0,
+    "explanation": "水合前的注入必须发生在文档级别，而这只有根布局能控制。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "layouts"
+    ]
+  },
+  {
+    "id": 875,
+    "type": "theoretical",
+    "question": "为什么内联的 Script 需要一个 id？",
+    "options": [
+      "id 为脚本设置样式",
+      "框架按 id 对内联内容进行键控和去重",
+      "id 加密内联代码",
+      "浏览器要求所有脚本都有 id"
+    ],
+    "correctIndex": 1,
+    "explanation": "没有稳定的标识，组件就无法区分同一个内联脚本和新的内联脚本。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts"
+    ]
+  },
+  {
+    "id": 876,
+    "type": "theoretical",
+    "question": "Script 上的 onLoad 回调可以用在哪里？",
+    "options": [
+      "直接在服务端组件中",
+      "仅在 Pages Router 文档中",
+      "在渲染该 Script 的客户端组件中",
+      "哪里都不行；不支持回调"
+    ],
+    "correctIndex": 2,
+    "explanation": "加载回调是浏览器事件处理器，因此承载它们的组件必须是客户端组件。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "client-components"
+    ]
+  },
+  {
+    "id": 877,
+    "type": "theoretical",
+    "question": "Script 如何处理同一个 id 被渲染两次的情况？",
+    "options": [
+      "它会注入脚本两次",
+      "它总是抛出重复键错误",
+      "它合并脚本主体",
+      "它去重，使该标识的脚本只加载一次"
+    ],
+    "correctIndex": 3,
+    "explanation": "基于 id 的去重保护分析类标签免遭意外的双重执行。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts"
+    ]
+  },
+  {
+    "id": 878,
+    "type": "theoretical",
+    "question": "哪种策略适合必须在绘制前运行的一小段主题初始化代码？",
+    "options": [
+      "在根布局中内联使用 beforeInteractive",
+      "lazyOnload",
+      "afterInteractive",
+      "不使用 Script 组件"
+    ],
+    "correctIndex": 0,
+    "explanation": "避免错误主题的闪烁正是被限制在根布局中的交互前用例。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "css"
+    ]
+  },
+  {
+    "id": 879,
+    "type": "theoretical",
+    "question": "Script 上的 onReady 在 onLoad 之外还表示什么？",
+    "options": [
+      "服务端渲染已完成",
+      "脚本在客户端导航时已加载，并已准备好交互",
+      "构建已完成",
+      "水合已全局成功"
+    ],
+    "correctIndex": 1,
+    "explanation": "onReady 覆盖重复访问的场景，在这些场景中仅靠 onLoad 的语义会错过就绪状态。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "client-components"
+    ]
+  },
+  {
+    "id": 880,
+    "type": "theoretical",
+    "question": "为什么在内容页面上把分析脚本移到 lazyOnload？",
+    "options": [
+      "为了保证在绘制前执行",
+      "因为分析需要空闲回调",
+      "为了让非关键跟踪远离关键渲染路径",
+      "为了总是在 Worker 上运行它"
+    ],
+    "correctIndex": 2,
+    "explanation": "推迟非必要的第三方脚本可以保护 LCP 和可交互性预算。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "performance"
+    ]
+  },
+  {
+    "id": 881,
+    "type": "theoretical",
+    "question": "在 App Router 中，真正的全局样式通常在哪里导入？",
+    "options": [
+      "分别在每个页面中",
+      "仅在客户端组件内部",
+      "在根布局中，以便应用到整个应用",
+      "在 next.config.js 中"
+    ],
+    "correctIndex": 2,
+    "explanation": "一次根导入即可建立共享基线，避免每个路由重复全局规则。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css",
+      "layouts"
+    ]
+  },
+  {
+    "id": 882,
+    "type": "theoretical",
+    "question": "CSS Modules 提供怎样的作用域保证？",
+    "options": [
+      "类名按约定保持全局唯一",
+      "样式被内联到 JSX 中",
+      "模块会禁用层叠",
+      "生成的类名被限定在导入它的文件中"
+    ],
+    "correctIndex": 3,
+    "explanation": "带哈希的本地名称可防止重用简短类标签的组件之间发生冲突。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 883,
+    "type": "theoretical",
+    "question": "在 Next.js 项目中，哪个包能启用 Sass 样式？",
+    "options": [
+      "安装 sass 即可让 .scss 文件编译",
+      "内置的 sass 编译器无需依赖",
+      "Tailwind 完全取代 Sass",
+      "仅靠 PostCSS 就能编译 SCSS"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sass 支持需通过其编译器包显式启用，之后文件遵循正常的导入规则。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 884,
+    "type": "theoretical",
+    "question": "Tailwind 如何与文档中描述的 App Router 最佳实践集成？",
+    "options": [
+      "通过指向 CDN 构建的 link 标签",
+      "通过由根布局导入、包含 Tailwind 指令的全局样式表",
+      "仅在 Pages Router 的 _document 中",
+      "通过内联样式对象"
+    ],
+    "correctIndex": 1,
+    "explanation": "一个全局入口即可为整个应用树提供工具类的生成。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 885,
+    "type": "theoretical",
+    "question": "在 Next.js 的全局样式中，如何用 CSS 变量表达浅色和深色主题？",
+    "options": [
+      "仅通过 JavaScript 状态",
+      "变量需要 CSS Modules 的哈希",
+      "在 :root 上定义令牌，并在深色媒体查询或类下覆盖",
+      "主题需要每页单独的全局样式"
+    ],
+    "correctIndex": 2,
+    "explanation": "自定义属性让令牌级主题可供每个组件使用，而无需复制规则。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 886,
+    "type": "theoretical",
+    "question": "在 App Router 中，可以从嵌套布局或组件导入全局 CSS 吗？",
+    "options": [
+      "永远不行；构建会拒绝它",
+      "仅在 use client 下",
+      "仅在 Pages Router 中",
+      "可以，不过导入的全局样式仍会影响该打包产物渲染出的全部输出"
+    ],
+    "correctIndex": 3,
+    "explanation": "这种灵活性是存在的，但为了清晰和可预测的顺序，更推荐放在根位置。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 887,
+    "type": "theoretical",
+    "question": "第三方组件的 CSS 通常如何引入？",
+    "options": [
+      "在根布局或相关组件中从该包导入",
+      "复制到 public 并手动链接",
+      "作为内联样式对象嵌入",
+      "由 next/image 获取"
+    ],
+    "correctIndex": 0,
+    "explanation": "通过打包导入可使第三方 CSS 与 npm 依赖本身保持相同的版本。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 888,
+    "type": "theoretical",
+    "question": "在 Next.js 的样式管道中，带 autoprefixer 的 PostCSS 贡献了什么？",
+    "options": [
+      "路由生成",
+      "为编写的 CSS 添加厂商前缀并进行转换",
+      "字体子集化",
+      "服务端渲染"
+    ],
+    "correctIndex": 1,
+    "explanation": "管道转换处理浏览器前缀这类作者不应手工维护的琐事。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css",
+      "configuration"
+    ]
+  },
+  {
+    "id": 889,
+    "type": "theoretical",
+    "question": "当特异性相同时，导入的样式表通常按什么顺序生效？",
+    "options": [
+      "总是按文件名首字母排序",
+      "每次请求随机",
+      "按打包层叠中导入的源码顺序",
+      "CSS Modules 总是落败"
+    ],
+    "correctIndex": 2,
+    "explanation": "层叠顺序是一种有意为之的工具，这就是为什么导入位置对覆盖很重要。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 890,
+    "type": "theoretical",
+    "question": "为什么要把特定区块的全局样式隔离在路由组布局中？",
+    "options": [
+      "否则全局样式根本无法限定作用域",
+      "路由组会让 CSS 仅在客户端生效",
+      "根全局样式禁止区块存在",
+      "为了把某个区块的重置样式和第三方样式限制在其子树打包产物中"
+    ],
+    "correctIndex": 3,
+    "explanation": "在大型应用中，放置位置决定了哪些路由承载哪些全局载荷。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css",
+      "route-groups",
+      "layouts"
+    ]
+  },
+  {
+    "id": 891,
+    "type": "theoretical",
+    "question": "为什么 error.tsx 必须是客户端组件？",
+    "options": [
+      "客户端代码处理错误更快",
+      "服务端组件无法抛出错误",
+      "错误界面需要数据库",
+      "错误边界是 React 的客户端概念，而且该文件会接收可交互的 retry 属性"
+    ],
+    "correctIndex": 3,
+    "explanation": "边界组件存在于浏览器端的组件树中，因此这个约定文件会主动选择客户端渲染。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "client-components"
+    ]
+  },
+  {
+    "id": 892,
+    "type": "theoretical",
+    "question": "某个分段自己的 error.tsx 会捕获哪些错误？",
+    "options": [
+      "来自页面以及该布局之下嵌套分段的错误",
+      "来自其自身布局文件的错误",
+      "根布局中的错误",
+      "路由处理程序错误"
+    ],
+    "correctIndex": 0,
+    "explanation": "该边界包裹的是布局内部的分段内容，因此布局本身不在它的保护范围之内。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "layouts"
+    ]
+  },
+  {
+    "id": 893,
+    "type": "theoretical",
+    "question": "error.tsx 中的 retry 回调会尝试做什么？",
+    "options": [
+      "完整地重新加载浏览器",
+      "重新渲染出错的分段，此时它可能会成功",
+      "重新部署应用",
+      "清除所有 cookie"
+    ],
+    "correctIndex": 1,
+    "explanation": "重置该边界会重新执行该分段，从而为暂时性故障提供恢复途径。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 894,
+    "type": "theoretical",
+    "question": "global-error.tsx 还承担了什么额外职责？",
+    "options": [
+      "它可以省略 html 和 body",
+      "它处理 API 错误",
+      "它必须自行渲染 html 和 body，因为根布局本身可能就是出错的地方",
+      "它替代 not-found 页面"
+    ],
+    "correctIndex": 2,
+    "explanation": "替代根布局意味着也要替代文档骨架。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "layouts"
+    ]
+  },
+  {
+    "id": 895,
+    "type": "theoretical",
+    "question": "错误边界如何处理 redirect() 和 notFound() 信号？",
+    "options": [
+      "当作普通错误显示",
+      "它们会变成警告横幅",
+      "它们会让该分段变为空白",
+      "它们会穿过导航处理，不会被当作故障捕获"
+    ],
+    "correctIndex": 3,
+    "explanation": "控制流信号是框架的响应，而不是渲染失败，因此边界绝不能吞掉它们。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "redirects-rewrites",
+      "not-found"
+    ]
+  },
+  {
+    "id": 896,
+    "type": "theoretical",
+    "question": "在生产环境中，遇到意外抛错时，错误对象包含什么？",
+    "options": [
+      "一个 digest 标识符，而敏感细节保留在服务器日志中",
+      "向访客展示完整的服务器堆栈跟踪",
+      "用于调试的数据库凭据",
+      "什么都没有，错误会失去身份标识"
+    ],
+    "correctIndex": 0,
+    "explanation": "生产环境只暴露一个 digest，而不会把内部细节泄露给浏览器。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 897,
+    "type": "theoretical",
+    "question": "路由处理程序的故障与 error.tsx 有什么关系？",
+    "options": [
+      "error.tsx 会渲染它们的 JSON",
+      "处理程序自己返回错误响应；页面边界只负责界面渲染",
+      "处理程序会被最近的边界包裹",
+      "处理程序中的错误会重定向到 /500 页面"
+    ],
+    "correctIndex": 1,
+    "explanation": "不同种类的响应需要不同的故障处理面：一边是界面边界，一边是 HTTP 响应。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 898,
+    "type": "theoretical",
+    "question": "instrumentation 的 onRequestError 钩子用来做什么？",
+    "options": [
+      "渲染错误界面",
+      "捕获客户端点击",
+      "将服务器请求错误上报给可观测性工具",
+      "替代错误边界"
+    ],
+    "correctIndex": 2,
+    "explanation": "集中式的请求错误上报为每个分段的界面补充了监控可见性。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 899,
+    "type": "theoretical",
+    "question": "为什么要把错误边界按分段划分，而不是用一个全局捕获？",
+    "options": [
+      "全局处理程序被禁止",
+      "分段解析得更快",
+      "否则错误无法跨越布局",
+      "当某个分段出错时，局部后备界面能让无关的部分继续可用"
+    ],
+    "correctIndex": 3,
+    "explanation": "细粒度的边界能限制影响范围，这正是嵌套对用户的实际收益。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "routing"
+    ]
+  },
+  {
+    "id": 900,
+    "type": "theoretical",
+    "question": "当某个分段的页面抛错并渲染其边界时，同级的其他页面会怎样？",
+    "options": [
+      "同级页面仍然可用，因为只有出错的分段被替换",
+      "所有路由都失败",
+      "导航会被锁定，直到 retry 成功",
+      "布局会被全局卸载"
+    ],
+    "correctIndex": 0,
+    "explanation": "边界的划分范围正是对路由级故障所作的隔离承诺。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "layouts"
+    ]
+  },
+  {
+    "id": 901,
+    "type": "theoretical",
+    "question": "loading.tsx 如何与分段布局配合？",
+    "options": [
+      "它把布局内部的页面内容包裹在一个 Suspense 边界中",
+      "它在加载时替代布局",
+      "它在根布局之外渲染",
+      "加载完成后它会变成页面"
+    ],
+    "correctIndex": 0,
+    "explanation": "嵌套在布局内部，正是等待期间共享界面元素保持挂载的原因。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "layouts",
+      "streaming"
+    ]
+  },
+  {
+    "id": 902,
+    "type": "theoretical",
+    "question": "内容已经可用时，什么时候会跳过加载后备界面？",
+    "options": [
+      "首次访问时总是如此",
+      "当路由负载已缓存或立即可用，因而不会出现挂起状态时",
+      "仅在生产环境",
+      "仅对客户端组件"
+    ],
+    "correctIndex": 1,
+    "explanation": "后备界面只在任务挂起时显示；负载即时到达就无需过渡。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "caching"
+    ]
+  },
+  {
+    "id": 903,
+    "type": "theoretical",
+    "question": "对于深层嵌套的路由，若多个祖先分段都定义了 loading 文件，哪一个会生效？",
+    "options": [
+      "始终只有根节点的那个",
+      "全部叠加生效",
+      "该子树中最近分段的 loading 文件",
+      "按字母顺序排在最前的那个"
+    ],
+    "correctIndex": 2,
+    "explanation": "按分段划分会选取最近的边界，这与文件夹层级的语义一致。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "routing"
+    ]
+  },
+  {
+    "id": 904,
+    "type": "theoretical",
+    "question": "在触发 loading.tsx 的软导航过程中，URL 会怎样？",
+    "options": [
+      "在准备就绪之前停留在旧页面",
+      "在加载完成前被清空",
+      "仅在强制刷新时改变",
+      "它立即更新，同时新分段显示其后备界面"
+    ],
+    "correctIndex": 3,
+    "explanation": "即时加载状态把 URL 的更新与骨架屏反馈结合起来，以提升速度感。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "navigating"
+    ]
+  },
+  {
+    "id": 905,
+    "type": "theoretical",
+    "question": "为什么骨架屏的尺寸要与即将到来的内容相匹配？",
+    "options": [
+      "为了在真实内容替换占位内容时尽量减少布局偏移",
+      "为了节省带宽",
+      "为了触发预取",
+      "为了满足无障碍对比度要求"
+    ],
+    "correctIndex": 0,
+    "explanation": "稳定的几何尺寸让替换在布局层面不可察觉。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "performance"
+    ]
+  },
+  {
+    "id": 906,
+    "type": "theoretical",
+    "question": "loading.tsx 会处理页面抛出的错误吗？",
+    "options": [
+      "会，它会替代 error.tsx",
+      "不会，错误会单独传播到错误边界",
+      "仅处理网络错误",
+      "仅在开发环境"
+    ],
+    "correctIndex": 1,
+    "explanation": "挂起与失败是不同的状态，各有不同的约定文件。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 907,
+    "type": "theoretical",
+    "question": "加载状态能成为预取路由负载的一部分吗？",
+    "options": [
+      "不能，加载只在点击之后发生",
+      "仅适用于静态导出",
+      "能，即时加载状态可以随预取一起到达，用于软导航",
+      "仅在 Pages Router 中"
+    ],
+    "correctIndex": 2,
+    "explanation": "预取后备界面，正是数据到达之前导航显得即时的原因。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "linking"
+    ]
+  },
+  {
+    "id": 908,
+    "type": "theoretical",
+    "question": "页面内部手动设置的 Suspense 边界与 loading.tsx 有何不同？",
+    "options": [
+      "它是相反的流式机制",
+      "它无法渲染后备界面",
+      "它仅在客户端生效",
+      "它允许比整个分段更细的粒度"
+    ],
+    "correctIndex": 3,
+    "explanation": "页面内的边界把等待范围限定到各个区块，而不是整个叶子分段。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "streaming"
+    ]
+  },
+  {
+    "id": 909,
+    "type": "theoretical",
+    "question": "并行插槽的 loading 文件会影响同级插槽吗？",
+    "options": [
+      "不会，每个插槽都在各自的边界后面流式渲染",
+      "会，所有插槽一起等待",
+      "只有 children 插槽可以加载",
+      "各插槽共用一个 loading 文件"
+    ],
+    "correctIndex": 0,
+    "explanation": "独立性正是并行区域的意义所在，包括它们的挂起状态。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 910,
+    "type": "theoretical",
+    "question": "当某个分段的 loading.tsx 显示时，什么仍然可以交互？",
+    "options": [
+      "页面上没有任何东西",
+      "挂起分段周围的共享布局与导航",
+      "只有浏览器的后退按钮",
+      "挂起页面本身"
+    ],
+    "correctIndex": 1,
+    "explanation": "持久存在的祖先分段保持活跃，是把边界放在布局内部的实际好处。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "layouts"
+    ]
+  },
+  {
+    "id": 911,
+    "type": "theoretical",
+    "question": "当某个分段定义了自己的 not-found.tsx 时，其下未匹配的子级会渲染哪一个？",
+    "options": [
+      "永远只有根节点的那个",
+      "沿分段树向上最近的 not-found 边界",
+      "该分段的 loading 文件",
+      "没有文件；框架默认值总是优先"
+    ],
+    "correctIndex": 1,
+    "explanation": "与错误边界一样，not-found 边界会向上冒泡到最近的定义。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "routing"
+    ]
+  },
+  {
+    "id": 912,
+    "type": "theoretical",
+    "question": "当根目录没有自定义的 not-found.tsx 时会怎样？",
+    "options": [
+      "返回空白的 404 响应",
+      "由首页替代",
+      "使用框架默认的 404 界面",
+      "请求会挂起"
+    ],
+    "correctIndex": 2,
+    "explanation": "框架已有一个像样的默认实现，自定义文件是对该行为的完善，而不是启用它。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found"
+    ]
+  },
+  {
+    "id": 913,
+    "type": "theoretical",
+    "question": "notFound() 如何影响渲染？",
+    "options": [
+      "它返回一个 null 组件",
+      "它记录一条警告后继续",
+      "它重定向到首页",
+      "它抛出一个信号，以 404 渲染最近的 not-found 边界"
+    ],
+    "correctIndex": 3,
+    "explanation": "和 redirect 一样，notFound 是一种控制流，由框架转换成 not-found 响应。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 914,
+    "type": "theoretical",
+    "question": "匹配到的 not-found 渲染通常带有哪个 HTTP 状态码？",
+    "options": [
+      "404",
+      "200",
+      "500",
+      "302"
+    ],
+    "correctIndex": 0,
+    "explanation": "资源缺失属于客户端错误，因此该状态码在语义上对爬虫和客户端都正确。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found"
+    ]
+  },
+  {
+    "id": 915,
+    "type": "theoretical",
+    "question": "布局与某个分段的 not-found.tsx 渲染是什么关系？",
+    "options": [
+      "not-found 会全局替代所有布局",
+      "它和其他分段内容一样，在祖先布局内部渲染",
+      "404 周围不允许有布局",
+      "永远只有根布局保留下来"
+    ],
+    "correctIndex": 1,
+    "explanation": "最近边界的渲染会保留周围的界面框架，除非根级或全局变体将其替换。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "layouts"
+    ]
+  },
+  {
+    "id": 916,
+    "type": "theoretical",
+    "question": "为什么 catch 块必须重新抛出 notFound() 信号？",
+    "options": [
+      "为了改进日志记录",
+      "TypeScript 要求如此",
+      "吞掉该信号会渲染出一个错误成功的页面，而不是 404",
+      "信号在捕获之后会过期"
+    ],
+    "correctIndex": 2,
+    "explanation": "控制流异常就是其机制，因此通用的 catch 必须让它们通过。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 917,
+    "type": "theoretical",
+    "question": "路由处理程序中遇到资源缺失时，应该如何表示？",
+    "options": [
+      "调用 notFound() 来渲染 HTML",
+      "重定向到 /404 页面",
+      "抛出到 error.tsx",
+      "返回一个 404 Response，并附带该 API 的错误响应体"
+    ],
+    "correctIndex": 3,
+    "explanation": "端点直接以 HTTP 表达；HTML 边界属于页面渲染。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 918,
+    "type": "theoretical",
+    "question": "实验性启用时，global-not-found 用于什么？",
+    "options": [
+      "处理完全不匹配任何路由的请求，即位于分段边界之外的情况",
+      "替代所有分段的 not-found 文件",
+      "为错误页面设置样式",
+      "禁用默认的 404"
+    ],
+    "correctIndex": 0,
+    "explanation": "真正未匹配的请求可能根本不会进入应用分段，因此可以由一个全局文件来处理。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "configuration"
+    ]
+  },
+  {
+    "id": 919,
+    "type": "theoretical",
+    "question": "为什么在数据库查询未命中后调用 notFound()，而不是渲染空界面？",
+    "options": [
+      "空界面是 React 错误",
+      "它能产生正确的 404 语义以及设计好的边界界面",
+      "数据库要求如此",
+      "它会触发 ISR 重新生成"
+    ],
+    "correctIndex": 1,
+    "explanation": "为用户和爬虫提供正确的状态码，正是该信号的用途。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 920,
+    "type": "theoretical",
+    "question": "Pages Router 的 404 处理与 App Router 的 not-found 如何对应？",
+    "options": [
+      "文件名和位置完全相同",
+      "两者都不支持自定义",
+      "Pages Router 使用 pages/404.tsx；App Router 使用分段的 not-found.tsx 边界",
+      "App Router 需要一个 404.tsx 页面文件"
+    ],
+    "correctIndex": 2,
+    "explanation": "随着路由模型的改变，该约定从一个页面文件变成了一个可冒泡的边界，名称也随之改变。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "pages-router"
+    ]
+  },
+  {
+    "id": 921,
+    "type": "theoretical",
+    "question": "Next.js 测试指南推荐使用哪个工具来测试端到端的浏览器流程？",
+    "options": [
+      "仅在 jsdom 中使用 Jest",
+      "只使用快照测试",
+      "用 Playwright 驱动真实浏览器访问应用",
+      "在单元测试中使用 curl"
+    ],
+    "correctIndex": 2,
+    "explanation": "真实浏览器会检验路由、水合和网络行为，而 jsdom 对这些的模拟并不准确。",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 922,
+    "type": "theoretical",
+    "question": "什么样的环境适合 Next.js 组件的单元测试和组件测试？",
+    "options": [
+      "生产环境的浏览器集群",
+      "只使用 Playwright 设备",
+      "静态文件服务器",
+      "对依赖 DOM 的客户端代码使用 Jest 或 Vitest 配合 jsdom"
+    ],
+    "correctIndex": 3,
+    "explanation": "在模拟 DOM 中快速运行的测试可以覆盖组件逻辑，而浏览器中的真实表现则交给端到端测试。",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "client-components"
+    ]
+  },
+  {
+    "id": 923,
+    "type": "theoretical",
+    "question": "为什么要在 Node 环境中对 Route Handler 运行集成测试？",
+    "options": [
+      "Node 与服务器运行时一致，例如 fetch 和 headers API",
+      "处理函数需要浏览器 DOM",
+      "Vitest 总是需要 jsdom",
+      "处理函数会渲染 React"
+    ],
+    "correctIndex": 0,
+    "explanation": "让执行环境保持一致，就避免把被测的 API 本身用模拟替换掉。",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 924,
+    "type": "theoretical",
+    "question": "要对使用 next/navigation 钩子的组件做单元测试，必须模拟什么？",
+    "options": [
+      "手动模拟浏览器历史记录",
+      "next/navigation 模块中的钩子，例如 usePathname",
+      "服务器数据库",
+      "Playwright 设备"
+    ],
+    "correctIndex": 1,
+    "explanation": "这些钩子会读取路由上下文，而隔离渲染中并不存在该上下文，因此测试会对该模块进行打桩。",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "navigating"
+    ]
+  },
+  {
+    "id": 925,
+    "type": "theoretical",
+    "question": "为什么异步 Server Component 在普通的组件测试中会比较棘手？",
+    "options": [
+      "它们无法渲染文本",
+      "测试库禁止异步",
+      "它们会执行服务器端数据代码和框架上下文，而 jsdom 缺少这些",
+      "React 要求必须使用 Playwright"
+    ],
+    "correctIndex": 2,
+    "explanation": "Server Component 意味着需要 Next.js 运行时，因此许多场景更适合集成测试或端到端测试。",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "server-components"
+    ]
+  },
+  {
+    "id": 926,
+    "type": "theoretical",
+    "question": "Playwright 的 webServer 配置自动化了什么？",
+    "options": [
+      "类型检查",
+      "图片优化",
+      "只做数据库迁移",
+      "在测试前启动应用服务器，并在本地复用它"
+    ],
+    "correctIndex": 3,
+    "explanation": "生命周期管理让测试套件保持封闭独立，在 CI 中无需人工照看服务器。",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "deployment"
+    ]
+  },
+  {
+    "id": 927,
+    "type": "theoretical",
+    "question": "为什么端到端测试套件更倾向于使用 build 加 start，而不是 dev？",
+    "options": [
+      "生产模式与部署后的缓存、渲染和严格性行为一致",
+      "开发服务器无法提供页面",
+      "Playwright 只支持生产环境",
+      "开发模式会禁用 JavaScript"
+    ],
+    "correctIndex": 0,
+    "explanation": "开发与生产之间的差异可能掩盖真实故障，也可能制造假故障，因此端到端测试应贴近部署环境。",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "deployment"
+    ]
+  },
+  {
+    "id": 928,
+    "type": "theoretical",
+    "question": "端到端测试用例之间应该如何隔离测试数据？",
+    "options": [
+      "在并行测试中共享一个可变账户",
+      "为每个测试或工作进程播种全新的测试数据，或重置状态",
+      "只读地使用生产数据",
+      "禁用所有针对数据的断言"
+    ],
+    "correctIndex": 1,
+    "explanation": "共享的可变状态会产生依赖执行顺序的不稳定失败，削弱对测试套件的信任。",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 929,
+    "type": "theoretical",
+    "question": "无障碍审计在 Next.js 测试策略中处于什么位置？",
+    "options": [
+      "只做人工审查",
+      "完全无法自动化",
+      "在组件测试和浏览器测试中使用 axe 断言之类的工具",
+      "只在部署后用 Lighthouse"
+    ],
+    "correctIndex": 2,
+    "explanation": "自动化审计能及早发现一类类违规问题，与人工的辅助技术审查互为补充。",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "performance"
+    ]
+  },
+  {
+    "id": 930,
+    "type": "theoretical",
+    "question": "在测试套件中，NODE_ENV=test 对变量的加载有什么影响？",
+    "options": [
+      "生产文件总是优先",
+      "NEXT_PUBLIC_ 变量不再生效",
+      "测试在浏览器中运行",
+      ".env.test 文件会以测试专属的优先级参与加载"
+    ],
+    "correctIndex": 3,
+    "explanation": "针对特定环境的 dotenv 文件为测试套件提供了自己的配置层。",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 931,
+    "type": "theoretical",
+    "question": "哪种部署目标支持完整的 Next.js 功能集？",
+    "options": [
+      "任意静态文件托管服务",
+      "只有 CDN 边缘缓存",
+      "只有浏览器存储",
+      "具备 Node.js 能力、可运行生产服务器的服务器或平台"
+    ],
+    "correctIndex": 3,
+    "explanation": "Server Actions、ISR 和动态路由都需要运行时，而静态托管无法提供。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 932,
+    "type": "theoretical",
+    "question": "output: \"standalone\" 会生成什么？",
+    "options": [
+      "一个经过追踪的最小服务器包，只包含需要的文件和 server.js 入口",
+      "源代码树打包后的压缩文件",
+      "只有静态 HTML",
+      "自动生成一个 Docker 镜像"
+    ],
+    "correctIndex": 0,
+    "explanation": "追踪会把运行时产物缩减到生产服务器实际需要的部分。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "next-config"
+    ]
+  },
+  {
+    "id": 933,
+    "type": "theoretical",
+    "question": "除了 standalone 输出之外，哪些文件夹常常需要复制到容器镜像中？",
+    "options": [
+      "只有 node_modules",
+      ".next/static 和 public，用于存放被追踪服务器未打包的资源",
+      "src/app 源码",
+      "测试和测试数据"
+    ],
+    "correctIndex": 1,
+    "explanation": "standalone 追踪涵盖服务器文件，而静态资源和 public 文件则另行处理。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 934,
+    "type": "theoretical",
+    "question": "对于已部署的 Node 服务器，生产环境的密钥应该放在哪里？",
+    "options": [
+      "提交到仓库中的 .env.production",
+      "NEXT_PUBLIC_ 变量",
+      "平台环境变量，或运行时注入的密钥管理器",
+      "放在 public 资源里"
+    ],
+    "correctIndex": 2,
+    "explanation": "在运行时注入可以让密钥不进入构建产物，并且无需重新构建就能轮换密钥。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 935,
+    "type": "theoretical",
+    "question": "什么情况下应该使用自定义服务器而不是 next start？",
+    "options": [
+      "对于标准部署，总是使用自定义服务器",
+      "任何情况下都不要",
+      "只用于静态导出",
+      "需要集成现有 HTTP 服务器或中间件栈，而 Next.js 的代理无法表达时"
+    ],
+    "correctIndex": 3,
+    "explanation": "在真正的混合架构中，自定义服务器用框架的便利换取与生态系统的集成。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 936,
+    "type": "theoretical",
+    "question": "为什么带哈希的 _next/static 资源适合不可变缓存？",
+    "options": [
+      "基于内容的哈希文件名会随字节变化而变化，因此旧 URL 可以安全地永久缓存",
+      "内容变化时它们的 URL 从不改变",
+      "CDN 会忽略它们",
+      "浏览器无法缓存 JS"
+    ],
+    "correctIndex": 0,
+    "explanation": "不可变性之所以安全，正是因为新的构建会为变化的代码块生成新的 URL。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "caching",
+      "performance"
+    ]
+  },
+  {
+    "id": 937,
+    "type": "theoretical",
+    "question": "一个通过代理在 /portal 下提供服务的应用应如何配置？",
+    "options": [
+      "手动重命名路由",
+      "设置 basePath \"/portal\"，让链接和资源都带上该前缀",
+      "把文件移动到 portal 文件夹",
+      "代理会自动剥离前缀，无需任何配置"
+    ],
+    "correctIndex": 1,
+    "explanation": "在框架层面添加路径前缀，可以让生成的 URL 在挂载代理之后保持一致。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "configuration"
+    ]
+  },
+  {
+    "id": 938,
+    "type": "theoretical",
+    "question": "在部署中，健康检查端点能为负载均衡器提供什么？",
+    "options": [
+      "更快的构建",
+      "图片优化",
+      "一条开销很小的路由，用于探测就绪状态而无需渲染繁重的页面",
+      "自动扩缩容的保证"
+    ],
+    "correctIndex": 2,
+    "explanation": "轻量级探测把进程是否存活与整页渲染的开销分离开来。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 939,
+    "type": "theoretical",
+    "question": "为了静态托管的好处，output: \"export\" 牺牲了什么？",
+    "options": [
+      "静态生成本身",
+      "TypeScript 支持",
+      "客户端组件",
+      "仅限服务器的功能，例如 Route Handler、ISR 重新生成和 Server Actions"
+    ],
+    "correctIndex": 3,
+    "explanation": "选择静态文件托管，就意味着放弃所有在请求时执行服务器端的能力。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 940,
+    "type": "theoretical",
+    "question": "为什么在部署中把生产构建视为不可变的产物？",
+    "options": [
+      "这样已验证可用的构建可以原样重新部署或回滚",
+      "为了让回滚变慢",
+      "因为 .next 必须在运行中编辑",
+      "为了避免使用环境变量"
+    ],
+    "correctIndex": 0,
+    "explanation": "产物不可变使发布可复现，回滚只需切换指针，而无需重新构建。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 941,
+    "type": "theoretical",
+    "question": "Next.js 如何在各路由之间拆分 JavaScript 的加载？",
+    "options": [
+      "按路由自动进行代码分割，只发送页面需要的代码块",
+      "用一个巨大的包服务所有路由",
+      "所有代码都内联到 HTML 中",
+      "按名称从 CDN 下载包"
+    ],
+    "correctIndex": 0,
+    "explanation": "基于路由的分割让初始负载与所访问的页面范围成正比。",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 942,
+    "type": "theoretical",
+    "question": "对于首屏之外的一个繁重组件，next/dynamic 能实现什么？",
+    "options": [
+      "它会将该组件进行两次服务器渲染",
+      "它在需要时才懒加载该代码块，而不是放进初始包",
+      "它会移除其中的 TypeScript",
+      "它会将该组件永久转换为静态 HTML"
+    ],
+    "correctIndex": 1,
+    "explanation": "延迟加载的代码块用稍后的一次请求换取更精简的关键路径。",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "client-components"
+    ]
+  },
+  {
+    "id": 943,
+    "type": "theoretical",
+    "question": "为什么把数据密集的组件改为 Server Component 能改善客户端性能？",
+    "options": [
+      "服务器代码在浏览器中执行更快",
+      "它会全局禁用客户端水合",
+      "它繁重的依赖永远不会进入客户端包",
+      "它会缓存到 localStorage 中"
+    ],
+    "correctIndex": 2,
+    "explanation": "将这些依赖排除在包外，对交互式页面而言直接减少了下载和解析成本。",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "server-components"
+    ]
+  },
+  {
+    "id": 944,
+    "type": "theoretical",
+    "question": "LCP、INP 和 CLS 分别衡量什么？",
+    "options": [
+      "大绘制类型、网络数据包、缓存大小",
+      "登录转化率、安装量、会话数",
+      "包数量、路由数、字体数",
+      "最大内容绘制的时间、交互响应性和布局偏移量"
+    ],
+    "correctIndex": 3,
+    "explanation": "这三项核心指标分别对应加载、响应性和视觉稳定性这几种用户体验。",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 945,
+    "type": "theoretical",
+    "question": "打包分析能揭示哪些仅扫一眼 import 语句无法发现的信息？",
+    "options": [
+      "打包后究竟哪些实际依赖占据了绝大部分体积",
+      "只统计文件名",
+      "服务器响应时间",
+      "Cookie 大小"
+    ],
+    "correctIndex": 0,
+    "explanation": "通过实测代码块的构成，可以把优化指向真正影响负载的部分。",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 946,
+    "type": "theoretical",
+    "question": "为什么在做性能优化时要检查服务器端的 fetch 日志？",
+    "options": [
+      "日志可以取代性能剖析",
+      "它们能暴露未命中缓存的调用和拖慢 TTFB 的串行瀑布",
+      "它们只在开发环境中有意义",
+      "fetch 从不影响核心指标"
+    ],
+    "correctIndex": 1,
+    "explanation": "渲染延迟往往源于网络的编排方式，而这在 fetch 层面的证据中可见。",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 947,
+    "type": "theoretical",
+    "question": "把每个图片都标记为 priority 有什么危险？",
+    "options": [
+      "图片不再被优化",
+      "替代文本会消失",
+      "预加载之间的竞争可能让真正的 LCP 资源和关键资源得不到带宽",
+      "路由变成动态的"
+    ],
+    "correctIndex": 2,
+    "explanation": "priority 是对早期带宽的稀缺占用，而不是一个笼统的质量标记。",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "images"
+    ]
+  },
+  {
+    "id": 948,
+    "type": "theoretical",
+    "question": "哪些内置转换无需额外插件就能减小生产环境的负载体积？",
+    "options": [
+      "只有 CSS",
+      "都不存在",
+      "只有在处理函数中手动 gzip",
+      "代码压缩、传输压缩，以及框架对图片、字体和脚本的优化"
+    ],
+    "correctIndex": 3,
+    "explanation": "默认配置已经覆盖了常见的转换，因此精力应放在它们遗漏的例外情况上。",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 949,
+    "type": "theoretical",
+    "question": "optimizePackageImports 如何帮助大型图标库或工具库？",
+    "options": [
+      "它把 barrel 导入改写成直接路径，从而更好地进行 tree-shaking",
+      "它更快地下载字体",
+      "它禁用打包",
+      "它缓存路由"
+    ],
+    "correctIndex": 0,
+    "explanation": "当导入解析到实际使用的具体模块时，barrel 文件带来的开销就消失了。",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "next-config"
+    ]
+  },
+  {
+    "id": 950,
+    "type": "theoretical",
+    "question": "为什么除了实验室中运行 Lighthouse，还要测量真实用户的核心指标？",
+    "options": [
+      "实验室工具被禁止使用",
+      "真实数据能捕捉实验室遗漏的设备、网络和缓存差异",
+      "指标只因字体不同而不同",
+      "真实用户总是与限速配置一致"
+    ],
+    "correctIndex": 1,
+    "explanation": "生产环境的遥测数据能验证实验室中的收益在真实条件下是否仍然成立。",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 951,
+    "type": "practical",
+    "question": "一个 CI 任务在全新的克隆上依次执行以下命令。服务器在响应请求之前必须先完成什么？\n\n```\nnpm ci\nnpm run build\nnpm run start\n```",
+    "options": [
+      "不需要其他步骤；start 也会执行构建",
+      "构建会生成 .next 输出，随后由 start 提供服务",
+      "必须再次运行 create-next-app 脚手架",
+      "start 脚本会按需编译 TypeScript"
+    ],
+    "correctIndex": 1,
+    "explanation": "next start 提供的是生产构建产物，因此它依赖前一步 next build 生成的输出。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "deployment"
+    ]
+  },
+  {
+    "id": 952,
+    "type": "practical",
+    "question": "开发者在空文件夹中运行 `npx create-next-app@latest billing --typescript`。与纯 JavaScript 脚手架相比，会多出什么？",
+    "options": [
+      "只有 pages 路由、没有 app 文件夹",
+      "billing 的数据库结构",
+      "tsconfig.json 以及支持 TypeScript 的初始文件",
+      ".next 中的生产编译产物"
+    ],
+    "correctIndex": 2,
+    "explanation": "该标志让模板启用 TypeScript，因此项目会包含编译 .ts 和 .tsx 模块所需的配置与带类型的入口文件。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "typescript"
+    ]
+  },
+  {
+    "id": 953,
+    "type": "practical",
+    "question": "在一台新笔记本上，`npx next --version` 打印出一个版本号，但项目并未安装 next 依赖。这个版本号能告诉团队什么？",
+    "options": [
+      "它证明项目的依赖已经安装",
+      "它是从 package.json 读取的",
+      "它保证 npm ci 会通过",
+      "它可能来自临时下载的包，并不能说明本项目的任何情况"
+    ],
+    "correctIndex": 3,
+    "explanation": "npx 可以即时下载并运行包，因此它的输出并不能验证项目本身是否声明并安装了 next。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro"
+    ]
+  },
+  {
+    "id": 954,
+    "type": "practical",
+    "question": "一个项目只包含返回 \"Storefront\" 的 `app/page.tsx`，没有 pages 文件夹。执行 `npm run build` 之后，生产环境中哪个 URL 会提供该标题？",
+    "options": [
+      "/",
+      "/page",
+      "/app",
+      "在添加路由文件之前没有任何 URL"
+    ],
+    "correctIndex": 0,
+    "explanation": "app 目录中的根级 page.tsx 定义了根路由段，因此它在站点根路径上提供。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "app-router"
+    ]
+  },
+  {
+    "id": 955,
+    "type": "practical",
+    "question": "开发者启动 `npm run dev`，发现 3000 端口已被一个旧的预览进程占用，Next.js 于是提供了另一个端口。关于这个新会话，下列哪项正确？",
+    "options": [
+      "它会失败，因为同一时间只能有一个开发服务器",
+      "它在新选择的端口上提供相同的代码",
+      "它会与旧的预览进程合并",
+      "它会悄悄把流量转发到 3000 端口"
+    ],
+    "correctIndex": 1,
+    "explanation": "每个开发进程都绑定自己的端口并监听自己的文件，因此新实例可通过启动时打印的端口访问。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro"
+    ]
+  },
+  {
+    "id": 956,
+    "type": "practical",
+    "question": "一个普通的 Vite React 项目在没有安装 Next.js 的情况下从 \"next/link\" 导入 `Link`。开发服务器启动时会发生什么？",
+    "options": [
+      "Next.js 组件可在任何 React 打包器中正常工作",
+      "Vite 会自动下载 Next.js",
+      "模块解析失败，因为 next/link 未安装",
+      "该导入被忽略，渲染为 span 元素"
+    ],
+    "correctIndex": 2,
+    "explanation": "next/link 随 next 包一同发布，因此导入它需要该依赖，它并不是独立的 React 组件。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "linking"
+    ]
+  },
+  {
+    "id": 957,
+    "type": "practical",
+    "question": "在已包含自有 package.json 的文件夹中运行 `npx create-next-app@latest shop` 会提示确认。脚手架为什么要暂停？",
+    "options": [
+      "为了询问要部署到哪个托管服务商",
+      "为了选择数据库驱动",
+      "因为必须先启用遥测",
+      "因为覆盖现有项目文件可能破坏已有工作"
+    ],
+    "correctIndex": 3,
+    "explanation": "脚手架会检查冲突并在合并前询问，以避免误丢失现有项目。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro"
+    ]
+  },
+  {
+    "id": 958,
+    "type": "practical",
+    "question": "一个自托管容器用 `\"start\": \"next start\"` 启动应用，平台注入 PORT=8080。应如何调整 start 脚本使其监听该端口？\n\n```\n{ \"scripts\": { \"start\": \"next start -p 8080\" } }\n```",
+    "options": [
+      "-p 标志把生产服务器端口设为 8080",
+      "next start 忽略端口，始终使用 3000",
+      "必须把 PORT 变量写入 next.config.js",
+      "无需修改脚本，因为 8080 是默认端口"
+    ],
+    "correctIndex": 0,
+    "explanation": "-p 选项让生产服务器绑定到平台分配的端口，从而使外部流量能够到达该进程。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "deployment"
+    ]
+  },
+  {
+    "id": 959,
+    "type": "practical",
+    "question": "同事克隆仓库后没有构建就直接运行 `npm run start`，服务器拒绝提供页面。缺少的前提是什么？",
+    "options": [
+      "一个 .env.production 文件",
+      "一次成功的 `next build`，生成 .next 目录",
+      "再次运行 create-next-app",
+      "安装全局 next 可执行文件"
+    ],
+    "correctIndex": 1,
+    "explanation": "next start 期望的是编译后的生产输出，而全新克隆中只有运行 next build 后才有。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "deployment"
+    ]
+  },
+  {
+    "id": 960,
+    "type": "practical",
+    "question": "脚手架命令添加了 `--app`，但生成的目录树中仍有只包含 `api` 路由的 `pages` 文件夹。这种布局意味着什么？",
+    "options": [
+      "脚手架执行失败",
+      "pages 文件总是覆盖 app 路由",
+      "App Router 页面是主体，而 pages/api 保留旧的 API 端点",
+      "两个路由同时渲染同一个首页"
+    ],
+    "correctIndex": 2,
+    "explanation": "在迁移期间，应用可以同时承载 Pages Router 的 API 路由，而页面渲染由 app 目录负责，因为两个路由各管不同类型的文件。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/installation",
+    "topics": [
+      "next-intro",
+      "app-router",
+      "api-routes"
+    ]
+  },
+  {
+    "id": 961,
+    "type": "practical",
+    "question": "存在如下目录树：app/dashboard/page.tsx 和 app/dashboard/components/Chart.tsx。Chart.tsx 本身响应哪个 URL？\n\n```\napp/dashboard/components/Chart.tsx  \"export default function Chart() { return <p>Chart</p>; }\"\n```",
+    "options": [
+      "/dashboard/components",
+      "/chart",
+      "没有；它没有 page 文件，只能被导入",
+      "/dashboard/chart"
+    ],
+    "correctIndex": 2,
+    "explanation": "该文件夹中没有 page，组件只是同目录下的代码，通过导入而非地址栏访问。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "routing"
+    ]
+  },
+  {
+    "id": 962,
+    "type": "practical",
+    "question": "开发者添加了 app/_internal/page.tsx，期望通过 /internal 访问。框架实际为它提供哪个 URL？",
+    "options": [
+      "/_internal",
+      "/internal",
+      "/internal/page",
+      "没有，因为以下划线开头的文件夹被排除在路由之外"
+    ],
+    "correctIndex": 3,
+    "explanation": "下划线前缀使该文件夹不参与路由，因此其中的 page 文件永远不会作为公开路由被匹配。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "routing"
+    ]
+  },
+  {
+    "id": 963,
+    "type": "practical",
+    "question": "给定 src/app/page.tsx、src/components/Nav.tsx 和 src/lib/format.ts，哪个文件创建首页路由？",
+    "options": [
+      "src/app/page.tsx",
+      "src/components/Nav.tsx",
+      "src/lib/format.ts",
+      "三个文件共同创建"
+    ],
+    "correctIndex": 0,
+    "explanation": "只有 app 根路由段中的 page 文件才定义路由；其他模块只是被导入的构建块。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure"
+    ]
+  },
+  {
+    "id": 964,
+    "type": "practical",
+    "question": "一个项目有导出 name 和 icons 的 src/app/manifest.ts。访问站点时会稳定包含什么？",
+    "options": [
+      "阻止所有爬虫的 robots.txt",
+      "由该约定文件生成并已链接的 Web 应用清单",
+      "Service Worker 注册",
+      "什么都没有，因为清单必须放在 public 中"
+    ],
+    "correctIndex": 1,
+    "explanation": "清单约定会生成清单响应并添加其 link 标签，因此无需在 public 中手动放文件或写入 head。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "metadata"
+    ]
+  },
+  {
+    "id": 965,
+    "type": "practical",
+    "question": "app/blog/opengraph-image.tsx 渲染一张卡片图。博客页面的社交图片生成后由哪个 URL 提供？",
+    "options": [
+      "始终是 /blog/opengraph-image.png",
+      "/opengraph-image",
+      "由 opengraph-image 路由段约定推导出的 URL",
+      "路由段页面 URL 加上 ?og=1"
+    ],
+    "correctIndex": 2,
+    "explanation": "该约定为其所在路由段生成图片，元标签会引用它，因此分享时能解析到生成的资源。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "metadata"
+    ]
+  },
+  {
+    "id": 966,
+    "type": "practical",
+    "question": "一个使用 src 目录的项目把 proxy.ts 放在 src/app 内。请求显示没有任何代理逻辑运行。问题出在哪？",
+    "options": [
+      "proxy.ts 必须导出默认组件",
+      "代理还必须放在 public 中",
+      "必须先配置匹配器，代理才会运行",
+      "它必须位于 src 根目录、与 app 同级，而不是在某个路由段内"
+    ],
+    "correctIndex": 3,
+    "explanation": "框架只在项目根目录或 src 根目录查找代理，埋在路由段中的副本会被忽略。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "middleware"
+    ]
+  },
+  {
+    "id": 967,
+    "type": "practical",
+    "question": "页面中使用了如下导入：\n\n```\n\nimport hero from \"../assets/hero.png\"\n\n```\n\n与 public 中的文件相比，hero.png 位于哪里？",
+    "options": [
+      "在源码树中，作为模块资源被处理和导入",
+      "在 public 中，通过 /hero.png 提供",
+      "在 next.config.js 中配置的远程 CDN 上",
+      "首次请求后位于 .next 中"
+    ],
+    "correctIndex": 0,
+    "explanation": "被导入的资源会经过打包器，打包器可以输出带哈希的文件并推断尺寸，而不是从固定路径提供。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "images"
+    ]
+  },
+  {
+    "id": 968,
+    "type": "practical",
+    "question": "根布局崩溃时仍需显示备用界面。在它自行渲染 html 和 body 的前提下，新增哪个位置的文件可以捕获该错误？\n\n```\napp/global-error.tsx\n```",
+    "options": [
+      "public/global-error.html",
+      "根路由段的 app/global-error.tsx",
+      "app/dashboard/global-error.tsx",
+      "app 之外的 src/global-error.tsx"
+    ],
+    "correctIndex": 1,
+    "explanation": "只有 app 根目录下的全局错误文件才能替换出错的根布局，这也是它自带文档标签的原因。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 969,
+    "type": "practical",
+    "question": "在这棵目录树中，下列哪个文件会创建可路由的 URL？\n\n```\napp/reports/route.ts\napp/reports/ExportButton.tsx\napp/reports/page.tsx\napp/reports/format.ts\n```",
+    "options": [
+      "ExportButton.tsx 和 format.ts",
+      "仅 route.ts",
+      "page.tsx 和 route.ts，但路由段冲突规则使二者无法共存",
+      "都不是"
+    ],
+    "correctIndex": 2,
+    "explanation": "page 和 route 才是创建路由的约定，而同一路由段中同时存在二者是非法的；组件和辅助函数只是被导入的模块。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure",
+      "routing"
+    ]
+  },
+  {
+    "id": 970,
+    "type": "practical",
+    "question": "开发者把 app 文件夹从根目录移入 src（`src/app`）并删除原来空的 app 文件夹。现有路由会有什么变化？",
+    "options": [
+      "每个 URL 都加上 /src 前缀",
+      "所有 page 文件都必须重写",
+      "public 文件夹必须移入 src",
+      "没有变化；框架会把 src/app 识别为同一个路由根"
+    ],
+    "correctIndex": 3,
+    "explanation": "Next.js 会在两个位置查找 app 目录，而所选的根目录依然不是一个 URL 路由段。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/project-structure",
+    "topics": [
+      "project-structure"
+    ]
+  },
+  {
+    "id": 971,
+    "type": "practical",
+    "question": "对于 /account/settings，页面标题按什么顺序被包裹？\n\n```\napp/layout.tsx        renders <div>Root {children}</div>\napp/account/layout.tsx renders <div>Account {children}</div>\napp/account/settings/page.tsx renders <h1>Settings</h1>\n```",
+    "options": [
+      "Root 在 Account 内，Account 在 Settings 内",
+      "只有 Account，因为嵌套布局会替换父布局",
+      "只有 Settings；布局与页面并列",
+      "Settings 在 Account 内，Account 在 Root 内"
+    ],
+    "correctIndex": 3,
+    "explanation": "布局从根到叶层层嵌套，因此每个父布局包裹其下一路由段渲染的子内容。",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "layouts"
+    ]
+  },
+  {
+    "id": 972,
+    "type": "practical",
+    "question": "一个计数器位于叶子页面组件中。用户将其自增，然后软导航到同级页面，再通过浏览器历史返回。返回时会看到什么值？",
+    "options": [
+      "全新挂载的值，因为离开页面会卸载它",
+      "自增后的值，因为页面把状态保存在历史记录中",
+      "一个错误，因为后退导航被禁用",
+      "共享布局计数器的值"
+    ],
+    "correctIndex": 0,
+    "explanation": "与共享布局不同，页面在离开其路由段时会被卸载，因此叶子组件的状态在导航时重置。",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "navigating"
+    ]
+  },
+  {
+    "id": 973,
+    "type": "practical",
+    "question": "两个顶级路由组各自定义了根布局，其中一个带有营销页头。访问 /pricing 时显示的是营销外壳。哪种结构能解释这一点？",
+    "options": [
+      "app/pricing/layout.tsx 充当第二个根布局",
+      "app/(site)/layout.tsx 为 pricing 路由段提供根布局",
+      "营销布局由页面导入",
+      "按字母顺序选中了带页头的布局"
+    ],
+    "correctIndex": 1,
+    "explanation": "路由组划分 URL 空间，因此包含 pricing 的组提供自己的根布局和外壳。",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "route-groups",
+      "layouts"
+    ]
+  },
+  {
+    "id": 974,
+    "type": "practical",
+    "question": "在导航到加载缓慢的 /reports 页面时，目标 URL 立即更新，并出现来自 reports/loading.tsx 的骨架屏。屏幕上保留了什么？",
+    "options": [
+      "整个旧页面冻结，没有任何导航",
+      "旧页面被空白文档替换",
+      "共享布局保持可交互，同时新路由段流式加载",
+      "只有浏览器界面更新"
+    ],
+    "correctIndex": 2,
+    "explanation": "即时加载状态加上局部渲染让共享 UI 保持挂载，因此即使叶子路由段仍在等待，反馈也是即时的。",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "loading-ui",
+      "streaming"
+    ]
+  },
+  {
+    "id": 975,
+    "type": "practical",
+    "question": "app/billing/page.tsx 在渲染时抛出错误，且旁边存在 app/billing/error.tsx。访问者会看到什么，什么仍然可用？",
+    "options": [
+      "全局 not-found 页面；导航失效",
+      "空白页面，因为错误会逃逸出路由段",
+      "营销首页",
+      "该路由段显示 billing 错误界面，而外层布局仍正常渲染"
+    ],
+    "correctIndex": 3,
+    "explanation": "作用域限于该路由段的错误边界只替换该子树，因此周边布局和无关路由仍然可用。",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 976,
+    "type": "practical",
+    "question": "一个请求命中导出 GET 的 app/api/stock/route.ts。哪种行为使它区别于同样文件夹风格的 page？",
+    "options": [
+      "它直接返回 HTTP 响应，不经过布局包裹",
+      "它把 JSX 渲染进根布局",
+      "它必须由客户端组件导入",
+      "它只能响应浏览器导航"
+    ],
+    "correctIndex": 0,
+    "explanation": "路由处理器完全绕过页面渲染，直接向调用方返回 JSON 之类的响应。",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 977,
+    "type": "practical",
+    "question": "app/profile/page.tsx 中一个异步子服务端组件在等待慢查询，而页面页头是静态的。在子组件外层有 Suspense 边界时，会先发送什么？",
+    "options": [
+      "查询完成前什么都不发送",
+      "先发送页头和后备内容，就绪后再发送个人资料页面",
+      "整个路由的错误页面",
+      "不带页头的子组件"
+    ],
+    "correctIndex": 1,
+    "explanation": "流式渲染会立即发送外壳，稍后再替换被挂起部分，这正是边界位置很重要的原因。",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "streaming",
+      "server-components"
+    ]
+  },
+  {
+    "id": 978,
+    "type": "practical",
+    "question": "对于 /teams/alpha/members/7，这个页面会收到哪些 params？\n\n```\napp/teams/[team]/members/[member]/page.tsx\nexport default async function Page({ params }) {\n  const p = await params;\n  return <p>{p.team}-{p.member}</p>;\n}\n```",
+    "options": [
+      "{ slug: \"alpha/members/7\" }",
+      "{ team: \"members\", member: \"7\" }",
+      "{ team: \"alpha\", member: \"7\" }",
+      "{ id: \"7\" }"
+    ],
+    "correctIndex": 2,
+    "explanation": "每个方括号文件夹按名称捕获自己的路由段，因此嵌套的动态路由段会作为独立的 params 属性传入。",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 979,
+    "type": "practical",
+    "question": "从 /feed 进行软导航时，通过拦截文件夹把 /feed/photo/9 以模态框打开，随后用户强制刷新。会发生什么变化？",
+    "options": [
+      "模态框保留，因为 URL 未变",
+      "信息流页面消失并显示 404",
+      "路由回退到 Pages Router",
+      "在 /feed/photo/9 渲染完整的照片页面，而不是覆盖层"
+    ],
+    "correctIndex": 3,
+    "explanation": "拦截依赖软导航上下文；强制加载会直接解析规范路由。",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 980,
+    "type": "practical",
+    "question": "app/docs/layout.tsx 是一个使用 useState 管理侧边栏的客户端组件，包裹着 app/docs/a/page.tsx。从 /docs/a 导航到 /docs/b 时，侧边栏状态会怎样？",
+    "options": [
+      "保持不变，因为共享布局保持挂载",
+      "被重置，因为布局会随每个子页面重新挂载",
+      "抛出错误，因为布局中禁止使用客户端状态",
+      "被复制到新的页面组件中"
+    ],
+    "correctIndex": 0,
+    "explanation": "共享布局在子页面导航之间保持存在，这正是交互式外壳应放在布局而非叶子页面的原因。",
+    "docUrl": "https://nextjs.org/docs/app",
+    "topics": [
+      "app-router",
+      "client-components",
+      "layouts"
+    ]
+  },
+  {
+    "id": 981,
+    "type": "practical",
+    "question": "访问 /posts/42 时，这个组件在首次客户端渲染时会输出什么？\n\n```\nimport { useRouter } from \"next/router\";\nexport default function Post() {\n  const router = useRouter();\n  if (router.isFallback) return <p>Loading…</p>;\n  return <p>Post {router.query.slug}</p>;\n}\n```",
+    "options": [
+      "对于回退页面，在 router.query 尚未填充时显示的回退文本",
+      "在任何情况下都立即显示 Post 42",
+      "由于 query 为空而显示 404 页面",
+      "每次从服务器得到的都是 undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "在回退渲染期间，路由参数是有意缺失的，因此检查 isFallback 能让 UI 进入一个明确的加载分支。",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "dynamic-routes",
+      "loading-ui"
+    ]
+  },
+  {
+    "id": 982,
+    "type": "practical",
+    "question": "getStaticPaths 返回 fallback: true，并且只预渲染了 slug \"shoes\"。对 /products/hats 的首次请求会收到什么？",
+    "options": [
+      "立即返回 404，因为 hats 没有被枚举",
+      "先返回回退外壳，等 props 生成完成后显示生成的页面",
+      "重定向到 /products/shoes",
+      "在 hats 的 URL 下显示 shoes 页面"
+    ],
+    "correctIndex": 1,
+    "explanation": "fallback 为 true 时会立即提供回退状态，并按需为后续请求生成缺失的页面。",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 983,
+    "type": "practical",
+    "question": "这个数据方法针对 slug \"gone\" 运行：\n\n```\nexport async function getStaticProps({ params }) {\n  const item = await db.find(params.slug);\n  if (!item) return { notFound: true };\n  return { props: { item } };\n}\n```\n\n/gone 会产生什么？",
+    "options": [
+      "一个 item 为 undefined 的页面",
+      "重定向到首页",
+      "带 404 状态码的自定义 404 页面",
+      "仅产生一个构建错误"
+    ],
+    "correctIndex": 2,
+    "explanation": "从数据方法返回 notFound 会触发 404 约定，而不是用缺失的 props 渲染页面。",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "not-found"
+    ]
+  },
+  {
+    "id": 984,
+    "type": "practical",
+    "question": "当不存在会话 cookie 时，某个 getServerSideProps 实现会返回重定向到 /login。未认证的请求会收到什么？",
+    "options": [
+      "用空 props 渲染的页面",
+      "水合之后的一次客户端 Link 导航",
+      "带警告横幅的 200 响应",
+      "在任何页面 HTML 渲染之前返回的重定向响应"
+    ],
+    "correctIndex": 3,
+    "explanation": "服务端数据方法可以用重定向目标提前短路，因此受保护的页面绝不会把 HTML 发送给匿名访问者。",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 985,
+    "type": "practical",
+    "question": "在 _app 中，组件把 pageProps 展开到 Component 上。由 getStaticProps 获取的 title 是从哪里来的？",
+    "options": [
+      "从数据方法的结果出发，经过 pageProps，进入页面组件",
+      "来自路由设置的全局 window 变量",
+      "来自 URL 查询字符串",
+      "来自 CSS 自定义属性"
+    ],
+    "correctIndex": 0,
+    "explanation": "数据方法返回 props，再由 _app 转发，这条链路把服务端获取的值送到渲染的页面。",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 986,
+    "type": "practical",
+    "question": "对于 GET /api/users/7，pages/api/users/[id].ts 读取到的是哪个值？\n\n```\nexport default function handler(req, res) {\n  res.status(200).json({ id: req.query.id });\n}\n```",
+    "options": [
+      "undefined，因为 API 路由没有参数",
+      "\"7\"，来自合并进 req.query 的动态片段",
+      "完整路径 \"/api/users/7\"",
+      "从 URL 解析出的数字 7"
+    ],
+    "correctIndex": 1,
+    "explanation": "在 API 路由中，动态文件名片段会以字符串形式出现在 req.query 中，与真正的查询参数并列。",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "api-routes"
+    ]
+  },
+  {
+    "id": 987,
+    "type": "practical",
+    "question": "某个 Pages Router 项目添加了带首页链接的 pages/404.tsx。哪些请求会渲染它？",
+    "options": [
+      "每个组件抛出异常的页面",
+      "仅方法不正确的 API 路由",
+      "仅不匹配任何页面路由的 URL",
+      "所有导航，包括有效页面"
+    ],
+    "correctIndex": 2,
+    "explanation": "404 页面专用于未匹配的路径，与匹配页面时的错误处理不同。",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "not-found"
+    ]
+  },
+  {
+    "id": 988,
+    "type": "practical",
+    "question": "Pages Router 中的一个组件订阅 routeChangeStart 以显示进度条。该处理器何时触发？",
+    "options": [
+      "只在新页面完成水合之后",
+      "在每个静态页面的构建时",
+      "从不；路由事件仅属于 App Router",
+      "在客户端导航开始时，目标页面渲染之前"
+    ],
+    "correctIndex": 3,
+    "explanation": "在 Pages Router 中，路由事件包裹了导航生命周期，因此加载器会在目标内容替换当前页面之前挂载。",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "navigating"
+    ]
+  },
+  {
+    "id": 989,
+    "type": "practical",
+    "question": "这个 Link 在 Pages Router 页面中使用了对象形式的 href。会生成哪个 URL？\n\n```\nimport Link from \"next/link\";\n<Link href={{ pathname: \"/blog/[slug]\", query: { slug: \"hello\" } }}>Read</Link>\n```",
+    "options": [
+      "/blog/hello",
+      "/blog/[slug]?slug=hello",
+      "/hello",
+      "/blog?slug=hello"
+    ],
+    "correctIndex": 0,
+    "explanation": "查询值会填充 pathname 模式中的方括号片段，从而得到具体的博客 URL。",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "linking"
+    ]
+  },
+  {
+    "id": 990,
+    "type": "practical",
+    "question": "getStaticPaths 对未预渲染的 /guides/intro 使用 fallback: \"blocking\"。第一位访问者会经历什么？",
+    "options": [
+      "先是回退加载 UI，然后客户端替换",
+      "等待页面生成的时间，然后在同一个响应中得到完成的页面",
+      "永远立即返回 404",
+      "重定向到 guides 索引页"
+    ],
+    "correctIndex": 1,
+    "explanation": "阻塞式回退会一直保持响应直到生成完成，用首次访问的延迟换取从不显示占位符。",
+    "docUrl": "https://nextjs.org/docs/pages",
+    "topics": [
+      "pages-router",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 991,
+    "type": "practical",
+    "question": "在 `next start` 运行期间，开发者把 poweredByHeader 改为 false 并刷新页面。要让改动生效必须发生什么？",
+    "options": [
+      "什么都不用做；生产环境会按请求读取配置",
+      "重启生产服务器，让它重新加载配置",
+      "重新构建每个页面组件",
+      "只清除浏览器缓存"
+    ],
+    "correctIndex": 1,
+    "explanation": "运行中的服务器在启动时已加载配置，因此只有重启才能读到新值。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration"
+    ]
+  },
+  {
+    "id": 992,
+    "type": "practical",
+    "question": "这个配置函数在终端中 BASE_PATH=/portal 的情况下运行。服务器使用哪个基准路径？\n\n```\nmodule.exports = async () => {\n  return { basePath: process.env.BASE_PATH || \"\" };\n};\n```",
+    "options": [
+      "基准路径为空，因为环境变量不可用",
+      "字面量 process.env.BASE_PATH",
+      "/portal，在加载时从服务器环境读取",
+      "/undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "异步配置在 Node.js 中运行，并在返回选项之前读取环境，因此服务器采用 /portal。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 993,
+    "type": "practical",
+    "question": "某个配置文件存在尾随逗号的语法错误。`next build` 停止。该失败属于哪里？",
+    "options": [
+      "浏览器打包产物中",
+      "仅在首次客户端导航中",
+      "图片优化中",
+      "在配置加载阶段，编译继续之前"
+    ],
+    "correctIndex": 3,
+    "explanation": "Next.js 会先求值配置模块，因此解析错误会立即中止命令。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration"
+    ]
+  },
+  {
+    "id": 994,
+    "type": "practical",
+    "question": "当 distDir 设为 \"build-output\" 时，`next build` 把生成的文件写到哪里？",
+    "options": [
+      "build-output，而不是默认的 .next 文件夹",
+      ".next，保持不变",
+      "用于对外服务的 public/build-output",
+      "按照选项名称的惯例写到 dist"
+    ],
+    "correctIndex": 0,
+    "explanation": "distDir 会迁移构建产物，部署脚本之后必须到重命名后的文件夹中查找。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "deployment"
+    ]
+  },
+  {
+    "id": 995,
+    "type": "practical",
+    "question": "某个项目把 pageExtensions 设为 [\"tsx\", \"mdx\"] 并添加了 app/guide/page.mdx。什么会变得可路由？",
+    "options": [
+      "什么都不会，因为 MDX 不是页面",
+      "该 MDX 文件作为 /guide 页面，因为它的扩展名现在被识别",
+      "只有 .tsx 文件，无论该设置如何",
+      "/guide/page.mdx 处的路由"
+    ],
+    "correctIndex": 1,
+    "explanation": "路由器会扫描已配置的扩展名，因此注册 mdx 会把内容文件变成页面。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "routing"
+    ]
+  },
+  {
+    "id": 996,
+    "type": "practical",
+    "question": "在已经对响应做 gzip 的 CDN 后面设置了 compress: false。会有什么变化？",
+    "options": [
+      "JavaScript 不再被压缩",
+      "图片不再被优化",
+      "Next.js 不再做 gzip，因为代理负责压缩",
+      "页面变为动态"
+    ],
+    "correctIndex": 2,
+    "explanation": "该选项只禁用 Next.js 的响应压缩，在边缘已经压缩时避免重复工作。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "performance"
+    ]
+  },
+  {
+    "id": 997,
+    "type": "practical",
+    "question": "headers() 为 /api/version 返回了一条 Cache-Control 配置。对该路径的 GET 请求会收到什么？",
+    "options": [
+      "带该响应头重定向到 /api/version",
+      "只有响应头，没有响应体",
+      "仅在开发模式下有该响应头",
+      "配置的响应头与处理器的响应体一起返回"
+    ],
+    "correctIndex": 3,
+    "explanation": "配置的响应头会在响应到达客户端之前附加到匹配的响应上，与处理器返回的内容互补。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "headers"
+    ]
+  },
+  {
+    "id": 998,
+    "type": "practical",
+    "question": "该配置函数检查\n\n```\nphase === PHASE_DEVELOPMENT_SERVER\n```\n\n并返回重写到本地 API 的规则。在生产环境中，同一个 URL 的解析结果不同，因为：",
+    "options": [
+      "生产阶段不返回这样的重写规则，因此适用正常路由",
+      "重写规则在开发环境之外会被忽略",
+      "阶段常量始终是 development",
+      "重写规则无法读取环境变量值"
+    ],
+    "correctIndex": 0,
+    "explanation": "基于阶段分支使配置能感知环境，因此仅开发用的规则在生产配置中根本不存在。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 999,
+    "type": "practical",
+    "question": "在 next.config.js 中启用了某个实验性开关，随后团队升级了 Next.js。最稳妥的预期是什么？",
+    "options": [
+      "开关的结构从不会跨版本变化",
+      "该开关可能被重命名或移除，因此必须重新检查其用法",
+      "实验性键由 lockfile 冻结",
+      "升级会自动重写配置文件"
+    ],
+    "correctIndex": 1,
+    "explanation": "实验性选项没有稳定性承诺，因此升级可能改变它们，配置必须经过审查。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration"
+    ]
+  },
+  {
+    "id": 1000,
+    "type": "practical",
+    "question": "在全新的生产构建中设置 poweredByHeader: false 之后，响应仍然显示 X-Powered-By: Next.js。最可能的原因是什么？",
+    "options": [
+      "该选项只影响 Pages Router",
+      "该响应头由浏览器添加",
+      "一个较旧的服务器进程仍在用旧配置运行",
+      "团队使用的选项名把 powerByHeader 拼错了"
+    ],
+    "correctIndex": 2,
+    "explanation": "生产服务器在启动时缓存配置，因此残留的进程会一直发出该响应头，直到重启。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config",
+    "topics": [
+      "configuration"
+    ]
+  },
+  {
+    "id": 1001,
+    "type": "practical",
+    "question": "当 images.formats 限制为 [\"image/webp\"] 时，优化器对 JPEG 源图可能返回什么？\n\n```\nmodule.exports = { images: { formats: [\"image/webp\"] } };\n```",
+    "options": [
+      "只有原始 JPEG，保持不变",
+      "一个 AVIF 变体，因为它更小",
+      "为请求协商出的 WebP 变体",
+      "因格式不受支持而构建报错"
+    ],
+    "correctIndex": 2,
+    "explanation": "formats 列表限定了优化器能输出的格式，因此只向支持的客户端提供 WebP 输出。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "images"
+    ]
+  },
+  {
+    "id": 1002,
+    "type": "practical",
+    "question": "deviceSizes 被裁剪为 [390, 768, 1200]，但某个布局要在 1600px 宽度显示主视觉图。代价是什么？",
+    "options": [
+      "图片永远不会生成",
+      "主视觉图变成客户端组件",
+      "构建因尺寸不匹配而失败",
+      "最宽的候选图在大屏幕上可能被放大或尺寸不足"
+    ],
+    "correctIndex": 3,
+    "explanation": "响应式候选图来自配置的尺寸，因此去掉大断点会让宽布局缺少合适的变体。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "images"
+    ]
+  },
+  {
+    "id": 1003,
+    "type": "practical",
+    "question": "某个流水线设置 eslint.ignoreDuringBuilds: true，然后部署了一个满是警告的文件。团队牺牲了什么？",
+    "options": [
+      "构建时的 ESLint 反馈，被移到单独的 CI 步骤",
+      "构建期间的类型检查",
+      "静态生成",
+      "图片优化"
+    ],
+    "correctIndex": 0,
+    "explanation": "只有在别处仍执行代码检查时，构建中忽略 ESLint 才能加快部署；否则问题会在未被察觉的情况下发布。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config"
+    ]
+  },
+  {
+    "id": 1004,
+    "type": "practical",
+    "question": "```\nenv: { API_URL: \"https://config.example.com\" }\n```\n\n已被设置，而 .env.local 以不同的值定义了同一个键。打包后的客户端代码看到的是哪个值？",
+    "options": [
+      ".env.local 的值，因为文件总是优先",
+      "构建时内联的配置 env 值",
+      "都不是；env 键需要 NEXT_PUBLIC_ 前缀",
+      "每次请求时的运行时查找"
+    ],
+    "correctIndex": 1,
+    "explanation": "env 选项在编译期间替换值，因此客户端打包产物看到的是构建时固化进去的配置值。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1005,
+    "type": "practical",
+    "question": "reactStrictMode 为 true，某个副作用在开发环境中每次挂载会打印两次日志。在生产环境中同一个副作用只打印一次。为什么？",
+    "options": [
+      "生产环境会缓存副作用",
+      "该副作用被 React cache 去重了",
+      "双重调用是仅开发环境才有的严格模式行为",
+      "生产构建中禁用了日志"
+    ],
+    "correctIndex": 2,
+    "explanation": "严格模式在开发环境中重复执行副作用以暴露清理缺陷，而生产环境会正常挂载组件。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1006,
+    "type": "practical",
+    "question": "productionBrowserSourceMaps: true 被部署给最终用户。浏览器会额外收到什么负载？",
+    "options": [
+      "更大的 HTML 文档",
+      "额外的图片变体",
+      "重复的 CSS 框架",
+      "把压缩后的打包产物映射回源码的源码映射文件"
+    ],
+    "correctIndex": 3,
+    "explanation": "浏览器源码映射与打包产物一起发送，使 DevTools 能还原原始代码，同时增加了总下载体积。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "performance"
+    ]
+  },
+  {
+    "id": 1007,
+    "type": "practical",
+    "question": "assetPrefix 指向 https://cdn.example.com/_next，而 basePath 未设置。访问 /docs 时资源从何处提供？",
+    "options": [
+      "https://cdn.example.com/_next/...，因为资源使用该前缀",
+      "/_next/...，因为 basePath 管资源",
+      "https://cdn.example.com/docs/...",
+      "应用服务器上的 public 文件夹"
+    ],
+    "correctIndex": 0,
+    "explanation": "assetPrefix 独立地迁移静态构建资源，因此 CDN 托管代码块，而页面 URL 仍是 /docs。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config"
+    ]
+  },
+  {
+    "id": 1008,
+    "type": "practical",
+    "question": "在代理后面，skipTrailingSlashRedirect: true 与 trailingSlash: true 一起使用。什么被跳过了？",
+    "options": [
+      "应用中的所有重定向",
+      "框架添加尾随斜杠的重定向",
+      "静态导出生成",
+      "图片 URL 的尾随斜杠"
+    ],
+    "correctIndex": 1,
+    "explanation": "禁用自动纠正后，代理可以在没有框架生成的重定向跳转的情况下规范化斜杠。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1009,
+    "type": "practical",
+    "question": "onDemandEntries 在开发环境中把 maxInactiveAge 设为几秒。休息一段时间后重新访问一个未改动的路由会导致什么？",
+    "options": [
+      "一次生产构建",
+      "一次缓存标签失效",
+      "开发服务器重新编译该页面，因为其条目已过期",
+      "静态优化永久丢失"
+    ],
+    "correctIndex": 2,
+    "explanation": "过期条目会被释放以腾出内存，因此下次访问要付出重新编译的代价，且仅在开发环境。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config"
+    ]
+  },
+  {
+    "id": 1010,
+    "type": "practical",
+    "question": "在调试一个缓慢的页面时启用了 logging.fetches.fullUrl。终端现在显示了它之前隐藏的哪些内容？",
+    "options": [
+      "数据库连接池发出的 SQL 查询",
+      "来自浏览器的客户端 fetch 调用",
+      "只有图片优化器的请求",
+      "每次渲染时完整的已获取 URL，包括动态片段"
+    ],
+    "correctIndex": 3,
+    "explanation": "完整 URL 的 fetch 日志会暴露渲染期间实际发出的服务端请求，让未被命中的缓存变得可见。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js",
+    "topics": [
+      "next-config",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 1011,
+    "type": "practical",
+    "question": "在 `next dev` 期间，API_URL=https://local.example.com 位于 .env.local 中，而 https://shared.example.com 位于 .env 中。服务端代码读取哪个值？",
+    "options": [
+      "https://shared.example.com",
+      "关于重复定义的错误",
+      "两个值用逗号连接",
+      "https://local.example.com，因为 .env.local 具有优先级"
+    ],
+    "correctIndex": 3,
+    "explanation": "本地文件会覆盖共享文件，因此开发服务器使用针对本机的值。",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1012,
+    "type": "practical",
+    "question": "客户端组件渲染 process.env.DATABASE_URL。数据库 URL 也在服务端设置。页面中会出现什么？",
+    "options": [
+      "undefined，因为该名称缺少 NEXT_PUBLIC_ 前缀",
+      "数据库 URL",
+      "指出该变量名称的构建错误",
+      ".env.example 中的值"
+    ],
+    "correctIndex": 0,
+    "explanation": "只有带前缀的名称才会为浏览器内联，因此该密钥在客户端代码中求值为 undefined。",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1013,
+    "type": "practical",
+    "question": "部署后在 .env.local 中修正了 NEXT_PUBLIC_API_URL=https://v9.example.com，但没有重新构建。现有浏览器会继续请求哪个 URL？",
+    "options": [
+      "立即使用 https://v9.example.com",
+      "先前内联的 URL，直到应用重新构建并重新部署",
+      "没有 URL；fetch 会抛出异常",
+      "每次请求时读取的服务端值"
+    ],
+    "correctIndex": 1,
+    "explanation": "带前缀的值在构建时被固化进打包产物，因此仅编辑文件无法改变已发布的代码。",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1014,
+    "type": "practical",
+    "question": "路由处理程序在请求时读取 process.env.PAYMENTS_KEY。运维轮换密钥并使用新值重启容器。浏览器代码不受影响，因为：",
+    "options": [
+      "该密钥从未进入客户端打包产物",
+      "重启会清除浏览器存储",
+      "路由处理程序在服务端运行并读取实时的进程环境",
+      "NEXT_PUBLIC_ 在运行时读取"
+    ],
+    "correctIndex": 2,
+    "explanation": "仅服务端使用的名称按进程求值，因此轮换密钥并重启即可更新处理程序，而无需改动客户端打包产物。",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1015,
+    "type": "practical",
+    "question": "NODE_ENV=production，而 MODE 仅在 .env.development 中定义。服务端组件记录的 MODE 为：",
+    "options": [
+      "开发环境的值",
+      "从开发环境复制的 .env 值",
+      "空的生产环境默认值",
+      "undefined，因为开发环境文件不会在生产环境加载"
+    ],
+    "correctIndex": 3,
+    "explanation": "特定环境的文件只在匹配的 NODE_ENV 下加载，因此仅用于开发的值在生产环境中不存在。",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1016,
+    "type": "practical",
+    "question": "队友提交了包含支付密钥的 .env.local。该文件和密钥应如何处理？",
+    "options": [
+      "将其从版本控制中移除，并轮换已泄露的密钥",
+      "什么也不做；.env.local 在 git 中是安全的",
+      "将其重命名为 NEXT_PUBLIC_.env.local",
+      "将其移入 public 文件夹"
+    ],
+    "correctIndex": 0,
+    "explanation": "已提交的密钥会被永久泄露，因此除了今后忽略该文件外，还必须轮换密钥。",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1017,
+    "type": "practical",
+    "question": "启动模块用模式解析 process.env，并在 API_URL 缺失时抛出异常。容器在启动时以清晰的错误信息崩溃。校验为团队带来了什么？",
+    "options": [
+      "更快的页面渲染",
+      "快速失败的报错，而不是请求稍后因 URL 为 undefined 而失败",
+      "自动生成密钥",
+      "客户端打包产物的内联"
+    ],
+    "correctIndex": 1,
+    "explanation": "以无效配置启动会把故障提前到部署阶段，那时定位问题成本更低、也更容易。",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1018,
+    "type": "practical",
+    "question": "NEXT_PUBLIC_REGION=eu 位于 .env.local 中，而 =us 位于 .env.production.local 中。生产构建会内联哪个区域？",
+    "options": [
+      "eu，因为本地文件总是优先",
+      "都不是；带前缀的变量无法被覆盖",
+      "us，因为生产环境中生产专用文件的优先级高于通用的本地文件",
+      "undefined，因为生产环境忽略这些文件"
+    ],
+    "correctIndex": 2,
+    "explanation": "优先级综合了环境特定性和本地性，因此生产构建时生产环境的本地文件胜出。",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1019,
+    "type": "practical",
+    "question": "页面在服务端组件中获取 process.env.NEXT_PUBLIC_API_URL，并将其传给客户端的 fetch。访客之后发现请求失败，此时变量已从 .env.local 中删除，但尚未重新构建。为什么？",
+    "options": [
+      "服务器继续提供旧的已内联客户端值",
+      "fetch 改为读取 .env.example",
+      "浏览器会无限期缓存 fetch URL",
+      "删除只在下次构建时生效；已部署的打包产物仍包含旧字符串"
+    ],
+    "correctIndex": 3,
+    "explanation": "客户端可见的值是编译期替换，因此已发布的打包产物保留其构建时的值。",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1020,
+    "type": "practical",
+    "question": ".env 文件被放在 public/ 中，并被浏览器代码以 /.env 引用。最先出什么问题？",
+    "options": [
+      "它作为可读取的静态文件被提供，从而泄露其内容",
+      "框架将其作为配置以最高优先级加载",
+      "浏览器拒绝获取纯文本文件",
+      "变量自动变为仅服务端可用"
+    ],
+    "correctIndex": 0,
+    "explanation": "public 下的所有内容都可被下载，因此即使框架不把它们当作配置，放在其中的密钥也会被暴露。",
+    "docUrl": "https://nextjs.org/docs/app/guides/environment-variables",
+    "topics": [
+      "environment-variables",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 1021,
+    "type": "practical",
+    "question": "app/page.tsx 将字符串赋给数字变量，并且 `next build` 以默认设置运行。会发生什么？\n\n```\nconst count: number = \"three\";\n```",
+    "options": [
+      "类型检查因该赋值而使构建失败",
+      "字符串被强制转换，构建通过",
+      "SWC 静默移除注解和所有检查",
+      "只有编辑器中的下划线出现，CI 中从不出现"
+    ],
+    "correctIndex": 0,
+    "explanation": "类型校验是构建的一部分，因此除非设置了 ignoreBuildErrors，否则普通的类型不匹配会阻止部署。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 1022,
+    "type": "practical",
+    "question": "导入 `@/lib/format` 无法解析，而相对导入可以正常工作。tsconfig 的 paths 配置块被删除了。如何修复该别名？",
+    "options": [
+      "添加一个 NEXT_PUBLIC_ 变量",
+      "恢复 paths 映射，例如 \"@/*\": [\"./src/*\"]",
+      "将文件移入 public",
+      "禁用严格模式"
+    ],
+    "correctIndex": 1,
+    "explanation": "编译器通过 paths 表解析 @，因此删除它会让所有别名导入同时失效。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 1023,
+    "type": "practical",
+    "question": "在当前版本中，页面读取 slug 时没有等待 params：\n\n```\nexport default function Page({ params }: { params: Promise<{ slug: string }> }) {\n  return <h1>{params.slug}</h1>;\n}\n```",
+    "options": [
+      "可以工作，因为 Promise 具有 slug 属性",
+      "Next.js 会为同步页面自动等待 params",
+      "TypeScript 报告 Promise 上不存在 slug，且该值会是 undefined",
+      "注解被剥离，从而在生产环境隐藏该缺陷"
+    ],
+    "correctIndex": 2,
+    "explanation": "在当前版本中 params 以 Promise 形式到达，因此代码必须先 await 才能读取段值。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1024,
+    "type": "practical",
+    "question": "路由处理程序被标注为 `(request: NextRequest)` 并读取 request.nextUrl.pathname。与普通的 Request 相比，哪个类型错误消失了？",
+    "options": [
+      "pathname 必须像 params 一样被 await",
+      "nextUrl 需要客户端组件",
+      "Headers 变得不可用",
+      "标准 Request 类型上不存在 nextUrl"
+    ],
+    "correctIndex": 3,
+    "explanation": "NextRequest 增加了已解析的 nextUrl 属性，因此访问它无需类型断言即可通过类型检查。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1025,
+    "type": "practical",
+    "question": "服务端操作的类型为 `(id: string)`，但客户端传入数字 42。在编译期什么保护了用户？",
+    "options": [
+      "客户端调用处报错，因为参数与声明的类型不匹配",
+      "没有保护；类型在打包前被擦除",
+      "服务端将数字强制转换为字符串",
+      "序列化会自动转换"
+    ],
+    "correctIndex": 0,
+    "explanation": "调用方与操作之间共享的类型会在编辑器和构建阶段捕获不匹配，早于运行时。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 1026,
+    "type": "practical",
+    "question": "next-env.d.ts 被意外删除，随后 `npm run dev` 正常启动。最可能发生了什么？",
+    "options": [
+      "开发服务器完全忽略了 TypeScript",
+      "Next.js 在启动期间重新生成了声明文件",
+      "tsconfig.json 被删除作为补偿",
+      "SWC 为该文件创建了路由"
+    ],
+    "correctIndex": 1,
+    "explanation": "生成的类型引用会由工具重新创建，因此缺失的 next-env.d.ts 会自动恢复。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 1027,
+    "type": "practical",
+    "question": "启用 strict 后，这段代码无法通过类型检查：\n\n```\nconst user: { name: string } | undefined = maybeUser();\nreturn <p>{user.name}</p>;\n```",
+    "options": [
+      "因为 JSX 无法读取对象属性",
+      "因为 maybeUser 是服务端操作",
+      "因为 user 可能为 undefined，而严格空值检查会标记 user.name",
+      "因为注解使用了联合类型"
+    ],
+    "correctIndex": 2,
+    "explanation": "严格空值检查强制对可能为 undefined 的值做防护，从而在运行时之前捕获崩溃。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 1028,
+    "type": "practical",
+    "question": "一个遗留的 .js 辅助文件通过 checkJs: true 和 JSDoc 类型进行检查。现在 .tsx 调用方中错误的参数类型会产生什么？",
+    "options": [
+      "仅在运行时崩溃",
+      "静默强制转换为 JSDoc 类型",
+      "一个 CSS 警告",
+      "构建期间在调用处出现类型错误"
+    ],
+    "correctIndex": 3,
+    "explanation": "启用 checkJs 会让 JavaScript 接受同一个检查器，因此带类型的调用方会提前暴露不匹配。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 1029,
+    "type": "practical",
+    "question": "已设置 ignoreBuildErrors: true，并且之前那个字符串赋给数字的代码被部署。生产环境的风险是什么？",
+    "options": [
+      "有缺陷的代码可能被发布，因为安全网被有意移除",
+      "没有风险，因为 SWC 也会校验类型",
+      "TypeScript 在运行时重写该值",
+      "只有编辑器停止显示下划线"
+    ],
+    "correctIndex": 0,
+    "explanation": "转译会剥离类型而不检查它们，因此忽略错误是用安全网换取构建速度。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript"
+    ]
+  },
+  {
+    "id": 1030,
+    "type": "practical",
+    "question": "metadata 导出被标注为 Metadata 类型，并提供了一个数字类型的 title。会发生什么？",
+    "options": [
+      "数字会被转换为字符串用于 title",
+      "类型检查会拒绝为字符串字段提供数字 title",
+      "title 在运行时被静默丢弃",
+      "Next.js 生成一个客户端组件"
+    ],
+    "correctIndex": 1,
+    "explanation": "为 metadata 添加类型可让检查器在页面渲染前强制执行预期结构。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/config/typescript",
+    "topics": [
+      "typescript",
+      "metadata"
+    ]
+  },
+  {
+    "id": 1031,
+    "type": "practical",
+    "question": "app/blog/about/page.tsx 和 app/blog/[slug]/page.tsx 同时存在。哪个页面响应 /blog/about？",
+    "options": [
+      "slug 为 \"about\" 的 [slug] 页面",
+      "静态的 about 页面，因为字面量段优先",
+      "都不是；构建会拒绝这一对",
+      "布局最后导入的那个"
+    ],
+    "correctIndex": 1,
+    "explanation": "精确的静态匹配优先于动态捕获，把参数化页面留给没有专用文件夹的值。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1032,
+    "type": "practical",
+    "question": "app/shop/shoes/page.tsx 渲染 \"Shoes\"，而 app/shop/[category]/page.tsx 渲染捕获到的 category。/shop/hats 显示什么？",
+    "options": [
+      "Shoes 页面",
+      "404，因为 hats 没有对应文件夹",
+      "category 为 \"hats\" 的动态页面",
+      "重定向到 /shop/shoes"
+    ],
+    "correctIndex": 2,
+    "explanation": "未匹配的字面量值会落到动态同级路由，它把 hats 捕获为段参数。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1033,
+    "type": "practical",
+    "question": "只存在 app/reports/layout.tsx 和 app/reports/Summary.tsx，没有 page。对 /reports 的请求会收到什么？",
+    "options": [
+      "在布局内渲染的 Summary",
+      "仅布局作为完整页面",
+      "重定向到 /",
+      "not-found 响应，因为该段没有终端页面"
+    ],
+    "correctIndex": 3,
+    "explanation": "布局只是包裹页面而不是替代页面，因此没有 page 文件时该路由没有叶子界面，会落到 not-found。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1034,
+    "type": "practical",
+    "question": "app/docs/_drafts/page.tsx 与 app/docs/page.tsx 并列存在。drafts 页面响应哪些 URL？",
+    "options": [
+      "没有；下划线文件夹对路由是私有的",
+      "/docs/_drafts",
+      "/drafts",
+      "同时响应 /docs 和 /docs/_drafts"
+    ],
+    "correctIndex": 0,
+    "explanation": "以下划线开头的文件夹即使包含 page 文件，也会被排除在路由表之外。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 1035,
+    "type": "practical",
+    "question": "访问 app/(store)/cart/page.tsx 和 app/checkout/page.tsx。它们的 URL 分别是什么？",
+    "options": [
+      "/(store)/cart 和 /checkout",
+      "/cart 和 /checkout",
+      "/store/cart 和 /checkout",
+      "/cart/store 和 /checkout"
+    ],
+    "correctIndex": 1,
+    "explanation": "带括号的分组不贡献任何路径文本，而普通文件夹名会成为路径段。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "route-groups"
+    ]
+  },
+  {
+    "id": 1036,
+    "type": "practical",
+    "question": "app/api/stock/route.ts 导出返回 JSON 的 GET。浏览器导航到 /api/stock 并期望一个页面。会发生什么？",
+    "options": [
+      "根布局用 HTML 包裹该 JSON",
+      "编译器错误阻止部署",
+      "JSON 响应被作为文档显示",
+      "Next.js 渲染一个空页面外壳"
+    ],
+    "correctIndex": 2,
+    "explanation": "路由处理程序直接以自身的响应作答，因此导航到那里会显示原始 JSON 载荷。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1037,
+    "type": "practical",
+    "question": "app/a/b/c/page.tsx 渲染 \"Deep\"。哪个请求能到达它？",
+    "options": [
+      "/c",
+      "/a/c",
+      "/a/b",
+      "/a/b/c"
+    ],
+    "correctIndex": 3,
+    "explanation": "每个普通文件夹贡献一个路径段，因此嵌套文件夹会拼接成完整的深层路径。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing"
+    ]
+  },
+  {
+    "id": 1038,
+    "type": "practical",
+    "question": "一次重构后，某个路径段同时拥有 page.tsx 和 route.ts。`next build` 会怎么做？",
+    "options": [
+      "因该段冲突而报错失败",
+      "对浏览器提供页面，对 fetch 调用提供 JSON",
+      "自动合并两种约定",
+      "选择 route.ts，因为它排序更靠后"
+    ],
+    "correctIndex": 0,
+    "explanation": "框架在构建时拒绝这种歧义，而不是猜测请求想要哪种约定。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1039,
+    "type": "practical",
+    "question": "在 /files/report.pdf 处请求 app/files/[name]/page.tsx。params.name 是什么？",
+    "options": [
+      "\"report\"",
+      "\"report.pdf\"",
+      "[\"files\", \"report.pdf\"]",
+      "undefined，因为点号会破坏路径段"
+    ],
+    "correctIndex": 1,
+    "explanation": "单个动态段会捕获斜杠之间的整个片段，包括文件名中的任何点号。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1040,
+    "type": "practical",
+    "question": "app/@panel/page.tsx 和 app/page.tsx 在 app/layout.tsx 下共存。访问 / 时会显示 panel 吗？",
+    "options": [
+      "在 /@panel 处显示",
+      "不显示，因为插槽需要路由组",
+      "在名为 panel 的布局插槽属性内显示，且不改变 URL",
+      "仅在强制刷新到 /panel 之后"
+    ],
+    "correctIndex": 2,
+    "explanation": "@ 开头的文件夹填充布局插槽而非路径段，因此其内容会就地显示，而 URL 仍停留在父路由。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions",
+    "topics": [
+      "routing",
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 1041,
+    "type": "practical",
+    "question": "对于 /shop/cart，这些内容的渲染顺序是什么？\n\n```\napp/layout.tsx renders Root{children}\napp/shop/layout.tsx renders Shop{children}\napp/shop/cart/page.tsx renders Cart\n```",
+    "options": [
+      "Root 位于 Shop 内部，Shop 位于 Cart 内部",
+      "只有 Shop；根布局不会嵌套",
+      "Cart 位于 Shop 内部，Shop 位于 Root 内部",
+      "Cart 位于 Root 内部，Shop 在它旁边"
+    ],
+    "correctIndex": 2,
+    "explanation": "祖先布局包裹后代内容，因此叶子页面位于最内层。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "routing"
+    ]
+  },
+  {
+    "id": 1042,
+    "type": "practical",
+    "question": "一个针对团队 id 的布局读取 params 来显示团队名称。对于 /teams/alpha/settings，它会接收到什么？\n\n```\nexport default async function Layout({ children, params }) {\n  const { id } = await params;\n  return <section>{id}{children}</section>;\n}\n```",
+    "options": [
+      "{ id: \"settings\" }，来自叶子页面",
+      "没有 params；布局从不接收它们",
+      "完整的 URL 字符串",
+      "{ id: \"alpha\" }，来自它自己的动态段"
+    ],
+    "correctIndex": 3,
+    "explanation": "动态布局会捕获自己所在段的值，因此团队 id 对共享外壳可用。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1043,
+    "type": "practical",
+    "question": "一个计数器位于 app/catalog/template.tsx 中。从 /catalog/shoes 导航到 /catalog/hats 会对计数产生什么影响？",
+    "options": [
+      "重置计数，因为模板在每次子级导航时重新挂载",
+      "像布局一样保留它",
+      "把它移入页面组件",
+      "抛出错误，因为模板不能持有状态"
+    ],
+    "correctIndex": 0,
+    "explanation": "与持续存在的布局不同，模板在每次同级导航时都会收到一个新实例。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts"
+    ]
+  },
+  {
+    "id": 1044,
+    "type": "practical",
+    "question": "根布局只返回\n\n```\n<div>{children}</div>\n```\n\n而没有 html 或 body。构建时会报告什么？",
+    "options": [
+      "什么也不报告；框架会注入文档",
+      "一个错误，指出根布局必须定义 html 和 body",
+      "一个警告，在生产环境中可以安全忽略",
+      "页面会作为片段渲染，没有文档"
+    ],
+    "correctIndex": 1,
+    "explanation": "根布局取代了文档模板，因此缺少文档标签属于结构性错误。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 1045,
+    "type": "practical",
+    "question": "app/shell.tsx 是一个客户端组件布局，从服务器页面接收 children，而子组件在服务器上获取数据库行。这个获取在何处运行？",
+    "options": [
+      "在浏览器中，因为布局是客户端的",
+      "任何地方都不运行；客户端布局的子组件无法获取数据",
+      "在子组件中的服务器上，作为已渲染的 children 传递过来",
+      "在自动创建的路由处理程序中"
+    ],
+    "correctIndex": 2,
+    "explanation": "作为 children 传递的服务器内容会在客户端布局包裹它之前于服务器端执行。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1046,
+    "type": "practical",
+    "question": "在 /orders/invoice 加载时，app/orders/loading.tsx 显示骨架屏，但其布局中的订单侧边栏仍然可见。为什么？",
+    "options": [
+      "loading 文件会替换整个文档",
+      "侧边栏由浏览器缓存渲染",
+      "loading 只对硬导航生效",
+      "边界位于布局内部，因此共享外壳得以保留"
+    ],
+    "correctIndex": 3,
+    "explanation": "段级回退嵌套在布局内部，在叶子内容流入时保留祖先 UI。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "loading-ui"
+    ]
+  },
+  {
+    "id": 1047,
+    "type": "practical",
+    "question": "app/(marketing)/layout.tsx 提供一个带页眉的根布局，app/(app)/layout.tsx 提供一个带侧边栏的根布局。访问定义在 (marketing) 下的 /pricing 会显示什么？",
+    "options": [
+      "仅 (marketing) 分组的页眉",
+      "两个页眉叠加",
+      "侧边栏，因为 app 目录树优先于分组",
+      "没有布局，因为分组不能持有根布局"
+    ],
+    "correctIndex": 0,
+    "explanation": "每个分组提供自己的根布局，因此 pricing 只继承其所在分组的外壳。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "route-groups"
+    ]
+  },
+  {
+    "id": 1048,
+    "type": "practical",
+    "question": "一个异步布局等待当前用户，并在每个设置页面之上渲染其名称。同级页面避免重复获取，因为：",
+    "options": [
+      "页面会神奇地继承布局变量",
+      "共享的获取在共同祖先布局中只发生一次",
+      "异步页面根本无法获取",
+      "用户存储在 URL 中"
+    ],
+    "correctIndex": 1,
+    "explanation": "在祖先中获取会使结果通过渲染输出和共享辅助函数对整个子树可用。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 1049,
+    "type": "practical",
+    "question": "一个用于 /docs/[section] 的布局使用 section 参数渲染面包屑。从 /docs/guides/intro 导航到 /docs/guides/advanced 会对该布局产生什么影响？",
+    "options": [
+      "首次导航后永久卸载",
+      "接收到 section \"advanced\"，因为它是叶子段名称",
+      "重新挂载，section 仍为 \"guides\"，只更新页面",
+      "抛出错误，因为布局无法读取 params"
+    ],
+    "correctIndex": 2,
+    "explanation": "对于共享相同 section 值的子级，布局保持挂载，而叶子页面槽位发生变化。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "dynamic-routes",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1050,
+    "type": "practical",
+    "question": "app/dashboard/layout.tsx 渲染一个导航加上 {children}。从 /dashboard/home 点击到 /dashboard/billing 时导航保持不变，因为：",
+    "options": [
+      "布局被原样缓存在浏览器中",
+      "导航被复制到每个页面中",
+      "Next.js 重新加载文档但恢复滚动位置",
+      "共享布局在客户端导航期间保持挂载"
+    ],
+    "correctIndex": 3,
+    "explanation": "部分渲染保留共同祖先，因此导航只替换不同的子段。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/layout",
+    "topics": [
+      "layouts",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1051,
+    "type": "practical",
+    "question": "对于 /authors/mina/books/42，此页面会接收到什么？\n\n```\napp/authors/[author]/books/[bookId]/page.tsx\nexport default async function Page({ params }) {\n  const p = await params;\n  return <p>{p.author}:{p.bookId}</p>;\n}\n```",
+    "options": [
+      "{ slug: \"mina/books/42\" }",
+      "{ author: \"books\", bookId: \"42\" }",
+      "{ id: \"42\" }",
+      "{ author: \"mina\", bookId: \"42\" }"
+    ],
+    "correctIndex": 3,
+    "explanation": "每个带方括号的文件夹贡献一个命名字段，因此两个捕获值都可分别获取。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1052,
+    "type": "practical",
+    "question": "generateStaticParams 返回\n\n```\n[{ slug: \"red\" }, { slug: \"blue\" }]\n```\n\n并且 dynamicParams 为 false。/colors/green 会产生什么？",
+    "options": [
+      "404，因为 green 未被枚举",
+      "一个生成后缓存的页面",
+      "green URL 下的 red 页面",
+      "重定向到 /colors/blue"
+    ],
+    "correctIndex": 0,
+    "explanation": "在禁用按需生成的情况下，只存在构建时枚举的值。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1053,
+    "type": "practical",
+    "question": "在默认 dynamicParams 下，/colors/green 首次被请求并成功生成。第二次请求如何被提供？",
+    "options": [
+      "每次都从头重新生成",
+      "来自缓存的生成输出",
+      "在重新部署前返回 404",
+      "由最近的静态同级页面提供"
+    ],
+    "correctIndex": 1,
+    "explanation": "按需生成会缓存其结果，因此后续请求复用已实体化的页面。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "caching"
+    ]
+  },
+  {
+    "id": 1054,
+    "type": "practical",
+    "question": "app/teams/[team] 中的布局从 params 渲染团队名称。对于 /teams/blue/members，该布局显示什么？",
+    "options": [
+      "\"members\"",
+      "undefined",
+      "\"blue\"",
+      "叶子页面标题"
+    ],
+    "correctIndex": 2,
+    "explanation": "布局捕获自己所在段的值，对于其下所有子级该值都保持为 \"blue\"。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1055,
+    "type": "practical",
+    "question": "generateMetadata 等待 params 并将 slug 转为大写。对于 /notes/hello-world，输出的标题是什么？",
+    "options": [
+      "\"hello-world\"",
+      "\"Notes\"",
+      "undefined",
+      "\"HELLO-WORLD\""
+    ],
+    "correctIndex": 3,
+    "explanation": "元数据生成接收相同的已捕获 params，因此转换应用于捕获到的 slug。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "metadata"
+    ]
+  },
+  {
+    "id": 1056,
+    "type": "practical",
+    "question": "一个针对 /products/gaming%20laptop 的请求到达 app/products/[name]/page.tsx。params.name 是什么？",
+    "options": [
+      "\"gaming laptop\"",
+      "\"gaming%20laptop\" 字面值",
+      "[\"gaming\", \"laptop\"]",
+      "undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "路由在捕获之前解码该段，因此页面接收到人类可读的值。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1057,
+    "type": "practical",
+    "question": "一个页面在数据库中查找 params.id，什么也没找到，于是调用 notFound()。对于 /items/missing，访问者会看到什么？",
+    "options": [
+      "一个空的产品页面",
+      "最近的 not-found UI，状态为 404",
+      "重定向到 items 索引",
+      "之前查看过的条目"
+    ],
+    "correctIndex": 1,
+    "explanation": "缺失的实体是动态路由的正常结果，应由 notFound() 处理，而不是渲染空 UI。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "not-found"
+    ]
+  },
+  {
+    "id": 1058,
+    "type": "practical",
+    "question": "父布局中的 generateStaticParams 为 app/[lang]/page.tsx 返回\n\n```\n[{ lang: \"en\" }, { lang: \"fr\" }]\n```\n\n哪些 URL 会预渲染？",
+    "options": [
+      "/lang/en 和 /lang/fr",
+      "仅 /en",
+      "/en 和 /fr",
+      "所有可能的语言"
+    ],
+    "correctIndex": 2,
+    "explanation": "父级声明的参数在构建时为后代页面枚举动态值。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "static-generation",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1059,
+    "type": "practical",
+    "question": "app/shop/[category]/page.tsx 存在，但 app/shop/page.tsx 不存在。访问 /shop 会产生什么？",
+    "options": [
+      "带有空 category 的动态页面",
+      "重定向到第一个分类",
+      "会话中最后访问的分类",
+      "not-found 响应，因为父段没有页面"
+    ],
+    "correctIndex": 3,
+    "explanation": "单段动态子级无法满足其父路径，因此 /shop 没有终端页面。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes",
+      "routing"
+    ]
+  },
+  {
+    "id": 1060,
+    "type": "practical",
+    "question": "捕获两个段，页面为 /geo/eu/paris 返回 `${p.region}-${p.city}`。渲染出的文本是什么？",
+    "options": [
+      "\"eu-paris\"",
+      "\"paris-eu\"",
+      "\"geo-eu-paris\"",
+      "\"undefined-undefined\""
+    ],
+    "correctIndex": 0,
+    "explanation": "命名捕获按文件夹顺序保留为不同字段，因此 region 是 eu，city 是 paris。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1061,
+    "type": "practical",
+    "question": "对于 /files/a/b/c.txt，匹配 app/files/[...parts]/page.tsx，params.parts 是什么？",
+    "options": [
+      "[\"a\", \"b\", \"c.txt\"]",
+      "\"a/b/c.txt\"",
+      "[\"files\", \"a\", \"b\", \"c.txt\"]",
+      "\"c.txt\""
+    ],
+    "correctIndex": 0,
+    "explanation": "必需的捕获所有段会把所有剩余段收集到所选名称下的数组中。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 1062,
+    "type": "practical",
+    "question": "当 path 为 undefined 时，app/wiki/[[...path]]/page.tsx 渲染 \"Index\"。访问 /wiki 会显示什么？",
+    "options": [
+      "404，因为可选捕获所有段会跳过父级",
+      "\"Index\"，因为可选段匹配零个片段",
+      "首页",
+      "针对 undefined params 的错误页面"
+    ],
+    "correctIndex": 1,
+    "explanation": "可选捕获所有段以 undefined params 匹配其父路径，页面据此分支。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 1063,
+    "type": "practical",
+    "question": "对于 /wiki/react/hooks，匹配 app/wiki/[[...path]]/page.tsx，页面会接收到什么？",
+    "options": [
+      "path = \"react/hooks\"",
+      "path = \"hooks\"",
+      "path = [\"react\", \"hooks\"]",
+      "path = undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "即使采用可选形式，存在的段也以数组形式传入；只有裸父路径才产生 undefined。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 1064,
+    "type": "practical",
+    "question": "单独请求 /assets 时命中 app/assets/[...name]/page.tsx。会发生什么？",
+    "options": [
+      "它以空数组渲染",
+      "它从捕获所有段渲染 assets 索引",
+      "它重定向到 /assets/name",
+      "它不匹配；父级没有页面"
+    ],
+    "correctIndex": 3,
+    "explanation": "必需的捕获所有段至少需要一个后续段，因此裸父路径会落空。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 1065,
+    "type": "practical",
+    "question": "generateStaticParams 返回。\n\n```\n\n[{ parts: [\"a\", \"b\"] }, { parts: [\"a\"] }]\n\n```\n\n哪些路径会预渲染？",
+    "options": [
+      "/x/a/b 和 /x/a，针对 files 段",
+      "/x/a 和 /x/b",
+      "仅 /x/a/b",
+      "每个两段路径"
+    ],
+    "correctIndex": 0,
+    "explanation": "每个返回的数组在父段下拼接后，成为一个具体的后续路径。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1066,
+    "type": "practical",
+    "question": "app/api/proxy/[...path]/route.ts 中的处理程序为 /api/proxy/img/logo.png 读取 params.path。它持有什么？",
+    "options": [
+      "\"img/logo.png\"",
+      "[\"img\", \"logo.png\"]",
+      "undefined",
+      "[\"api\", \"proxy\"]"
+    ],
+    "correctIndex": 1,
+    "explanation": "路由处理程序接收相同的捕获所有段数组，从而实现通配符代理端点。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1067,
+    "type": "practical",
+    "question": "对于 /docs/getting%20started，匹配 app/docs/[...slug]/page.tsx，拼接后的 slug 会渲染成什么？",
+    "options": [
+      "\"getting%20started\"",
+      "\"docs/getting started\"",
+      "\"getting started\"",
+      "针对编码段的错误"
+    ],
+    "correctIndex": 2,
+    "explanation": "各片段在捕获前被解码，因此拼接后得到可读的主题路径。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 1068,
+    "type": "practical",
+    "question": "开发者把 [...slug] 重命名为 [...topic]，但页面代码仍然读取 params.slug。对于 /guides/react，会渲染出什么？",
+    "options": [
+      "旧键下的 \"react\"",
+      "一个强制修复重命名的构建错误",
+      "两个键具有相同的值",
+      "undefined 的主题文本，因为捕获现在位于 params.topic 下"
+    ],
+    "correctIndex": 3,
+    "explanation": "文件夹名称就是参数键，因此重命名会移动该值，过时的读取会变成 undefined。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes",
+      "typescript"
+    ]
+  },
+  {
+    "id": 1069,
+    "type": "practical",
+    "question": "app/blog/[[...slug]]/page.tsx 和 app/blog/page.tsx 同时存在。访问 /blog 会有问题，因为：",
+    "options": [
+      "两个页面都以有歧义的方式占用 /blog URL",
+      "捕获所有段不能有静态同级",
+      "blog 文件夹需要先有一个布局",
+      "可选捕获所有段要求 dynamicParams 为 false"
+    ],
+    "correctIndex": 0,
+    "explanation": "一个 URL 只需要一个终端页面，因此重叠的占用必须通过移除其中一个来解决。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes",
+      "routing"
+    ]
+  },
+  {
+    "id": 1070,
+    "type": "practical",
+    "question": "app/shop/[[...category]]/page.tsx 用 \"/\" 拼接 params.category，或显示 \"All\"。对于 /shop/shoes/red，它会显示什么？",
+    "options": [
+      "\"All\"",
+      "\"shoes/red\"",
+      "\"shoes\"",
+      "[\"shoes\", \"red\"] 作为原始文本"
+    ],
+    "correctIndex": 1,
+    "explanation": "拼接捕获到的数组可重建后续路径，用于显示或查找。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes",
+    "topics": [
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 1071,
+    "type": "practical",
+    "question": "app/(help)/faq/page.tsx 渲染 \"FAQ\"。它由哪个 URL 提供？",
+    "options": [
+      "/(help)/faq",
+      "/faq",
+      "/help/faq",
+      "/faq/help"
+    ],
+    "correctIndex": 1,
+    "explanation": "带括号的文件夹不会添加任何路径文本，因此 URL 中只出现 faq 段。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "routing"
+    ]
+  },
+  {
+    "id": 1072,
+    "type": "practical",
+    "question": "app/(a)/pricing/page.tsx 和 app/(b)/pricing/page.tsx 同时存在。启动应用会产生什么结果？",
+    "options": [
+      "a 版本胜出",
+      "两者依次渲染",
+      "发生冲突，因为 /pricing 会有两个页面",
+      "其中一个仅通过 HTTPS 提供"
+    ],
+    "correctIndex": 2,
+    "explanation": "路由组不会区分相同的 URL，因此重复的终端页面会在构建时产生冲突。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "routing"
+    ]
+  },
+  {
+    "id": 1073,
+    "type": "practical",
+    "question": "把 app/about/page.tsx 移动到 app/(company)/about/page.tsx 而不移动它的布局，页面会怎样变化？",
+    "options": [
+      "URL 变为 /company/about",
+      "它变得无法路由",
+      "它变成并行插槽",
+      "URL 保持 /about；路由组祖先现在会包裹它"
+    ],
+    "correctIndex": 3,
+    "explanation": "路由组对 URL 透明，但在结构上仍然存在，因此只有布局继承关系会改变。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1074,
+    "type": "practical",
+    "question": "访问 /42 时命中 app/(shop)/[id]/page.tsx。页面会收到什么？",
+    "options": [
+      "{ id: \"42\" }，路由组不可见",
+      "{ group: \"shop\", id: \"42\" }",
+      "什么都没有，因为路由组会阻止动态段",
+      "{ slug: \"shop/42\" }"
+    ],
+    "correctIndex": 0,
+    "explanation": "路由组内的动态段行为正常；只有组名会从路径中消失。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1075,
+    "type": "practical",
+    "question": "app/(admin)/layout.tsx 显示一个侧边栏，并且存在 app/(admin)/users/page.tsx。访问 /users 会显示什么？",
+    "options": [
+      "什么都没有，因为 admin 路由组是私有的",
+      "侧边栏包裹 /users 处的 users 页面",
+      "在 /(admin)/users 处的侧边栏",
+      "重定向到 /admin/users"
+    ],
+    "correctIndex": 1,
+    "explanation": "路由组布局会应用于其后代，而组名不会出现在地址中。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1076,
+    "type": "practical",
+    "question": "开发者把 (_internal) 重命名为 (internal)，以为这样能保持私密。原本隐藏的页面现在会怎样？",
+    "options": [
+      "仍然隐藏，因为括号也会排除路由",
+      "变成并行插槽",
+      "在其内部路径上变得可路由",
+      "按设计返回 404"
+    ],
+    "correctIndex": 2,
+    "explanation": "括号只用于组织，并不会排除路由；这与重命名前存在的下划线前缀不同。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 1077,
+    "type": "practical",
+    "question": "app/(public)/page.tsx 渲染落地页，并且 app/page.tsx 已被删除。访问 / 会显示什么？",
+    "options": [
+      "404，因为根页面被移动了",
+      "仅 (public) 布局",
+      "重定向到 /public",
+      "路由组页面，因为路由组可以承载根段"
+    ],
+    "correctIndex": 3,
+    "explanation": "顶层路由组内直接放置的页面仍然定义根 URL，因为路由组不会添加路径段。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "routing"
+    ]
+  },
+  {
+    "id": 1078,
+    "type": "practical",
+    "question": "app/docs/(guides)/install/page.tsx 和 app/docs/(reference)/api/page.tsx 共存。它们的 URL 是什么？",
+    "options": [
+      "/docs/install 和 /docs/api",
+      "/docs/guides/install 和 /docs/reference/api",
+      "只有其中一个可路由",
+      "/install 和 /api"
+    ],
+    "correctIndex": 0,
+    "explanation": "嵌套的路由组同样是透明的，因此 docs 前缀加上叶子段构成各自的地址。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "routing"
+    ]
+  },
+  {
+    "id": 1079,
+    "type": "practical",
+    "question": "app/(one)/layout.tsx 和 app/(two)/layout.tsx 是不同的根布局。(two) 中的页面会在哪个布局下渲染？",
+    "options": [
+      "两个根布局嵌套",
+      "仅 (two) 根布局",
+      "按字母顺序排在最前的根布局",
+      "没有根布局；路由组不能作为根"
+    ],
+    "correctIndex": 1,
+    "explanation": "每个路由组提供自己的根布局，路由会选择包含该页面的路由组对应的外壳。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1080,
+    "type": "practical",
+    "question": "app/(help)/loading.tsx 显示 help 专用的骨架屏。导航到 help 页面时会显示该骨架屏吗？",
+    "options": [
+      "对应用中的每个路由都显示",
+      "从不显示；loading 文件不能放在路由组中",
+      "仅在该路由组段加载时显示",
+      "仅在硬刷新时显示"
+    ],
+    "correctIndex": 2,
+    "explanation": "回退约定只作用于其子树，即使这些约定是由路由组定义的也是如此。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/route-groups",
+    "topics": [
+      "route-groups",
+      "loading-ui"
+    ]
+  },
+  {
+    "id": 1081,
+    "type": "practical",
+    "question": "app/layout.tsx 解构了 { children, sidebar, footer }。哪个 prop 接收 app/@sidebar/page.tsx？",
+    "options": [
+      "children",
+      "footer",
+      "sidebar",
+      "都不是，除非手动导入"
+    ],
+    "correctIndex": 2,
+    "explanation": "文件夹名去掉 @ 后成为布局的 prop，因此 sidebar 由该插槽子树填充。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1082,
+    "type": "practical",
+    "question": "app/@modal/default.tsx 返回 null，被拦截的照片在软导航时打开。关闭模态框会软导航回 feed。此时 @modal 由什么填充？",
+    "options": [
+      "再次显示照片对话框",
+      "404 页面",
+      "children 插槽的内容",
+      "default.tsx 返回的 null，feed 页面保持不变"
+    ],
+    "correctIndex": 3,
+    "explanation": "在 feed URL 下没有匹配的 modal 子页面时，插槽回退不会渲染任何内容。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 1083,
+    "type": "practical",
+    "question": "硬加载 /feed/photo/4 时，@modal/default.tsx 返回空面板，而 children 中有完整的照片页面，会显示什么？",
+    "options": [
+      "完整的照片页面，modal 插槽使用其回退内容",
+      "模态对话框覆盖在空白的 feed 上",
+      "两者各堆叠两次",
+      "并行路由冲突错误"
+    ],
+    "correctIndex": 0,
+    "explanation": "直接加载无法知道原本想要的是模态框，因此 children 渲染规范页面，而插槽使用回退内容。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 1084,
+    "type": "practical",
+    "question": "app/@analytics/loading.tsx 存在，而 app/@team/page.tsx 加载缓慢。导航到仪表盘时会发生什么？",
+    "options": [
+      "整个页面被 analytics 数据阻塞",
+      "在 analytics 插槽中显示骨架屏，同时 team 内容单独流式加载",
+      "把两个 loading 文件合并显示",
+      "失败，因为插槽不能独立加载"
+    ],
+    "correctIndex": 1,
+    "explanation": "插槽边界相互独立，因此每个区域会按自己的节奏流式加载或使用回退内容。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "loading-ui",
+      "streaming"
+    ]
+  },
+  {
+    "id": 1085,
+    "type": "practical",
+    "question": "某个布局接收了一个插槽 prop 但从不渲染它。插槽页面位于 @filters 下。访问者会看到什么？",
+    "options": [
+      "filters 内容自动显示在页面之上",
+      "因未使用的 prop 而构建报错",
+      "该插槽什么也不显示，因为是否渲染由布局决定",
+      "filters 内容出现在地址栏中"
+    ],
+    "correctIndex": 2,
+    "explanation": "插槽 prop 是组合点；省略其中一个就会从结果中去掉该区域。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1086,
+    "type": "practical",
+    "question": "app/@panel/settings/page.tsx 与 app/page.tsx 并存。哪个 URL 能到达设置面板？",
+    "options": [
+      "/@panel/settings",
+      "/panel/settings",
+      "没有；面板只在 children 变化时渲染",
+      "/settings，且其布局中的 panel 插槽处于激活状态"
+    ],
+    "correctIndex": 3,
+    "explanation": "父路由决定 URL，而布局路由在匹配的子路径下填充 panel 插槽。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "routing"
+    ]
+  },
+  {
+    "id": 1087,
+    "type": "practical",
+    "question": "app/@modal/(.)photo/[id]/page.tsx 与 app/feed/photo/[id]/page.tsx 配对。从 /feed 软导航到 /feed/photo/7 会显示什么？",
+    "options": [
+      "feed 页面，照片对话框显示在 modal 插槽中",
+      "仅完整的照片页面",
+      "两个堆叠的 feed",
+      "404，因为路由冲突"
+    ],
+    "correctIndex": 0,
+    "explanation": "拦截在软导航时填充插槽，而 children 保留底层的 feed。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 1088,
+    "type": "practical",
+    "question": "app/@sidebar/error.tsx 存在。侧边栏页面抛出错误，而主页面正常。会渲染什么？",
+    "options": [
+      "整个应用的错误页面",
+      "侧边栏插槽中的错误界面，主内容保持不变",
+      "空白文档",
+      "/ 的 not-found 页面"
+    ],
+    "correctIndex": 1,
+    "explanation": "每个插槽的错误边界会把故障限制在其区域内，这与独立导航相匹配。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1089,
+    "type": "practical",
+    "question": "用户在地址栏输入 /@team，期望打开 team 插槽页面。结果是？",
+    "options": [
+      "team 插槽全屏渲染",
+      "布局，且 team 被强制放入 children",
+      "404，因为 @team 不是 URL 段",
+      "重定向到 /team"
+    ],
+    "correctIndex": 2,
+    "explanation": "插槽名称永远不会构成路径段，因此该地址不匹配任何路由。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes",
+      "routing"
+    ]
+  },
+  {
+    "id": 1090,
+    "type": "practical",
+    "question": "app/@chart/default.tsx 渲染 \"No chart\"，而当前仪表盘 URL 没有 chart 子页面。图表区域会显示什么？",
+    "options": [
+      "未匹配插槽错误",
+      "重复的主页面",
+      "什么都不显示，直到手动添加子页面",
+      "来自回退文件的 \"No chart\""
+    ],
+    "correctIndex": 3,
+    "explanation": "default.tsx 是为在当前 URL 下没有匹配路由的插槽指定的填充内容。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes",
+    "topics": [
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 1091,
+    "type": "practical",
+    "question": "app/feed/(.)photo/[id]/page.tsx 拦截哪个规范路由？",
+    "options": [
+      "/photo/[id]",
+      "/feed/[id]",
+      "/[id]",
+      "/feed/photo/[id]"
+    ],
+    "correctIndex": 3,
+    "explanation": "(.) 指向与 feed 相同的层级，因此被拦截的段解析到 /feed 下。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes",
+      "routing"
+    ]
+  },
+  {
+    "id": 1092,
+    "type": "practical",
+    "question": "在 app/feed/gallery 内部，(..)photo/[id] 指向哪个规范路由？",
+    "options": [
+      "/feed/photo/[id]",
+      "/feed/gallery/photo/[id]",
+      "/photo/[id]",
+      "/gallery/photo/[id]"
+    ],
+    "correctIndex": 0,
+    "explanation": "从 gallery 向上爬一级到达 feed 层级，然后再进入 photo。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 1093,
+    "type": "practical",
+    "question": "在 app/a/b/c 内部，(..)(..)item/[id] 拦截哪个路由？",
+    "options": [
+      "/a/b/c/item/[id]",
+      "/a/item/[id]",
+      "/item/[id]",
+      "/b/item/[id]"
+    ],
+    "correctIndex": 1,
+    "explanation": "从 c 向上爬两级到达 a 层级，然后追加 item。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 1094,
+    "type": "practical",
+    "question": "在 app/deep/nested/view 内部，(...)photo/[id] 拦截哪个路由？",
+    "options": [
+      "/deep/nested/view/photo/[id]",
+      "/deep/photo/[id]",
+      "/photo/[id]",
+      "/nested/photo/[id]"
+    ],
+    "correctIndex": 2,
+    "explanation": "三个点表示绝对路径，从任意深度都指向根级的 photo 段。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 1095,
+    "type": "practical",
+    "question": "用户从 /feed 软点击到 /feed/photo/3，然后刷新。刷新后会看到什么？",
+    "options": [
+      "模态框仍然覆盖在 feed 上",
+      "没有任何照片的 feed",
+      "来自拦截文件夹的 404",
+      "/feed/photo/3 处的完整照片页面"
+    ],
+    "correctIndex": 3,
+    "explanation": "硬加载会绕过拦截，直接解析规范的照片页面。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1096,
+    "type": "practical",
+    "question": "关闭照片模态框会回到 /feed。feed 的滚动位置会怎样？",
+    "options": [
+      "保持不变，因为背景页面从未卸载",
+      "重置到顶部",
+      "丢失，因为 URL 改变了",
+      "由框架从 localStorage 恢复"
+    ],
+    "correctIndex": 0,
+    "explanation": "底层的 children 内容一直挂载在插槽后面，因此其界面状态在覆盖层关闭后仍然保留。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes",
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 1097,
+    "type": "practical",
+    "question": "app/@modal/(.)login/page.tsx 位于 app 下。从 /pricing 点击登录链接会软导航到哪里？",
+    "options": [
+      "/pricing/login",
+      "/login，作为覆盖在 pricing 上的模态框",
+      "/(.)login",
+      "无处可去；拦截需要一个 feed 段"
+    ],
+    "correctIndex": 1,
+    "explanation": "从根插槽进行的同级拦截会把登录页作为覆盖层，而 pricing 仍是背景页面。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes",
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 1098,
+    "type": "practical",
+    "question": "朋友在新标签页中打开了指向 /feed/photo/9 的可分享链接。他们会看到什么？",
+    "options": [
+      "模态框覆盖在别人的 feed 上",
+      "强制打开对话框的 feed",
+      "独立的照片页面",
+      "重定向到 /feed"
+    ],
+    "correctIndex": 2,
+    "explanation": "冷加载没有可保留的背景上下文，因此规范页面才是正确的结果。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 1099,
+    "type": "practical",
+    "question": "放置 app/feed/modal/(..)photo/[id] 的本意是 /feed/photo/[id]。多出的 modal 文件夹使 (..) 向上爬到？",
+    "options": [
+      "根级的 /photo/[id]",
+      "/feed/modal/photo/[id]",
+      "布局文件",
+      "/feed/photo/[id]"
+    ],
+    "correctIndex": 3,
+    "explanation": "计数是相对于所在文件夹的，因此从 feed/modal 向上爬一级先到达 feed，再进入 photo。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes"
+    ]
+  },
+  {
+    "id": 1100,
+    "type": "practical",
+    "question": "被拦截的对话框中包含一个指向规范照片页面的链接。通过普通锚点以硬导航的方式跟随它会怎样？",
+    "options": [
+      "加载完整的照片页面，因为这是一个文档请求",
+      "仍然被自动拦截",
+      "与插槽发生 409 冲突",
+      "完全移除 URL"
+    ],
+    "correctIndex": 0,
+    "explanation": "拦截与客户端软路由绑定；文档请求会解析规范路由。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes",
+    "topics": [
+      "intercepting-routes",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1101,
+    "type": "practical",
+    "question": "登录表单提交成功并渲染：\n\n```\n\n<Link href=\"/dashboard\" replace>\n\n```\n\n用户按下“返回”。会出现什么？",
+    "options": [
+      "登录之前的页面，因为 replace 覆盖了表单条目",
+      "来自历史记录的登录页面",
+      "又是 /dashboard",
+      "空白的历史记录状态"
+    ],
+    "correctIndex": 0,
+    "explanation": "replace 会替换当前历史条目，因此“返回”会跳过临时的登录界面。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1102,
+    "type": "practical",
+    "question": "商品网格中的链接使用了对象形式的 href。\n\n```\n\n{ pathname: \"/item/[id]\", query: { id: \"kb-9\", ref: \"sale\" } }\n\n```\n\n会生成哪个 URL？",
+    "options": [
+      "/item/[id]?id=kb-9&ref=sale",
+      "/item/kb-9?ref=sale",
+      "/kb-9?ref=sale",
+      "/item?id=kb-9"
+    ],
+    "correctIndex": 1,
+    "explanation": "id 会填充方括号段，而其余的查询值则成为搜索参数。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1103,
+    "type": "practical",
+    "question": "在生产环境中，页脚里指向静态 /pricing 页面的链接滚动进入视口。在任何点击之前，Link 会做什么？",
+    "options": [
+      "等待点击，然后获取所有内容",
+      "在悬停之前拒绝导航",
+      "通过 prefetch 在后台下载 pricing 资源",
+      "仅在提交之后才预取"
+    ],
+    "correctIndex": 2,
+    "explanation": "在生产环境中，可见的静态链接会被预取，因此随后的导航感觉是即时的。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "performance"
+    ]
+  },
+  {
+    "id": 1104,
+    "type": "practical",
+    "question": "一个服务端渲染的文章列表把文章映射为 Link 组件，且没有任何 use client 文件。点击其中一个仍然会软导航，因为：",
+    "options": [
+      "整个页面秘密地变成了客户端组件",
+      "在 React 中锚点总是软导航",
+      "浏览器缓存了目标地址",
+      "Link 由框架作为客户端组件提供"
+    ],
+    "correctIndex": 3,
+    "explanation": "导入框架的客户端组件并不会把它的服务端父级变成客户端包。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "server-components"
+    ]
+  },
+  {
+    "id": 1105,
+    "type": "practical",
+    "question": "从 /docs 顶部点击指向 /docs#install 的 Link。浏览器会如何处理该哈希？",
+    "options": [
+      "导航到同一页面上的 install 锚点",
+      "忽略哈希并重新加载",
+      "把片段当作独立页面预取",
+      "从 URL 中去除哈希"
+    ],
+    "correctIndex": 0,
+    "explanation": "带哈希的 href 指向页面内锚点，因此现有文档会滚动，而不是进行路由。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1106,
+    "type": "practical",
+    "question": "中键点击 Link 会在新标签页中打开。为什么这能正常工作？",
+    "options": [
+      "Link 手动调用了 window.open",
+      "渲染出的元素是真正的锚点，其 href 由浏览器原生处理",
+      "中键点击被转换为 router.push",
+      "预取提前打开了标签页"
+    ],
+    "correctIndex": 1,
+    "explanation": "真正的锚点保留了原生浏览器手势，而基于按钮的伪链接会破坏这些手势。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking"
+    ]
+  },
+  {
+    "id": 1107,
+    "type": "practical",
+    "question": "某个 Link 的 href 是 \"https://example.com/docs\"。点击时会发生哪种导航？",
+    "options": [
+      "客户端路由到内部镜像",
+      "构建时重写为 /docs",
+      "普通的外部文档导航",
+      "对外部站点的预取"
+    ],
+    "correctIndex": 2,
+    "explanation": "绝对的外部 URL 交给浏览器处理，而不是内部路由器。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking"
+    ]
+  },
+  {
+    "id": 1108,
+    "type": "practical",
+    "question": "一个标签栏使用\n\n```\n<Link href=\"/tab/a\" scroll={false}>\n```\n\n来保留内部滚动。点击它会保持什么？",
+    "options": [
+      "上一页面的垂直位置",
+      "页脚保持固定",
+      "浏览器缩放级别",
+      "什么都不保持；选择退出滚动会禁用滚动到顶部的步骤"
+    ],
+    "correctIndex": 3,
+    "explanation": "scroll={false} 让自行管理滚动容器的界面退出默认的顶部重置。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1109,
+    "type": "practical",
+    "question": "对象 href 中的查询值包含一个空格：\n\n```\n\n{ q: \"hello world\" }\n\n```\n\n生成的 URL 包含？",
+    "options": [
+      "由路由器安全编码的 Hello%20world",
+      "一个字面空格",
+      "仅加号的路径，破坏路由",
+      "被截断的查询"
+    ],
+    "correctIndex": 0,
+    "explanation": "结构化 href 会序列化并编码值，避免原始插值产生无效 URL。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking"
+    ]
+  },
+  {
+    "id": 1110,
+    "type": "practical",
+    "question": "在生产环境中，一个动态的 /reports 链接进入视口。预取在点击之前预热了什么？",
+    "options": [
+      "永久地预热整个动态报告数据",
+      "路由外壳直到其加载边界，而不是过期的最终数据",
+      "页面上每一个被链接的报告",
+      "什么都没有，因为动态路由从不预取"
+    ],
+    "correctIndex": 1,
+    "explanation": "动态预取在设计上是部分的，它预热导航外壳，同时在点击时保持数据新鲜。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/link",
+    "topics": [
+      "linking",
+      "loading-ui"
+    ]
+  },
+  {
+    "id": 1111,
+    "type": "practical",
+    "question": "一个筛选按钮执行：\n\n```\n\nrouter.replace(`/catalog?sort=${value}`, { scroll: false })\n\n```\n\n网格和滚动会发生什么？",
+    "options": [
+      "完全重新加载并回到顶部",
+      "软导航以新的 searchParams 重新渲染，同时滚动位置保持不变",
+      "只有地址栏文字改变，数据保持过期",
+      "堆叠一个新的历史条目"
+    ],
+    "correctIndex": 1,
+    "explanation": "replace 驱动客户端导航，不会推入历史记录或重置滚动，符合筛选式更新的场景。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating"
+    ]
+  },
+  {
+    "id": 1112,
+    "type": "practical",
+    "question": "悬停时，菜单调用了 router.prefetch(\"/checkout\")。之后的点击会受益，因为：",
+    "options": [
+      "结账数据被永久冻结",
+      "表单被自动提交",
+      "路由已被提前预热，降低了导航延迟",
+      "路由器缓存被绕过"
+    ],
+    "correctIndex": 2,
+    "explanation": "预取把路由工作提前，因此点击时会针对已经预热的数据载荷进行解析。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "linking"
+    ]
+  },
+  {
+    "id": 1113,
+    "type": "practical",
+    "question": "在客户端表单中编辑个人资料后，成功回调调用了 router.refresh()。页眉中的名称更新了，但表单状态保留，因为：",
+    "options": [
+      "刷新会重新加载文档",
+      "表单被对 React 隐藏了",
+      "Cookie 被清除了",
+      "服务端数据载荷被重新请求，而客户端树保持不变"
+    ],
+    "correctIndex": 3,
+    "explanation": "刷新会使路由器/服务端缓存失效以获取当前数据，同时不会卸载客户端组件。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating"
+    ]
+  },
+  {
+    "id": 1114,
+    "type": "practical",
+    "question": "在账单页面上，导航链接把 usePathname() 与 \"/billing\" 进行比较。比较结果是？",
+    "options": [
+      "true，因为当前路径名是 /billing",
+      "\"/invoices\"，下一个路由",
+      "在每次客户端导航期间为 null",
+      "一个带有 pathname 字段的对象"
+    ],
+    "correctIndex": 0,
+    "explanation": "该 hook 返回当前路径字符串，使活动状态的判断变得直接。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating"
+    ]
+  },
+  {
+    "id": 1115,
+    "type": "practical",
+    "question": "对于 /search?q=react&page=2，客户端组件打印 useSearchParams().get(\"q\") 的结果。它会打印？",
+    "options": [
+      "\"page\"",
+      "\"react\"",
+      "\"2\"",
+      "null"
+    ],
+    "correctIndex": 1,
+    "explanation": "该 hook 把实时查询字符串作为只读参数暴露出来，供客户端读取。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating"
+    ]
+  },
+  {
+    "id": 1116,
+    "type": "practical",
+    "question": "结账成功后，按钮调用了 router.back()。用户会落到？",
+    "options": [
+      "总是首页",
+      "刷新后的结账页面",
+      "上一个历史条目，就像浏览器的“返回”手势",
+      "登录界面"
+    ],
+    "correctIndex": 2,
+    "explanation": "以编程方式返回镜像了历史遍历，复用之前的条目及其滚动恢复。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating"
+    ]
+  },
+  {
+    "id": 1117,
+    "type": "practical",
+    "question": "一个静态预渲染的页面使用了 useSearchParams，而该客户端组件周围没有 Suspense 边界。`next build` 会报告？",
+    "options": [
+      "什么都没有；静态页面会自动退出",
+      "布局中的类型错误",
+      "仅仅是性能警告",
+      "针对使用搜索参数的客户端组件的缺少 Suspense 错误"
+    ],
+    "correctIndex": 3,
+    "explanation": "静态生成在预渲染期间无法解析实时搜索参数，因此需要一个边界来流式传输该部分。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "streaming"
+    ]
+  },
+  {
+    "id": 1118,
+    "type": "practical",
+    "question": "进度条需要像 Pages Router 那样的路由变化事件。在 App Router 中，团队改用？",
+    "options": [
+      "监视向慢速段导航的过渡/待定状态",
+      "router.events.on(\"routeChangeStart\")",
+      "仅使用 window.onpopstate",
+      "Link 的 onClick 时间戳"
+    ],
+    "correctIndex": 0,
+    "explanation": "App Router 用 React 过渡和加载边界来建模待定导航，而不是单例事件发射器。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "loading-ui"
+    ]
+  },
+  {
+    "id": 1119,
+    "type": "practical",
+    "question": "从 /a 点击 push 到 /b，然后返回，滚动会回到？",
+    "options": [
+      "总是 /a 的顶部",
+      "离开 /a 时的位置",
+      "/b 的页脚",
+      "来自预取的随机偏移"
+    ],
+    "correctIndex": 1,
+    "explanation": "历史条目会保留滚动位置，因此返回导航会恢复到用户原来的位置。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "linking"
+    ]
+  },
+  {
+    "id": 1120,
+    "type": "practical",
+    "question": "服务端页面在没有 use client 的文件中尝试使用来自 next/navigation 的 useRouter。构建失败，因为：",
+    "options": [
+      "路由器不能与链接一起使用",
+      "服务端页面完全无法读取 URL",
+      "导航 hook 需要客户端组件边界",
+      "next/navigation 只适用于 Pages Router"
+    ],
+    "correctIndex": 2,
+    "explanation": "浏览器路由器状态仅存在于客户端，因此命令式导航必须位于 use client 边界之后。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/linking-and-navigating",
+    "topics": [
+      "navigating",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1121,
+    "type": "practical",
+    "question": "使用配置 { source: \"/blog/:slug\", destination: \"/posts/:slug\", permanent: true } 时，对 /blog/hello 的 GET 请求会响应？",
+    "options": [
+      "200 及博客内容",
+      "重写，保持 /blog/hello 可见",
+      "308 重定向到 /posts/hello",
+      "404，因为 :slug 是字面量"
+    ],
+    "correctIndex": 2,
+    "explanation": "永久配置重定向会替换捕获组，并对新 URL 使用可缓存的永久状态码。",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "configuration"
+    ]
+  },
+  {
+    "id": 1122,
+    "type": "practical",
+    "question": "服务端组件为迁移后的着陆页调用了 permanentRedirect(\"/new-home\")。浏览器会收到？",
+    "options": [
+      "307 到 /new-home",
+      "302 到 /new-home",
+      "200，渲染旧页面",
+      "308 到 /new-home"
+    ],
+    "correctIndex": 3,
+    "explanation": "永久变体用 308 表示持久迁移，同时保留请求方法的语义。",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1123,
+    "type": "practical",
+    "question": "对 /api/data 的请求被重写为 https://backend.internal/data。地址栏显示？",
+    "options": [
+      "/api/data，而内容来自后端",
+      "https://backend.internal/data",
+      "/data",
+      "重定向链警告"
+    ],
+    "correctIndex": 0,
+    "explanation": "外部重写会不可见地代理，因此用户保留第一方 URL。",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1124,
+    "type": "practical",
+    "question": "存在真实的 app/promo/page.tsx，并且一个 afterFiles 重写把 /promo 映射到 /sale。GET /promo 会提供？",
+    "options": [
+      "重写结果，覆盖文件系统",
+      "真实的 promo 页面，因为 afterFiles 仅在没有文件匹配时运行",
+      "到 /sale 的重定向",
+      "409 冲突"
+    ],
+    "correctIndex": 1,
+    "explanation": "afterFiles 是填补空缺的阶段，因此已存在的页面优先。",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1125,
+    "type": "practical",
+    "question": "同一个真实页面又被一个指向 /sale 的 beforeFiles 重写命中。现在 GET /promo 会提供？",
+    "options": [
+      "真实页面",
+      "永久重定向",
+      "在 /promo URL 下提供 /sale 的内容",
+      "回退页面"
+    ],
+    "correctIndex": 2,
+    "explanation": "beforeFiles 在文件系统检查之前运行，有意遮蔽了真实页面。",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1126,
+    "type": "practical",
+    "question": "一个路由处理器执行：\n\n```\n\nNextResponse.redirect(new URL(\"/home\", request.url))\n\n```\n\n对于发往 shop.example.com/old 的请求，Location 是？",
+    "options": [
+      "相对路径 \"/home\"",
+      "http://localhost:3000/home",
+      "未定义，因为处理器需要手动输入绝对路径",
+      "https://shop.example.com/home"
+    ],
+    "correctIndex": 3,
+    "explanation": "以 request.url 为基准会在请求源上生成绝对的 Location。",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1127,
+    "type": "practical",
+    "question": "服务端 Action 保存订单后调用 redirect(\"/orders/9\")。刷新结果页面会怎样？",
+    "options": [
+      "加载订单视图，而不重复执行变更",
+      "重新提交订单表单",
+      "返回表单",
+      "复制订单"
+    ],
+    "correctIndex": 0,
+    "explanation": "提交后重定向把后续请求变成安全的 GET，因此刷新只是幂等的查看。",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 1128,
+    "type": "practical",
+    "question": "未认证的服务端组件调用了 redirect(\"/login?next=/billing\")。响应是？",
+    "options": [
+      "内联的 200 登录表单",
+      "携带 next 查询的临时重定向",
+      "到 /login 的重写",
+      "带有警告的账单页面"
+    ],
+    "correctIndex": 1,
+    "explanation": "redirect() 会以 307 中止渲染，指向提供的相对目标（包括其查询）。",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1129,
+    "type": "practical",
+    "question": "proxy 在路由之前把缺少 cookie 的 /en/* 请求重定向到 /en/login。一个匹配的请求会收到？",
+    "options": [
+      "页面渲染，然后客户端重定向",
+      "到登录页内容的重写",
+      "来自 proxy 代码的立即重定向",
+      "来自路由器的 404"
+    ],
+    "correctIndex": 2,
+    "explanation": "proxy 在路由之前执行，因此它的重定向响应会短路渲染。",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1130,
+    "type": "practical",
+    "question": "一个配置重定向使用 permanent: false，从 /event 指向 /event-2026。浏览器和缓存会把它视为？",
+    "options": [
+      "永久且不可变",
+      "隐藏目标的重写",
+      "无效，因为目标默认必须是永久的",
+      "临时的，因此之后可以安全地更改映射"
+    ],
+    "correctIndex": 3,
+    "explanation": "非永久重定向不会被缓存为持久迁移，从而为活动保留灵活性。",
+    "docUrl": "https://nextjs.org/docs/app/guides/redirecting",
+    "topics": [
+      "redirects-rewrites",
+      "configuration"
+    ]
+  },
+  {
+    "id": 1131,
+    "type": "practical",
+    "question": "app/page.tsx（服务端）导入标记了 \"use client\" 的 app/widget.tsx，并传入 { title: \"Hi\" }。Widget 在哪里运行？",
+    "options": [
+      "完全在服务端运行，包括它的 hooks",
+      "只在静态生成期间运行",
+      "在用户点击之前哪里都不运行",
+      "作为客户端叶子组件，接收可序列化的 props"
+    ],
+    "correctIndex": 3,
+    "explanation": "该指令创建了一个边界，因此 Widget 在浏览器中水合，并接收从服务端序列化而来的 title prop。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1132,
+    "type": "practical",
+    "question": "一个服务端页面试图把一个已打开的数据库连接对象传给客户端 badge。会发生什么？",
+    "options": [
+      "边界会拒绝不可序列化的 props；应改为传递普通数据",
+      "它能工作，因为对象会被完整序列化",
+      "连接会在浏览器中重新创建",
+      "React 只发出警告，但仍会把 socket 代码发出去"
+    ],
+    "correctIndex": 0,
+    "explanation": "只有可序列化的形状才能跨过边界传输，因此要先在服务端提取所需的字段。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1133,
+    "type": "practical",
+    "question": "app/chart.tsx 是 \"use client\"，并导入 ./db 直接查询数据行。构建会报告？",
+    "options": [
+      "成功；客户端代码可以查询数据库",
+      "报错，因为 db 是服务端代码，却被拉进了客户端依赖图",
+      "自动把 db 转换为 API 路由",
+      "仅在开发环境给出警告"
+    ],
+    "correctIndex": 1,
+    "explanation": "客户端模块不能导入仅限服务端的实现，因此抓取逻辑必须移到服务端父组件或处理程序中。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1134,
+    "type": "practical",
+    "question": "一个服务端布局渲染 <ClientShell>{serverArticle}</ClientShell>，其中 serverArticle 在布局文件中组合。文章数据的抓取在哪里运行？",
+    "options": [
+      "在浏览器中，位于 ClientShell 内部",
+      "在 service worker 中",
+      "在服务端，为客户端包装器组合 children 时",
+      "在水合之后通过 effect 运行"
+    ],
+    "correctIndex": 2,
+    "explanation": "从服务端父组件传入的 children 会在服务端执行，然后作为已渲染的内容跨越边界。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1135,
+    "type": "practical",
+    "question": "app/page.tsx 导入一个重量级图表库，只为在服务端转换数据行，并把普通数组传给一个小的客户端图表。对浏览器打包产物的影响是？",
+    "options": [
+      "重量级库会被发送给每个访问者",
+      "因重复而翻倍",
+      "在分析之前无法确定",
+      "极小，因为仅限服务端的导入不会进入客户端打包产物"
+    ],
+    "correctIndex": 3,
+    "explanation": "把转换留在服务端，是使用重量级库而不增加客户端开销的标准做法。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "performance"
+    ]
+  },
+  {
+    "id": 1136,
+    "type": "practical",
+    "question": "一个服务端页面把一个 Server Action 函数作为 prop 传给客户端表单。为什么普通函数不允许，而它可以？",
+    "options": [
+      "Server Action 是框架引用，客户端可以通过网络调用它",
+      "函数会像字符串一样序列化",
+      "表单变成了服务端组件",
+      "props 在浏览器中求值"
+    ],
+    "correctIndex": 0,
+    "explanation": "Action 以可调用的引用形式跨越边界，这是对纯数据 prop 规则的有意例外。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 1137,
+    "type": "practical",
+    "question": "app/page.tsx（服务端）渲染\n\n```\n<Sidebar>{title}</Sidebar>\n```\n\n其中 Sidebar 是一个导入 ./menu-data 的服务端组件。菜单数据的抓取在哪里运行？",
+    "options": [
+      "在浏览器中，挂载之后",
+      "在服务端，作为服务端树的一部分",
+      "只在点击侧边栏时",
+      "在客户端路由缓存中"
+    ],
+    "correctIndex": 1,
+    "explanation": "直接的服务端组合使整个子树都在服务端执行。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components"
+    ]
+  },
+  {
+    "id": 1138,
+    "type": "practical",
+    "question": "一个组件在页面文件中没有指令的情况下调用 window.addEventListener。在 App Router 中该页面是 Server Component，因此构建会？",
+    "options": [
+      "允许，因为 window 被 polyfill",
+      "自动把组件移到客户端",
+      "失败，因为浏览器全局对象和 hooks 在服务端不可用",
+      "仅在生产环境发出警告"
+    ],
+    "correctIndex": 2,
+    "explanation": "交互性必须被提取到 Client Component 中，而不能依赖自动转换。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1139,
+    "type": "practical",
+    "question": "在数据模块顶部导入 server-only，然后从客户端文件导入该模块，会产生？",
+    "options": [
+      "静默成功，且守卫被移除",
+      "自动生成 API 路由",
+      "模块内容被加密",
+      "构建错误，暴露边界违规"
+    ],
+    "correctIndex": 3,
+    "explanation": "这个守卫的存在正是为了在服务端代码泄漏到浏览器时大声失败。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1140,
+    "type": "practical",
+    "question": "一个异步服务端页面 await db.products()，并把数据行映射为 <Price products={rows} />，其中 rows 是普通对象。Price 客户端组件接收到的是？",
+    "options": [
+      "序列化后的产品数据，它可以渲染并与之交互",
+      "实时的数据库游标",
+      "用于查询的服务端函数",
+      "在水合再次抓取之前什么也没有"
+    ],
+    "correctIndex": 0,
+    "explanation": "普通的结果数据才是跨越到交互式叶子组件的预期负载。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/server-and-client-components",
+    "topics": [
+      "server-components",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 1141,
+    "type": "practical",
+    "question": "一个大型文章页面是服务端渲染的，但它的点赞按钮需要 useState。最小的正确改动是？",
+    "options": [
+      "把按钮提取到它自己的客户端叶子文件中",
+      "给页面文件加上 use client",
+      "把文章正文转换为客户端代码",
+      "把抓取逻辑移进按钮"
+    ],
+    "correctIndex": 0,
+    "explanation": "把边界下推到交互式叶子组件，可以让文章保持在服务端，并最小化发送的 JS。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "performance"
+    ]
+  },
+  {
+    "id": 1142,
+    "type": "practical",
+    "question": "app/shell.tsx（\"use client\"）导入没有指令的 app/data-row.tsx，而 data-row 导入了一个图表库。什么会被发送到浏览器？",
+    "options": [
+      "只有 shell.tsx 的源码",
+      "shell、data-row 以及图表库，作为客户端依赖图",
+      "什么也没有，因为 data-row 缺少指令",
+      "只有来自 CDN 的图表库"
+    ],
+    "correctIndex": 1,
+    "explanation": "边界之下的导入会以传递方式加入客户端打包产物，无论有没有指令。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "performance"
+    ]
+  },
+  {
+    "id": 1143,
+    "type": "practical",
+    "question": "一个服务端页面把\n\n```\nonClick={() => db.log()}\n```\n\n传给客户端按钮的一个 prop。边界会报告？",
+    "options": [
+      "成功，函数序列化没问题",
+      "自动转换为 Server Action",
+      "错误：不可序列化的 prop 从服务端跨越到客户端",
+      "只在点击时发出警告"
+    ],
+    "correctIndex": 2,
+    "explanation": "闭包不能按值跨越边界；应改用 Server Action 引用或普通的可序列化 prop。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "server-components"
+    ]
+  },
+  {
+    "id": 1144,
+    "type": "practical",
+    "question": "一个客户端手风琴组件包裹了作为 children 传入的、由服务端渲染的文章内容。文章是在哪里抓取的？",
+    "options": [
+      "在手风琴组件中，挂载之后",
+      "在自动为它创建的路由处理程序中",
+      "哪里都没有；children 无法携带抓取到的内容",
+      "在服务端父组件中，然后作为已渲染的 children 跨越边界传入"
+    ],
+    "correctIndex": 3,
+    "explanation": "组合让交互式外壳可以包裹服务端内容，而无需在客户端导入服务端模块。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "server-components"
+    ]
+  },
+  {
+    "id": 1145,
+    "type": "practical",
+    "question": "根布局中一个 \"use client\" 的主题切换器在子页面之间导航时能保持其深色模式状态，因为：",
+    "options": [
+      "共享的客户端布局在软导航期间保持挂载",
+      "状态存储在 cookie 中",
+      "每个页面在挂载时重新读取 localStorage",
+      "布局是静态 HTML"
+    ],
+    "correctIndex": 0,
+    "explanation": "已挂载的祖先组件在子路由变化时保留了客户端状态。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1146,
+    "type": "practical",
+    "question": "一个服务端组件导入客户端 Tabs 组件，并把 tabsdata 作为普通数组传入。Tabs 能水合，是因为它的文件以什么开头？",
+    "options": [
+      "\"use server\"",
+      "\"use client\"",
+      "水合从不需要任何指令",
+      "\"use cache\""
+    ],
+    "correctIndex": 1,
+    "explanation": "Tabs 模块自身的指令使它成为服务端页面内部的客户端边界。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "server-components"
+    ]
+  },
+  {
+    "id": 1147,
+    "type": "practical",
+    "question": "一个客户端文件导入 node:fs，在模块作用域读取配置。生产构建的结果是？",
+    "options": [
+      "成功；Node API 会被 polyfill",
+      "把 fs 转换为 fetch 调用",
+      "失败，因为 Node 内置模块在浏览器打包产物中不可用",
+      "只在开发环境失败"
+    ],
+    "correctIndex": 2,
+    "explanation": "客户端依赖图的代码在浏览器中运行，而浏览器里不存在文件系统 API，因此打包器会拒绝它。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "server-components"
+    ]
+  },
+  {
+    "id": 1148,
+    "type": "practical",
+    "question": "一个客户端计数器在服务端渲染的 HTML 中显示 5，水合之后、任何点击之前仍然显示 5。这是因为：",
+    "options": [
+      "useState 初始化函数只在加载后的客户端运行",
+      "计数器被转换成了静态 HTML",
+      "水合被完全跳过",
+      "水合会重放来自服务端渲染的初始状态"
+    ],
+    "correctIndex": 3,
+    "explanation": "客户端组件会在服务端渲染一次以完成首屏绘制，然后以匹配的初始状态进行水合。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components"
+    ]
+  },
+  {
+    "id": 1149,
+    "type": "practical",
+    "question": "一个 Pages Router 页面使用了 useState，而任何地方都没有指令。它能工作，是因为：",
+    "options": [
+      "Pages Router 页面默认就是客户端组件",
+      "在 App Router 页面中指令也是可选的",
+      "useState 被路由 polyfill 了",
+      "该文件实际上是 Server Component"
+    ],
+    "correctIndex": 0,
+    "explanation": "该指令的存在只是为了退出 App Router 的服务端默认行为；Pages 页面本来就是客户端渲染的。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "pages-router"
+    ]
+  },
+  {
+    "id": 1150,
+    "type": "practical",
+    "question": "一个客户端 widget 导入一个服务端组件文件以便在自身内部渲染。正确的重构方式是？",
+    "options": [
+      "保留该导入；边界只是建议性的",
+      "在服务端父组件中渲染该服务端组件，并把它作为 children 传入",
+      "给 widget 加上 use server",
+      "把 widget 移到 public 中"
+    ],
+    "correctIndex": 1,
+    "explanation": "服务端内容必须在客户端依赖图之外组合，并作为已渲染的 children 传入。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/directives/use-client",
+    "topics": [
+      "client-components",
+      "server-components"
+    ]
+  },
+  {
+    "id": 1151,
+    "type": "practical",
+    "question": "一个页面需要产品和评论，两者相互独立：\n\n```\nconst [p, r] = await Promise.all([fetchProduct(id), fetchReviews(id)]);\n```\n\n这些请求如何运行？",
+    "options": [
+      "严格地一个接一个",
+      "并行运行，两者都在 await 之前启动",
+      "仅当组件是客户端组件时",
+      "评论会等待产品渲染完成"
+    ],
+    "correctIndex": 1,
+    "explanation": "Promise.all 会一起启动独立的工作，消除本可避免的瀑布式等待。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 1152,
+    "type": "practical",
+    "question": "一个页面调用 preload(id) 而不 await，渲染一个页头，然后子组件 await 用 React cache() 构建的 getItem(id)。为什么要 preload？",
+    "options": [
+      "为了一致性而抓取两次",
+      "为了禁用记忆化",
+      "为了在页头渲染期间就发起请求，使子组件的 await 更早完成",
+      "为了把抓取移到浏览器"
+    ],
+    "correctIndex": 2,
+    "explanation": "预加载让网络延迟与渲染重叠，而 cache() 保证两边共享同一个结果。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "caching"
+    ]
+  },
+  {
+    "id": 1153,
+    "type": "practical",
+    "question": "两个同级服务端组件在一次渲染中用相同的 GET 选项抓取同一个产品 URL。会发生多少次网络请求？",
+    "options": [
+      "两次，每个组件一次",
+      "零次，因为同级组件共享 props",
+      "每个浏览器标签页一次",
+      "一次，因为请求记忆化"
+    ],
+    "correctIndex": 3,
+    "explanation": "相同的 GET 会在每次渲染过程中被记忆化，从而把重复项合并为单个请求。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "caching"
+    ]
+  },
+  {
+    "id": 1154,
+    "type": "practical",
+    "question": "一个页面必须先抓取用户，然后用用户 id 抓取该用户的订单。先 await 用户是？",
+    "options": [
+      "必要的，因为订单依赖于用户结果",
+      "一个可由 Promise.all 修复的缺陷",
+      "仅在客户端组件中才需要",
+      "通过不带过滤条件抓取订单即可避免"
+    ],
+    "correctIndex": 0,
+    "explanation": "依赖型查询在输入存在之前无法开始，因此这个顺序是内在的，而非偶然的。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 1155,
+    "type": "practical",
+    "question": "一次服务端 fetch 返回状态 500 和 JSON 错误响应体，而代码从不检查 res.ok。页面很可能渲染？",
+    "options": [
+      "自动渲染错误边界",
+      "把错误字段当作产品数据来渲染",
+      "React 渲染出的空白页面",
+      "重定向到 /500"
+    ],
+    "correctIndex": 1,
+    "explanation": "fetch 在 HTTP 错误时仍会 resolve，因此未检查的代码会把错误负载误认为成功的数据。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1156,
+    "type": "practical",
+    "question": "一个服务端页面不 await 就启动 fetch(url)，并把该 promise 传给使用 use() 的客户端组件。客户端会显示？",
+    "options": [
+      "永久显示 undefined",
+      "服务端源码",
+      "先是挂起的 fallback，然后是解析后的数据",
+      "按设计出现的水合错误"
+    ],
+    "correctIndex": 2,
+    "explanation": "把进行中的 promise 交给客户端，可以让客户端在同一个由服务端发起的请求上挂起。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "client-components",
+      "streaming"
+    ]
+  },
+  {
+    "id": 1157,
+    "type": "practical",
+    "question": "一个仪表盘客户端组件使用 SWR 每 30 秒轮询通知，而营销页面在服务端抓取。这种划分是合理的，因为：",
+    "options": [
+      "框架要求使用 SWR",
+      "服务端抓取无法读取 URL",
+      "轮询会在各处禁用静态生成",
+      "每个用户的实时数据适合客户端抓取；公开内容适合服务端渲染"
+    ],
+    "correctIndex": 3,
+    "explanation": "新鲜度和个性化需求因界面而异，因此抓取所在一侧也应不同。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1158,
+    "type": "practical",
+    "question": "一个布局用带缓存的辅助函数抓取一次会话用户，而每个设置页面都读取同一个辅助函数。每次请求底层的查询？",
+    "options": [
+      "一次，通过 cache() 共享",
+      "每个页面一次，加上每个布局一次",
+      "零次，因为布局无法抓取",
+      "两次，因为记忆化是按组件进行的"
+    ],
+    "correctIndex": 0,
+    "explanation": "把查询包在 React cache() 中，会在整个渲染树中共享结果。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "caching",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1159,
+    "type": "practical",
+    "question": "一个缓慢的推荐组件在 Suspense 下于自身内部抓取，而它上方的主视觉内容是静态的。访问者首先看到？",
+    "options": [
+      "在推荐完成之前什么也看不到",
+      "立即看到主视觉，仅在推荐部分周围显示 fallback",
+      "整个页面报错",
+      "推荐骨架替换掉主视觉"
+    ],
+    "correctIndex": 1,
+    "explanation": "组件级抓取配合就近的边界，可以流式输出快速的部分，而无需等待缓慢的部分。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "streaming"
+    ]
+  },
+  {
+    "id": 1160,
+    "type": "practical",
+    "question": "在一次 Server Action 变更之后，页面必须显示最新的服务端数据。该 action 通常会调用 revalidatePath，因为：",
+    "options": [
+      "变更之后禁止客户端抓取",
+      "action 无法返回数据",
+      "缓存的服务端读取需要失效才能反映这次写入",
+      "路由必须被重建"
+    ],
+    "correctIndex": 2,
+    "explanation": "写入必须使那些否则会返回过期缓存内容的读取失效。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fetching-data",
+    "topics": [
+      "data-fetching",
+      "revalidation",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 1161,
+    "type": "practical",
+    "question": "在一次渲染中，两个组件使用 cache: \"force-cache\" 获取 https://api.example.com/config。在同一生产请求序列中的第二次获取时会发生什么？",
+    "options": [
+      "会发出第二次网络请求",
+      "响应因重复而被拒绝",
+      "复用已记忆化/缓存的响应，不再进行获取",
+      "页面变为动态"
+    ],
+    "correctIndex": 2,
+    "explanation": "相同的获取会通过记忆化以及第一次获取建立的 force-cache 数据缓存条目而合并。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 1162,
+    "type": "practical",
+    "question": "在一次部署中，一个 \"use cache\" 辅助函数 getMenu(locale) 先以 \"en\" 调用，再以 \"fr\" 调用。底层查询最多运行多少次？",
+    "options": [
+      "总共一次，第一个语言环境胜出",
+      "无限次，缓存会忽略参数",
+      "首次构建后为零次",
+      "在新鲜期内每个不同参数各一次"
+    ],
+    "correctIndex": 3,
+    "explanation": "序列化后的参数作为不同条目的键，因此每个语言环境各计算一次并独立缓存。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching"
+    ]
+  },
+  {
+    "id": 1163,
+    "type": "practical",
+    "question": "一个页面既渲染 Date.now()，又读取 headers()。在生产环境中，为什么每个请求都是全新的？",
+    "options": [
+      "headers() 是动态 API，使该路由退出静态缓存",
+      "Date.now 会禁用缓存",
+      "静态路由从不被缓存",
+      "时钟会绕过 React 缓存"
+    ],
+    "correctIndex": 0,
+    "explanation": "每请求的输入会强制动态渲染，因此没有任何构建时负载能复用于所有访客。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "headers",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1164,
+    "type": "practical",
+    "question": "一个在构建时预渲染的静态页面会向每位访客显示构建时间戳，直到重新验证。哪个缓存保存着该渲染结果？",
+    "options": [
+      "仅浏览器 HTTP 缓存",
+      "存储静态负载的完整路由缓存",
+      "请求记忆化",
+      "图像优化器缓存"
+    ],
+    "correctIndex": 1,
+    "explanation": "完整路由缓存提供完全相同的预渲染结果，这就是构建时的值持续存在的原因。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1165,
+    "type": "practical",
+    "question": "标记为 \"products\" 的条目在三个页面上被缓存。执行了 revalidateTag(\"products\")。下次会刷新什么？",
+    "options": [
+      "仅调用它的那个页面",
+      "整个服务器缓存，包括会话",
+      "所有共享 products 标签的条目",
+      "什么都不刷新，标签还需要配合路径调用"
+    ],
+    "correctIndex": 2,
+    "explanation": "标签失效是基于分组的，会一次性让所有匹配条目跨路由过期。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 1166,
+    "type": "practical",
+    "question": "软导航离开后按下返回键，会立即回到之前查看过的页面。是哪一层实现了这种速度？",
+    "options": [
+      "数据库查询缓存",
+      "图像缓存",
+      "Service Worker 预缓存",
+      "保存已访问路由负载的客户端路由缓存"
+    ],
+    "correctIndex": 3,
+    "explanation": "已访问的路由负载保留在客户端，使历史遍历能够复用先前的组件树。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1167,
+    "type": "practical",
+    "question": "cacheLife(\"hours\") 被应用到一个统计辅助函数上。与 \"days\" 相比，其条目预期会怎样？",
+    "options": [
+      "更早过期，对应更短的新鲜度配置",
+      "永不过期",
+      "仅在浏览器中缓存",
+      "跳过标签失效"
+    ],
+    "correctIndex": 0,
+    "explanation": "配置编码了不同的陈旧窗口，因此按小时的数据比按天的数据刷新得更频繁。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 1168,
+    "type": "practical",
+    "question": "一个 \"use cache\" 函数返回当前用户的订单，但仅以函数名为键。两个已登录用户会面临什么风险？",
+    "options": [
+      "缓存命中翻倍",
+      "如果身份不在键中，就会看到最先被缓存的某位用户的订单",
+      "框架自动按用户分区",
+      "生产环境中的构建错误"
+    ],
+    "correctIndex": 1,
+    "explanation": "对每用户数据进行共享缓存而键中不含身份信息，会带来正确性和隐私风险。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "cookies"
+    ]
+  },
+  {
+    "id": 1169,
+    "type": "practical",
+    "question": "```\nfetch(url, { cache: \"force-cache\" })\n```\n\n在构建时首次为某个配置端点调用。之后的生产请求会复用它，因为：",
+    "options": [
+      "浏览器会缓存服务器获取",
+      "React 跨进程进行记忆化",
+      "数据缓存会在请求之间持久保存响应",
+      "该 URL 被添加到公共资源中"
+    ],
+    "correctIndex": 2,
+    "explanation": "force-cache 会把响应存入服务器数据缓存，以便后续渲染复用。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 1170,
+    "type": "practical",
+    "question": "在一次渲染中，被 React cache() 包裹的 getUser() 分别由布局和页面调用。底层用户查询有几次？",
+    "options": [
+      "每个组件一次",
+      "零次，cache() 会自行获取",
+      "每次导航永远一次",
+      "该请求总共一次"
+    ],
+    "correctIndex": 3,
+    "explanation": "React cache 按请求进行记忆化，因此所有调用方共享第一次计算。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/caching",
+    "topics": [
+      "caching",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 1171,
+    "type": "practical",
+    "question": "一个服务器操作更新了一篇文章，然后调用 revalidatePath(\"/blog/[slug]\", \"page\")。下次访问时哪些页面会重新生成？",
+    "options": [
+      "仅字面上的 /blog/[slug] URL",
+      "仅首页",
+      "应用中的每个路由",
+      "所有匹配该模板且已生成的博客文章页面"
+    ],
+    "correctIndex": 3,
+    "explanation": "该动态模板针对的是已生成文章页面的整个家族进行重新生成。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1172,
+    "type": "practical",
+    "question": "在 revalidateTag(\"products\") 之后，下一位访问产品列表的访客会看到什么？",
+    "options": [
+      "重新生成并全新获取的产品数据",
+      "陈旧的产品数据，直到下一次部署",
+      "带标签页面的 404",
+      "标签名被渲染为内容"
+    ],
+    "correctIndex": 0,
+    "explanation": "已失效的带标签条目会在下一次请求时按需重新生成。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "caching"
+    ]
+  },
+  {
+    "id": 1173,
+    "type": "practical",
+    "question": "一个 webhook POST /api/revalidate 会校验密钥请求头，然后调用 revalidatePath(\"/news\")。携带错误密钥的请求会收到什么？",
+    "options": [
+      "无论如何都会成功失效",
+      "因校验失败而被拒绝，且不会失效",
+      "重定向到 /news",
+      "新闻页面内容"
+    ],
+    "correctIndex": 1,
+    "explanation": "经过认证的 webhook 是一道防线，可防止陌生人强行造成缓存频繁更替。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1174,
+    "type": "practical",
+    "question": "一个设置了 revalidate 60 的 ISR 页面在 t=61 时被请求，然后在后台工作完成后再次被请求。两位访客分别看到什么？",
+    "options": [
+      "两者都阻塞并看到全新内容",
+      "第一个看到 404，第二个看到内容",
+      "第一个立即看到陈旧内容，第二个看到重新生成的内容",
+      "两者都永远看到构建时的版本"
+    ],
+    "correctIndex": 2,
+    "explanation": "stale-while-revalidate 会先返回旧副本，并在后续请求中换上重新生成的结果。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "isr"
+    ]
+  },
+  {
+    "id": 1175,
+    "type": "practical",
+    "question": "一个产品出现在标记为 \"catalog\" 的缓存获取中，也出现在同样标记为 \"catalog\" 的请求头中。一次 revalidateTag(\"catalog\") 会刷新什么？",
+    "options": [
+      "仅获取响应，不包括已渲染的页面",
+      "仅请求头",
+      "什么都不刷新，直到计时器过期",
+      "共享该标签的两个界面在下一次渲染时都会刷新"
+    ],
+    "correctIndex": 3,
+    "explanation": "标签分组会联合所有依赖的条目，无论它由哪个组件获取。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "caching"
+    ]
+  },
+  {
+    "id": 1176,
+    "type": "practical",
+    "question": "一个操作保存了设置更改并重新验证了该路径，但已打开的标签页仍显示旧值，直到：",
+    "options": [
+      "刷新或导航重新请求路由负载",
+      "该标签页永远关闭",
+      "服务器重启",
+      "CSS 被重新编译"
+    ],
+    "correctIndex": 0,
+    "explanation": "失效影响的是未来的请求；已挂载的客户端组件树需要一次刷新才能拉取新的负载。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1177,
+    "type": "practical",
+    "question": "在计费操作之后执行了 revalidatePath(\"/dashboard\", \"page\")。计费叶子页面会在下次访问时重新生成，而关于页面呢？",
+    "options": [
+      "也会重新生成",
+      "不受影响，因为失效仅限页面范围",
+      "返回 404",
+      "丢失它们的布局"
+    ],
+    "correctIndex": 1,
+    "explanation": "页面范围会把影响半径限制在指定路由的叶子页面。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation"
+    ]
+  },
+  {
+    "id": 1178,
+    "type": "practical",
+    "question": "一次获取使用了以下配置：\n\n```\n\nnext: { revalidate: 30, tags: [\"menu\"] }\n\n```\n\n三十秒过去，期间没有标签失效。下一次请求会怎样？",
+    "options": [
+      "必须等待重新部署",
+      "抛出错误，因为标签已过期",
+      "根据陈旧窗口在提供旧内容或重新获取后重新生成",
+      "把标签当作数据读取"
+    ],
+    "correctIndex": 2,
+    "explanation": "基于时间的过期和标签是同一份条目重新生成的独立触发条件。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 1179,
+    "type": "practical",
+    "question": "编辑在外部 CMS 中修改了内容，但没有 webhook。ISR 页面最终仍会更新，因为：",
+    "options": [
+      "CMS 会推送到浏览器",
+      "标签会自动检测外部编辑",
+      "静态页面直接轮询 CMS",
+      "其重新验证间隔过期，重新生成时会再次获取"
+    ],
+    "correctIndex": 3,
+    "explanation": "基于时间的重新验证是针对非应用自身发起的变更的安全网。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "isr"
+    ]
+  },
+  {
+    "id": 1180,
+    "type": "practical",
+    "question": "一个变更操作更新了数据库，重新验证列表路径，然后重定向到该路径。目标页面会显示什么？",
+    "options": [
+      "最新数据，因为失效发生在重定向渲染之前",
+      "变更前缓存的数据",
+      "来自写入后重定向的错误",
+      "再次显示表单"
+    ],
+    "correctIndex": 0,
+    "explanation": "在后续 GET 之前执行失效，可保证所查看的页面反映此次写入。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/revalidating",
+    "topics": [
+      "revalidation",
+      "server-actions",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1181,
+    "type": "practical",
+    "question": "一次构建预渲染了一个不使用动态 API 的营销页面。在生产环境中，构建输出将其标记为静态，这意味着请求由什么提供？",
+    "options": [
+      "预渲染的负载，不再重新渲染",
+      "每位访客都进行一次全新的服务器渲染",
+      "仅浏览器缓存",
+      "客户端副本"
+    ],
+    "correctIndex": 0,
+    "explanation": "静态路由会跳过每请求渲染，因为其负载在构建时就已存在。",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "caching"
+    ]
+  },
+  {
+    "id": 1182,
+    "type": "practical",
+    "question": "output: \"export\"，加上页面中使用默认优化的远程 Image。`next build` 会怎样？",
+    "options": [
+      "静默成功并生成优化后的图像",
+      "报错/提示：在导出模式下，图像优化器需要 unoptimized 或自定义加载器",
+      "把图像转换为路由处理器",
+      "自动把图像下载到 public 中"
+    ],
+    "correctIndex": 1,
+    "explanation": "请求时优化无法在静态主机上运行，因此导出时需选择退出或提供加载器。",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "images"
+    ]
+  },
+  {
+    "id": 1183,
+    "type": "practical",
+    "question": "一个页面读取 (await headers()).get(\"x-region\") 来选择内容。它在生产环境中的类型是？",
+    "options": [
+      "完全静态",
+      "仅客户端",
+      "动态，因为请求头随每个请求而变化",
+      "仅导出"
+    ],
+    "correctIndex": 2,
+    "explanation": "每请求的请求头在构建时无法得知，因此此类路由会动态渲染。",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "headers"
+    ]
+  },
+  {
+    "id": 1184,
+    "type": "practical",
+    "question": "一个静态生成的页面包含一个客户端计数器。访客可以点击该计数器，因为：",
+    "options": [
+      "静态页面不发送 JavaScript",
+      "计数器在服务器上每次点击都重新渲染",
+      "静态生成包含 SPA 回退",
+      "客户端组件在预渲染的 HTML 之上进行水合"
+    ],
+    "correctIndex": 3,
+    "explanation": "静态指的是 HTML 的生成方式，并不意味着没有客户端交互性。",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1185,
+    "type": "practical",
+    "question": "generateStaticParams 为 app/[lang]/page.tsx 枚举语言环境 \"en\" 和 \"fr\"。构建之后，哪些响应由预渲染负载提供？",
+    "options": [
+      "/en 和 /fr",
+      "仅 /en",
+      "访客偏好的任意语言",
+      "在首次请求之前没有"
+    ],
+    "correctIndex": 0,
+    "explanation": "每个枚举出的组合都会生成一个具体的预渲染页面。",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1186,
+    "type": "practical",
+    "question": "在使用 output export 执行 `next build` 之后，静态主机应指向哪个文件夹？",
+    "options": [
+      ".next/server",
+      "out/",
+      "public/",
+      "项目根目录"
+    ],
+    "correctIndex": 1,
+    "explanation": "导出会把一个自包含的静态站点写入 out/，可直接用于任何静态文件主机。",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1187,
+    "type": "practical",
+    "question": "一个页面根据 searchParams.q 分支来显示结果。在构建时它的类型变成？",
+    "options": [
+      "针对空查询为静态",
+      "自动成为客户端组件",
+      "动态，因为 q 随每个请求到达",
+      "仅导出的路由"
+    ],
+    "correctIndex": 2,
+    "explanation": "无界的查询值无法预渲染，因此该路由会按请求渲染。",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1188,
+    "type": "practical",
+    "question": "```\nexport const dynamic = \"force-static\"\n```\n\n被添加到一个依赖获取的页面。在生产环境中，获取结果会被视为？",
+    "options": [
+      "对每位访客重新获取",
+      "仅发送到浏览器",
+      "被路由器阻止",
+      "作为静态构建数据缓存"
+    ],
+    "correctIndex": 3,
+    "explanation": "force-static 断言该路由的负载是构建时数据，从而大量缓存其获取结果。",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "caching"
+    ]
+  },
+  {
+    "id": 1189,
+    "type": "practical",
+    "question": "一个静态外壳显示在加载后由客户端获取的用户名称。该名称不在构建输出中，因为：",
+    "options": [
+      "在共享的静态页面上，每用户数据必须由客户端到达",
+      "构建不能包含文本",
+      "名称在构建时被加密",
+      "静态页面完全禁止个性化"
+    ],
+    "correctIndex": 0,
+    "explanation": "共享的预渲染会排除身份信息；客户端增量在交付后再进行个性化。",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1190,
+    "type": "practical",
+    "question": "一个目录的 generateStaticParams 返回 500 个 slug，构建生成页面需要数分钟。成本驱动因素是？",
+    "options": [
+      "浏览器水合速度",
+      "在构建时生成 500 个具体预渲染页面",
+      "CDN 缓存未命中",
+      "客户端路由缓存大小"
+    ],
+    "correctIndex": 1,
+    "explanation": "构建时间随枚举的路由数量增长，因为每个路由都会预先渲染。",
+    "docUrl": "https://nextjs.org/docs/app/guides/static-exports",
+    "topics": [
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1191,
+    "type": "practical",
+    "question": "一个页面导出 revalidate = 45 并显示构建计数器。在 t=0、t=20、t=46 以及重新生成之后的访问分别显示什么计数器值？",
+    "options": [
+      "0、20、46、46，在 46 时阻塞",
+      "0、0、0（触发过期内容），然后是重新生成的值",
+      "0、20、46、47，全部是新鲜的阻塞响应",
+      "一直为 0，直到重新部署"
+    ],
+    "correctIndex": 1,
+    "explanation": "在时间窗口内提供的是缓存副本；过期后的第一个请求会在为下一个请求重新生成的同时返回过期内容。",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 1192,
+    "type": "practical",
+    "question": "导出了 revalidate = false，且数据库发生了变化。访客只会在什么时候看到新数据？",
+    "options": [
+      "45 秒后自动",
+      "他们下一次点击时",
+      "重新部署或显式的按需失效之后",
+      "浏览器缓存过期后"
+    ],
+    "correctIndex": 2,
+    "explanation": "false 会禁用定时重新生成，因此要获得最新内容需要重新构建或主动失效。",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 1193,
+    "type": "practical",
+    "question": "天气页面上的 revalidate = 0 会让每次访问？",
+    "options": [
+      "永远提供构建时的天气",
+      "仅在后台重新生成",
+      "返回静态导出",
+      "每个请求都渲染最新的服务器数据"
+    ],
+    "correctIndex": 3,
+    "explanation": "0 会关闭 ISR 时间窗口，实际上就是要求动态渲染。",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr"
+    ]
+  },
+  {
+    "id": 1194,
+    "type": "practical",
+    "question": "部署后请求一个新的 slug /posts/launch，使用默认的 dynamicParams。它被生成之后会：",
+    "options": [
+      "被缓存，并受该路由的 ISR 过期时间约束",
+      "在查看一次后被删除",
+      "永远不缓存，只提供给请求者",
+      "被重定向到静态的同级页面"
+    ],
+    "correctIndex": 0,
+    "explanation": "按需生成会进入与构建时页面相同的 ISR 缓存生命周期。",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1195,
+    "type": "practical",
+    "question": "在 600 秒窗口内的 t=10 时，一个 webhook 针对该页面的 tag 调用了 revalidateTag。下一个请求会看到？",
+    "options": [
+      "旧内容，直到 t=600",
+      "刚重新生成的内容，因为按需失效会绕过定时器",
+      "一个 404 触发页面",
+      "只有 webhook 的响应"
+    ],
+    "correctIndex": 1,
+    "explanation": "按需失效会加速重新生成，无论定时器进行到哪个位置。",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 1196,
+    "type": "practical",
+    "question": "同样的 ISR 配置以 output: \"export\" 部署到文件托管服务。过期后的重新生成会怎样？",
+    "options": [
+      "从静态文件中正常工作",
+      "在每个访客的浏览器中进行",
+      "无法运行，因为没有服务器来执行重新生成",
+      "触发一次 GitHub Actions 构建"
+    ],
+    "correctIndex": 2,
+    "explanation": "ISR 需要运行时来重新渲染已过期的路由；静态导出会冻结在构建输出上。",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "static-generation",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1197,
+    "type": "practical",
+    "question": "两名访客在刚过期后到达。如果重新生成已经完成，第二名访客通常会收到什么？",
+    "options": [
+      "始终是同一份过期副本",
+      "永远是一个加载骨架",
+      "重定向到首页",
+      "重新生成后的页面"
+    ],
+    "correctIndex": 3,
+    "explanation": "一旦后台重新生成完成，缓存就会为后续请求保存最新的内容。",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr"
+    ]
+  },
+  {
+    "id": 1198,
+    "type": "practical",
+    "question": "一个目录页面使用 revalidate = 3600，编辑每小时通过 tag webhook 发布更正。典型的新鲜度是？",
+    "options": [
+      "最坏情况是每小时一次，但通过 webhook 打上 tag 的更改会在失效后的下一个请求出现",
+      "始终恰好一小时",
+      "永不更新，因为 tag 会永久覆盖定时器",
+      "每次按键都实时更新"
+    ],
+    "correctIndex": 0,
+    "explanation": "同时使用两种触发方式，既能得到有界的过期窗口，又能让已知的更改立即更新。",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 1199,
+    "type": "practical",
+    "question": "一名访客在过期时收到了过期内容，并立刻抱怨修复没有出现。正确的解释是：",
+    "options": [
+      "ISR 静默失败了",
+      "他的请求触发了后台重新生成；下一个请求会得到修复",
+      "该页面从未被缓存",
+      "定时器只在午夜运行"
+    ],
+    "correctIndex": 1,
+    "explanation": "stale-while-revalidate 有意用那一次响应的新鲜度换取零额外延迟。",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr"
+    ]
+  },
+  {
+    "id": 1200,
+    "type": "practical",
+    "question": "一个页面导出了 revalidate = 120，但读取 cookies 来个性化横幅。个性化部分会强制？",
+    "options": [
+      "对所有人提供纯静态内容",
+      "自动进行 output 导出",
+      "对该个性化路由进行动态渲染",
+      "仅客户端路由"
+    ],
+    "correctIndex": 2,
+    "explanation": "每个请求的 cookie 输入与单一缓存内容相冲突，因此仅靠 ISR 无法实现个性化。",
+    "docUrl": "https://nextjs.org/docs/app/guides/incremental-static-regeneration",
+    "topics": [
+      "isr",
+      "cookies",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1201,
+    "type": "practical",
+    "question": "一个页面有静态页头，以及 Suspense 内一个较慢的异步图表。第一个刷出的数据块包含？",
+    "options": [
+      "只有已完成的图表",
+      "在图表解析完成前什么都没有",
+      "页头和图表的后备内容",
+      "一条错误边界消息"
+    ],
+    "correctIndex": 2,
+    "explanation": "外壳和后备内容会尽早刷出；图表数据块在就绪后替换后备内容。",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming"
+    ]
+  },
+  {
+    "id": 1202,
+    "type": "practical",
+    "question": "存在 app/reports/loading.tsx，且 /reports 页面在等待数据。从 /home 进行软导航时会立即显示？",
+    "options": [
+      "空白的浏览器窗口",
+      "永远冻结的首页",
+      "整页文档重载的加载转圈",
+      "共享布局内的 reports 骨架"
+    ],
+    "correctIndex": 3,
+    "explanation": "分段加载边界会在目标内容流式传输时提供即时反馈。",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "loading-ui"
+    ]
+  },
+  {
+    "id": 1203,
+    "type": "practical",
+    "question": "一个巨大的 Suspense 同时包裹了较快的标题和较慢的表格。标题的首次绘制会被什么延迟？",
+    "options": [
+      "较慢的表格，因为两者共享同一个后备内容",
+      "不会延迟，边界会自动按组件划分",
+      "仅布局",
+      "客户端水合"
+    ],
+    "correctIndex": 0,
+    "explanation": "粗粒度的边界会让同级组件受最慢成员牵制；将它们拆分即可恢复独立流式传输。",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming"
+    ]
+  },
+  {
+    "id": 1204,
+    "type": "practical",
+    "question": "一个较慢的异步布局在返回子内容之前等待菜单数据获取。访客只会在什么时候看到外壳？",
+    "options": [
+      "页面解析完成，菜单默认稍后流式传输",
+      "菜单解析完成，因为后代要等待布局",
+      "水合完成",
+      "路由缓存过期"
+    ],
+    "correctIndex": 1,
+    "explanation": "祖先的 await 会阻塞整个子树；在布局内将慢速菜单本身包进 Suspense 即可解决卡顿。",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1205,
+    "type": "practical",
+    "question": "两个同级区块各有一个 Suspense；左侧在 100ms 内解析完成，右侧需要 2s。在 150ms 时屏幕显示？",
+    "options": [
+      "什么都没有",
+      "两个后备内容",
+      "左侧内容加上右侧后备内容",
+      "只有右侧内容"
+    ],
+    "correctIndex": 2,
+    "explanation": "独立的边界会在各自完成时流式传输，而不是同步进行。",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming"
+    ]
+  },
+  {
+    "id": 1206,
+    "type": "practical",
+    "question": "一个流式传输的推荐组件抛出错误，且 app/error.tsx 包裹了该分段。用户会看到？",
+    "options": [
+      "外壳被浏览器错误替换",
+      "永远显示后备骨架",
+      "重定向到 /500 路由处理器",
+      "该区域的错误界面，同时外壳保留"
+    ],
+    "correctIndex": 3,
+    "explanation": "错误边界也参与流式传输，只替换失败的那个子树。",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1207,
+    "type": "practical",
+    "question": "静态外壳被预渲染，个性化的问候语在 Suspense 的洞中流式传输。这是 Partial Prerendering 的形态，因为：",
+    "options": [
+      "外壳被缓存，而动态的洞按请求解析",
+      "整个页面都是静态的",
+      "问候语仅在客户端渲染",
+      "外壳被导出为文件"
+    ],
+    "correctIndex": 0,
+    "explanation": "静态外壳加上流式传输的动态洞，正是 Partial Prerendering 的标志性混合形态。",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "static-generation",
+      "caching"
+    ]
+  },
+  {
+    "id": 1208,
+    "type": "practical",
+    "question": "页面数据总共仍需 3s，但页头通过流式传输在 100ms 时就能绘制。哪个指标改善最直接？",
+    "options": [
+      "总传输大小",
+      "首字节时间/首次绘制的感知",
+      "数据库延迟",
+      "JavaScript 包大小"
+    ],
+    "correctIndex": 1,
+    "explanation": "即使完成时间不变，流式传输也会把可见的进展提前。",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "performance"
+    ]
+  },
+  {
+    "id": 1209,
+    "type": "practical",
+    "question": "loading.tsx 放在 app/feed 中，但导航目标是同样没有该文件的 /orders。点击链接后会显示？",
+    "options": [
+      "在 orders 上显示 feed 骨架",
+      "一个全局错误",
+      "没有分段骨架，因为 orders 没有定义",
+      "feed 页面本身"
+    ],
+    "correctIndex": 2,
+    "explanation": "加载文件只作用于它们自己的分段子树。",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "loading-ui",
+      "routing"
+    ]
+  },
+  {
+    "id": 1210,
+    "type": "practical",
+    "question": "一个后备内容渲染了与即将到来的表格尺寸相同的服务器组件骨架。它除了转圈之外的目的在于？",
+    "options": [
+      "缓存表格数据",
+      "启动两次数据获取",
+      "禁用数据水合",
+      "预留布局空间，减少内容加载时的位移"
+    ],
+    "correctIndex": 3,
+    "explanation": "尺寸匹配的后备内容能在流式内容替换占位符时保持布局稳定。",
+    "docUrl": "https://nextjs.org/docs/app/guides/streaming",
+    "topics": [
+      "streaming",
+      "performance"
+    ]
+  },
+  {
+    "id": 1211,
+    "type": "practical",
+    "question": "一个边缘处理器导入 node:fs 来读取模板。它在生产环境中失败，因为：",
+    "options": [
+      "fs 需要 Client Component",
+      "处理器永远不能读取文件",
+      "导入名漏掉了 .js",
+      "Edge Runtime 缺少 Node 文件系统 API"
+    ],
+    "correctIndex": 3,
+    "explanation": "边缘隔离环境暴露的是 Web 标准，而非 Node 的文件系统，因此文件操作应放在 Node 运行时。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1212,
+    "type": "practical",
+    "question": "一个带有 runtime \"edge\" 的地理重定向处理器读取转发的地区请求头，并在用户附近返回重定向。为什么 edge 合适？",
+    "options": [
+      "这项工作很小、对延迟敏感且只使用 Web API",
+      "它需要一个数据库套接字",
+      "它为每个国家渲染完整页面",
+      "它把状态存储在全局变量中"
+    ],
+    "correctIndex": 0,
+    "explanation": "读取请求头并重定向，正是隔离环境所擅长的轻量、对距离敏感的工作。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1213,
+    "type": "practical",
+    "question": "一个边缘处理器使用 crypto.subtle.digest 对负载签名。这能正常工作，因为：",
+    "options": [
+      "Next.js 对 Node crypto 做了 polyfill",
+      "Web Crypto 属于 Edge Runtime 的 API 范围",
+      "边缘环境禁用了加密算法",
+      "处理器运行 ReactDOMServer"
+    ],
+    "correctIndex": 1,
+    "explanation": "在边缘环境中，标准 Web Crypto 取代 Node crypto 来完成摘要和签名任务。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime"
+    ]
+  },
+  {
+    "id": 1214,
+    "type": "practical",
+    "question": "一个耗时一分钟的报告计算被移到边缘处理器并超时。更合适的去处是？",
+    "options": [
+      "一个 Client Component",
+      "一个静态导出",
+      "Node.js 运行时或为长任务设计的后台作业",
+      "代理中间件"
+    ],
+    "correctIndex": 2,
+    "explanation": "边缘 CPU 预算适合短任务；持续计算应放在 Node 或队列工作进程上。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "performance"
+    ]
+  },
+  {
+    "id": 1215,
+    "type": "practical",
+    "question": "边缘处理器中的模块级可变计数器在不同请求间给出不一致的合计，因为：",
+    "options": [
+      "计数器被加密了",
+      "React 严格模式会重置它们",
+      "fetch 会清除模块状态",
+      "隔离环境是临时的，因此全局变量不能可靠地持久化"
+    ],
+    "correctIndex": 3,
+    "explanation": "切勿把权威状态存储在边缘全局变量中；应改用外部存储。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime"
+    ]
+  },
+  {
+    "id": 1216,
+    "type": "practical",
+    "question": "一个处理器在 runtime \"edge\" 下使用基于 TCP 的 Postgres 驱动。部署失败或报错，因为：",
+    "options": [
+      "Edge Runtime 中不提供原始 TCP 套接字",
+      "Postgres 禁止边缘区域",
+      "驱动需要 TypeScript",
+      "处理器在任何地方都不能查询数据库"
+    ],
+    "correctIndex": 0,
+    "explanation": "基于套接字的驱动需要 Node 的网络能力；边缘数据访问应通过基于 HTTP 的客户端，或留在 Node 上。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 1217,
+    "type": "practical",
+    "question": "从读取本地文件的处理器中移除 runtime = \"edge\" 后，它会在什么上运行？",
+    "options": [
+      "浏览器",
+      "默认的 Node.js 运行时，恢复 Node API",
+      "静态主机",
+      "Pages Router 的工作进程"
+    ],
+    "correctIndex": 1,
+    "explanation": "Node 是默认运行时，因此去掉该导出会把执行移回完整的 Node API。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1218,
+    "type": "practical",
+    "question": "一个边缘 A/B 处理器根据 cookie 请求头对用户分桶，并重写到某个变体。延迟收益来自：",
+    "options": [
+      "在浏览器中渲染变体",
+      "在全局变量中缓存变体",
+      "在源站工作开始前于边缘做出决定",
+      "禁用 TLS 终止"
+    ],
+    "correctIndex": 2,
+    "explanation": "在用户附近进行请求整形，可以避免为仅涉及请求头大小的决策而往返源站。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1219,
+    "type": "practical",
+    "question": "一个边缘路由导入了原生 Node 插件。构建/部署的问题在于：",
+    "options": [
+      "原生插件需要客户端水合",
+      "插件只能在 Pages Router 中工作",
+      "插件必须移到 public 中",
+      "隔离环境不支持原生模块"
+    ],
+    "correctIndex": 3,
+    "explanation": "隔离环境运行沙箱化的 Web 标准代码，不包括原生 Node 二进制文件。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime"
+    ]
+  },
+  {
+    "id": 1220,
+    "type": "practical",
+    "question": "一个边缘路由根据请求头为附近的 CDN 探测返回 Response.json({ region })。它相较 Node 的优势主要在于？",
+    "options": [
+      "对于简单的响应，冷启动更低且执行位置更近",
+      "更强的一致性保证",
+      "自动的数据库访问",
+      "JSON 的静态生成"
+    ],
+    "correctIndex": 0,
+    "explanation": "简单且对延迟敏感的响应，正是隔离环境启动优势最关键的场景。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/edge",
+    "topics": [
+      "edge-runtime",
+      "headers"
+    ]
+  },
+  {
+    "id": 1221,
+    "type": "practical",
+    "question": "app/api/users/[id]/route.ts 的 GET 处理函数等待 /api/users/8 的 params，并返回 { id }。JSON 响应体是？",
+    "options": [
+      "{ \"id\": \"8\" }",
+      "{ \"id\": 8 }",
+      "{}",
+      "{ \"id\": \"users\" }"
+    ],
+    "correctIndex": 0,
+    "explanation": "捕获的路由段值是字符串，因此处理函数将 id 原样返回为 \"8\"。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1222,
+    "type": "practical",
+    "question": "app/items/route.ts 中只导出了 GET。对 /items 发起 DELETE 请求会收到？",
+    "options": [
+      "GET 处理函数的响应",
+      "405（方法不允许）",
+      "页面渲染错误",
+      "重定向到 /items"
+    ],
+    "correctIndex": 1,
+    "explanation": "未实现的动词不会继承 GET 导出；框架会明确拒绝它们。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1223,
+    "type": "practical",
+    "question": "POST 处理函数通过 request.json() 等待请求体 {\"qty\":2}，并返回 total（即 qty*10）。响应体是？",
+    "options": [
+      "{ \"qty\": 2 }",
+      "原始请求文本",
+      "{ \"total\": 20 }",
+      "空的 204 响应"
+    ],
+    "correctIndex": 2,
+    "explanation": "处理函数会自行解析传入的请求体并计算输出的 JSON。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "data-fetching"
+    ]
+  },
+  {
+    "id": 1224,
+    "type": "practical",
+    "question": "GET /api/search?q=shoes 到达一个读取 request.nextUrl.searchParams.get(\"q\") 的处理函数。它返回？",
+    "options": [
+      "\"search\"",
+      "null",
+      "完整的 URL 对象",
+      "\"shoes\""
+    ],
+    "correctIndex": 3,
+    "explanation": "NextRequest 会解析查询串，因此 q 从请求 URL 中读到 shoes。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1225,
+    "type": "practical",
+    "question": "处理函数构建如下内容：\n\n```\n\nNextResponse.json({ ok: true }, { status: 201 })\n\n```\n\n客户端收到什么？",
+    "options": [
+      "201，并带有 JSON 响应体",
+      "200，并带有响应体",
+      "204，无响应体",
+      "携带该 JSON 的重定向"
+    ],
+    "correctIndex": 0,
+    "explanation": "初始化选项设置状态码，而该辅助函数负责序列化负载。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1226,
+    "type": "practical",
+    "question": "处理函数通过 response.cookies.set(\"session\", \"abc\") 设置 cookie。它被发送到哪里？",
+    "options": [
+      "在 JSON 响应体中",
+      "作为响应上的 Set-Cookie 标头",
+      "自动写入 localStorage",
+      "仅在服务器下一次 GET 时"
+    ],
+    "correctIndex": 1,
+    "explanation": "NextResponse 的 cookie 辅助方法会发出规范的 Set-Cookie 标头，由浏览器存储。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "cookies"
+    ]
+  },
+  {
+    "id": 1227,
+    "type": "practical",
+    "question": "GET 处理函数返回 Response.json({ version: 2 })，未使用任何标头、cookie 或请求数据。生产环境将它视为？",
+    "options": [
+      "每次请求都始终动态",
+      "客户端渲染",
+      "默认可缓存的静态内容",
+      "需要 force-static 的错误"
+    ],
+    "correctIndex": 2,
+    "explanation": "不使用动态 API 时，GET 处理函数可以像静态路由一样被预渲染并缓存。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "caching"
+    ]
+  },
+  {
+    "id": 1228,
+    "type": "practical",
+    "question": "同一个处理函数读取 (await cookies()).get(\"cart\")。它的缓存状态变为？",
+    "options": [
+      "仍然完全静态",
+      "仅导出",
+      "客户端永久缓存",
+      "动态，因为 cookie 因请求而异"
+    ],
+    "correctIndex": 3,
+    "explanation": "动态 API 会使该处理函数对该资源退出静态缓存。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "cookies",
+      "caching"
+    ]
+  },
+  {
+    "id": 1229,
+    "type": "practical",
+    "question": "表单 POST 处理函数等待 request.formData() 并读取文件字段。为什么用 formData 而不是 json()？",
+    "options": [
+      "多部分表单需要 FormData 解析器才能暴露字段和文件",
+      "两者解析结果完全相同",
+      "json() 在处理函数中被禁用",
+      "FormData 会自动保存上传内容"
+    ],
+    "correctIndex": 0,
+    "explanation": "选择与提交编码相匹配的解析器是处理函数的职责。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "forms"
+    ]
+  },
+  {
+    "id": 1230,
+    "type": "practical",
+    "question": "重构后，app/api/stock/route.ts 与 app/api/stock/page.tsx 并存。`next build` 会怎样？",
+    "options": [
+      "对 fetch 返回 JSON，对浏览器返回 HTML",
+      "失败，因为 page 和 route 不能共享同一路由段",
+      "将它们合并为一个约定",
+      "静默选择 page.tsx"
+    ],
+    "correctIndex": 1,
+    "explanation": "一个路由段必须选择页面渲染或端点响应；这种冲突会导致构建错误。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/route-handlers",
+    "topics": [
+      "route-handlers",
+      "routing"
+    ]
+  },
+  {
+    "id": 1231,
+    "type": "practical",
+    "question": "pages/api/echo.ts 根据 req.method === \"POST\" 分支并返回 req.body。发送 JSON {\"a\":1} 的 POST 请求会收到？",
+    "options": [
+      "404，因为不同方法需要单独的文件",
+      "以 JSON 形式回显的已解析请求体",
+      "序列化后的原始流对象",
+      "重定向到同一路径"
+    ],
+    "correctIndex": 1,
+    "explanation": "默认解析会在处理函数运行前将 JSON 请求体转换为 req.body 对象。",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes"
+    ]
+  },
+  {
+    "id": 1232,
+    "type": "practical",
+    "question": "处理函数只允许 POST，其他情况调用 res.status(405).end()。GET 请求会收到？",
+    "options": [
+      "仍然执行 POST 逻辑",
+      "200，因为 GET 是默认方法",
+      "405，响应体为空",
+      "渲染的错误页面"
+    ],
+    "correctIndex": 2,
+    "explanation": "手动方法检查是单函数处理函数约束其支持动词的方式。",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes"
+    ]
+  },
+  {
+    "id": 1233,
+    "type": "practical",
+    "question": "pages/api/docs/[...slug].ts 处理 /api/docs/a/b。req.query.slug 是？",
+    "options": [
+      "\"a/b\"",
+      "\"b\"",
+      "undefined",
+      "[\"a\", \"b\"]"
+    ],
+    "correctIndex": 3,
+    "explanation": "全捕获 API 文件会把剩余部分收集到以文件夹名为键的查询数组中。",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "catch-all-routes"
+    ]
+  },
+  {
+    "id": 1234,
+    "type": "practical",
+    "question": "创建处理函数执行：\n\n```\n\nres.status(201).json({ id: \"7\" })\n\n```\n\n客户端看到什么？",
+    "options": [
+      "201（已创建），并带有 JSON 响应体",
+      "200，并带有 id 字段",
+      "重定向到 /api",
+      "空响应"
+    ],
+    "correctIndex": 0,
+    "explanation": "该辅助方法链在一次调用中设置状态码并序列化负载。",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes"
+    ]
+  },
+  {
+    "id": 1235,
+    "type": "practical",
+    "question": "```\nconfig = { api: { bodyParser: false } }\n```\n\n被导出。在处理函数内部，req.body 是？",
+    "options": [
+      "照常解析的 JSON",
+      "undefined；必须手动读取原始流",
+      "FormData 对象",
+      "查询字符串"
+    ],
+    "correctIndex": 1,
+    "explanation": "禁用解析器适用于原始负载场景，例如验证 webhook 签名。",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "configuration"
+    ]
+  },
+  {
+    "id": 1236,
+    "type": "practical",
+    "question": "处理函数设置 res.setHeader(\"Set-Cookie\", \"theme=dark; Path=/\")。浏览器会存储 theme，因为：",
+    "options": [
+      "React 水合会读取 res 标头",
+      "cookie 是从 JSON 响应体推导出来的",
+      "响应携带标准的 Set-Cookie 标头",
+      "req.cookies 是可写的服务器状态"
+    ],
+    "correctIndex": 2,
+    "explanation": "基于标头设置 cookie 是 Pages API 实现登录类响应的机制。",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "cookies"
+    ]
+  },
+  {
+    "id": 1237,
+    "type": "practical",
+    "question": "对于 GET /api/items/42?verbose=true，pages/api/items/[id].ts 中的 req.query 包含？",
+    "options": [
+      "仅 { id: \"42\" }",
+      "仅 { verbose: \"true\" }",
+      "{}",
+      "{ id: \"42\", verbose: \"true\" }"
+    ],
+    "correctIndex": 3,
+    "explanation": "路由段值与真实查询参数会合并到一个 req.query 对象中。",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1238,
+    "type": "practical",
+    "question": "处理函数用 try/catch 包裹逻辑，失败时调用：\n\n```\n\nres.status(500).json({ error })\n\n```\n\n数据库抛出异常会产生？",
+    "options": [
+      "受控的 500 JSON 响应",
+      "崩溃的服务器进程",
+      "最近的 error.tsx 边界",
+      "挂起且无响应"
+    ],
+    "correctIndex": 0,
+    "explanation": "API 路由自行管理错误，因为没有 React 边界会渲染它们的输出。",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1239,
+    "type": "practical",
+    "question": "res.redirect(307, \"/new-home\") 在 Pages API 处理函数中执行。客户端收到？",
+    "options": [
+      "在 /new-home 渲染的页面",
+      "指向该位置的 307 重定向响应",
+      "描述该重定向的 JSON",
+      "保留 URL 的重写"
+    ],
+    "correctIndex": 1,
+    "explanation": "与页面内导航调用不同，res 辅助方法会发出真正的重定向响应。",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1240,
+    "type": "practical",
+    "question": "迁移期间，pages/api/ping.ts (req, res) 变为 app/api/ping/route.ts。它的 GET 导出现在必须？",
+    "options": [
+      "保留 res.status().json()",
+      "将 JSX 渲染到布局中",
+      "返回 Response，例如 Response.json({ pong: true })",
+      "导出默认组件"
+    ],
+    "correctIndex": 2,
+    "explanation": "路由处理函数通过具名方法导出返回 Web Response，取代了 res 辅助方法风格。",
+    "docUrl": "https://nextjs.org/docs/pages/building-your-application/routing/api-routes",
+    "topics": [
+      "api-routes",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1241,
+    "type": "practical",
+    "question": "每一行渲染：\n\n```\n\n<form action={deletePost.bind(null, post.id)}>\n\n```\n\n在 post 9 上点击删除会以什么参数运行该 action？",
+    "options": [
+      "没有 id；服务器不知道该行",
+      "来自浏览器的整个 post 对象",
+      "在提交的表单字段之前绑定的 id 9",
+      "查询字符串中的 id"
+    ],
+    "correctIndex": 2,
+    "explanation": "绑定的参数随 action 引用一起传递，在服务器端标识目标行。",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "forms"
+    ]
+  },
+  {
+    "id": 1242,
+    "type": "practical",
+    "question": "服务器页面中的内联 action 捕获 productId 属性并删除该产品。客户端从不发送 productId，因为：",
+    "options": [
+      "它是从 cookie 中读取的",
+      "表单会自动注入属性",
+      "URL 总是包含 id",
+      "闭包在定义时于服务器端捕获了它"
+    ],
+    "correctIndex": 3,
+    "explanation": "内联服务器 action 闭包捕获服务器作用域，避免信任客户端提供的标识符。",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "server-components"
+    ]
+  },
+  {
+    "id": 1243,
+    "type": "practical",
+    "question": "useOptimistic 立即显示一个新的待办，随后 action 因重复而拒绝它。UI 最终会？",
+    "options": [
+      "回退到不含该乐观项的权威列表",
+      "卡在显示这个幻影待办",
+      "复制该待办",
+      "重定向到错误页面"
+    ],
+    "correctIndex": 0,
+    "explanation": "乐观状态是临时的；服务器结果会对齐或回滚它。",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1244,
+    "type": "practical",
+    "question": "action 校验输入并返回 { error: \"Title required\" }，由 useActionState 消费。表单会显示？",
+    "options": [
+      "抛出的框架错误页面",
+      "输入框旁返回的错误状态",
+      "什么都不显示，因为 action 不能返回状态",
+      "无声的成功"
+    ],
+    "correctIndex": 1,
+    "explanation": "返回可序列化的校验状态是 action 表单设计的反馈渠道。",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "forms"
+    ]
+  },
+  {
+    "id": 1245,
+    "type": "practical",
+    "question": "禁用 JavaScript 时，提交 Server Action 表单仍然有效，因为浏览器执行的是？",
+    "options": [
+      "RPC websocket 调用",
+      "在脚本加载前什么也不做",
+      "到 action 端点的原生表单 POST",
+      "预取的 GET 导航"
+    ],
+    "correctIndex": 2,
+    "explanation": "渐进增强意味着无 JS 路径就是普通的 HTTP 提交。",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "forms"
+    ]
+  },
+  {
+    "id": 1246,
+    "type": "practical",
+    "question": "保存 action 更新数据库、重新验证列表，然后调用 redirect(\"/posts\")。用户最终到达？",
+    "options": [
+      "保留原值的表单",
+      "因写操作后重定向而报错",
+      "重新提交表单的同一 URL",
+      "变更后刷新过的帖子列表"
+    ],
+    "correctIndex": 3,
+    "explanation": "提交后重定向是 action 变更的规范完成流程。",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "redirects-rewrites",
+      "revalidation"
+    ]
+  },
+  {
+    "id": 1247,
+    "type": "practical",
+    "question": "action 检查 currentUser()，当资源属于他人时抛出异常。精心构造的直接调用会收到？",
+    "options": [
+      "授权失败，因为检查位于端点中",
+      "仍然拿到另一个用户的数据",
+      "表单的客户端渲染",
+      "自动的所有权转移"
+    ],
+    "correctIndex": 0,
+    "explanation": "端点级授权是直接调用者唯一无法绕过的边界。",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions"
+    ]
+  },
+  {
+    "id": 1248,
+    "type": "practical",
+    "question": "客户端按钮用 startTransition 包裹 action 调用并读取 isPending。在服务器往返期间，按钮会？",
+    "options": [
+      "冻结整个 UI 线程",
+      "显示 pending/disabled 状态，同时保持响应",
+      "立即导航离开",
+      "反复重试 action"
+    ],
+    "correctIndex": 1,
+    "explanation": "来自 transition 的 pending 状态让缓慢的 action 在不阻塞交互的情况下传达进度。",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1249,
+    "type": "practical",
+    "question": "标记为 \"use server\" 的 action 模块还导出了 const VERSION = 1。构建结果如何？",
+    "options": [
+      "VERSION 与客户端共享",
+      "VERSION 成为 action 参数",
+      "报错：只能导出异步函数",
+      "该指令对常量被忽略"
+    ],
+    "correctIndex": 2,
+    "explanation": "模块级 action 文件只暴露函数；常量没有端点表示。",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "typescript"
+    ]
+  },
+  {
+    "id": 1250,
+    "type": "practical",
+    "question": "客户端组件从 \"use server\" 文件导入 saveName，并在点击时调用它。saveName 在哪里执行？",
+    "options": [
+      "在浏览器打包产物中",
+      "在 service worker 中",
+      "在静态预渲染期间",
+      "在服务器端，通过 action 端点"
+    ],
+    "correctIndex": 3,
+    "explanation": "导入的 action 是远程引用；无论调用者是谁，执行都保持在服务器端。",
+    "docUrl": "https://nextjs.org/docs/app/guides/server-actions",
+    "topics": [
+      "server-actions",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1251,
+    "type": "practical",
+    "question": "matcher 为 [\"/admin/:path*\"]。哪些请求会运行 proxy？",
+    "options": [
+      "仅精确匹配 /admin",
+      "除 admin 外的每个请求",
+      "没有请求；数组会禁用匹配",
+      "/admin 及其下的所有内容"
+    ],
+    "correctIndex": 3,
+    "explanation": ":path* 模式覆盖 admin 子树，同时让其他路由不受限制。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "routing"
+    ]
+  },
+  {
+    "id": 1252,
+    "type": "practical",
+    "question": "Proxy 读取会话 cookie；在 /dashboard 上缺失时，它返回重定向到 /login?next=/dashboard。匿名访问会得到？",
+    "options": [
+      "在 dashboard 渲染之前发生重定向",
+      "带有警告的 dashboard 页面",
+      "在 /dashboard 显示登录内容的 rewrite",
+      "因缺少 cookie 而返回 404"
+    ],
+    "correctIndex": 0,
+    "explanation": "proxy 处的认证门禁通过重定向响应短路了渲染。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "cookies",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1253,
+    "type": "practical",
+    "question": "Proxy 通过 NextResponse.next 的请求头从 Accept-Language 设置 x-locale。服务端页面用 headers() 读取它，得到？",
+    "options": [
+      "被随意更改的原始浏览器 Language 头名称",
+      "此请求中 proxy 设置的 x-locale 值",
+      "总是 undefined，各处 headers 都是只读的",
+      "来自 CSS 的 locale"
+    ],
+    "correctIndex": 1,
+    "explanation": "被覆盖的请求头向下游流动，把 locale 上下文交给服务端组件。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "headers"
+    ]
+  },
+  {
+    "id": 1254,
+    "type": "practical",
+    "question": "matcher 为 \"/((?!api|_next/static|_next/image|favicon.ico).*)\" 时，对 /_next/static/chunk.js 的请求会运行 proxy 吗？",
+    "options": [
+      "会，所有请求都会运行它",
+      "仅在开发环境中",
+      "不会，否定前瞻排除了静态 chunk",
+      "仅对 POST"
+    ],
+    "correctIndex": 2,
+    "explanation": "排除模式让资源流量完全不经过请求门禁。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "performance"
+    ]
+  },
+  {
+    "id": 1255,
+    "type": "practical",
+    "question": "Proxy 在内部把 /old-home rewrite 到 /home。加载后访问者的地址栏显示？",
+    "options": [
+      "/home",
+      "空白 URL",
+      "proxy 文件路径",
+      "渲染 home 内容时仍显示 /old-home"
+    ],
+    "correctIndex": 3,
+    "explanation": "rewrite 在服务端映射目标，而不改变可见 URL。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1256,
+    "type": "practical",
+    "question": "Proxy 在 NextResponse.next() 之前通过 response.headers.set 添加 X-Frame-Options。每个匹配的页面都会收到？",
+    "options": [
+      "其响应上的该安全头",
+      "仅开发环境中的该头",
+      "名为 X-Frame-Options 的 cookie",
+      "什么也没有，响应头被忽略"
+    ],
+    "correctIndex": 0,
+    "explanation": "设置响应头是 proxy 集中加固所有匹配响应的方式。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "headers"
+    ]
+  },
+  {
+    "id": 1257,
+    "type": "practical",
+    "question": "proxy 根据主题 cookie 把 /page rewrite 到 /page-dark。两个 cookie 不同的访问者会看到？",
+    "options": [
+      "始终相同的内容",
+      "同一可见 URL 下的不同内部变体",
+      "重定向循环",
+      "他们的 cookie 被删除"
+    ],
+    "correctIndex": 1,
+    "explanation": "由 cookie 驱动的 rewrite 在不可见的情况下个性化路由，而元数据保留在 headers 中。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "cookies",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1258,
+    "type": "practical",
+    "question": "在以静态为主的站点上，proxy 中运行一个没有 matcher 的繁重数据库检查。开销落在？",
+    "options": [
+      "仅构建时",
+      "仅已登录用户的路由",
+      "每个匹配的请求，包括资源和根本不需要它的页面",
+      "图片优化"
+    ],
+    "correctIndex": 2,
+    "explanation": "没有范围的拦截会成倍增加每个请求的工作量；matcher 的存在就是为了限制这种影响范围。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware",
+      "performance"
+    ]
+  },
+  {
+    "id": 1259,
+    "type": "practical",
+    "question": "Proxy 对 /about 原样返回 NextResponse.next()。渲染继续进行，因为：",
+    "options": [
+      "proxy 自己渲染了页面",
+      "内部发出了重定向",
+      "matcher 排除了 /about",
+      "放行让路由和渲染正常继续"
+    ],
+    "correctIndex": 3,
+    "explanation": "在拦截流程中，next() 是显式的继续信号。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 1260,
+    "type": "practical",
+    "question": "两个 matcher 模式为 [\"/account/:path*\", \"/checkout/:path*\"]。对 /pricing 的请求会运行 proxy 吗？",
+    "options": [
+      "不会，它不匹配任何模式",
+      "会，数组总是在所有地方运行",
+      "仅在 POST 时",
+      "仅在登录后"
+    ],
+    "correctIndex": 0,
+    "explanation": "数组 matcher 是其各模式的并集；未匹配的路径会跳过 proxy。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+    "topics": [
+      "middleware"
+    ]
+  },
+  {
+    "id": 1261,
+    "type": "practical",
+    "question": "两个被勾选的复选框共享 name=\"tag\"，值分别为 \"a\" 和 \"b\"。action 通过什么收集它们？",
+    "options": [
+      "formData.getAll(\"tag\") 返回 [\"a\", \"b\"]",
+      "formData.get(\"tag\") 同时返回两者",
+      "formData.tags 数组",
+      "名为 tag 的 cookie"
+    ],
+    "correctIndex": 0,
+    "explanation": "重复的名称形成一个多值条目，getAll 会将其具体化为数组。",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 1262,
+    "type": "practical",
+    "question": "名为 avatar 的文件输入提交了 photo.png。formData.get(\"avatar\") 产生？",
+    "options": [
+      "字符串 \"photo.png\"",
+      "描述该上传的 File 对象",
+      "服务端文件系统路径",
+      "在存储之前为 undefined"
+    ],
+    "correctIndex": 1,
+    "explanation": "文件字段以 File 条目的形式到达，携带用于校验的名称、类型和内容。",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 1263,
+    "type": "practical",
+    "question": "被篡改的隐藏输入在提交前把 id 从 5 改为 9。安全的删除 action 会如何响应？",
+    "options": [
+      "因为表单这么说就删除帖子 9",
+      "完全忽略 id",
+      "验证当前用户拥有目标，否则拒绝",
+      "不检查就重定向"
+    ],
+    "correctIndex": 2,
+    "explanation": "隐藏输入由客户端控制，因此所有权验证是 action 的一部分。",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 1264,
+    "type": "practical",
+    "question": "一个使用 useFormStatus 的 Submit 组件渲染在表单旁边，而不是表单内部。它的 pending 标志读取到？",
+    "options": [
+      "由于上下文共享，在提交期间为 true",
+      "由该 hook 抛出的错误",
+      "服务端 action 的返回值",
+      "false，因为状态只流向其后代"
+    ],
+    "correctIndex": 3,
+    "explanation": "表单状态的作用域限于后代；表单之上的同级组件看到的是默认的空闲状态。",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1265,
+    "type": "practical",
+    "question": "注册 action 的签名为 (prevState, formData)，返回 { error }。在一次失败的提交后，useActionState 暴露？",
+    "options": [
+      "作为当前状态的返回错误对象",
+      "仅抛出的错误",
+      "之前的表单 DOM",
+      "一个新的重定向"
+    ],
+    "correctIndex": 0,
+    "explanation": "状态串联把返回的校验结果转化为可渲染的反馈。",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 1266,
+    "type": "practical",
+    "question": "同一表单中的 Save 和 Delete 按钮都带有 name=\"intent\"。点击 Delete 时提交的 intent 是？",
+    "options": [
+      "\"save\"，第一个按钮",
+      "\"delete\"，被点击的提交按钮的值",
+      "两个值",
+      "什么都没有，按钮需要 JS"
+    ],
+    "correctIndex": 1,
+    "explanation": "原生提交只包含被激活的提交按钮，从而区分两种意图。",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 1267,
+    "type": "practical",
+    "question": "一个非受控的 title 输入使用 defaultValue=\"Draft\" 且没有 onChange。输入可以正常工作，提交时发送？",
+    "options": [
+      "在 React 状态同步之前什么也不发送",
+      "永远是 defaultValue",
+      "作为 FormData 的当前 DOM 值",
+      "受控组件警告"
+    ],
+    "correctIndex": 2,
+    "explanation": "非受控输入把值保存在 DOM 中，FormData 在提交时读取它。",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 1268,
+    "type": "practical",
+    "question": "搜索页面使用 <form action=\"/search\">，method 为 get，输入框 name=\"q\"。提交后导航到？",
+    "options": [
+      "Server Action 端点",
+      "同一页面且 URL 不变",
+      "POST 请求体页面",
+      "作为新 URL 的 /search?q=typed-value"
+    ],
+    "correctIndex": 3,
+    "explanation": "GET 表单把字段编码进查询字符串，生成可分享的结果 URL。",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1269,
+    "type": "practical",
+    "question": "在提交 name=Ada 和 role=admin 后迭代 formData.entries() 会访问到？",
+    "options": [
+      "按提交顺序的 name 和 role 两个条目",
+      "仅 name 条目",
+      "先 headers，再字段",
+      "什么都没有，entries 仅限客户端"
+    ],
+    "correctIndex": 0,
+    "explanation": "entries 迭代器暴露每个成功控件的名称/值对。",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms"
+    ]
+  },
+  {
+    "id": 1270,
+    "type": "practical",
+    "question": "表单内的客户端 Submit 子组件在 action 运行期间根据 useFormStatus 的 pending 禁用自身。服务端父组件渲染表单，因为：",
+    "options": [
+      "pending 需要服务端组件",
+      "边界子组件处理交互，而表单结构仍由服务端组合",
+      "表单不能包含客户端子组件",
+      "useFormStatus 无需嵌套即可工作"
+    ],
+    "correctIndex": 1,
+    "explanation": "把按钮拆分为客户端后代，将服务端表单所有权与实时的 pending UI 配对起来。",
+    "docUrl": "https://nextjs.org/docs/app/guides/forms",
+    "topics": [
+      "forms",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1271,
+    "type": "practical",
+    "question": "Server Action 运行。\n\n```\n\n(await cookies()).set(\"session\", \"tok\", { httpOnly: true, secure: true, sameSite: \"lax\", path: \"/\" })\n\n```\n\n浏览器响应会携带？",
+    "options": [
+      "一个 localStorage 条目",
+      "带有这些标志、保护会话的 Set-Cookie",
+      "一个查询参数",
+      "什么都没有，action 不能设置 cookie"
+    ],
+    "correctIndex": 1,
+    "explanation": "action 会产生响应，因此加固后的 cookie 标志以 Set-Cookie 指令返回。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "server-actions"
+    ]
+  },
+  {
+    "id": 1272,
+    "type": "practical",
+    "question": "页面读取 (await cookies()).get(\"theme\")?.value，但没有发送 theme cookie。它渲染？",
+    "options": [
+      "字符串 \"theme\"",
+      "构建错误",
+      "通过可选链得到 undefined，由 UI 处理",
+      "来自 public 的默认 cookie"
+    ],
+    "correctIndex": 2,
+    "explanation": "缺失的 cookie 读取为 undefined，因此可选链产生一个安全的空分支。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 1273,
+    "type": "practical",
+    "question": "登出处理程序调用 (await cookies()).delete(\"session\")。浏览器在 path 和 domain 满足什么条件时移除它？",
+    "options": [
+      "被完全忽略",
+      "被替换为 /logout",
+      "无法得知，因此删除失败",
+      "与设置它时使用的值匹配"
+    ],
+    "correctIndex": 3,
+    "explanation": "cookie 的身份包括 path 和 domain，因此删除必须针对同一身份。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1274,
+    "type": "practical",
+    "question": "服务端组件在渲染期间尝试 (await cookies()).set(\"x\", \"1\")。框架会？",
+    "options": [
+      "报错，因为服务端组件不能在渲染时设置 cookie",
+      "随流式 HTML 发送该 cookie",
+      "把它推迟到客户端",
+      "把它存入 Router Cache"
+    ],
+    "correctIndex": 0,
+    "explanation": "会改变响应的 cookie 写入属于处理程序或 action，而不是渲染函数。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "server-components"
+    ]
+  },
+  {
+    "id": 1275,
+    "type": "practical",
+    "question": "Proxy 读取 request.cookies.get(\"locale\")?.value 来选择 rewrite。该值来自？",
+    "options": [
+      "由 React 同步的 localStorage",
+      "被包装的请求所解析的 Cookie 头",
+      "构建时常量",
+      "正在构造的响应"
+    ],
+    "correctIndex": 1,
+    "explanation": "Proxy 在路由之前检查传入的 cookie，以决定请求的路径。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1276,
+    "type": "practical",
+    "question": "对带有 theme 和 cart 的请求，在 cookie 存储上调用 getAll() 返回？",
+    "options": [
+      "仅第一个 cookie",
+      "原始头字符串组成的数组",
+      "按名称返回两个 cookie 条目",
+      "undefined"
+    ],
+    "correctIndex": 2,
+    "explanation": "该存储枚举每一个解析后的 cookie，而不只是单次查找。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 1277,
+    "type": "practical",
+    "question": "一个 cookie 以 path \"/shop\" 设置。对 /admin 的请求会携带该 cookie 吗？",
+    "options": [
+      "会，path 只是装饰性的",
+      "仅对 POST",
+      "仅在移除 secure: true 后",
+      "不会，浏览器按 cookie 的 path 限定发送范围"
+    ],
+    "correctIndex": 3,
+    "explanation": "浏览器在决定哪些 URL 收到 cookie 时会强制实施 path 作用域。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 1278,
+    "type": "practical",
+    "question": "路由处理程序通过 (await cookies()).get(\"theme\") 读取 theme 以个性化 JSON。该读取使处理程序进入？",
+    "options": [
+      "按请求的动态处理",
+      "静态缓存",
+      "输出导出",
+      "客户端渲染"
+    ],
+    "correctIndex": 0,
+    "explanation": "依赖 cookie 的响应因访问者而异，不能是单一的缓存负载。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "route-handlers",
+      "caching"
+    ]
+  },
+  {
+    "id": 1279,
+    "type": "practical",
+    "question": "在\n\n```\ncookies().set(\"promo\", \"\", { maxAge: 0, path: \"/\" })\n```\n\n中设置 maxAge: 0，实际效果是？",
+    "options": [
+      "使该 cookie 永久有效",
+      "立即使 promo cookie 过期",
+      "使其生命周期翻倍",
+      "将其标记为 httpOnly"
+    ],
+    "correctIndex": 1,
+    "explanation": "零 max-age 是向浏览器发出的标准立即过期指令。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies"
+    ]
+  },
+  {
+    "id": 1280,
+    "type": "practical",
+    "question": "客户端代码尝试用 document.cookie 读取以 httpOnly: true 设置的会话 cookie。它会找到？",
+    "options": [
+      "会话值",
+      "加密令牌",
+      "document.cookie 中没有该 cookie 的可读条目",
+      "服务端日志"
+    ],
+    "correctIndex": 2,
+    "explanation": "HttpOnly 故意对 JavaScript 隐藏 cookie，而浏览器仍会将它们发送给服务器。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/cookies",
+    "topics": [
+      "cookies",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1281,
+    "type": "practical",
+    "question": "Config headers() 为来源 \"/:path*\" 设置了 X-Content-Type-Options: nosniff。页面响应会带上它，因为：",
+    "options": [
+      "页面必须在每个组件中单独启用",
+      "浏览器默认会添加它",
+      "Config headers 会集中应用到匹配的响应上",
+      "该响应头只在开发环境中生效"
+    ],
+    "correctIndex": 2,
+    "explanation": "声明式配置会把该响应头附加到每个匹配的响应上，无需页面代码。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "configuration"
+    ]
+  },
+  {
+    "id": 1282,
+    "type": "practical",
+    "question": "某个服务端组件调用 (await headers()).set(\"x-frame-options\", \"DENY\") 来加固输出。会发生什么？",
+    "options": [
+      "响应会获得该响应头",
+      "该响应头会被排入下一次渲染",
+      "它会变成一个 cookie",
+      "它会失败：返回的 headers 对传入请求是只读的"
+    ],
+    "correctIndex": 3,
+    "explanation": "响应加固应放在 config、proxy 或处理程序返回的响应中，而不是在渲染时修改。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "server-components"
+    ]
+  },
+  {
+    "id": 1283,
+    "type": "practical",
+    "question": "在受信任的代理之后，处理程序读到 x-forwarded-for 为 \"203.0.113.7, 10.0.0.2\"。原始客户端最好被识别为？",
+    "options": [
+      "203.0.113.7，受信任链追加的第一项",
+      "10.0.0.2，最后一跳",
+      "Host 请求头",
+      "在代理之后是 undefined"
+    ],
+    "correctIndex": 0,
+    "explanation": "受信任的代理会追加跳数，因此第一个地址代表原始客户端。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers"
+    ]
+  },
+  {
+    "id": 1284,
+    "type": "practical",
+    "question": "客户端发送 User-Agent: Bot/1 时，处理程序记录 (await headers()).get(\"USER-AGENT\")。请求头名称的大小写？",
+    "options": [
+      "必须完全匹配，否则返回 null",
+      "按照 Headers 的语义不区分大小写",
+      "遇到大写名称会抛出异常",
+      "只存在小写名称"
+    ],
+    "correctIndex": 1,
+    "explanation": "请求头查找会规范化大小写，因此惯用的大写常量是安全的。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1285,
+    "type": "practical",
+    "question": "h.get(\"x-missing\") 在没有该请求头时返回，再执行 `?? \"anon\"` 会得到什么？",
+    "options": [
+      "\"\" 然后是 \"\"",
+      "尽管有类型定义，仍是 undefined 然后是 \"anon\"",
+      "null 然后是 \"anon\"",
+      "抛出异常"
+    ],
+    "correctIndex": 2,
+    "explanation": "空值回退处理了文档所述的缺失请求头返回 null 的情况。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers"
+    ]
+  },
+  {
+    "id": 1286,
+    "type": "practical",
+    "question": "路由处理程序在 response.headers.set(\"Cache-Control\", \"public, max-age=60\") 之后返回 NextResponse.json(body)。客户端会收到？",
+    "options": [
+      "不带缓存提示的 JSON",
+      "重定向而不是 JSON",
+      "仅在 POST 时带该响应头",
+      "带有显式 Cache-Control 响应头的 JSON"
+    ],
+    "correctIndex": 3,
+    "explanation": "处理程序构造的响应正是按端点设置缓存响应头的合适位置。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "route-handlers",
+      "caching"
+    ]
+  },
+  {
+    "id": 1287,
+    "type": "practical",
+    "question": "某个页面根据 headers() 中的 Accept-Language 分支，但同一 URL 之前是静态的。现在生产环境会如何渲染它？",
+    "options": [
+      "每次请求动态渲染",
+      "静态渲染，使用第一位访客的语言",
+      "始终仅在客户端渲染",
+      "作为导出的文件"
+    ],
+    "correctIndex": 0,
+    "explanation": "依赖语言的输出会随请求变化，使单一共享的预渲染不再可行。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "caching"
+    ]
+  },
+  {
+    "id": 1288,
+    "type": "practical",
+    "question": "Proxy 为受信任的会话设置请求头 x-user-role=admin。页面读取 headers().get(\"x-user-role\") 时会看到？",
+    "options": [
+      "浏览器原本的角色请求头",
+      "admin，被 proxy 覆盖后提供给下游代码",
+      "null，因为代理无法设置请求头",
+      "只有 cookie 的值"
+    ],
+    "correctIndex": 1,
+    "explanation": "覆盖请求头是 proxy 向渲染传递信息的受认可渠道。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "middleware"
+    ]
+  },
+  {
+    "id": 1289,
+    "type": "practical",
+    "question": "Config headers 只对来源 \"/api/:path*\" 应用 Cache-Control。位于 /about 的页面会收到该响应头吗？",
+    "options": [
+      "会，Config headers 是全局的",
+      "只在开发环境中",
+      "不会，该模式把它限定在 API 响应上",
+      "只在重定向之后"
+    ],
+    "correctIndex": 2,
+    "explanation": "路径模式把该策略限定在预期的响应类别上。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "configuration"
+    ]
+  },
+  {
+    "id": 1290,
+    "type": "practical",
+    "question": "路由处理程序在解析之前读取 request.headers.get(\"content-type\")，得到 \"application/json\"。它来自哪里？",
+    "options": [
+      "next/headers() 存储",
+      "某个 cookie",
+      "它将构造的响应",
+      "传递给处理程序的传入 Web Request"
+    ],
+    "correctIndex": 3,
+    "explanation": "处理程序直接检查原始请求，包括它的内容类型。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/headers",
+    "topics": [
+      "headers",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1291,
+    "type": "practical",
+    "question": "布局的 metadata title 为\n\n```\n{ default: \"Trail Shop\", template: \"%s · Trail Shop\" }\n```\n\n而某个页面把 title 设为 \"Boots\"。渲染出的 <title> 是？",
+    "options": [
+      "\"Trail Shop\"",
+      "\"%s · Trail Shop\"",
+      "\"Boots\"",
+      "\"Boots · Trail Shop\""
+    ],
+    "correctIndex": 3,
+    "explanation": "子级的字符串标题会套用祖先的模板，而默认值用于没有标题的页面。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1292,
+    "type": "practical",
+    "question": "某个页面在同一模板布局下设置 title: { absolute: \"Checkout\" }。标题变成？",
+    "options": [
+      "\"Checkout\"",
+      "\"Checkout · Trail Shop\"",
+      "\"Trail Shop\"",
+      "\"%s Checkout\""
+    ],
+    "correctIndex": 0,
+    "explanation": "绝对标题有意绕过祖先模板，以便精确控制。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata"
+    ]
+  },
+  {
+    "id": 1293,
+    "type": "practical",
+    "question": "metadataBase 为 https://shop.example.com，openGraph.images 为 \"/og/boots.png\"。爬虫会收到？",
+    "options": [
+      "\"/og/boots.png\"",
+      "https://shop.example.com/og/boots.png",
+      "相对于当前页面路径",
+      "什么都没有，图片需要绝对字面量"
+    ],
+    "correctIndex": 1,
+    "explanation": "metadataBase 会以站点源为基准解析相对资源路径。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata"
+    ]
+  },
+  {
+    "id": 1294,
+    "type": "practical",
+    "question": "generateMetadata 使用 parent 读取布局标题并追加 slug。为什么要传入 parent？",
+    "options": [
+      "为了修改布局组件",
+      "为了获取 cookie",
+      "为了根据已解析的祖先元数据构造子级标题",
+      "为了跳过 params"
+    ],
+    "correctIndex": 2,
+    "explanation": "parent 参数提供已解析好的祖先元数据，便于组合。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata"
+    ]
+  },
+  {
+    "id": 1295,
+    "type": "practical",
+    "question": "某个页面导出了如下内容。\n\n```\n\nmetadata = { robots: { index: false, follow: false } }\n\n```\n\n这告诉搜索引擎要？",
+    "options": [
+      "收录它，但链接使用 nofollow",
+      "永久缓存它",
+      "静态渲染它",
+      "不收录该页面，也不跟踪它的链接"
+    ],
+    "correctIndex": 3,
+    "explanation": "Robots 字段会成为专门针对该路由段的爬虫指令。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata"
+    ]
+  },
+  {
+    "id": 1296,
+    "type": "practical",
+    "question": "布局设置了 description \"All gear\"，某个页面只设置了 title \"Tents\"。输出的 description 是？",
+    "options": [
+      "\"All gear\"，继承自布局",
+      "空",
+      "\"Tents\"",
+      "该 slug"
+    ],
+    "correctIndex": 0,
+    "explanation": "字段级合并会保留页面未覆盖的祖先默认值。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1297,
+    "type": "practical",
+    "question": "alternates.canonical 为 \"/gear\"，且已设置 metadataBase。canonical 链接解析为？",
+    "options": [
+      "不带主机的相对 href",
+      "位于 metadataBase 源上的绝对 canonical URL",
+      "页面标题",
+      "最近的父级 URL"
+    ],
+    "correctIndex": 1,
+    "explanation": "与其他相对元数据 URL 一样，canonical alternates 会以 metadataBase 为基准解析。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata"
+    ]
+  },
+  {
+    "id": 1298,
+    "type": "practical",
+    "question": "又添加了单独的\n\n```\nexport const viewport = { themeColor: \"#111827\", width: \"device-width\" }\n```\n\n它的 theme-color 应该放在哪里？",
+    "options": [
+      "放在 metadata.title 里",
+      "只放在 CSS 变量里",
+      "放在由 viewport 导出生成的 viewport meta 中",
+      "放在 robots 元数据中"
+    ],
+    "correctIndex": 2,
+    "explanation": "在当前的 App Router 约定中，viewport 设置放在它们自己的导出里。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata"
+    ]
+  },
+  {
+    "id": 1299,
+    "type": "practical",
+    "question": "generateImageMetadata 为某个 opengraph-image 路由段返回三个 id。社交元数据会包含？",
+    "options": [
+      "只有第一张图片",
+      "没有图片，因为生成仅限静态",
+      "改为来自 public 文件夹的图片",
+      "该路由段的三张生成图片变体"
+    ],
+    "correctIndex": 3,
+    "explanation": "多个描述符会把该约定扩展为多个社交图片资源。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata",
+      "images"
+    ]
+  },
+  {
+    "id": 1300,
+    "type": "practical",
+    "question": "某个页面和它的 generateMetadata 都调用被 React-cache() 包装的 getPost(slug)。数据库查询会执行？",
+    "options": [
+      "每次渲染一次，两者共享",
+      "两次，每个调用方一次",
+      "零次，元数据只在构建时运行",
+      "每位访客永久一次"
+    ],
+    "correctIndex": 0,
+    "explanation": "记忆化的辅助函数让元数据和正文共用同一次底层获取。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/functions/generate-metadata",
+    "topics": [
+      "metadata",
+      "data-fetching",
+      "caching"
+    ]
+  },
+  {
+    "id": 1301,
+    "type": "practical",
+    "question": "一张 1200x800 的主视觉 Image 声明了 width={1200} height={800}。在文件到达之前，预留的空间与什么一致？",
+    "options": [
+      "3:2 的宽高比，从而避免布局偏移",
+      "正方形占位符",
+      "整个视口",
+      "在 JS 测量尺寸之前不预留任何空间"
+    ],
+    "correctIndex": 0,
+    "explanation": "已知尺寸会预留真实的宽高比空间，因此稍后到达的像素不会推挤周围内容。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 1302,
+    "type": "practical",
+    "question": "使用 fill 时，父元素为 position:relative、width 100%、aspect-ratio 16/9。图片表现为？",
+    "options": [
+      "按其自然像素尺寸，溢出容器",
+      "覆盖父元素容器，由 object-fit 控制裁剪",
+      "浮动缩略图",
+      "悬停前隐藏"
+    ],
+    "correctIndex": 1,
+    "explanation": "fill 把图片固定到已定位的父元素上，其宽高比容器此时决定布局。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 1303,
+    "type": "practical",
+    "question": "remotePatterns 允许 https 的 cdn.example.com 以及路径名 \"/media/**\"。哪个 src 被允许？",
+    "options": [
+      "http://cdn.example.com/media/a.png",
+      "https://cdn.example.com/private/a.png",
+      "https://cdn.example.com/media/a.png",
+      "https://other.example.com/media/a.png"
+    ],
+    "correctIndex": 2,
+    "explanation": "模式的每个字段都必须匹配，因此只有该主机上 https 的 media 路径符合条件。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "next-config"
+    ]
+  },
+  {
+    "id": 1304,
+    "type": "practical",
+    "question": "某个远程主视觉图使用了 placeholder=\"blur\" 却没有提供 blurDataURL。生产环境会报告？",
+    "options": [
+      "自动生成模糊占位",
+      "该属性被静默移除",
+      "改为客户端渲染的骨架屏",
+      "报错：远程模糊占位符需要提供 blurDataURL"
+    ],
+    "correctIndex": 3,
+    "explanation": "优化器无法为任意远程文件凭空生成模糊样本，因此该属性需要提供数据。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 1305,
+    "type": "practical",
+    "question": "静态导入的 PNG 在渲染时没有提供 width 或 height 属性。这是允许的，因为：",
+    "options": [
+      "导入对象带有构建时已知的固有尺寸",
+      "尺寸在所有地方都是可选的",
+      "隐含了 fill 模式",
+      "浏览器在加载后测量"
+    ],
+    "correctIndex": 0,
+    "explanation": "静态导入会从资源本身暴露 width 和 height，无需属性即可满足布局预留。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 1306,
+    "type": "practical",
+    "question": "位于首屏下方的缩略图网格使用默认加载方式。在初始加载时，浏览器倾向于？",
+    "options": [
+      "立即下载每个缩略图",
+      "将屏幕外的缩略图推迟到接近视口时再加载",
+      "让首次绘制等待全部缩略图",
+      "为每个缩略图使用 priority"
+    ],
+    "correctIndex": 1,
+    "explanation": "默认懒加载会把带宽优先用于可见内容。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 1307,
+    "type": "practical",
+    "question": "一张 LCP 主视觉图设置了 quality={50} 而不是默认值。与默认质量相比，预期效果是？",
+    "options": [
+      "文件更大，边缘更锐利",
+      "字节数没有变化",
+      "负载更小，但可能出现压缩伪影",
+      "转换为 SVG"
+    ],
+    "correctIndex": 2,
+    "explanation": "在优化后的变体中，质量直接以保真度换取传输字节数。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 1308,
+    "type": "practical",
+    "question": "用户上传的 SVG 被传给 next/image 的远程 src，但没有启用 SVG 支持。优化器会？",
+    "options": [
+      "自动净化后提供它",
+      "把它转换为 PNG",
+      "把它作为客户端组件渲染",
+      "拒绝它，因为出于安全考虑，提供 SVG 需要显式启用"
+    ],
+    "correctIndex": 3,
+    "explanation": "SVG 中可能包含脚本内容，因此框架提供 SVG 服务需要显式、谨慎地启用。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 1309,
+    "type": "practical",
+    "question": "一张装饰性分隔图使用 alt=\"\"。屏幕阅读器会把它视为？",
+    "options": [
+      "装饰性的，会被跳过",
+      "名为 empty 的图片",
+      "损坏图片的错误",
+      "标题"
+    ],
+    "correctIndex": 0,
+    "explanation": "空 alt 是纯装饰性图片的语义信号。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images"
+    ]
+  },
+  {
+    "id": 1310,
+    "type": "practical",
+    "question": "在一张桌面双栏卡片图片上设置了 sizes=\"(max-width: 768px) 100vw, 50vw\"。手机会优先选择接近？",
+    "options": [
+      "手机宽度的 50vw",
+      "100vw，即移动端的全宽槽位",
+      "始终最大的候选",
+      "仅为模糊占位符"
+    ],
+    "correctIndex": 1,
+    "explanation": "该媒体条件匹配手机布局，告诉浏览器图片以全宽渲染。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/images",
+    "topics": [
+      "images",
+      "performance"
+    ]
+  },
+  {
+    "id": 1311,
+    "type": "practical",
+    "question": "尽管已加载了拉丁字体，希腊文文本仍使用系统回退字体渲染。加载器只声明了 subsets: [\"latin\"]。修复方法是？",
+    "options": [
+      "禁用调整",
+      "为这些字形添加 \"greek\" 子集",
+      "增加 display block 时间",
+      "将字体移到 public"
+    ],
+    "correctIndex": 1,
+    "explanation": "子集决定了生成哪些字形范围；缺少的范围必然回退。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts"
+    ]
+  },
+  {
+    "id": 1312,
+    "type": "practical",
+    "question": "加载器只请求了 weight \"400\"，但标题使用了 font-weight 700。标题会以什么方式渲染？",
+    "options": [
+      "来自同一文件的真实 700 字形",
+      "构建时报错",
+      "合成或回退的粗体，因为没有生成 700 字重",
+      "自动的可变字体扩展"
+    ],
+    "correctIndex": 2,
+    "explanation": "字重只按声明生成，因此未声明的字重不会凭空出现。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts"
+    ]
+  },
+  {
+    "id": 1313,
+    "type": "practical",
+    "question": "localFont 获得了 src 条目：Regular.woff2 对应 weight 400，Bold.woff2 对应 weight 700。CSS 的 font-weight 700 会解析为？",
+    "options": [
+      "仅被人为拉伸的 Regular",
+      "一次 Google Fonts 下载",
+      "始终是系统粗体",
+      "声明的本地 Bold 文件"
+    ],
+    "correctIndex": 3,
+    "explanation": "多 src 描述符在同一字体族内将每个字重映射到其文件。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts"
+    ]
+  },
+  {
+    "id": 1314,
+    "type": "practical",
+    "question": "className={inter.className} 被应用到了 <body>。子元素中的文本会变成？",
+    "options": [
+      "通过继承的 font-family，整个子树都使用 Inter",
+      "仅 body 元素本身使用 Inter",
+      "加载器默认的等宽字体",
+      "在水合之前没有样式"
+    ],
+    "correctIndex": 0,
+    "explanation": "font-family 会被继承，因此 body 级别的类会为整个渲染树设置样式。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "css"
+    ]
+  },
+  {
+    "id": 1315,
+    "type": "practical",
+    "question": "配置了 variable: \"--font-display\"，但没有任何 CSS 使用 var(--font-display)。可见的效果是？",
+    "options": [
+      "字体会自动应用到所有地方",
+      "只定义了自定义属性；在 CSS 使用它之前，没有任何元素会改变字体族",
+      "构建错误",
+      "Tailwind 无需配置即可检测到它"
+    ],
+    "correctIndex": 1,
+    "explanation": "变量是等待 CSS 在选定元素上引用它们的令牌。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "css"
+    ]
+  },
+  {
+    "id": 1316,
+    "type": "practical",
+    "question": "在慢速网络下的首屏主字体上使用了 display: \"optional\"。首次绘制很可能显示？",
+    "options": [
+      "在字体加载前显示空白文本",
+      "立即显示来自 CDN 的字体",
+      "回退文本，在该视图中可能永远不会替换",
+      "布局错误"
+    ],
+    "correctIndex": 2,
+    "explanation": "optional 接受回退渲染，而不是在网络不佳时冒着 FOUT 延迟的风险。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 1317,
+    "type": "practical",
+    "question": "在可交换字体上设置了 adjustFontFallback: false。与默认情况相比，文本交换时的位移会？",
+    "options": [
+      "完全消除",
+      "不受影响，因为字体度量从来都不重要",
+      "转换为 FOIT",
+      "可能更大，因为不再匹配回退字体的度量"
+    ],
+    "correctIndex": 3,
+    "explanation": "度量调整正是为了抑制这种位移，因此禁用它就会回到普通的回退尺寸。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 1318,
+    "type": "practical",
+    "question": "字体加载器在每次渲染时都在组件函数体内实例化，而不是在模块作用域中。代价是？",
+    "options": [
+      "加载器标识不稳定，且无法在多次渲染之间共享",
+      "每次渲染都会下载字体",
+      "每次都是不同的字体族名称",
+      "服务端组件变成客户端组件"
+    ],
+    "correctIndex": 0,
+    "explanation": "在顶层创建加载器是共享字体对象的文档化稳定模式。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts"
+    ]
+  },
+  {
+    "id": 1319,
+    "type": "practical",
+    "question": "在一个很少使用的展示字体上设置了 preload: false。主要文本字体不受影响，因为：",
+    "options": [
+      "预加载是全局的",
+      "预加载按加载器生效，因此只有这个字体会延迟",
+      "所有字体共享一个预加载队列",
+      "展示字体无法预加载"
+    ],
+    "correctIndex": 1,
+    "explanation": "按字体控制预加载，可以让关键文本保持提前加载，而装饰性字体则等待。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts",
+      "performance"
+    ]
+  },
+  {
+    "id": 1320,
+    "type": "practical",
+    "question": "加载了一个可变字体，axes 为 { wght: [\"100..900\"] }。CSS 中的 font-weight 650 会渲染为？",
+    "options": [
+      "仅最接近的静态文件",
+      "因小数字重而构建报错",
+      "从可变轴插值得到的字重",
+      "系统粗体"
+    ],
+    "correctIndex": 2,
+    "explanation": "可变轴会在单个文件中沿声明的范围平滑插值。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/fonts",
+    "topics": [
+      "fonts"
+    ]
+  },
+  {
+    "id": 1321,
+    "type": "practical",
+    "question": "主题脚本必须在首次绘制前设置一个类。它被作为内联的 beforeInteractive Script 放在根布局中。为什么放在那里？",
+    "options": [
+      "放在任何页面都一样可行",
+      "页面中的脚本在构建时运行",
+      "只有根布局的 beforeInteractive 注入才能足够早地进入初始 HTML",
+      "内联脚本禁止使用 id"
+    ],
+    "correctIndex": 2,
+    "explanation": "绘制前执行需要文档级的位置，而页面级脚本无法提供这样的位置。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1322,
+    "type": "practical",
+    "question": "一个分析用的 Script 使用了 strategy=\"lazyOnload\"。访问者能在它加载前就交互，因为：",
+    "options": [
+      "该脚本已损坏",
+      "分析只在服务器上运行",
+      "lazyOnload 会阻塞水合",
+      "它有意在关键工作完成后等待浏览器空闲"
+    ],
+    "correctIndex": 3,
+    "explanation": "空闲延迟正是该策略针对非关键第三方脚本的目的。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "performance"
+    ]
+  },
+  {
+    "id": 1323,
+    "type": "practical",
+    "question": "一个服务端组件将 onLoad 传给 Script，构建失败。修复方法是将该 Script 渲染在什么之内？",
+    "options": [
+      "一个客户端组件包装器",
+      "一个路由处理程序",
+      "public 文件夹",
+      "一个 metadata 导出"
+    ],
+    "correctIndex": 0,
+    "explanation": "加载回调是客户端事件处理程序，因此承载它的组件需要客户端边界。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1324,
+    "type": "practical",
+    "question": "一个内联 Script 设置了 window.__analytics = true，但省略了 id。Next.js 会报告？",
+    "options": [
+      "使用生成的名称静默成功",
+      "一个错误，说明内联脚本需要 id 以便识别",
+      "自动转换为 JSON-LD",
+      "一个 CSS 警告"
+    ],
+    "correctIndex": 1,
+    "explanation": "内联内容以 id 作为键，框架会强制要求这一标识。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts"
+    ]
+  },
+  {
+    "id": 1325,
+    "type": "practical",
+    "question": "同一个分析 Script id=\"analytics\" 由同时显示的两个布局分支渲染。执行次数是？",
+    "options": [
+      "两次，每个分支一次",
+      "在软导航时为零",
+      "一次，按 id 去重",
+      "每个浏览器标签页永远一次"
+    ],
+    "correctIndex": 2,
+    "explanation": "稳定的 id 让组件把重复项合并为一次受管理的加载。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts"
+    ]
+  },
+  {
+    "id": 1326,
+    "type": "practical",
+    "question": "一个必须在水合后就绪的聊天小部件使用了默认策略。它何时加载？",
+    "options": [
+      "在 HTML 之前",
+      "很久之后在浏览器空闲时",
+      "仅在点击时",
+      "在页面变为可交互之后"
+    ],
+    "correctIndex": 3,
+    "explanation": "afterInteractive 是加载后很快需要的小部件的默认平衡策略。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts"
+    ]
+  },
+  {
+    "id": 1327,
+    "type": "practical",
+    "question": "在服务端页面的 JSX 中直接放入了普通的 <script src> 标签，而不是 next/script。失去的受管理优势是？",
+    "options": [
+      "策略调度、去重和加载回调",
+      "脚本完全停止工作",
+      "React 渲染",
+      "HTTPS 传输"
+    ],
+    "correctIndex": 0,
+    "explanation": "原始标签以不受管理的方式执行，失去了该组件存在的调度保证。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts"
+    ]
+  },
+  {
+    "id": 1328,
+    "type": "practical",
+    "question": "onReady 在首次加载时和客户端导航返回该页面后都会记录 \"ready\"。这符合 onReady 的目的，因为：",
+    "options": [
+      "它在构建时也会触发",
+      "它在跨导航的挂载时发出就绪信号",
+      "它取代了策略配置",
+      "它在服务器上运行"
+    ],
+    "correctIndex": 1,
+    "explanation": "就绪回调覆盖了重复挂载的生命周期，而一次性的加载钩子会错过这些。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1329,
+    "type": "practical",
+    "question": "一个 beforeInteractive Script 被错误地放在了叶子页面中。框架的结果是？",
+    "options": [
+      "它的行为类似 afterInteractive",
+      "它会从任何组件自动移到 head",
+      "报错，因为预交互注入仅限根布局",
+      "它被转换为 lazyOnload"
+    ],
+    "correctIndex": 2,
+    "explanation": "位置限制保护了早期注入的约定，避免在树的深处被误用。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1330,
+    "type": "practical",
+    "question": "一个带 strategy=\"afterInteractive\" 的营销标签在慢速手机上与水合竞争。切换到 lazyOnload 主要改善的是？",
+    "options": [
+      "分析精确到毫秒的准确性",
+      "脚本执行顺序保证",
+      "服务端渲染速度",
+      "通过将非关键工作推迟到空闲时间来改善初始可交互性"
+    ],
+    "correctIndex": 3,
+    "explanation": "推迟可推迟的第三方脚本，是对 INP 和 LCP 预算的直接权衡。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/components/script",
+    "topics": [
+      "scripts",
+      "performance"
+    ]
+  },
+  {
+    "id": 1331,
+    "type": "practical",
+    "question": "一个组件使用了来自 card.module.css 的 styles.card。渲染出的 class 属性包含？",
+    "options": [
+      "全局的字面字符串 \"card\"",
+      "什么都没有，模块渲染的是样式对象",
+      "文件名 card.module.css",
+      "一个该模块独有的、生成的局部作用域类名"
+    ],
+    "correctIndex": 3,
+    "explanation": "CSS Modules 会对局部名称做哈希，因此 styles.card 解析为生成的局部作用域选择器。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 1332,
+    "type": "practical",
+    "question": "重构之后，根布局不再导入 globals.css。现有页面会失去？",
+    "options": [
+      "各处的全局重置和基础样式",
+      "仅服务端渲染",
+      "客户端水合",
+      "字体加载"
+    ],
+    "correctIndex": 0,
+    "explanation": "移除唯一的全局入口点，会剥夺所有路由的共享基线。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1333,
+    "type": "practical",
+    "question": "一个营销组布局导入了带有 section 重置的 marketing.css，而应用组没有。该重置应用于？",
+    "options": [
+      "站点中的每个路由",
+      "仅携带该布局的营销组路由",
+      "仅服务端组件",
+      "没有路由；组 CSS 会被忽略"
+    ],
+    "correctIndex": 1,
+    "explanation": "位置把全局载荷限定在由其布局导入它们的子树内。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css",
+      "route-groups",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1334,
+    "type": "practical",
+    "question": "一个 .scss 文件使用了在其顶部导入的 variables.scss 中定义的 $brand-color。安装 sass 之后，编译出的 CSS 使用？",
+    "options": [
+      "字面文本 \"$brand-color\"",
+      "自动生成的运行时 CSS 变量",
+      "声明中解析后的变量值",
+      "什么都没有，SCSS 导入会被忽略"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sass 编译会在浏览器看到样式表之前替换变量。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 1335,
+    "type": "practical",
+    "question": ":root 定义了 --surface: white，一个深色媒体查询将其覆盖为 #111。在深色模式下，使用 var(--surface) 的组件得到？",
+    "options": [
+      "始终是 white",
+      "空值，因为变量需要模块",
+      "重新加载前是浅色值",
+      "来自匹配的媒体覆盖的 #111"
+    ],
+    "correctIndex": 3,
+    "explanation": "自定义属性像普通声明一样，按媒体条件层叠。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 1336,
+    "type": "practical",
+    "question": "一个轮播包的 CSS 在根布局中只导入了一次。使用该轮播的页面得到？",
+    "options": [
+      "随全局导入一起打包的供应商样式",
+      "在添加 link 标签之前没有样式",
+      "每张幻灯片生成的内联样式",
+      "因供应商 CSS 而构建报错"
+    ],
+    "correctIndex": 0,
+    "explanation": "导入包 CSS 是引入第三方组件样式的标准方式。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 1337,
+    "type": "practical",
+    "question": "两个全局文件都设置了 body margin；在根布局中 reset.css 先于 theme.css 导入。在特异性相同时，胜出的是？",
+    "options": [
+      "始终是 reset.css",
+      "theme.css，它在源码顺序中更靠后",
+      "字母顺序",
+      "浏览器最先获取的那个"
+    ],
+    "correctIndex": 1,
+    "explanation": "特异性相同时取决于层叠顺序，因此导入顺序就是覆盖机制。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 1338,
+    "type": "practical",
+    "question": "在配置了 class 策略的情况下使用了 Tailwind 类 dark:bg-black。它何时生效？",
+    "options": [
+      "操作系统偏好深色时自动生效",
+      "JavaScript 切换 cookie 时",
+      "按所配置的策略，祖先元素上存在 dark 类时",
+      "页面被静态生成时"
+    ],
+    "correctIndex": 2,
+    "explanation": "变体策略决定触发条件；class 策略依据祖先类。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 1339,
+    "type": "practical",
+    "question": "在一个 CSS 模块内部，\n\n```\n:global(.no-scroll) { overflow: hidden; }\n```\n\n作用于？",
+    "options": [
+      "一个局部作用域生成的类",
+      "仅带有 data 属性的元素",
+      "什么都没有；:global 无效",
+      "任何位置的全局 .no-scroll 类"
+    ],
+    "correctIndex": 3,
+    "explanation": ":global 是为共享钩子脱离模块作用域的显式出口。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css"
+    ]
+  },
+  {
+    "id": 1340,
+    "type": "practical",
+    "question": "Autoprefixer 在流水线中处理 user-select: none。较旧的 WebKit 浏览器会收到？",
+    "options": [
+      "诸如 -webkit-user-select 的前缀变体，与标准属性并存",
+      "完全没有声明",
+      "改为一个 JavaScript 垫片",
+      "一个要求手动添加前缀的错误"
+    ],
+    "correctIndex": 0,
+    "explanation": "前缀自动化让编写的现代 CSS 在受支持的浏览器矩阵中持续可用。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/css",
+    "topics": [
+      "css",
+      "configuration"
+    ]
+  },
+  {
+    "id": 1341,
+    "type": "practical",
+    "question": "app/settings/page.tsx 抛出异常，而 app/settings/error.tsx 存在。访问 /settings 会显示什么？",
+    "options": [
+      "设置段的错误界面，同时根布局保持不变",
+      "一个空白文档",
+      "全局的 not-found 页面",
+      "/about 页面的内容"
+    ],
+    "correctIndex": 0,
+    "explanation": "段级边界只替换其页面子树，因此周围的界面框架仍然可用。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1342,
+    "type": "practical",
+    "question": "app/billing/layout.tsx 自身抛出异常，而 app/billing/error.tsx 就在它旁边。哪个边界能捕获这个异常？",
+    "options": [
+      "同一段中的 billing/error.tsx",
+      "更上层的边界，例如根段的错误处理",
+      "任何边界都无法捕获布局抛出的异常",
+      "billing 的 loading 文件"
+    ],
+    "correctIndex": 1,
+    "explanation": "段级边界位于其布局内部，因此布局出错时需要祖先层级的边界来捕获。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1343,
+    "type": "practical",
+    "question": "根布局在渲染期间抛出异常，且 app/global-error.tsx 存在。此时仍会渲染什么？",
+    "options": [
+      "什么都不渲染",
+      "设置段的错误回退界面",
+      "带有自身 html 和 body 的全局错误界面",
+      "样式不完整的根布局"
+    ],
+    "correctIndex": 2,
+    "explanation": "全局错误会替换失败的根文档，这就是该文件需要提供文档骨架的原因。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1344,
+    "type": "practical",
+    "question": "一次短暂的数据库故障导致页面失败；恢复后用户点击边界的重试按钮。该段会怎样？",
+    "options": [
+      "必然重新加载整个文档",
+      "重定向到登录页",
+      "保持损坏状态直到重新部署",
+      "尝试重新渲染，现在可能成功"
+    ],
+    "correctIndex": 3,
+    "explanation": "重试会重新执行失败的段，而不是强制走完整个文档生命周期。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1345,
+    "type": "practical",
+    "question": "页面在由 Suspense 流式传输的子组件中抛出异常。访问者会得到什么？",
+    "options": [
+      "已经发送的外壳，加上该区域被段错误界面替换的内容",
+      "一个无法恢复的被截断页面",
+      "路由处理程序返回的 JSON 错误",
+      "只有浏览器错误控制台中的信息"
+    ],
+    "correctIndex": 0,
+    "explanation": "流式边界会在外壳已经绘制之后就地替换失败的区块。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "streaming"
+    ]
+  },
+  {
+    "id": 1346,
+    "type": "practical",
+    "question": "路由处理程序在获取数据时抛出异常，且没有 catch 返回。API 调用方会收到什么？",
+    "options": [
+      "error.tsx 生成的 HTML",
+      "在 HTTP 层面处理的 500 响应，而不是由页面边界处理",
+      "最近的布局",
+      "一个流式回退内容"
+    ],
+    "correctIndex": 1,
+    "explanation": "端点自行负责其错误响应，因为没有 UI 树会渲染它们的输出。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1347,
+    "type": "practical",
+    "question": "生产环境的错误界面会显示错误对象中的 digest 代码。详细的堆栈信息在哪里？",
+    "options": [
+      "在供调试使用的 HTML 源码中",
+      "在 cookie 中",
+      "在通过该 digest 关联的服务器日志中",
+      "发送给下一位访问者"
+    ],
+    "correctIndex": 2,
+    "explanation": "digest 支持日志关联，同时不会在浏览器中暴露敏感的内部信息。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1348,
+    "type": "practical",
+    "question": "页面在 try 块中调用 redirect(\"/login\")，而该块的 catch 会渲染错误横幅。正确的模式要求 catch 怎么做？",
+    "options": [
+      "把重定向转换成横幅",
+      "在那里返回登录页的 JSX",
+      "吞掉所有抛出的异常",
+      "重新抛出导航信号，让重定向仍然生效"
+    ],
+    "correctIndex": 3,
+    "explanation": "导航信号属于控制流，用通用的方式捕获它们会破坏重定向。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "redirects-rewrites"
+    ]
+  },
+  {
+    "id": 1349,
+    "type": "practical",
+    "question": "app/shop 下的子页面抛出异常，而 shop 布局的页头正常。存在 shop/error.tsx 时，访问者会看到什么？",
+    "options": [
+      "shop 页头保持完整，错误界面显示在内容区域",
+      "页头消失并出现全局崩溃",
+      "只有页脚",
+      "重定向到 /shop"
+    ],
+    "correctIndex": 0,
+    "explanation": "边界嵌套在布局内部，从而在失败处周围保留正常的祖先界面框架。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1350,
+    "type": "practical",
+    "question": "instrumentation 注册了 onRequestError，用于结合请求上下文记录 digest。它相对 error.tsx 的作用是什么？",
+    "options": [
+      "它负责渲染回退界面",
+      "它集中上报错误，而边界负责 UI 的恢复",
+      "它取代服务器日志",
+      "它在浏览器中运行"
+    ],
+    "correctIndex": 1,
+    "explanation": "可观测性与面向用户的恢复是错误处理中互补的两个层面。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/error-handling",
+    "topics": [
+      "error-handling",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 1351,
+    "type": "practical",
+    "question": "app/invoices/loading.tsx 渲染表格骨架屏，而发票页面正在等待数据。点击它的导航链接进行软导航后会到达什么？",
+    "options": [
+      "一个冻结的、没有任何发票内容的界面",
+      "发票 URL，骨架屏显示在 app 布局内部",
+      "浏览器触发的整页重载加载动画",
+      "在数据就绪前停留在上一页"
+    ],
+    "correctIndex": 1,
+    "explanation": "即时加载状态会更新 URL，并在数据流式传输期间显示该段的骨架屏。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1352,
+    "type": "practical",
+    "question": "app/docs/loading.tsx 和 app/docs/guides/loading.tsx 同时存在。导航到 /docs/guides/install 时会回退到哪个？",
+    "options": [
+      "始终是 docs 的骨架屏",
+      "两个骨架屏叠加显示",
+      "guides 的骨架屏，因为它离目标段最近",
+      "没有骨架屏，因为嵌套冲突"
+    ],
+    "correctIndex": 2,
+    "explanation": "对于其子树而言，最近的 loading 边界优先生效。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "routing"
+    ]
+  },
+  {
+    "id": 1353,
+    "type": "practical",
+    "question": "当 /orders 在骨架屏后方加载时，来自 orders 布局的侧边栏导航仍然可以点击，原因是：",
+    "options": [
+      "骨架屏本身就是可交互的页面",
+      "浏览器缓存了侧边栏",
+      "加载只延迟图片",
+      "布局位于 loading 边界之外，保持已挂载状态"
+    ],
+    "correctIndex": 3,
+    "explanation": "边界放在布局内部，可以在等待状态期间保留共享的界面框架。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1354,
+    "type": "practical",
+    "question": "在根目录存在 app/loading.tsx 的情况下访问一个完全静态的 /about 页面。骨架屏通常会怎样？",
+    "options": [
+      "不会明显出现，因为内容立即可用",
+      "让静态页面阻塞数秒",
+      "永久替换 about 页面",
+      "只在出错时显示"
+    ],
+    "correctIndex": 0,
+    "explanation": "只有当存在需要过渡的待处理工作时，等待界面才会出现。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1355,
+    "type": "practical",
+    "question": "在带有 @panel loading.tsx 的仪表盘中，导航只改变面板数据。主页面会显示什么？",
+    "options": [
+      "替换一切的全局骨架屏",
+      "面板区域显示骨架屏，而主内容保持不变",
+      "面板内容被复制到主内容中",
+      "一个错误边界"
+    ],
+    "correctIndex": 1,
+    "explanation": "作用域限于插槽的加载让各个待处理区域保持独立。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "parallel-routes"
+    ]
+  },
+  {
+    "id": 1356,
+    "type": "practical",
+    "question": "对缓慢的 /feed 页面进行硬加载会返回流式 HTML。首次绘制包含什么？",
+    "options": [
+      "数据完成之前什么都没有",
+      "缓存的旧首页",
+      "布局以及来自 loading.tsx 的 feed 骨架屏",
+      "仅浏览器原生的加载动画"
+    ],
+    "correctIndex": 2,
+    "explanation": "初始文档会先流式输出带有段级回退内容的外壳，随后数据才解析完成。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "streaming"
+    ]
+  },
+  {
+    "id": 1357,
+    "type": "practical",
+    "question": "骨架屏之后，页面请求抛出异常。由哪个界面接管？",
+    "options": [
+      "永远停留在骨架屏",
+      "只有布局，内容为空白",
+      "重定向到 loading",
+      "最近的错误边界的回退界面"
+    ],
+    "correctIndex": 3,
+    "explanation": "等待状态与错误状态在各自对应的边界之间交接。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1358,
+    "type": "practical",
+    "question": "在数据已被路由缓存之后再次访问 /feed，会显示骨架屏吗？",
+    "options": [
+      "通常不会，因为数据负载已经立即可用",
+      "每次都要经历完整的请求时长",
+      "只在开发环境的星期二显示",
+      "作为永久的覆盖层"
+    ],
+    "correctIndex": 0,
+    "explanation": "缓存的路由负载消除了骨架屏本来要覆盖的等待时间。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "caching",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1359,
+    "type": "practical",
+    "question": "骨架屏与即将到来的表格行高完全一致。数据到达时，布局偏移会怎样？",
+    "options": [
+      "达到最大",
+      "最小化，因为几何空间已被预留",
+      "不受骨架屏设计影响",
+      "仅由图片尺寸决定"
+    ],
+    "correctIndex": 1,
+    "explanation": "尺寸匹配的占位符是应对 CLS 的一种刻意手段。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "performance"
+    ]
+  },
+  {
+    "id": 1360,
+    "type": "practical",
+    "question": "页面只把缓慢的图表包在 Suspense 中，其余部分在服务端一次性渲染。与段级 loading.tsx 相比，回退范围是？",
+    "options": [
+      "整个页面段",
+      "根布局",
+      "仅图表区域",
+      "整个应用"
+    ],
+    "correctIndex": 2,
+    "explanation": "手动的页面内边界比段级 loading 文件提供更细粒度的流式传输。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/loading",
+    "topics": [
+      "loading-ui",
+      "streaming"
+    ]
+  },
+  {
+    "id": 1361,
+    "type": "practical",
+    "question": "app/products/[id]/not-found.tsx 存在，且页面在 id 缺失时调用 notFound()。访问者会看到什么？",
+    "options": [
+      "一个空白页面",
+      "字段为空的商品页面",
+      "周围布局中的 products not-found 界面",
+      "重定向到 /products"
+    ],
+    "correctIndex": 2,
+    "explanation": "对于失败的商品查找，最近的 not-found 边界会进行渲染。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1362,
+    "type": "practical",
+    "question": "app/teams 下没有段级 not-found，但根目录存在 app/not-found.tsx。访问 /teams/missing/extra 会显示什么？",
+    "options": [
+      "框架的默认页面，忽略根文件",
+      "只有 teams 布局",
+      "一个 500 错误",
+      "向上冒泡后显示的根 not-found 界面"
+    ],
+    "correctIndex": 3,
+    "explanation": "未匹配的渲染会向上冒泡到最近的已定义边界，这里就是根边界。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "routing"
+    ]
+  },
+  {
+    "id": 1363,
+    "type": "practical",
+    "question": "页面把查找逻辑包在 try/catch 中，并让每个 catch 都渲染 <p>No error</p>。此时对缺失 slug 调用 notFound() 会产生什么结果？",
+    "options": [
+      "一个 200 页面，掩盖了资源缺失的事实，因为信号被吞掉了",
+      "正确的 404 页面",
+      "重定向循环",
+      "生产环境中的构建错误"
+    ],
+    "correctIndex": 0,
+    "explanation": "通用的 catch 必须重新抛出导航信号，否则 404 永远不会渲染。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "error-handling"
+    ]
+  },
+  {
+    "id": 1364,
+    "type": "practical",
+    "question": "硬刷新落在 /does-not-exist/deep，且只有根级自定义 not-found。响应中包含什么？",
+    "options": [
+      "状态 200 以及首页内容",
+      "状态 404，以及根布局中的自定义根界面",
+      "重定向到 /",
+      "最近的 loading 骨架屏"
+    ],
+    "correctIndex": 1,
+    "explanation": "未匹配的硬加载会渲染冒泡后的 not-found 边界，并返回 404 状态。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1365,
+    "type": "practical",
+    "question": "globalNotFound 已启用，而随机的 /nope 不匹配任何内容。哪个文件可以完全负责该响应？",
+    "options": [
+      "app/products/not-found.tsx",
+      "app/error.tsx",
+      "app/global-not-found.tsx",
+      "仅 public/404.html"
+    ],
+    "correctIndex": 2,
+    "explanation": "全局 not-found 用于处理落在所有段边界之外的请求。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "configuration"
+    ]
+  },
+  {
+    "id": 1366,
+    "type": "practical",
+    "question": "针对缺失订单的 API 处理程序返回：\n\n```\n\nNextResponse.json({ error: \"not found\" }, { status: 404 })\n\n```\n\nAPI 客户端会看到什么？",
+    "options": [
+      "一个 HTML 的 not-found 页面",
+      "重定向到订单页面",
+      "段级错误边界",
+      "符合端点约定的 JSON 404"
+    ],
+    "correctIndex": 3,
+    "explanation": "处理程序通过 HTTP 响应来表示资源缺失，而不是通过页面边界。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1367,
+    "type": "practical",
+    "question": "app/docs/[slug]/page.tsx 找不到文档并调用 notFound()；app/docs/not-found.tsx 渲染一个搜索框。docs 布局的页头仍然保留，原因是：",
+    "options": [
+      "not-found 在祖先布局内部渲染",
+      "边界替换了整个文档",
+      "docs 页面是客户端组件",
+      "搜索框是全局的"
+    ],
+    "correctIndex": 0,
+    "explanation": "段级边界嵌套在其布局之中，从而在提示信息周围保留共享的界面框架。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "layouts"
+    ]
+  },
+  {
+    "id": 1368,
+    "type": "practical",
+    "question": "一个 Pages Router 项目用 pages/404.tsx 自定义缺失的 URL。App Router 中对应的替代方案是什么？",
+    "options": [
+      "app/404/page.tsx",
+      "各个段级的 not-found.tsx 文件",
+      "public/404.html",
+      "app/global-error.tsx"
+    ],
+    "correctIndex": 1,
+    "explanation": "App Router 将这一约定改名为可冒泡的边界文件。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "pages-router"
+    ]
+  },
+  {
+    "id": 1369,
+    "type": "practical",
+    "question": "/products/7 的查找成功。从未调用 notFound()，页面渲染商品 7，状态码是？",
+    "options": [
+      "404，因为是动态的",
+      "查找导致的 500",
+      "通常是 200",
+      "302 跳转到 not-found"
+    ],
+    "correctIndex": 2,
+    "explanation": "找到的资源正常渲染；只有显式信号才会改变结果。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found",
+      "dynamic-routes"
+    ]
+  },
+  {
+    "id": 1370,
+    "type": "practical",
+    "question": "页面被删除后，爬虫请求 /old-article，且 notFound() 被执行。它会收到什么？",
+    "options": [
+      "200，以避免惩罚",
+      "500",
+      "一个软重定向到首页",
+      "表示资源已移除的 404"
+    ],
+    "correctIndex": 3,
+    "explanation": "正确的 404 状态是表示资源已消失的机器可读信号。",
+    "docUrl": "https://nextjs.org/docs/app/api-reference/file-conventions/not-found",
+    "topics": [
+      "not-found"
+    ]
+  },
+  {
+    "id": 1371,
+    "type": "practical",
+    "question": "Playwright 配置把 webServer 命令设为 \"npm run build && npm run start\"，并在 CI 中把 reuseExistingServer 设为 false。因此每次 CI 运行都会？",
+    "options": [
+      "复用笔记本上残留的旧服务器",
+      "因为测试会编译而跳过构建",
+      "改为运行开发服务器",
+      "重新构建生产产物并启动自己的服务器"
+    ],
+    "correctIndex": 3,
+    "explanation": "CI 不应继承来路不明的进程；全新的生产构建才与部署条件一致。",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1372,
+    "type": "practical",
+    "question": "一个 Vitest 组件测试先执行 render(<Nav/>)，再执行 screen.getByRole(\"link\", { name: \"Billing\" })。它依赖的是？",
+    "options": [
+      "按无障碍角色匹配的 jsdom DOM 查询",
+      "浏览器中的真实路由器",
+      "Playwright 的 page 夹具",
+      "在某个端口上进行服务端渲染"
+    ],
+    "correctIndex": 0,
+    "explanation": "Testing Library 按角色查询模拟的 DOM，还原了用户感知控件的方式。",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1373,
+    "type": "practical",
+    "question": "一个客户端组件从 next/navigation 调用 usePathname。它的单元测试把该模块打桩为返回 \"/billing\"，以便断言？",
+    "options": [
+      "某个数据库行",
+      "Billing 链接获得激活样式",
+      "静态生成模式",
+      "Playwright 的跟踪记录"
+    ],
+    "correctIndex": 1,
+    "explanation": "对该 hook 打桩，可以提供孤立渲染拿不到的路由上下文。",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "navigating"
+    ]
+  },
+  {
+    "id": 1374,
+    "type": "practical",
+    "question": "一个集成测试从已启动的测试服务器请求 GET /api/health，并期望得到 { ok: true }。该测试套件实际在验证？",
+    "options": [
+      "一个 jsdom 组件",
+      "一个 Playwright 浏览器页面",
+      "Node 中通过 HTTP 访问的真实 Route Handler",
+      "源代码的快照"
+    ],
+    "correctIndex": 2,
+    "explanation": "HTTP 层面的测试无需浏览器开销即可验证处理程序与序列化。",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1375,
+    "type": "practical",
+    "question": "两个 E2E 测试共用一个管理员账号，并重命名同一个组织。它们在并行时偶发失败。修复办法是？",
+    "options": [
+      "盲目增大超时时间",
+      "删除断言",
+      "只在开发模式下运行",
+      "为每个测试或 worker 隔离测试数据"
+    ],
+    "correctIndex": 3,
+    "explanation": "共享的可变测试数据是并行偶发失败的经典来源；隔离可以消除相互干扰。",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing"
+    ]
+  },
+  {
+    "id": 1376,
+    "type": "practical",
+    "question": "一个登录流程测试复用了保存为 storageState 的已认证浏览器上下文。它验证的是？",
+    "options": [
+      "使用已保存会话状态的登录后页面",
+      "静态导出的内容",
+      "字体子集生成",
+      "图片优化器的输出"
+    ],
+    "correctIndex": 0,
+    "explanation": "持久化的认证状态让测试套件无需重复登录步骤即可进入受保护区域。",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "cookies"
+    ]
+  },
+  {
+    "id": 1377,
+    "type": "practical",
+    "question": "Playwright 中的 axe 断言在 /cart 上标记出一个没有无障碍名称的按钮。该失败属于？",
+    "options": [
+      "类型错误",
+      "在用户遇到之前捕获的无障碍违规",
+      "缓存未命中",
+      "路由冲突"
+    ],
+    "correctIndex": 1,
+    "explanation": "自动化审计会在测试运行期间、而非发布之后，暴露缺失的名称和标签。",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "performance"
+    ]
+  },
+  {
+    "id": 1378,
+    "type": "practical",
+    "question": "NODE_ENV=test 时会从 .env.test.local 加载 API_URL。读取它的组件测试会得到？",
+    "options": [
+      "始终是生产 URL",
+      "undefined，因为测试会跳过 env 文件",
+      "按环境优先级取到的测试文件中的值",
+      "浏览器注入的值"
+    ],
+    "correctIndex": 2,
+    "explanation": "测试专用的 dotenv 层让测试套件指向测试数据而不是真实服务。",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1379,
+    "type": "practical",
+    "question": "一个测试需要验证带数据库请求和 Suspense 边界的异步 Server Component 页面。最贴近真实的层级是？",
+    "options": [
+      "不含服务器的纯 jsdom 渲染",
+      "源文件的快照",
+      "仅做 CSS lint",
+      "针对运行中应用的集成测试或 Playwright E2E 测试"
+    ],
+    "correctIndex": 3,
+    "explanation": "只有运行应用，才能真实地还原框架的服务端执行与流式渲染。",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "server-components",
+      "streaming"
+    ]
+  },
+  {
+    "id": 1380,
+    "type": "practical",
+    "question": "一个 Server Action 测试在客户端表单测试中把 action 模块模拟为返回 { error: \"Taken\" }。它断言的是？",
+    "options": [
+      "表单渲染出返回的错误状态",
+      "数据库唯一性规则",
+      "HTTP 状态码",
+      "静态生成输出"
+    ],
+    "correctIndex": 0,
+    "explanation": "在 action 边界处模拟，可以把表单状态行为与持久化隔离开。",
+    "docUrl": "https://nextjs.org/docs/app/guides/testing",
+    "topics": [
+      "testing",
+      "server-actions",
+      "forms"
+    ]
+  },
+  {
+    "id": 1381,
+    "type": "practical",
+    "question": "一个 Dockerfile 复制 .next/standalone 并运行 CMD [\"node\", \"server.js\"]。该容器实际执行的是哪个命令？",
+    "options": [
+      "standalone 追踪生成的 Node 服务器入口",
+      "next start",
+      "next build",
+      "npm install next"
+    ],
+    "correctIndex": 0,
+    "explanation": "standalone 产物由其生成的服务器直接用 node 提供服务，运行时无需 next CLI。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "next-config"
+    ]
+  },
+  {
+    "id": 1382,
+    "type": "practical",
+    "question": "standalone 容器能提供页面，但 /_next/static 下的代码块返回 404。缺失的部署步骤是复制？",
+    "options": [
+      "把 src 复制回镜像",
+      "把 .next/static 复制到 standalone 目录树",
+      "把测试复制到生产环境",
+      "package-lock.json"
+    ],
+    "correctIndex": 1,
+    "explanation": "追踪产物不包含静态资源，镜像必须手动把它们放到服务器旁边。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 1383,
+    "type": "practical",
+    "question": "在 /logo.png 引用的公共图片在 standalone 镜像中同样返回 404。修复方法与静态资源步骤类似，即复制？",
+    "options": [
+      "node_modules",
+      "app/global-error.tsx",
+      "把 public/ 复制到运行时目录树",
+      "next-env.d.ts"
+    ],
+    "correctIndex": 2,
+    "explanation": "public 文件不属于追踪的服务端产物，必须显式打包。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "project-structure"
+    ]
+  },
+  {
+    "id": 1384,
+    "type": "practical",
+    "question": "某平台分配了 PORT=9000，启动命令也加上了 -p 9000。若没有它，服务器会绑定？",
+    "options": [
+      "自动使用平台分配的 9000",
+      "始终是 80 端口",
+      "不绑定端口，只用 unix 套接字",
+      "默认的 3000，而平台流量永远不会到达那里"
+    ],
+    "correctIndex": 3,
+    "explanation": "next start 默认使用 3000，除非另行指定，因此在需要时必须显式传入平台端口。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 1385,
+    "type": "practical",
+    "question": "一个导出的 out/ 站点部署到静态主机上，但 Route Handler /api/feed 返回 404。为什么？",
+    "options": [
+      "静态主机没有可执行 Route Handler 的服务器",
+      "处理程序需要 TypeScript",
+      "处理程序文件命名错误",
+      "CDN 会屏蔽 JSON"
+    ],
+    "correctIndex": 0,
+    "explanation": "导出会在构建时冻结 HTML；请求时端点需要服务器运行时。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "route-handlers",
+      "static-generation"
+    ]
+  },
+  {
+    "id": 1386,
+    "type": "practical",
+    "question": "NEXT_PUBLIC_API_URL 必须因部署平台而异，并在构建前作为平台变量设置。之后若要为现有客户端更改它，需要？",
+    "options": [
+      "只需重启",
+      "重新构建并重新部署，因为值在构建时就被内联",
+      "清除 Cookie",
+      "修改 DNS"
+    ],
+    "correctIndex": 1,
+    "explanation": "带前缀的变量会在编译时固化进打包产物，因此重新部署是更改的一部分。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "environment-variables"
+    ]
+  },
+  {
+    "id": 1387,
+    "type": "practical",
+    "question": "应用通过代理挂载在 https://example.com/portal 下，basePath 为 \"/portal\"。生成的链接指向？",
+    "options": [
+      "在代理根之外会 404 的裸路径",
+      "始终是代理主机根",
+      "始终是 /portal/...",
+      "相对哈希"
+    ],
+    "correctIndex": 2,
+    "explanation": "basePath 让框架为子路径部署下的每个生成 URL 加上前缀。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "configuration"
+    ]
+  },
+  {
+    "id": 1388,
+    "type": "practical",
+    "question": "负载均衡器轮询 GET /api/health，由一个精简的处理程序返回 { ok: true }。探针避免了？",
+    "options": [
+      "完全不涉及 TLS",
+      "所有网络通信",
+      "认证请求头",
+      "仅为测试存活而渲染昂贵页面"
+    ],
+    "correctIndex": 3,
+    "explanation": "专用的低成本端点把就绪检查与页面渲染开销分离开来。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "route-handlers"
+    ]
+  },
+  {
+    "id": 1389,
+    "type": "practical",
+    "question": "带哈希的代码块 /_next/static/chunk-abc123.js 以不可变方式缓存一年。之后的一次部署改动了该代码，因此客户端会请求？",
+    "options": [
+      "新构建产出的新哈希 URL",
+      "同一个 URL，永久获得过期内容",
+      "什么都不请求，代码块从不缓存",
+      "改为请求图片优化器"
+    ],
+    "correctIndex": 0,
+    "explanation": "内容哈希让长缓存时间在多次部署之间依然安全。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment",
+      "caching"
+    ]
+  },
+  {
+    "id": 1390,
+    "type": "practical",
+    "question": "一次糟糕的发布通过把流量指向先前的部署产物来回滚。安全回滚依赖于？",
+    "options": [
+      "凭记忆重新构建",
+      "为每个版本保留不可变的构建产物",
+      "就地编辑 .next",
+      "删除环境变量"
+    ],
+    "correctIndex": 1,
+    "explanation": "保留不可变产物后，回滚只是把流量导回去，而不是重建。",
+    "docUrl": "https://nextjs.org/docs/app/getting-started/deploying",
+    "topics": [
+      "deployment"
+    ]
+  },
+  {
+    "id": 1391,
+    "type": "practical",
+    "question": "打包分析器显示首页代码块中有一个 400KB 的图表库，尽管图表只有在滚动后才出现。针对性的修复是？",
+    "options": [
+      "增大所有缓存时间",
+      "用 next/dynamic 或代码分割对图表做懒加载",
+      "把每张图片都标记为 priority",
+      "禁用压缩"
+    ],
+    "correctIndex": 1,
+    "explanation": "把首屏之外的重型组件延后加载，可将它们从关键的初始载荷中移除。",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance"
+    ]
+  },
+  {
+    "id": 1392,
+    "type": "practical",
+    "question": "一个地图组件在模块作用域使用 window，并从客户端页面以 ssr: false 动态导入。这里为什么用 ssr false？",
+    "options": [
+      "为了加快服务器",
+      "为了把它缓存到 public",
+      "因为该组件仅限客户端，无法在服务器上渲染",
+      "为了跳过 TypeScript"
+    ],
+    "correctIndex": 2,
+    "explanation": "仅限浏览器的代码绝不能在服务端渲染期间执行，因此仅客户端动态加载才合适。",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "client-components"
+    ]
+  },
+  {
+    "id": 1393,
+    "type": "practical",
+    "question": "图库中的每张图片都加上了 priority，LCP 反而变差。原因是？",
+    "options": [
+      "图片变成了静态的",
+      "字体子集变大了",
+      "路由缓存被清空",
+      "预加载相互竞争，延迟了真正的最大内容"
+    ],
+    "correctIndex": 3,
+    "explanation": "一刀切地设置 priority 稀释了主视觉最需要的早期网络预算。",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "images"
+    ]
+  },
+  {
+    "id": 1394,
+    "type": "practical",
+    "question": "在客户端叶子组件中，一个庞大的日期库从其 barrel 整体导入。optimizePackageImports 或直接导入主要改善的是？",
+    "options": [
+      "Tree-shaking，让未使用的模块从打包产物中移除",
+      "服务器 TTFB",
+      "图片格式",
+      "缓存标签"
+    ],
+    "correctIndex": 0,
+    "explanation": "精确导入让打包器从大型 barrel 包中剔除未使用的代码。",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "next-config"
+    ]
+  },
+  {
+    "id": 1395,
+    "type": "practical",
+    "question": "useReportWebVitals 在含迟到图片的页面上记录了 CLS 尖峰。最可能需要采取的结构性修复是？",
+    "options": [
+      "更多 priority 图片",
+      "为媒体预留尺寸或宽高比盒子",
+      "禁用 vitals 上报",
+      "静态导出"
+    ],
+    "correctIndex": 1,
+    "explanation": "迟到的媒体资源若没有预留空间，正是该指标所揭示的经典布局偏移来源。",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "images"
+    ]
+  },
+  {
+    "id": 1396,
+    "type": "practical",
+    "question": "把统计转换（而非其交互式图表）移入 Server Component 会缩小客户端代码块，因为：",
+    "options": [
+      "React 会缓存转换结果",
+      "图表无需数据即可渲染",
+      "该转换库现在只留在服务端",
+      "打包会忽略导入"
+    ],
+    "correctIndex": 2,
+    "explanation": "把繁重处理留在服务端、只发送普通结果，是标准的打包瘦身做法。",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "server-components"
+    ]
+  },
+  {
+    "id": 1397,
+    "type": "practical",
+    "question": "使用打包分析器包装器运行 ANALYZE=true npm run build 会产生？",
+    "options": [
+      "更快的生产服务器",
+      "自动移除代码",
+      "新的静态页面",
+      "一份可供查看的交互式代码块组成报告"
+    ],
+    "correctIndex": 3,
+    "explanation": "分析器可视化字节的去向，让优化针对证据而非猜测。",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "deployment"
+    ]
+  },
+  {
+    "id": 1398,
+    "type": "practical",
+    "question": "手机为 380px 的槽位下载了 3000px 的主视觉图，拖累了 LCP。缺失的一环是？",
+    "options": [
+      "与渲染宽度匹配的 sizes 和响应式候选",
+      "每张图片都设 priority",
+      "自定义服务器",
+      "处处禁用懒加载"
+    ],
+    "correctIndex": 0,
+    "explanation": "与显示尺寸挂钩的候选选择，正是避免主视觉图过大的关键。",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "images"
+    ]
+  },
+  {
+    "id": 1399,
+    "type": "practical",
+    "question": "请求日志显示每次页面渲染都有三次串行且未缓存的 API 调用。性能上的可疑之处是？",
+    "options": [
+      "并行度过高",
+      "瀑布式请求加错失的缓存机会",
+      "字体被做子集",
+      "图片被优化"
+    ],
+    "correctIndex": 1,
+    "explanation": "日志把模糊的缓慢转化为已定位的编排与缓存问题。",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance",
+      "data-fetching",
+      "caching"
+    ]
+  },
+  {
+    "id": 1400,
+    "type": "practical",
+    "question": "真实用户指标只在低端 Android 上变差，而实验室桌面端分数依然为绿。仅依据实验室数据行动会忽略？",
+    "options": [
+      "类型错误",
+      "路由名称",
+      "生产环境中真实的设备与网络多样性",
+      "字体族名称"
+    ],
+    "correctIndex": 2,
+    "explanation": "真实用户遥测是校正实验室无法复现之条件的透镜。",
+    "docUrl": "https://nextjs.org/docs/app/guides/production-checklist",
+    "topics": [
+      "performance"
+    ]
   }
 ];
